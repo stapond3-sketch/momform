@@ -1,0 +1,110 @@
+# 한장서식 — 0원 생활 서식 (정적 사이트)
+
+회원가입 없이 칸을 채워 A4로 인쇄하는 생활 서식 도구 6종 + 애드센스 심사용 페이지로 구성된 **완전한 정적 웹사이트**입니다.
+서버·데이터베이스·빌드 과정이 필요 없습니다. 폴더를 그대로 올리면 바로 서비스됩니다.
+
+## 1. 폴더 구조
+
+```
+life-templates-site/
+├── index.html            메인 (도구 6개 카드, 사용법, 운영 안내)
+├── exp.html              교외·현장체험학습 신청서 & 보고서
+├── sticker.html          맞춤 칭찬스티커판
+├── move.html             날짜 자동 이사 체크리스트 (진행률 localStorage 저장)
+├── prep.html             어린이집·유치원·초등 입학 준비물 체크리스트
+├── absent.html           결석 신고서·결석계 (학교 / 어린이집)
+├── coloring.html         창작 색칠공부 도안 4종 (자체 SVG)
+├── about.html            사이트 소개 (애드센스 필수)
+├── privacy.html          개인정보처리방침 (애드센스 필수, 쿠키·구글 광고 안내 포함)
+├── contact.html          문의 안내 (애드센스 필수)
+├── 404.html              없는 페이지 안내
+├── robots.txt            검색 로봇 안내 + sitemap 위치
+├── sitemap.xml           페이지 10개 목록
+├── assets/
+│   ├── style.css         공통 스타일 (라이트/다크, A4 인쇄)
+│   ├── app.js            공통 스크립트 (테마·메뉴·인쇄·저장소)
+│   └── favicon.svg       파비콘
+└── README.md             이 파일
+```
+
+## 2. 배포 전에 반드시 바꿀 것 (5분)
+
+1. **주소(도메인)** — 지금은 `https://momform.pages.dev`이라는 임시 주소가 들어 있습니다.
+   배포 후 실제 주소로 아래 파일의 `https://momform.pages.dev`을 모두 바꾸세요.
+   - `sitemap.xml` (10곳)
+   - `robots.txt` (1곳)
+   - 각 HTML의 `<link rel="canonical">`, `og:url` (10개 페이지)
+
+   폴더 안에서 한 번에 바꾸려면(리눅스·맥):
+   ```bash
+   grep -rl "https://momform.pages.dev" . | xargs sed -i '' 's|https://momform.pages.dev|https://내주소|g'   # 맥
+   grep -rl "https://momform.pages.dev" . | xargs sed -i 's|https://momform.pages.dev|https://내주소|g'      # 리눅스
+   ```
+
+2. **문의 이메일** — `contact.html`, `privacy.html`의 `hello@example.com`을 실제 주소로 바꾸세요. 주소가 없으면 애드센스 승인에 불리합니다.
+
+3. **애드센스 게시자 ID** — 승인 후 각 HTML `<head>`의 주석 처리된 스크립트를 풀고 `ca-pub-0000000000000000`을 본인 ID로 바꾸세요.
+   ```html
+   <!--
+     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0000000000000000" crossorigin="anonymous"></script>
+   -->
+   ```
+   광고를 넣을 자리는 각 페이지 하단의 `<div class="ad-slot">`입니다. 승인 후 그 안에 애드센스 광고 단위 코드를 넣으면 됩니다.
+
+## 3. 0원 호스팅에 올리기
+
+### 방법 A — Netlify Drop (가장 빠름, 1분)
+1. <https://app.netlify.com/drop> 접속
+2. `life-templates-site` **폴더**를 화면에 끌어다 놓기
+3. 나오는 주소(`https://이름.netlify.app`)가 바로 서비스 주소입니다. 무료 플랜으로 충분합니다.
+
+### 방법 B — Cloudflare Pages
+1. Cloudflare 가입 → Workers & Pages → Create → Pages → Upload assets
+2. 폴더 업로드 → 배포. 주소는 `https://이름.pages.dev`
+
+### 방법 C — GitHub Pages
+1. GitHub에 새 저장소(repository)를 만들고 이 폴더의 파일을 업로드
+2. Settings → Pages → Source: `Deploy from a branch` → Branch: `main` / root 선택
+3. 잠시 뒤 `https://아이디.github.io/저장소이름/` 으로 열립니다.
+   (하위 경로로 열리므로 이 사이트는 모든 링크를 상대 경로로 만들었습니다. 그대로 동작합니다.)
+
+> 세 방법 모두 HTTPS가 자동 적용되고 비용이 없습니다. 개인 도메인을 쓰려면 도메인 구입비(연 1~2만원)만 듭니다.
+
+## 4. 인쇄가 잘 되는지 확인하는 방법
+
+- 크롬에서 `Ctrl/Cmd + P` → 대상: PDF로 저장 → **용지 A4, 배율 100%(기본), 여백 기본**
+- 각 도구의 ‘인쇄 / PDF’ 버튼을 누르면 **오른쪽 A4 종이만** 인쇄됩니다. (메뉴·버튼·광고는 인쇄에서 자동 제외)
+- 휴대폰: 공유 → 인쇄 → ‘PDF로 저장’
+
+## 5. 애드센스 승인 체크리스트
+
+- [ ] 실제 도메인 또는 호스팅 주소로 접속되는가
+- [ ] 소개(about)·개인정보처리방침(privacy)·문의(contact) 페이지가 열리는가
+- [ ] 문의 이메일이 실제로 받을 수 있는 주소인가
+- [ ] 각 도구 페이지에 안내 본문(작성 예시·주의사항·FAQ)이 충분히 있는가 — 이 사이트는 페이지마다 1,500자 이상의 원문 안내를 넣었습니다
+- [ ] 광고 코드를 넣은 뒤 광고가 콘텐츠를 가리지 않는가
+- [ ] `sitemap.xml`의 주소가 실제 주소와 같은가 → Search Console·네이버 서치어드바이저에 제출
+
+## 6. 수정할 때 알아 둘 점
+
+- 모든 페이지는 **상대 경로**(`exp.html`, `assets/style.css`)를 씁니다. 파일을 다른 폴더로 옮기지 마세요.
+- `move.html`, `prep.html`의 체크 상태는 `localStorage`(키 접두사 `hj.`)에 저장됩니다. 서버 저장은 없습니다.
+- 색칠 도안 SVG는 `coloring.html` 안에 직접 들어 있습니다. 도안을 추가하려면 `<article class="paper color-sheet" data-key="..." data-label="...">` 블록을 복사해 SVG를 바꾸면 카드도 자동으로 생깁니다.
+- 서식 문구를 고칠 때는 화면 입력 폼과 `<div id="printArea">` 안의 값을 **함께** 고쳐야 합니다(미리보기는 JS가 입력값으로 덮어씁니다).
+- 안내 문구의 근거: 학교생활기록 작성 및 관리지침 별표 8(출결), 주민등록법 제16·37조, 자동차관리법 제11조, 정부24 전입신고 안내. 제도가 바뀌면 해당 문단을 갱신하세요.
+
+## 7. 개인정보 관련
+
+- 서식에 입력한 값은 브라우저에서만 처리되고 서버로 전송되지 않습니다.
+- 기본 예시 값은 모두 가상의 이름(`김하늘`, `김보람`, `OO초등학교`)입니다. 실제 개인정보는 넣지 마세요.
+- 사이트 운영자의 실명·주소·전화번호는 넣지 않았습니다. 애드센스 계정 정보와 사이트 표기는 별도로 본인 판단에 맞게 추가하세요.
+
+## 8. 만든 뒤 확인한 것 (2026-12-18)
+
+- 크로미움(헤드리스)으로 11개 페이지를 열어 **자바스크립트 오류 0건** 확인
+- 6개 도구 모두 실제 입력 → 미리보기 반영 → 인쇄(PDF)까지 동작 확인
+  - 신청서·보고서·칭찬스티커·이사 요약·준비물·결석계: **각각 A4 1장**으로 출력됨
+  - 색칠공부: 도안 1장 인쇄 = 1장, ‘4장 모두 인쇄’ = 4장
+  - 이사 체크리스트: 새로 고침 후에도 체크 상태(3%) 유지
+- 모바일(390px)에서 카드·폼·미리보기 세로 배치 확인
+- 개인정보(실명·전화번호·주소) 하드코딩 없음 — 모든 예시는 가상 값(`김하늘`, `OO초등학교`)

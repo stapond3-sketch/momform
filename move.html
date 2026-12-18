@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이사 체크리스트 — 이사일만 넣으면 D-30~D+14 날짜 자동 계산 | 한장서식</title>
+<meta name="description" content="이사 날짜를 입력하면 D-30부터 D+14까지 할 일과 날짜가 자동으로 계산됩니다. 체크한 진행률은 브라우저에 저장되고, 전입신고·확정일자·공과금 정산까지 1장으로 인쇄하세요.">
+<meta name="keywords" content="이사 체크리스트, 이사 준비물 체크리스트, 전입신고 14일, 확정일자, 이사 후 주소변경, 이사 D-30, 공과금 정산">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://momform.pages.dev/move.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="한장서식">
+<meta property="og:title" content="날짜 자동 계산 이사 체크리스트 | 한장서식">
+<meta property="og:description" content="이사일을 넣으면 D-30~D+14 일정이 자동으로. 진행률 저장 + 1장 요약 인쇄.">
+<meta property="og:url" content="https://momform.pages.dev/move.html">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"전입신고는 언제까지 해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"새 집에 들어간 날부터 14일 이내에 해야 합니다. 기한을 넘기면 5만원 이하의 과태료가 부과될 수 있고, 전세·월세 보증금을 지키는 대항력도 늦게 생깁니다."}},
+    {"@type":"Question","name":"확정일자는 꼭 받아야 하나요?","acceptedAnswer":{"@type":"Answer","text":"전세나 월세로 들어간다면 받는 것이 안전합니다. 전입신고와 확정일자를 갖추면 보증금을 우선 변제받을 수 있는 권리가 생깁니다. 임대차계약서 원본을 가지고 주민센터에 가면 되고, 수수료는 방문 600원, 온라인 500원입니다."}},
+    {"@type":"Question","name":"이사 당일 계량기 사진은 왜 찍나요?","acceptedAnswer":{"@type":"Answer","text":"전기·수도·가스 사용량을 이사일 기준으로 나누기 위해서입니다. 날짜가 보이게 계량기를 찍어 두면 구 집과 새 집의 요금 정산 때 다툼이 줄어듭니다."}},
+    {"@type":"Question","name":"시·도를 옮기면 자동차 등록은 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"자동차관리법에 따라 전입한 날부터 15일 이내에 변경등록을 해야 합니다. 관할 시·군·구청이나 자동차 등록 사업소에서 처리하며, 늦으면 과태료가 부과됩니다."}}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header no-print">
+  <div class="wrap header-inner">
+    <a class="logo" href="index.html" aria-label="한장서식 홈">
+      <span class="logo-mark" aria-hidden="true">한</span>
+      <span class="logo-text">한장서식<small>0원 생활 서식</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="주요 메뉴">
+      <a href="exp.html">체험학습</a>
+      <a href="sticker.html">칭찬스티커</a>
+      <a href="move.html" aria-current="page">이사</a>
+      <a href="prep.html">입학준비물</a>
+      <a href="absent.html">결석계</a>
+      <a href="coloring.html">색칠공부</a>
+      <a href="about.html">소개</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="다크 모드로 보기">🌙</button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="tool">
+  <div class="wrap">
+    <nav class="breadcrumb no-print" aria-label="위치"><a href="index.html">홈</a> <span aria-hidden="true">›</span> <span>이사 체크리스트</span></nav>
+
+    <div class="tool-head no-print">
+      <h1>날짜 자동 이사 체크리스트</h1>
+      <p>이사 날짜만 넣으면 D-30부터 D+14까지 “언제 무엇을 해야 하는지”가 날짜로 바뀝니다. 체크한 진행률은 이 브라우저에 저장되어 다시 와도 이어서 볼 수 있고, 전체 목록은 A4 한 장으로 인쇄됩니다.</p>
+      <ul class="chips">
+        <li>이사일 자동 계산</li>
+        <li>진행률 저장</li>
+        <li>전월세·매매 구분</li>
+        <li>A4 1장 요약</li>
+        <li>전입신고 안내</li>
+      </ul>
+    </div>
+
+    <div class="workspace">
+      <div>
+        <section class="panel no-print">
+          <h2><span class="dot"></span>이사 일정</h2>
+          <div class="field">
+            <label for="moveDate">이사일</label>
+            <input type="date" id="moveDate">
+            <span class="hint" id="dayHint">날짜를 넣으면 오늘 기준 남은 날짜를 알려 드립니다.</span>
+          </div>
+          <div class="field">
+            <label for="moveType">계약 형태</label>
+            <select id="moveType">
+              <option value="jeonse">전세</option>
+              <option value="wolse" selected>월세</option>
+              <option value="buy">매매(내 집)</option>
+              <option value="etc">기타(가족·기숙사 등)</option>
+            </select>
+            <span class="hint">전월세는 확정일자 항목이 함께 나옵니다.</span>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress"><i id="bar"></i></div>
+            <span class="progress-label" id="pct">0%</span>
+          </div>
+          <p class="hint" id="countText" style="margin-top:0">아직 이사일을 넣지 않았습니다.</p>
+
+          <div class="btn-row" style="margin-top:14px">
+            <button class="btn btn-primary" type="button" data-print>🖨 요약 인쇄 / PDF</button>
+            <button class="btn btn-sm" type="button" id="resetChecks">체크 모두 해제</button>
+          </div>
+          <p class="hint" style="margin-top:10px">체크 표시는 서버가 아니라 <b>이 브라우저에만</b> 저장됩니다. 다른 기기와는 공유되지 않습니다.</p>
+        </section>
+
+        <div class="panel no-print" style="margin-top:16px">
+          <h2><span class="dot"></span>순서만 기억하세요</h2>
+          <ul class="small" style="margin:0;padding-left:20px;color:var(--muted);line-height:1.8">
+            <li>D-30~D-16: 방식·견적·예약 (이 시기를 놓치면 비용이 올라갑니다)</li>
+            <li>D-14~D-4: 이전 신청·주소 변경·포장</li>
+            <li>D-3~당일: 귀중품·계량기 사진·하자 사진</li>
+            <li>이사 후: 전입신고 14일 이내, 확정일자, 자동차 변경등록</li>
+          </ul>
+        </div>
+      </div>
+
+      <section class="panel no-print" aria-label="이사 준비 체크리스트">
+        <h2><span class="dot"></span>이사 준비 체크리스트 <span id="totalBadge" class="muted small" style="font-weight:600;margin-left:auto"></span></h2>
+        <div id="taskList">
+          <div class="empty-note">이사일을 입력하면 날짜별 체크리스트가 나타납니다.</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 인쇄용 1장 요약 -->
+    <div class="preview hidden" id="printPreview" style="margin-top:30px">
+      <div class="preview-bar no-print">
+        <span>인쇄용 요약 · A4 1장 (인쇄 버튼을 누르면 이 종이만 나옵니다)</span>
+        <div class="btn-row"><button class="btn btn-sm" type="button" data-print>인쇄 / PDF</button></div>
+      </div>
+      <div id="printArea">
+        <article class="paper">
+          <div class="doc-top">
+            <span class="doc-meta">한장서식 · 이사 체크리스트</span>
+            <span class="doc-meta" id="pToday"></span>
+          </div>
+          <h2 class="doc-title" style="font-size:14pt;margin:0 0 1.5mm">이사 준비 체크리스트</h2>
+          <p class="doc-sub" id="pSummary" style="margin:0 0 3mm">이사일을 입력해 주세요</p>
+          <table class="doc compact" style="table-layout:fixed">
+            <thead>
+              <tr><th style="width:24mm">날짜</th><th>할 일</th><th style="width:12mm;text-align:center">체크</th></tr>
+            </thead>
+            <tbody id="pBody">
+              <tr><td colspan="3" style="text-align:center;color:#777">이사일을 입력하면 전체 일정이 여기에 표시됩니다.</td></tr>
+            </tbody>
+          </table>
+          <p class="doc-foot" style="font-size:7.8pt;line-height:1.45;margin-top:2mm">
+            ※ 전입신고는 새 집에 들어간 날부터 <b>14일 이내</b>(주민등록법 제16조). 기한을 넘기면 5만원 이하 과태료(제37조).
+            전월세는 전입신고와 함께 <b>확정일자</b>를 받아야 보증금 우선변제권이 생깁니다(방문 600원·온라인 500원, 신청일 다음 날부터 효력).
+            시·도를 옮겼다면 자동차 변경등록을 <b>15일 이내</b>에 하세요.
+          </p>
+        </article>
+      </div>
+    </div>
+
+    <!-- ================= 가이드 ================= -->
+    <section class="guide">
+      <div class="guide-inner">
+        <h2>이사는 ‘날짜’로 정리하면 쉬워집니다</h2>
+        <p>이사가 힘든 이유는 일이 많아서가 아니라 <b>순서가 뒤엉켜서</b>입니다. 업체 견적은 4주 전에 받아야 하고, 인터넷 설치와 엘리베이터 예약은 2주 전에 마감되며, 전입신고는 이사 후 14일 안에 해야 합니다. 이 체크리스트는 그 세 가지 시간표를 하나로 합쳐, 이사일만 넣으면 각 할 일의 날짜가 자동으로 계산되도록 만들었습니다. 오늘 날짜와 견주어 <b>이미 지난 항목</b>은 급한 순서대로 처리하세요.</p>
+
+        <h2>이사 전 — 비용이 결정되는 4주</h2>
+        <p>가장 중요한 것은 <b>방문 견적</b>입니다. 전화로 받은 견적은 짐의 양과 계단·엘리베이터 사정을 보지 않아 당일 추가 요금이 붙기 쉽습니다. 2~3곳에서 같은 조건으로 견적을 받고, 계약서에는 <b>엘리베이터 사용료, 계단 운반, 사다리차, 에어컨 분해·설치, 파손 시 보상</b>을 특약으로 적어 두세요. 이사 성수기(2~3월, 9~10월, 손 없는 날)에는 예약이 빨리 차므로 일정이 정해지면 바로 잡는 편이 좋습니다.</p>
+        <p>이전 신청도 서두르세요. 도시가스·전기·수도·인터넷은 이사일 기준으로 각각 신청해야 하고, 인터넷은 설치 기사 일정이 1~2주 밀리기도 합니다. 새 집 관리사무소에는 엘리베이터 사용 시간과 주차를 미리 알려야 당일 막히지 않습니다.</p>
+
+        <h2>이사 당일 — 사진이 증거가 됩니다</h2>
+        <p>당일에는 세 가지 사진을 꼭 남기세요. 첫째, <b>구 집의 전기·수도·가스 계량기</b>(날짜가 보이게), 둘째, <b>새 집의 하자</b>(벽·바닥·문·창·수전), 셋째, <b>파손된 짐</b>입니다. 계량기 사진이 있으면 공과금을 이사일 기준으로 나눌 수 있고, 하자 사진은 나중에 보수를 요청할 때 근거가 됩니다. 도어락 비밀번호는 이전 거주자가 알 수 있으므로 반드시 바꾸고, 구 집 관리비와 공과금을 정산해 영수증을 받아 두세요.</p>
+
+        <h2>이사 후 — 14일 안에 해야 할 일</h2>
+        <p>전입신고는 새 집에 들어간 날부터 <b>14일 이내</b>에 해야 합니다(주민등록법 제16조). 기한을 넘기면 5만원 이하의 과태료가 부과될 수 있고(같은 법 제37조), 전세·월세라면 보증금을 지키는 대항력도 늦게 생깁니다. 요즘은 정부24에서 온라인 전입신고도 되지만, 한 달에 한 번으로 제한되고 미성년 자녀가 있으면 세대주 확인이 필요합니다. 확정일자는 임대차계약서 원본을 들고 주민센터에 가거나 인터넷등기소에서 신청하며, 수수료는 방문 600원·온라인 500원입니다. 확정일자는 신청한 다음 날부터 효력이 생기므로 이사 당일에 미루지 마세요.</p>
+        <p>시·도를 옮겼다면 자동차 변경등록을 <b>15일 이내</b>에 해야 하고, 은행·카드·보험·건강보험의 주소도 각각 바꿔야 합니다. 우체국 ‘우편물 전송 서비스’를 신청하면 3개월 동안 새 주소로 우편물이 전달되어, 미처 바꾸지 못한 곳의 청구서를 놓치지 않습니다.</p>
+
+        <h2>공과금, 이렇게 나누면 됩니다</h2>
+        <ul>
+          <li><b>전기</b> — 한전 사이버지점에서 이사일 계량기 지침으로 정산합니다. 사진을 찍어 두면 확인이 쉽습니다.</li>
+          <li><b>수도</b> — 지자체 상수도사업소에 이사일과 계량기 번호를 알리고 정산합니다.</li>
+          <li><b>도시가스</b> — 고객센터에 이사일을 알리면 당일 검침 후 정산·해지됩니다.</li>
+          <li><b>관리비</b> — 관리사무소에서 이사일 기준으로 정산하고 영수증을 받아 두세요.</li>
+          <li><b>인터넷·TV</b> — 약정이 남아 있으면 이전 설치가 무료인지, 위약금이 없는지 먼저 확인하세요.</li>
+        </ul>
+
+        <h2>자주 놓치는 것</h2>
+        <ul>
+          <li><b>전출신고를 따로 해야 하나?</b> 아닙니다. 전입신고를 하면 이전 주소는 자동으로 전출 처리됩니다.</li>
+          <li><b>어린이집·유치원·학교</b> — 전학·원 변경은 새 주소지 기준으로 정해지므로 미리 상담하세요.</li>
+          <li><b>예약 날짜</b> — 에어컨 철거·설치와 입주청소는 같은 날 겹치지 않게 시간을 나눠 잡으세요.</li>
+        </ul>
+
+        <div class="faq">
+          <h2>자주 묻는 질문</h2>
+          <details>
+            <summary>전입신고는 언제까지 해야 하나요?</summary>
+            <p>새 집에 들어간 날부터 14일 이내에 해야 합니다. 기한을 넘기면 5만원 이하의 과태료가 부과될 수 있고, 전세·월세 보증금을 지키는 대항력도 늦게 생깁니다.</p>
+          </details>
+          <details>
+            <summary>확정일자는 꼭 받아야 하나요?</summary>
+            <p>전세나 월세로 들어간다면 받는 것이 안전합니다. 전입신고와 확정일자를 갖추면 보증금을 우선 변제받을 수 있는 권리가 생깁니다. 임대차계약서 원본을 가지고 주민센터에 가면 되고, 수수료는 방문 600원, 온라인 500원입니다.</p>
+          </details>
+          <details>
+            <summary>이사 당일 계량기 사진은 왜 찍나요?</summary>
+            <p>전기·수도·가스 사용량을 이사일 기준으로 나누기 위해서입니다. 날짜가 보이게 계량기를 찍어 두면 구 집과 새 집의 요금 정산 때 다툼이 줄어듭니다.</p>
+          </details>
+          <details>
+            <summary>시·도를 옮기면 자동차 등록은 어떻게 하나요?</summary>
+            <p>자동차관리법에 따라 전입한 날부터 15일 이내에 변경등록을 해야 합니다. 관할 시·군·구청이나 자동차 등록 사업소에서 처리하며, 늦으면 과태료가 부과됩니다.</p>
+          </details>
+        </div>
+
+        <div class="related no-print">
+          <h2>함께 쓰면 좋은 서식</h2>
+          <div class="related-grid">
+            <a href="prep.html">입학·입소 준비물<span>이사 후 새 원·학교 준비</span></a>
+            <a href="exp.html">체험학습 신청서<span>전학 후 새 학교에도</span></a>
+            <a href="absent.html">결석 신고서<span>이사로 인한 결석·지각</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-slot no-print" aria-hidden="true">
+      <div>
+        <div class="ad-label">ADVERTISEMENT</div>
+        <div class="ad-note">애드센스 승인 후 이 자리에 광고가 표시됩니다.</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer no-print">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="index.html">
+          <span class="logo-mark" aria-hidden="true">한</span>
+          <span class="logo-text">한장서식<small>0원 생활 서식</small></span>
+        </a>
+        <p>학교·집·아이 때문에 급하게 필요해지는 종이 서식을, 회원가입 없이 A4 한 장으로 만들어 드립니다.</p>
+      </div>
+      <div>
+        <h3>서식</h3>
+        <ul>
+          <li><a href="exp.html">교외·현장체험학습</a></li>
+          <li><a href="sticker.html">칭찬스티커판</a></li>
+          <li><a href="move.html">이사 체크리스트</a></li>
+          <li><a href="prep.html">입학·입소 준비물</a></li>
+          <li><a href="absent.html">결석 신고서</a></li>
+          <li><a href="coloring.html">색칠공부 도안</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>사이트</h3>
+        <ul>
+          <li><a href="about.html">사이트 소개</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+          <li><a href="contact.html">문의하기</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> 한장서식. 입력한 정보는 서버에 저장되지 않습니다.</span>
+      <span>이 사이트의 서식은 일반적인 안내용이며, 최종 제출 서식은 학교·기관 안내를 따르세요.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var WD = ['일','월','화','수','목','금','토'];
+
+  var TASKS = [
+    {id:'t01', d:-30, t:'이사 방식과 예산 정하기', tip:'포장이사·반포장·일반이사 중 선택. 예산 상한을 먼저 정하면 견적 비교가 쉽습니다.'},
+    {id:'t02', d:-28, t:'이사업체 2~3곳 방문 견적', tip:'전화 견적은 짐을 보지 않아 당일 추가 요금이 붙기 쉽습니다.'},
+    {id:'t03', d:-25, t:'계약서 특약 확인', tip:'엘리베이터 사용료·계단 운반·사다리차·에어컨 분해 설치·파손 보상을 적어 두세요.'},
+    {id:'t04', d:-21, t:'새 집 관리사무소에 이사 예약', tip:'엘리베이터 사용 시간과 주차 등록을 미리 알려야 합니다.'},
+    {id:'t05', d:-21, t:'폐기물 스티커 구입·배출 신고', tip:'가구·가전은 지자체 폐기물 스티커가 필요합니다. 구청 홈페이지에서 확인하세요.'},
+    {id:'t06', d:-20, t:'안 쓰는 물건 정리·중고 판매', tip:'버릴 것·팔 것·가져갈 것을 상자 색으로 나눠 두면 정리가 빨라집니다.'},
+    {id:'t07', d:-18, t:'입주 청소 예약', tip:'이사 전날이나 당일 오전으로 잡으면 짐을 들이기 전에 끝납니다.'},
+    {id:'t08', d:-16, t:'인터넷·TV 이전 설치 상담', tip:'설치 일정이 1~2주 밀릴 수 있어 2주 전에 예약하는 편이 안전합니다.'},
+
+    {id:'t09', d:-14, t:'도시가스 이전·해지 신청', tip:'고객센터에 이사일과 새 주소를 알리면 당일 검침 후 정산됩니다.'},
+    {id:'t10', d:-14, t:'전기·수도 이전 신청', tip:'한전 사이버지점과 상수도사업소에 신청. 계량기 번호를 확인해 두세요.'},
+    {id:'t11', d:-14, t:'인터넷 설치일 확정', tip:'새 집 배선 상태를 확인하고 설치 시간을 확정하세요.'},
+    {id:'t12', d:-10, t:'은행·카드·보험 주소 변경', tip:'자동이체와 우편물이 새 주소로 가도록 앱이나 고객센터에서 변경하세요.'},
+    {id:'t13', d:-10, t:'자동차 변경등록 준비', tip:'시·도를 옮기면 15일 이내 변경등록. 필요 서류를 미리 확인하세요.'},
+    {id:'t14', d:-10, t:'우체국 우편물 전송 서비스 신청', tip:'인터넷우체국에서 신청하면 3개월간 새 주소로 우편물이 전달됩니다.'},
+    {id:'t15', d:-7, t:'자녀 전학·원 변경 상담', tip:'전입지 학교에 자리가 있는지, 필요한 서류가 무엇인지 확인하세요.'},
+    {id:'t16', d:-7, t:'방별 라벨·박스 준비', tip:'방 이름과 내용물을 크게 적으면 짐을 풀 때 절반은 빨라집니다.'},
+    {id:'t17', d:-5, t:'냉장고 음식 정리', tip:'이사 2~3일 전부터 새로 사지 말고 남은 재료를 소진하세요.'},
+    {id:'t18', d:-4, t:'세탁기 물 빼기·호스 분리', tip:'이사 전날 밤에 물을 빼고 드럼 고정 볼트를 챙기세요.'},
+
+    {id:'t19', d:-3, t:'귀중품·서류 한 상자에 따로', tip:'계약서·등본·신분증·현금·귀금속은 직접 들고 옮기세요.'},
+    {id:'t20', d:-3, t:'당일 필요품 상자 준비', tip:'휴지·물·간식·충전기·청소도구처럼 첫날 쓸 것만 따로 담으세요.'},
+    {id:'t21', d:-2, t:'가전 분해·설치 예약 확인', tip:'벽걸이 TV·에어컨은 분해 설치 업체에 따로 확인해야 합니다.'},
+    {id:'t22', d:-1, t:'냉장고 전원 끄고 성에 제거', tip:'문을 열어 두고 물받이를 비우세요. 이사 후 2~3시간 뒤 전원을 켭니다.'},
+    {id:'t23', d:0, t:'관리사무소 입주 인사·주차 등록', tip:'엘리베이터 사용과 주차를 당일 다시 확인하세요.'},
+    {id:'t24', d:0, t:'이사 전 계량기 사진 촬영', tip:'전기·수도·가스 계량기를 날짜가 보이게 찍어 두면 정산 분쟁이 줄어듭니다.'},
+    {id:'t25', d:0, t:'도착 후 하자 사진', tip:'벽·바닥·문·창·수전을 찍어 두면 나중에 보수 요청이 쉽습니다.'},
+    {id:'t26', d:0, t:'도어락 비밀번호 변경', tip:'이전 거주자가 아는 비밀번호는 반드시 바꾸세요.'},
+    {id:'t27', d:0, t:'구 집 관리비·공과금 정산', tip:'마지막 관리비와 공과금을 정산하고 영수증을 받아 두세요.'},
+
+    {id:'t28', d:1, t:'전입신고 (14일 이내)', tip:'주민센터 방문 또는 정부24 온라인. 미신고 시 5만원 이하 과태료.'},
+    {id:'t29', d:1, t:'확정일자 받기', tip:'임대차계약서 원본 지참. 방문 600원, 온라인(인터넷등기소) 500원.', only:'rent'},
+    {id:'t30', d:2, t:'인터넷·TV 설치 확인', tip:'속도와 채널을 확인하고 배선 위치를 물어보세요.'},
+    {id:'t31', d:3, t:'새 집 하자 보수 요청', tip:'찍어 둔 사진과 함께 집주인·관리사무소에 전달하세요.'},
+    {id:'t32', d:7, t:'건강보험 주소 변경 확인', tip:'전입신고 후 자동 반영되지만 증명서 발급 전에 확인하면 좋습니다.'},
+    {id:'t33', d:10, t:'자동차 변경등록 완료', tip:'시·도를 옮겼다면 15일 이내. 지역번호판 차량은 15일 이내 신청.'},
+    {id:'t34', d:14, t:'전입신고 기한 마지막 확인', tip:'아직 안 했다면 오늘이 마지막입니다. 온라인은 30일에 1회 가능.'},
+
+    {id:'r01', d:-3, t:'집주인과 보증금·관리비 정산 방식 확인', tip:'보증금 반환일과 관리비 정산 기준을 문자로 남겨 두세요.', only:'rent'},
+    {id:'b01', d:-7, t:'잔금일·열쇠 수령 일정 확인', tip:'잔금과 동시에 열쇠를 받고 관리비 정산 내역을 확인하세요.', only:'buy'},
+    {id:'b02', d:3, t:'소유권 이전등기 접수 확인', tip:'법무사 또는 셀프 등기 진행 상황을 확인하세요.', only:'buy'}
+  ];
+
+  var done = HJ.get('move.done', {});
+  var moveDate = HJ.get('move.date', '');
+  var moveType = HJ.get('move.type', 'wolse');
+
+  if(moveDate) $('moveDate').value = moveDate;
+  $('moveType').value = moveType;
+
+  function tasksFor(type){
+    return TASKS.filter(function(t){
+      if(!t.only) return true;
+      if(t.only === 'rent') return type === 'jeonse' || type === 'wolse';
+      if(t.only === 'buy') return type === 'buy';
+      return true;
+    }).sort(function(a,b){ return a.d - b.d; });
+  }
+
+  function phaseOf(d){
+    if(d <= -15) return {key:'p1', label:'D-30 ~ D-16', sub:'계획과 견적'};
+    if(d <= -4)  return {key:'p2', label:'D-14 ~ D-4', sub:'이전 신청과 주소 변경'};
+    if(d <= 0)   return {key:'p3', label:'D-3 ~ 이사 당일', sub:'포장과 당일 확인'};
+    return {key:'p4', label:'이사 후 D+1 ~ D+14', sub:'전입신고와 정리'};
+  }
+
+  function fmt(d){ return (d.getMonth()+1) + '. ' + d.getDate() + '.(' + WD[d.getDay()] + ')'; }
+
+  function render(){
+    var iso = $('moveDate').value;
+    var type = $('moveType').value;
+    var base = HJ.parseDate(iso);
+    var list = $('taskList');
+    var body = $('pBody');
+    $('pToday').textContent = HJ.fmt(new Date()) + ' 기준';
+    list.innerHTML = '';
+    body.innerHTML = '';
+
+    if(!base){
+      list.innerHTML = '<div class="empty-note">이사일을 입력하면 날짜별 체크리스트가 나타납니다.</div>';
+      body.innerHTML = '<tr><td colspan="3" style="text-align:center;color:#777">이사일을 입력하면 전체 일정이 여기에 표시됩니다.</td></tr>';
+      $('pSummary').textContent = '이사일을 입력해 주세요';
+      $('pct').textContent = '0%';
+      $('bar').style.width = '0%';
+      $('countText').textContent = '아직 이사일을 넣지 않았습니다.';
+      $('totalBadge').textContent = '';
+      $('dayHint').textContent = '날짜를 넣으면 오늘 기준 남은 날짜를 알려 드립니다.';
+      $('printPreview').classList.add('hidden');
+      return;
+    }
+
+    $('printPreview').classList.remove('hidden');
+    var tasks = tasksFor(type);
+    var today = new Date(); today.setHours(0,0,0,0);
+    var diff = Math.round((base - today) / 86400000);
+
+    $('dayHint').textContent = diff > 0 ? ('오늘 기준 D-' + diff + ' · ' + HJ.fmt(base) + ' ' + HJ.weekday(base))
+                          : diff === 0 ? '오늘이 이사일입니다.'
+                          : ('이사일이 ' + (-diff) + '일 지났습니다. 이사 후 항목을 확인하세요.');
+    $('pSummary').textContent = '이사일 ' + HJ.fmt(base) + ' (' + HJ.weekday(base) + ') · '
+      + ({jeonse:'전세', wolse:'월세', buy:'매매', etc:'기타'}[type] || '') + ' · 총 ' + tasks.length + '개 항목';
+
+    list.innerHTML = '';
+    lastPhase = '';
+    var groupEl = null;
+    tasks.forEach(function(task){
+      var date = HJ.addDays(base, task.d);
+      var phase = phaseOf(task.d);
+      if(phase.key !== lastPhase){
+        if(groupEl) list.appendChild(groupEl);
+        groupEl = document.createElement('div');
+        groupEl.className = 'task-group';
+        var h = document.createElement('h3');
+        h.innerHTML = phase.label + ' <span>' + phase.sub + '</span>';
+        groupEl.appendChild(h);
+        lastPhase = phase.key;
+      }
+      var lab = document.createElement('label');
+      lab.className = 'task';
+      lab.innerHTML = '<input type="checkbox" data-id="' + task.id + '"' + (done[task.id] ? ' checked' : '') + '>'
+        + '<span><span class="t-title">' + task.t + '</span><span class="t-tip">' + task.tip + '</span></span>'
+        + '<span class="t-date">' + (task.d === 0 ? '당일' : (task.d > 0 ? 'D+' + task.d : 'D' + task.d)) + ' · ' + fmt(date) + '</span>';
+      groupEl.appendChild(lab);
+    });
+    if(groupEl) list.appendChild(groupEl);
+
+    /* 인쇄용 표 */
+    var rows = '';
+    var lastKey = '';
+    tasks.forEach(function(task){
+      var date = HJ.addDays(base, task.d);
+      var phase = phaseOf(task.d);
+      if(phase.key !== lastKey){
+        rows += '<tr class="group"><td colspan="3" style="background:#f4f5f7;font-weight:700">' + phase.label + ' · ' + phase.sub + '</td></tr>';
+        lastKey = phase.key;
+      }
+      rows += '<tr>'
+        + '<td style="white-space:nowrap">' + fmt(date) + '</td>'
+        + '<td>' + task.t + (task.only === 'rent' ? ' <span style="color:#666">(전월세)</span>' : '') + '</td>'
+        + '<td style="text-align:center;font-size:11pt">' + (done[task.id] ? '■' : '□') + '</td>'
+        + '</tr>';
+    });
+    body.innerHTML = rows;
+
+    /* 체크 이벤트 */
+    list.querySelectorAll('input[type=checkbox]').forEach(function(cb){
+      cb.addEventListener('change', function(){
+        done[this.getAttribute('data-id')] = this.checked;
+        HJ.set('move.done', done);
+        paintProgress(tasks);
+        /* 인쇄용 표의 체크 표시 갱신 */
+        var id = this.getAttribute('data-id');
+        var idx = tasks.findIndex(function(t){ return t.id === id; });
+        var cells = body.querySelectorAll('tr');
+        var count = 0, target = -1;
+        for(var i = 0; i < cells.length; i++){
+          if(cells[i].querySelectorAll('td').length === 3){ if(count === idx){ target = i; break; } count++; }
+        }
+        if(target > -1) cells[target].lastElementChild.textContent = this.checked ? '■' : '□';
+      });
+    });
+
+    paintProgress(tasks);
+  }
+
+  function paintProgress(tasks){
+    var total = tasks.length;
+    var n = tasks.filter(function(t){ return done[t.id]; }).length;
+    var pct = total ? Math.round(n / total * 100) : 0;
+    $('bar').style.width = pct + '%';
+    $('pct').textContent = pct + '%';
+    $('countText').textContent = n + ' / ' + total + '개 완료' + (pct === 100 ? ' · 모두 끝났습니다!' : '');
+    $('totalBadge').textContent = n + '/' + total;
+  }
+
+  $('moveDate').addEventListener('change', function(){
+    HJ.set('move.date', this.value);
+    render();
+  });
+  $('moveType').addEventListener('change', function(){
+    HJ.set('move.type', this.value);
+    render();
+  });
+  $('resetChecks').addEventListener('click', function(){
+    if(!confirm('체크한 내용을 모두 지울까요?')) return;
+    done = {};
+    HJ.set('move.done', done);
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
