@@ -1571,3 +1571,68 @@ body.sch-open .sch-extra { display: table-row; }
   #printArea .cmp-scroll { overflow: visible !important; }
 }
 .tip-line { margin: 14px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+
+/* =========================================================
+   2026-12-20 — 인앱 브라우저 인쇄 안내 모달 · PNG 저장 버튼
+   ========================================================= */
+.hj-modal[hidden]{display:none !important}
+.hj-modal{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px}
+.hj-modal-backdrop{position:absolute;inset:0;background:rgba(20,18,15,.55);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.hj-modal-card{position:relative;z-index:1;width:min(430px,100%);max-height:calc(100vh - 36px);overflow-y:auto;background:var(--surface);color:var(--ink);border-radius:16px;padding:22px 20px 18px;box-shadow:0 18px 50px rgba(0,0,0,.28);border:1px solid var(--line);text-align:left}
+.hj-modal-x{position:absolute;top:10px;right:10px;width:34px;height:34px;border:0;border-radius:50%;background:var(--bg-soft);color:var(--muted);font-size:15px;font-weight:800;cursor:pointer;line-height:1}
+.hj-modal-badge{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.02em;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.hj-modal-card h2{font-size:17.5px;line-height:1.36;font-weight:800;margin:0 0 8px;padding:0 28px 0 0;letter-spacing:-.01em;color:var(--ink)}
+.hj-modal-card p{font-size:13.5px;line-height:1.62;color:var(--ink-2);margin:0 0 12px}
+.hj-modal-btns{display:flex;flex-direction:column;gap:8px;margin:12px 0 10px}
+.hj-modal-open{width:100%;justify-content:center;text-align:center;text-decoration:none;box-sizing:border-box}
+.hj-modal-tip{font-size:12px !important;color:var(--muted) !important;line-height:1.55;margin:4px 0 10px !important}
+.hj-modal-close{width:100%;justify-content:center;margin-top:2px}
+body.hj-modal-open{overflow:hidden}
+.hj-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(14px);z-index:10000;max-width:calc(100vw - 32px);background:#1F1E1B;color:#fff;font-size:13px;font-weight:600;line-height:1.45;padding:11px 16px;border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.2s ease;text-align:center}
+.hj-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.btn-png{white-space:nowrap}
+body.hj-png-busy [data-save-png]{opacity:.6;pointer-events:none}
+@media print{.hj-modal,.hj-toast{display:none !important}}
+
+/* =========================================================
+   2026-12-20 — 세계 국기: 실제 색 참고 국기(컬러)
+   ========================================================= */
+.paper.country-sheet .flag-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,100mm) minmax(22mm,1fr);column-gap:2mm;align-items:start}
+.paper.country-sheet .flag-wrap .flag-line{grid-column:2;grid-row:1;justify-self:center;width:100%;max-width:100mm}
+.paper.country-sheet .flag-ref{grid-column:3;grid-row:1;justify-self:end;width:100%;max-width:26mm;display:flex;flex-direction:column;align-items:center;gap:1mm;text-align:center}
+.paper.country-sheet .flag-ref img{width:100%;max-width:100%;height:auto;display:block;border:1px solid #b9b9b9;border-radius:1.5mm;background:#fff}
+.paper.country-sheet .flag-ref span{font-size:7.2pt;font-weight:700;color:#666;line-height:1.2;letter-spacing:-.02em}
+@media screen and (max-width:900px){
+  .paper.country-sheet .flag-wrap{display:block}
+  .paper.country-sheet .flag-ref{width:36mm;margin:0 0 2mm auto}
+  .paper.country-sheet .flag-wrap .flag-line{margin:0 auto}
+}
+@media print{
+  .paper.country-sheet .flag-ref img{border-color:#999 !important}
+}
+.ctry-card{position:relative}
+.ctry-card .ctry-ref{position:absolute;top:9px;right:9px;width:26px;height:19px;border:1px solid #b9b9b9;border-radius:2px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.14);z-index:1;pointer-events:none}
+.ctry-card .ctry-ref img{width:100% !important;height:100% !important;aspect-ratio:auto !important;object-fit:cover;border:0 !important;border-radius:0 !important;display:block}
+
+/* =========================================================
+   2026-12-20 — 선택 패널 콤팩트 스크롤 (모바일 스크롤 압박 정리)
+   ========================================================= */
+.pick-grid{max-height:170px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:2px 4px 2px 2px;gap:5px}
+.pick-chip{padding:6px 10px;font-size:13.2px}
+.ctry-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-height:430px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:2px 4px 2px 2px;gap:8px}
+.design-grid{grid-template-columns:repeat(4,minmax(0,1fr));max-height:430px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:2px 4px 4px 2px;gap:8px}
+.workspace,.workspace>div,.panel{min-width:0}
+.ctry-card,.design-card{min-width:0}
+.ctry-card img,.design-card img{min-width:0;max-width:100%}
+@media (max-width:768px){
+  .pick-grid{max-height:152px}
+  .ctry-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-height:300px;gap:6px}
+  .design-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:320px;gap:8px}
+  .book-tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;margin-bottom:10px}
+  .book-tabs .tab{flex:0 0 auto;white-space:nowrap;padding:7px 10px;font-size:12.5px}
+  .ctry-tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+  .ctry-tabs .tab{flex:0 0 auto;white-space:nowrap}
+  .ctry-card{padding:4px 4px 6px}
+  .ctry-card .ctry-ref{top:6px;right:6px;width:20px;height:15px}
+  .panel{padding:16px 13px}
+}

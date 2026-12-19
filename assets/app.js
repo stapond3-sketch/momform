@@ -59,7 +59,22 @@
     });
 
     document.querySelectorAll('[data-print]').forEach(function (b) {
-      b.addEventListener('click', function () { window.print(); });
+      b.addEventListener('click', function () {
+        if (window.HJ && window.HJ.openPrint) window.HJ.openPrint(); else window.print();
+      });
+      if (b.hasAttribute('data-no-png')) return;
+      var row = b.parentNode;
+      if (!row || row.querySelector('.btn-png')) return;
+      var pb = document.createElement('button');
+      pb.type = 'button';
+      pb.className = 'btn btn-sm btn-png';
+      pb.setAttribute('data-save-png', '');
+      pb.setAttribute('title', 'A4 종이를 고해상도 PNG 이미지로 저장');
+      pb.innerHTML = '<span aria-hidden="true">🖼</span> PNG 저장';
+      pb.addEventListener('click', function () {
+        if (window.HJ && window.HJ.savePng) window.HJ.savePng();
+      });
+      row.insertBefore(pb, b.nextSibling);
     });
 
     document.querySelectorAll('[data-year]').forEach(function (el) {
@@ -231,4 +246,338 @@
       return d.getFullYear() + '-' + m + '-' + day;
     }
   };
+
+  /* =========================================================
+     인쇄 · PDF · 이미지 저장 (2026-12-20)
+     · 카카오톡·네이버·인스타그램 등 인앱 브라우저: 시스템 인쇄가 막혀 있어
+       안내 모달 + 크롬/외부 브라우저로 바로 열기(intent / kakaotalk 스킴)
+     · 일반 브라우저: 시스템 인쇄(window.print) 또는 현재 A4 시트를
+       고해상도 PNG로 저장(외부 라이브러리·CDN 없음)
+     ========================================================= */
+  var IN_APP_RE = /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\/|LinkedInApp|DaumApps|Snapchat|Threads|Twitter|KAKAOSTORY/i;
+
+  function isInApp() { return IN_APP_RE.test(navigator.userAgent || ''); }
+  function isAndroid() { return /Android/i.test(navigator.userAgent || ''); }
+  function isIOS() {
+    return /iPhone|iPad|iPod/i.test(navigator.userAgent || '') ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }
+  function pageUrlWithPrint() {
+    try {
+      var u = new URL(location.href);
+      u.searchParams.set('print', '1');
+      return u.href;
+    } catch (e) { return location.href; }
+  }
+  function intentUrl(target) {
+    var noScheme = target.replace(/^https?:\/\//i, '');
+    return 'intent://' + noScheme + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' +
+      encodeURIComponent(target) + ';end';
+  }
+
+  function modalHtml() {
+    var inKakao = /KAKAOTALK/i.test(navigator.userAgent || '');
+    var ext = pageUrlWithPrint();
+    var h = '';
+    h += '<div class="hj-modal-backdrop" data-hj-close></div>';
+    h += '<div class="hj-modal-card" role="document">';
+    h += '<button type="button" class="hj-modal-x" aria-label="닫기" data-hj-close>✕</button>';
+    h += '<div class="hj-modal-badge">인앱 브라우저 안내</div>';
+    h += '<h2 id="hjModalTitle">앱 안 브라우저에서는 인쇄 · PDF 저장이 막혀 있어요</h2>';
+    h += '<p>카카오톡·네이버·인스타그램 같은 <b>앱 안의 브라우저</b>에서는 휴대폰의 인쇄·PDF 저장 창이 열리지 않아요. 아래 버튼으로 <b>크롬(외부 브라우저)에서 한 번에</b> 열면 인쇄 창이 바로 떠요.</p>';
+    if (isAndroid()) {
+      h += '<div class="hj-modal-btns">';
+      h += '<a class="btn btn-primary hj-modal-open" href="' + intentUrl(ext) + '" data-hj-open>🚀 크롬으로 바로 열기</a>';
+      h += '<a class="btn hj-modal-open" href="kakaotalk://web/openExternal?url=' + encodeURIComponent(ext) + '" data-hj-open>🌐 카카오톡 밖(외부 브라우저)으로 열기</a>';
+      h += '</div>';
+      h += '<p class="hj-modal-tip">버튼이 안 되면 오른쪽 위 <b>⋯</b> → <b>‘다른 브라우저로 열기’</b>를 눌러 주세요.' +
+        (inKakao ? ' 카카오톡에서는 두 번째 버튼도 바로 외부 브라우저로 넘어가요.' : '') + '</p>';
+    } else if (isIOS()) {
+      h += '<div class="hj-modal-btns">';
+      h += '<a class="btn btn-primary hj-modal-open" href="' + ext + '" data-hj-open>🌐 새 창으로 주소 열기</a>';
+      h += '</div>';
+      h += '<p class="hj-modal-tip">아이폰은 오른쪽 위 <b>⋯</b>(또는 공유) → <b>‘Safari로 열기’</b>를 누른 뒤, 사파리에서 <b>공유 → 인쇄</b> 또는 <b>이미지 저장</b>을 눌러 주세요.</p>';
+    } else {
+      h += '<div class="hj-modal-btns">';
+      h += '<a class="btn btn-primary hj-modal-open" href="' + ext + '" data-hj-open>🌐 외부 브라우저로 열기</a>';
+      h += '</div>';
+      h += '<p class="hj-modal-tip">앱 오른쪽 위 <b>⋯</b> → <b>‘다른 브라우저로 열기’</b>를 눌러도 돼요.</p>';
+    }
+    h += '<button type="button" class="btn btn-sm hj-modal-close" data-hj-close>그냥 닫기</button>';
+    h += '</div>';
+    return h;
+  }
+
+  var hjLastFocus = null;
+  function ensureModal() {
+    var m = document.getElementById('hjInAppModal');
+    if (!m) {
+      m = document.createElement('div');
+      m.id = 'hjInAppModal';
+      m.className = 'hj-modal';
+      m.setAttribute('aria-hidden', 'true');
+      m.hidden = true;
+      document.body.appendChild(m);
+    }
+    return m;
+  }
+  function closeModal() {
+    var m = document.getElementById('hjInAppModal');
+    if (!m) return;
+    m.hidden = true;
+    m.setAttribute('aria-hidden', 'true');
+    m.innerHTML = '';
+    document.body.classList.remove('hj-modal-open');
+    if (hjLastFocus && hjLastFocus.focus) { try { hjLastFocus.focus(); } catch (e) {} }
+  }
+  function showInAppModal() {
+    var m = ensureModal();
+    m.innerHTML = modalHtml();
+    m.hidden = false;
+    m.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('hj-modal-open');
+    hjLastFocus = document.activeElement;
+    m.querySelectorAll('[data-hj-close]').forEach(function (el) {
+      el.addEventListener('click', closeModal);
+    });
+    m.querySelectorAll('[data-hj-open]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        track('inapp_open_external', { page_path: pagePath(), link: el.getAttribute('href') || '' });
+      });
+    });
+    var cb = m.querySelector('.hj-modal-close');
+    if (cb) { try { cb.focus(); } catch (e) {} }
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      var m = document.getElementById('hjInAppModal');
+      if (m && !m.hidden) closeModal();
+    }
+  });
+
+  var hjToastTimer = null;
+  function toast(msg, ms) {
+    var t = document.getElementById('hjToast');
+    if (!t) {
+      t = document.createElement('div');
+      t.id = 'hjToast';
+      t.className = 'hj-toast';
+      t.setAttribute('role', 'status');
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(hjToastTimer);
+    hjToastTimer = setTimeout(function () { t.classList.remove('show'); }, ms || 3000);
+  }
+
+  /* ---------- A4 시트 → 고해상도 PNG ---------- */
+  function blobToDataUrl(blob) {
+    return new Promise(function (resolve, reject) {
+      var fr = new FileReader();
+      fr.onload = function () { resolve(fr.result); };
+      fr.onerror = function () { reject(fr.error); };
+      fr.readAsDataURL(blob);
+    });
+  }
+  function cssTextAll() {
+    var parts = [], i, j;
+    var nodes = document.querySelectorAll('style');
+    for (i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      if (n.closest && n.closest('#printArea')) continue;
+      if (n.textContent) parts.push(n.textContent);
+    }
+    for (i = 0; i < document.styleSheets.length; i++) {
+      var sh = document.styleSheets[i];
+      if (sh.ownerNode && sh.ownerNode.tagName === 'STYLE') continue;
+      try {
+        var rules = sh.cssRules;
+        if (!rules) continue;
+        var buf = '';
+        for (j = 0; j < rules.length; j++) buf += rules[j].cssText + '\n';
+        parts.push(buf);
+      } catch (e) { /* cross-origin stylesheet: skip */ }
+    }
+    return parts.join('\n');
+  }
+  function inlineImages(root) {
+    var imgs = Array.prototype.slice.call(root.querySelectorAll('img'));
+    var jobs = imgs.map(function (im) {
+      var src = im.getAttribute('src');
+      if (!src || /^data:/i.test(src)) return Promise.resolve();
+      try {
+        var abs = new URL(src, location.href).href;
+        return fetch(abs, { credentials: 'same-origin' }).then(function (res) {
+          if (!res.ok) return null;
+          return res.blob();
+        }).then(function (blob) {
+          if (!blob) return null;
+          return blobToDataUrl(blob);
+        }).then(function (dataUrl) {
+          if (dataUrl) im.setAttribute('src', dataUrl);
+          im.removeAttribute('loading');
+          im.removeAttribute('srcset');
+        }).catch(function () {});
+      } catch (e) { return Promise.resolve(); }
+    });
+    return Promise.all(jobs);
+  }
+  function visibleSheet() {
+    var area = document.getElementById('printArea');
+    if (!area) return null;
+    var papers = Array.prototype.slice.call(area.querySelectorAll('.paper')).filter(function (p) {
+      return !p.classList.contains('hidden');
+    });
+    if (papers.length === 1) return papers[0];
+    if (papers.length > 1) return area;
+    if (area.children.length) return area;
+    return null;
+  }
+  function copyFormState(orig, clone) {
+    try {
+      var a = orig.querySelectorAll('input, textarea, select');
+      var b = clone.querySelectorAll('input, textarea, select');
+      for (var i = 0; i < a.length && i < b.length; i++) {
+        var s = a[i], d = b[i];
+        if (s.tagName === 'INPUT') {
+          var t = (s.type || '').toLowerCase();
+          if (t === 'checkbox' || t === 'radio') {
+            if (s.checked) d.setAttribute('checked', 'checked'); else d.removeAttribute('checked');
+          } else {
+            d.setAttribute('value', s.value);
+          }
+        } else if (s.tagName === 'TEXTAREA') {
+          d.textContent = s.value;
+        } else if (s.tagName === 'SELECT') {
+          var os = s.options, od = d.options;
+          for (var j = 0; j < os.length && j < od.length; j++) {
+            if (os[j].selected) od[j].setAttribute('selected', 'selected'); else od[j].removeAttribute('selected');
+          }
+        }
+      }
+    } catch (e) {}
+  }
+  function pngFileName(sheet) {
+    var base = '한장서식';
+    try {
+      var t = document.title.split('|')[0].replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, ' ').trim();
+      if (t) base = t.slice(0, 40);
+      var lab = sheet.getAttribute && sheet.getAttribute('data-label');
+      if (lab) base += '-' + lab.replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, '');
+      else if (sheet.id === 'printArea' || !lab) {
+        var first = sheet.querySelector ? sheet.querySelector('[data-label]') : null;
+        if (first) base += '-' + first.getAttribute('data-label').replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, '');
+      }
+    } catch (e) {}
+    return base + '.png';
+  }
+  var PNG_OVERRIDE_CSS = '\n#printArea{margin:0 !important;padding:0 !important;background:#fff !important;}' +
+    '\n#printArea .paper{border:0 !important;border-radius:0 !important;box-shadow:none !important;margin:0 !important;}' +
+    '\n#printArea .paper:only-child{width:100% !important;max-width:none !important;}' +
+    '\n.hidden{display:none !important;}\n';
+
+  function savePng() {
+    if (isInApp()) { showInAppModal(); return; }
+    if (window.__hjSavingPng) return;
+    var sheet = visibleSheet();
+    if (!sheet) {
+      toast('먼저 학습지를 고르거나 계산 결과를 만든 뒤 저장해 주세요.');
+      return;
+    }
+    window.__hjSavingPng = true;
+    document.body.classList.add('hj-png-busy');
+    toast('🖼 이미지(PNG)로 만드는 중…', 4000);
+    var rect = sheet.getBoundingClientRect();
+    var cssW = Math.max(320, Math.round(rect.width || 794));
+    var cssH = Math.max(320, Math.round(rect.height || 1123));
+    var OUT_W = 1654; // A4 약 200dpi
+    var OUT_H = Math.min(4200, Math.round(OUT_W * cssH / cssW));
+    var clone = sheet.cloneNode(true);
+    copyFormState(sheet, clone);
+    inlineImages(clone).then(function () {
+      var holder = document.createElement('div');
+      holder.id = 'printArea';
+      holder.setAttribute('xmlns', 'http://www.w3.org/1999/xhtml');
+      holder.style.cssText = 'width:' + cssW + 'px;min-height:' + cssH + 'px;background:#fff;margin:0;padding:0;';
+      holder.appendChild(clone);
+      var css = cssTextAll() + PNG_OVERRIDE_CSS;
+      var xml = new XMLSerializer().serializeToString(holder);
+      var html = '<div xmlns="http://www.w3.org/1999/xhtml" style="width:' + cssW + 'px;background:#fff;">' +
+        '<style type="text/css"><![CDATA[' + css.replace(/\]\]>/g, ']]]]><![CDATA[>') + ']]></style>' + xml + '</div>';
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + OUT_W + '" height="' + OUT_H +
+        '" viewBox="0 0 ' + cssW + ' ' + cssH + '"><foreignObject x="0" y="0" width="' + cssW + '" height="' + cssH + '">' +
+        html + '</foreignObject></svg>';
+      /* blob URL은 Chromium에서 foreignObject 캔버스가 오염(tainted)되어 PNG 저장이 막히므로 data URL 사용 */
+      var url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      var img = new Image();
+      var loaded = new Promise(function (resolve, reject) {
+        img.onload = function () { resolve(); };
+        img.onerror = function () { reject(new Error('svg render failed')); };
+      });
+      img.src = url;
+      loaded.then(function () {
+        var canvas = document.createElement('canvas');
+        canvas.width = OUT_W; canvas.height = OUT_H;
+        var ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, OUT_W, OUT_H);
+        ctx.drawImage(img, 0, 0, OUT_W, OUT_H);
+        return new Promise(function (resolve) { canvas.toBlob(resolve, 'image/png'); });
+      }).then(function (pngBlob) {
+        if (!pngBlob) throw new Error('toBlob failed');
+        var fname = pngFileName(sheet);
+        var file = null;
+        try { file = new File([pngBlob], fname, { type: 'image/png' }); } catch (e) {}
+        if (isIOS() && file && navigator.canShare && navigator.canShare({ files: [file] })) {
+          return navigator.share({ files: [file], title: fname }).then(function () {
+            toast('🖼 이미지를 저장·공유할 수 있어요.');
+          });
+        }
+        var dl = URL.createObjectURL(pngBlob);
+        var a = document.createElement('a');
+        a.href = dl;
+        a.download = fname;
+        a.rel = 'noopener';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(dl); }, 5000);
+        toast('🖼 PNG 이미지로 저장했어요. 사진 앱 · 다운로드 폴더를 확인해 주세요.');
+        track('save_png', { page_path: pagePath(), form_title: formTitle() });
+      }).catch(function () {
+        toast('이미지 저장이 어려워요. 인쇄 / PDF를 눌러 저장해 주세요.');
+      }).then(function () {
+        window.__hjSavingPng = false;
+        document.body.classList.remove('hj-png-busy');
+      });
+    });
+  }
+
+  window.HJ.openPrint = function () {
+    if (isInApp()) {
+      showInAppModal();
+      track('print_blocked_inapp', { page_path: pagePath(), form_title: formTitle() });
+      return false;
+    }
+    window.print();
+    return true;
+  };
+  window.HJ.isInApp = isInApp;
+  window.HJ.showInAppModal = showInAppModal;
+  window.HJ.savePng = savePng;
+
+  /* 외부 브라우저로 넘어온 경우(?print=1) 인쇄 창을 바로 띄운다 */
+  (function maybeAutoPrint() {
+    try {
+      var u = new URL(location.href);
+      if (u.searchParams.get('print') !== '1') return;
+      if (isInApp()) return;
+      u.searchParams.delete('print');
+      try { history.replaceState(null, '', u.pathname + (u.search || '') + u.hash); } catch (e) {}
+      var fire = function () { setTimeout(function () { window.print(); }, 700); };
+      if (document.readyState === 'complete') fire();
+      else window.addEventListener('load', fire);
+    } catch (e) {}
+  })();
 })();

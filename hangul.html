@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>한글 따라쓰기 무료 인쇄 — 자음 ㄱ~ㅎ·모음 ㅏ~ㅣ·기초 낱말 점선 학습지 | 한장서식</title>
-<meta name="description" content="ㄱ~ㅎ 자음, ㅏ~ㅣ 모음, 강아지·고양이·사과·바나나·자동차·해·엄마 등 기초 낱말 40개(5개 테마)를 골라 점선 따라쓰기와 그림으로 연습하는 무료 한글 학습지. 아이 이름을 넣어 A4로 바로 인쇄하세요.">
+<meta name="description" content="ㄱ~ㅎ 자음, ㅏ~ㅣ 모음, 가방·강아지·고양이·사과·자동차·해·엄마 등 기초 낱말 40개(가나다 순·5개 테마)를 골라 점선 따라쓰기와 그림으로 연습하는 무료 한글 학습지. 아이 이름을 넣어 A4로 바로 인쇄하세요.">
 <meta name="keywords" content="한글 따라쓰기, 한글 학습지, ㄱㄴㄷ 따라쓰기, 자음 모음 따라쓰기, 가나다라, 5세 한글, 유아 한글 공부, 낱말 따라쓰기, 기초 낱말 40개, 낱말 카드, 무료 학습지 인쇄">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://momform.pages.dev/hangul">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="한장서식">
 <meta property="og:title" content="한글 따라쓰기 무료 인쇄 — 자음 ㄱ~ㅎ·모음 ㅏ~ㅣ·기초 낱말 점선 학습지 | 한장서식">
-<meta property="og:description" content="ㄱ~ㅎ 자음, ㅏ~ㅣ 모음, 강아지·고양이·사과·바나나·자동차·해·엄마 등 기초 낱말 40개(5개 테마)를 골라 점선 따라쓰기와 그림으로 연습하는 무료 한글 학습지. 아이 이름을 넣어 A4로 바로 인쇄하세요.">
+<meta property="og:description" content="ㄱ~ㅎ 자음, ㅏ~ㅣ 모음, 가방·강아지·고양이·사과·자동차·해·엄마 등 기초 낱말 40개(가나다 순·5개 테마)를 골라 점선 따라쓰기와 그림으로 연습하는 무료 한글 학습지. 아이 이름을 넣어 A4로 바로 인쇄하세요.">
 <meta property="og:url" content="https://momform.pages.dev/hangul">
 <meta property="og:locale" content="ko_KR">
 <meta name="theme-color" content="#FAF8F4">
@@ -52,6 +52,21 @@
 .word-themes .wt-sep{width:1px;align-self:stretch;background:var(--line-2);margin:0 2px}
 .pick-grid .wg-label{flex-basis:100%;font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.02em;margin:7px 0 -2px}
 .pick-grid .wg-label:first-child{margin-top:0}
+/* 낱말 테마 필터 탭 + 콤팩트 스크롤 (2026-12-20) */
+.word-filter{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px}
+.word-filter[hidden]{display:none}
+.word-filter button{border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:5px 10px;font:inherit;font-weight:700;font-size:12.5px;line-height:1.2;cursor:pointer;transition:.12s ease;white-space:nowrap}
+.word-filter button:hover{border-color:var(--brand)}
+.word-filter button[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft);color:var(--brand);font-weight:800}
+.word-filter button small{font-size:11px;font-weight:700;opacity:.7;margin-left:2px}
+#itemGrid{max-height:170px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:2px 4px 2px 2px}
+#itemGrid.word-list{gap:5px}
+#itemGrid.word-list .pick-chip{padding:6px 10px;font-size:13.2px}
+@media (max-width:768px){
+  #itemGrid{max-height:152px}
+  .word-themes{gap:5px;padding:8px 9px;margin-bottom:8px}
+  .word-themes button{padding:5px 10px;font-size:12.5px}
+}
 /* 기초 낱말 시트: 2단 배치(한 장에 8개) — 4개·8개 모두 잘리지 않고 페이지가 나뉜다 */
 #printArea .hg-grid.words{grid-template-columns:repeat(2,1fr);gap:4mm 5mm}
 #printArea .hg-grid.words .hg-cell{padding:2.2mm 3mm 2.6mm}
@@ -131,6 +146,7 @@
             <button class="tab" type="button" role="tab" aria-selected="false" data-hg-kind="word">기초 낱말</button>
           </div>
           <div class="word-themes" id="wordThemes" hidden></div>
+          <div class="word-filter" id="wordFilter" hidden role="tablist" aria-label="낱말 테마 보기"></div>
           <div class="btn-row" style="margin-bottom:10px">
             <button class="btn btn-sm" type="button" id="pickAll">전체 선택</button>
             <button class="btn btn-sm" type="button" id="pickNone">선택 해제</button>
@@ -144,7 +160,7 @@
           <div class="btn-row" style="margin-top:6px">
             <button class="btn btn-primary" type="button" data-print>🖨 이 학습지 인쇄</button>
           </div>
-          <p class="hint" style="margin-top:10px">고른 항목이 모두 한 장에 이어지고, 한 장을 넘으면 다음 장으로 자동으로 나뉩니다. 기초 낱말 40개는 한 장에 8개씩(2단) 배치되어 테마 하나가 딱 한 장이 됩니다.</p>
+          <p class="hint" style="margin-top:10px">고른 항목이 모두 한 장에 이어지고, 한 장을 넘으면 다음 장으로 자동으로 나뉩니다. 기초 낱말 40개는 가나다(ㄱㄴㄷ) 순으로 정렬했고, 테마 탭으로 골라 볼 수 있어요. 한 장에 8개씩(2단) 배치되어 테마 하나가 딱 한 장이 됩니다.</p>
         </section>
 
                 <p class="tip-line no-print">처음에는 ㄱ·ㄴ·ㄷ·ㅁ, ㅏ·ㅓ·ㅗ·ㅜ처럼 쉬운 글자부터 — A4·배율 100%·여백 최소로 인쇄하세요.</p>
@@ -182,7 +198,7 @@
           <li><b>자연·날씨</b> — 해 · 달 · 별 · 구름 · 무지개 · 꽃 · 나무 · 바다</li>
           <li><b>가족·생활</b> — 엄마 · 아빠 · 아기 · 집 · 침대 · 책 · 공 · 신발</li>
         </ul>
-        <p>‘기초 낱말’ 탭에서 테마 버튼을 누르면 그 테마 8개가 한 번에 골라지고, 한 장에 8개씩 깔끔하게 담깁니다. ‘추천 4개’는 처음 시작하기 좋은 네 낱말을 골라 줍니다.</p>
+        <p>‘기초 낱말’ 탭의 낱말 40개는 <b>가나다(ㄱㄴㄷ) 순</b>으로 정렬되어 있고, 테마 탭(전체·동물·과일·음식·탈것·사물·자연·가족·생활)으로 그 테마 낱말만 골라 볼 수 있습니다. ‘테마별 빠른 선택’에서 테마 버튼을 누르면 그 테마 8개가 한 번에 골라지고, 한 장에 8개씩 깔끔하게 담깁니다. ‘추천 4개’는 처음 시작하기 좋은 네 낱말을 골라 줍니다.</p>
         <h2>자주 묻는 질문</h2>
         <div class="faq">
           <details>
@@ -506,8 +522,10 @@
     { id: 'nature', name: '자연', words: ['해','달','별','구름','무지개','꽃','나무','바다'] },
     { id: 'life', name: '가족·생활', words: ['엄마','아빠','아기','집','침대','책','공','신발'] }
   ];
-  var WORDS = [];
-  WORD_THEMES.forEach(function(t){ t.words.forEach(function(w){ WORDS.push(w); }); });
+  function sortKo(arr){ return arr.slice().sort(function(a, b){ return a < b ? -1 : (a > b ? 1 : 0); }); }
+  /* 기초 낱말 40개 — 가나다(ㄱㄴㄷ) 순 정렬 */
+  WORD_THEMES.forEach(function(t){ t.words = sortKo(t.words); });
+  var WORDS = sortKo([].concat.apply([], WORD_THEMES.map(function(t){ return t.words; })));
   var WORD_RECOMMEND = ['사과', '나비', '자동차', '고양이'];
   var HG = {"consonant": [["ㄱ", "가"], ["ㄴ", "나"], ["ㄷ", "다"], ["ㄹ", "라"], ["ㅁ", "마"], ["ㅂ", "바"], ["ㅅ", "사"], ["ㅇ", "아"], ["ㅈ", "자"], ["ㅊ", "차"], ["ㅋ", "카"], ["ㅌ", "타"], ["ㅍ", "파"], ["ㅎ", "하"]], "vowel": [["ㅏ", "아"], ["ㅑ", "야"], ["ㅓ", "어"], ["ㅕ", "여"], ["ㅗ", "오"], ["ㅛ", "요"], ["ㅜ", "우"], ["ㅠ", "유"], ["ㅡ", "으"], ["ㅣ", "이"]], "word": WORDS.map(function(w){ return [w, w]; })};
   var KIND_NAME = { consonant: '자음 ㄱ~ㅎ', vowel: '모음 ㅏ~ㅣ', word: '기초 낱말' };
@@ -515,8 +533,21 @@
     kind: 'consonant',
     consonant: ['ㄱ','ㄴ','ㄷ','ㄹ','ㅁ','ㅂ'],
     vowel: ['ㅏ','ㅑ','ㅓ','ㅕ','ㅗ','ㅛ'],
-    word: WORD_RECOMMEND.slice()
+    word: WORD_RECOMMEND.slice(),
+    wordFilter: 'all'
   };
+
+  function themeById(id){
+    var found = null;
+    WORD_THEMES.forEach(function(t){ if (t.id === id) found = t; });
+    return found;
+  }
+  /* 현재 필터에서 보여 줄 낱말(항상 가나다 순) */
+  function visibleWords(){
+    if (state.wordFilter === 'all') return WORDS.slice();
+    var t = themeById(state.wordFilter);
+    return t ? t.words.slice() : WORDS.slice();
+  }
 
   function sameSet(a, b){
     if (a.length !== b.length) return false;
@@ -582,23 +613,38 @@
   function buildGrid(){
     var grid = $('itemGrid');
     grid.innerHTML = '';
+    grid.classList.toggle('word-list', state.kind === 'word');
     if (state.kind === 'word'){
-      WORD_THEMES.forEach(function(t){
-        var lbl = document.createElement('div');
-        lbl.className = 'wg-label';
-        lbl.textContent = t.name + ' · ' + t.words.length + '개';
-        grid.appendChild(lbl);
-        t.words.forEach(function(w){ addChip([w, w]); });
-      });
+      visibleWords().forEach(function(w){ addChip([w, w]); });
     } else {
       HG[state.kind].forEach(addChip);
     }
   }
 
+  /* 낱말 테마 필터 탭 (전체 / 동물 / 과일·음식 / 탈것·사물 / 자연 / 가족·생활) */
+  function buildWordFilter(){
+    var bar = $('wordFilter');
+    if (!bar) return;
+    var html = '<button type="button" role="tab" data-wfilter="all" aria-pressed="false">전체 <small>' + WORDS.length + '</small></button>';
+    WORD_THEMES.forEach(function(t){
+      html += '<button type="button" role="tab" data-wfilter="' + t.id + '" aria-pressed="false">' + t.name + ' <small>' + t.words.length + '</small></button>';
+    });
+    bar.innerHTML = html;
+    bar.querySelectorAll('[data-wfilter]').forEach(function(b){
+      b.addEventListener('click', function(){
+        state.wordFilter = b.getAttribute('data-wfilter');
+        syncWordThemes();
+        buildGrid();
+      });
+    });
+  }
+
   function syncWordThemes(){
     var bar = $('wordThemes');
+    var fbar = $('wordFilter');
     if (!bar) return;
     bar.hidden = state.kind !== 'word';
+    if (fbar) fbar.hidden = state.kind !== 'word';
     if (bar.hidden) return;
     bar.querySelectorAll('[data-theme]').forEach(function(b){
       var id = b.getAttribute('data-theme'), t = null;
@@ -607,6 +653,18 @@
     });
     var rec = bar.querySelector('[data-theme-rec]');
     if (rec) rec.setAttribute('aria-pressed', sameSet(state.word, WORD_RECOMMEND) ? 'true' : 'false');
+    if (fbar){
+      fbar.querySelectorAll('[data-wfilter]').forEach(function(b){
+        var on = b.getAttribute('data-wfilter') === state.wordFilter;
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+    }
+    var allBtn = $('pickAll');
+    if (allBtn){
+      var tf = themeById(state.wordFilter);
+      allBtn.textContent = (state.kind === 'word' && tf) ? ('‘' + tf.name + '’ 8개 선택') : '전체 선택';
+    }
   }
 
   function buildThemeBar(){
@@ -623,14 +681,14 @@
     bar.querySelectorAll('[data-theme]').forEach(function(b){
       b.addEventListener('click', function(){
         var id = b.getAttribute('data-theme');
-        WORD_THEMES.forEach(function(t){ if (t.id === id) state.word = t.words.slice(); });
-        buildGrid(); render();
+        WORD_THEMES.forEach(function(t){ if (t.id === id) { state.word = t.words.slice(); state.wordFilter = t.id; } });
+        syncWordThemes(); buildGrid(); render();
       });
     });
     var rec = bar.querySelector('[data-theme-rec]');
-    if (rec) rec.addEventListener('click', function(){ state.word = WORD_RECOMMEND.slice(); buildGrid(); render(); });
+    if (rec) rec.addEventListener('click', function(){ state.word = WORD_RECOMMEND.slice(); state.wordFilter = 'all'; syncWordThemes(); buildGrid(); render(); });
     var clr = bar.querySelector('[data-theme-clear]');
-    if (clr) clr.addEventListener('click', function(){ state.word = []; buildGrid(); render(); });
+    if (clr) clr.addEventListener('click', function(){ state.word = []; syncWordThemes(); buildGrid(); render(); });
   }
 
   function render(){
@@ -690,8 +748,12 @@
     });
   });
   $('pickAll').addEventListener('click', function(){
-    state[state.kind] = HG[state.kind].map(function(p){ return p[0]; });
-    buildGrid(); render();
+    if (state.kind === 'word' && state.wordFilter !== 'all'){
+      state.word = visibleWords().slice();
+    } else {
+      state[state.kind] = HG[state.kind].map(function(p){ return p[0]; });
+    }
+    syncWordThemes(); buildGrid(); render();
   });
   $('pickNone').addEventListener('click', function(){
     state[state.kind] = [];
@@ -700,6 +762,7 @@
   $('childName').addEventListener('input', applyName);
 
   buildThemeBar();
+  buildWordFilter();
   buildGrid();
   render();
 })();

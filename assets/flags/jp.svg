@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="flag-art" role="img" aria-label="일본 히노마루 색칠 도안" viewBox="0 0 640 480"><style>.flag-art{fill:none;stroke:#111;stroke-width:5.5;stroke-linejoin:round;stroke-linecap:round}.flag-art .occlude{fill:#fff}.flag-art .thin{stroke-width:3.2}.flag-art .hint{fill:#98a1ac;stroke:none;font-size:15px;font-weight:800;text-anchor:middle;font-family:"Pretendard Variable",Pretendard,"Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif}.flag-art .hint.sm{font-size:12px}</style><g transform="translate(0 40) scale(1.33333)">
   <rect class="occlude" x="4" y="4" width="472" height="292" rx="8"/>
-  <circle cx="240" cy="150" r="72" stroke-width="5.5"/>
+  <circle cx="240" cy="150" r="87.6" stroke-width="5.5"/>
   <text class="hint" x="240" y="157">빨강</text>
-  <text class="hint" x="92" y="60">흰색</text>
+  <text class="hint" x="86" y="56">흰색</text>
 </g></svg>
