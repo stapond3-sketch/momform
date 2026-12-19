@@ -1746,3 +1746,268 @@ body.verse-soon .only-v1 { display: none !important; }
   .color-sheet .name-bar .nb-name { font-size: 13.5px; }
   .color-sheet .img-note { font-size: 11px; margin-top: 2mm; }
 }
+
+/* =========================================================
+   2026-12-20 — 영어 영상: 난이도 4단계 · 사이트 내 바로 재생
+   ========================================================= */
+.vid-badge.lv.intro { background: var(--brand-soft); color: var(--brand); }
+.vid-badge.lv.basic { background: var(--ok-soft); color: var(--ok); }
+.vid-badge.lv.mid { background: var(--accent-soft); color: var(--accent); }
+.vid-badge.lv.elem { background: var(--warn-soft); color: var(--warn); }
+.vid-card .vid-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 2px; }
+.vid-play-btn { font-weight: 700; }
+.vid-out { font-size: 12.5px; font-weight: 700; color: var(--muted); border-bottom: 1px dashed var(--line-2); }
+.vid-out:hover { color: var(--brand); text-decoration: none; border-bottom-color: var(--brand); }
+.vid-player { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 10px; overflow: hidden; }
+.vid-player[hidden] { display: none !important; }
+.vid-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+.vid-card .vid-src { font-size: 12px; color: var(--muted); line-height: 1.45; overflow-wrap: anywhere; word-break: break-word; }
+.vid-card .vid-src b { color: var(--ink-2); font-weight: 800; }
+.vid-card .vid-src span { color: var(--muted); }
+.level-tabs { display: flex; flex-wrap: wrap; }
+.level-tabs .tab { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+@media (max-width: 768px) {
+  .level-tabs { display: flex; flex-wrap: nowrap; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; margin-bottom: 12px; }
+  .level-tabs .tab { flex: 0 0 auto; padding: 8px 11px; font-size: 13px; }
+  .vid-card .vid-actions .vid-play-btn { flex: 1 1 auto; }
+}
+
+/* =========================================================
+   2026-12-20 — 영어 2~8단계 풀코스 (english-course.html)
+   ========================================================= */
+.course-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 12px; }
+.course-tabs .tab { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.course-tabs .tab-age {
+  font-size: 11px; font-weight: 800; border-radius: 999px; padding: 1px 7px;
+  background: var(--bg-soft); color: var(--muted); letter-spacing: 0;
+}
+.course-tabs .tab[aria-selected="true"] .tab-age { background: var(--brand-soft); color: var(--brand); }
+.course-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: 12px; }
+.course-toolbar > * { min-width: 0; }
+.course-toolbar .speed-group { display: inline-flex; gap: 4px; padding: 4px; background: var(--bg-soft); border-radius: 10px; margin-bottom: 0; }
+.course-toolbar .speed-group .tab { padding: 7px 12px; font-size: 13px; border-radius: 8px; }
+.course-toolbar .speed-group .tab[aria-pressed="true"] { background: var(--surface); color: var(--brand); box-shadow: var(--shadow-s); }
+.course-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.course-toolbar .name-inline { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
+.course-toolbar .name-inline input { width: 112px; padding: 6px 9px; font-size: 13px; border-radius: 8px; }
+.course-toolbar .pron-now { font-size: 12.5px; font-weight: 600; color: var(--muted); overflow-wrap: anywhere; }
+.course-toolbar .pron-now b { color: var(--ink-2); font-weight: 800; }
+.pron-status {
+  margin: 0 0 14px; padding: 11px 14px; border-radius: 10px;
+  background: var(--brand-soft); color: var(--ink); font-size: 13.5px; line-height: 1.6;
+  border: 1px solid transparent;
+}
+.pron-status.is-ok { background: var(--ok-soft); }
+.pron-status.is-bad { background: var(--warn-soft); }
+.pron-status small { color: var(--muted); font-weight: 700; }
+.course-level { margin-bottom: 14px; }
+.course-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; }
+.course-head h2 { font-size: clamp(21px, 2.6vw, 27px); font-weight: 800; letter-spacing: -.03em; }
+.course-age {
+  display: inline-block; font-size: 12px; font-weight: 800; color: var(--brand);
+  background: var(--brand-soft); border-radius: 999px; padding: 3px 10px; vertical-align: middle; letter-spacing: 0;
+}
+.course-lead { font-size: 14.5px; color: var(--muted); margin: 0 0 14px; line-height: 1.6; }
+.course-block {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  padding: 16px 18px; margin-bottom: 12px;
+}
+.course-block h3 { font-size: 16.5px; font-weight: 800; margin: 0 0 10px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; }
+.course-block h3 small { font-size: 12px; font-weight: 700; color: var(--muted); }
+.course-block .cb-desc { font-size: 13.5px; color: var(--muted); margin: 0 0 10px; line-height: 1.6; }
+.pat-title { font-size: 14px; font-weight: 800; color: var(--brand); margin: 12px 0 6px; }
+.pat-title:first-of-type { margin-top: 0; }
+.word-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.word-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); min-width: 0;
+}
+.word-item .wi-text { min-width: 0; }
+.word-item .wi-text b { display: block; font-size: 16px; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
+.word-item .wi-text span { display: block; font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+.say-btn {
+  flex: 0 0 auto; border: 1px solid var(--line-2); background: var(--surface); color: var(--brand);
+  font: inherit; font-size: 12.5px; font-weight: 800; border-radius: 6px; padding: 5px 9px; cursor: pointer; white-space: nowrap; line-height: 1.35;
+}
+.say-btn:hover { border-color: var(--brand); }
+.say-btn.is-target { border-color: var(--brand); background: var(--brand-soft); }
+.say-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); margin-bottom: 7px;
+}
+.say-item:last-child { margin-bottom: 0; }
+.say-item .si-text { min-width: 0; }
+.say-item .si-text b { font-size: 14.8px; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
+.say-item .si-text span { display: block; font-size: 12px; color: var(--muted); line-height: 1.4; }
+.sight-list { display: grid; gap: 8px; }
+.sight-item {
+  display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; align-items: center; gap: 4px 10px;
+  padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2);
+}
+.sight-word b { display: block; font-size: 17px; font-weight: 800; line-height: 1.25; }
+.sight-word span { display: block; font-size: 11.5px; color: var(--muted); }
+.sight-ex p { margin: 0; }
+.sight-ex .en { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.45; }
+.sight-ex .ko { font-size: 12px; color: var(--muted); line-height: 1.4; }
+.passage { border: 1px solid var(--line); border-radius: 8px; padding: 13px 15px; background: var(--surface-2); margin-bottom: 10px; }
+.passage-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.passage-head h4 { font-size: 15px; font-weight: 800; margin: 0; }
+.passage p.en { margin: 0 0 6px; font-size: 14.5px; line-height: 1.72; color: var(--ink); }
+.passage p.ko { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+.gram-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.gram-card { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 13px 14px; min-width: 0; }
+.gram-card h4 { font-size: 14.5px; font-weight: 800; margin: 0 0 7px; line-height: 1.35; }
+.gram-card ul { margin: 0 0 8px; padding-left: 18px; font-size: 13.2px; line-height: 1.55; color: var(--ink-2); }
+.gram-card ul:last-child { margin-bottom: 0; }
+.gram-card li { margin-bottom: 4px; }
+.ex-list { list-style: none; padding-left: 0 !important; margin: 0 !important; }
+.ex-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 0; border-top: 1px dashed var(--line); }
+.ex-line:first-child { border-top: 0; }
+.ex-line .ex-en { font-size: 13.4px; font-weight: 700; color: var(--ink); line-height: 1.45; min-width: 0; }
+.ex-line .ex-en small { font-weight: 600; color: var(--muted); font-size: 11.5px; }
+.quiz-list { margin: 4px 0 10px; padding-left: 22px; font-size: 14.2px; line-height: 1.55; color: var(--ink); }
+.quiz-list li { margin-bottom: 9px; }
+.quiz-list .q-text { font-weight: 700; }
+.quiz-choices { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 2px; font-size: 13px; color: var(--muted); font-weight: 600; }
+.answer-key { background: var(--surface-2); border: 1px dashed var(--line-2); border-radius: 8px; padding: 10px 14px; margin-top: 8px; font-size: 13.2px; line-height: 1.6; }
+.answer-key summary { cursor: pointer; font-weight: 800; color: var(--brand); }
+.answer-key ol { margin: 8px 0 0; padding-left: 20px; }
+.answer-key li { margin-bottom: 3px; }
+.answer-key li small { color: var(--muted); }
+.roleplay { border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); padding: 14px 16px; margin-bottom: 10px; }
+.roleplay-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+.roleplay-head h3 { font-size: 15.5px; font-weight: 800; margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 7px; }
+.roleplay-head h3 small { font-size: 12px; font-weight: 700; color: var(--muted); }
+.rp-situation { margin: 0 0 8px; font-size: 12.8px; color: var(--muted); line-height: 1.55; }
+.rp-turn { display: flex; align-items: flex-start; gap: 9px; padding: 9px 0; border-top: 1px dashed var(--line); }
+.rp-role {
+  flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 12px; font-weight: 800; background: var(--bg-soft); color: var(--ink-2);
+}
+.rp-turn.rp-a .rp-role { background: var(--brand-soft); color: var(--brand); }
+.rp-turn.rp-b .rp-role { background: var(--accent-soft); color: var(--accent); }
+.rp-body { flex: 1 1 auto; min-width: 0; }
+.rp-line { margin: 0; font-size: 14.6px; font-weight: 700; line-height: 1.5; color: var(--ink); }
+.rp-ko { margin: 2px 0 0; font-size: 12.2px; color: var(--muted); line-height: 1.5; }
+.rp-hint { margin: 0; font-size: 12.8px; font-weight: 700; color: var(--ink-2); line-height: 1.5; }
+.rp-answer { margin-top: 7px; padding: 9px 11px; border-radius: 8px; background: var(--ok-soft); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.rp-answer[hidden] { display: none !important; }
+.rp-answer .rp-line, .rp-answer .rp-ko { flex: 1 1 180px; }
+.rp-reveal { flex: 0 0 auto; }
+.part5-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 13px; line-height: 1.55; }
+.part5-table th, .part5-table td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+.part5-table th { background: var(--bg-soft); font-weight: 800; white-space: nowrap; }
+.part5-table .p5-ex { min-width: 0; }
+.part5-table .say-btn { margin-top: 4px; padding: 3px 7px; font-size: 11.5px; }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+.tpl-card { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 13px 14px; margin-bottom: 10px; }
+.tpl-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.tpl-head h4 { font-size: 14.5px; font-weight: 800; margin: 0; }
+.tpl-head h4 small { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-left: 4px; }
+.tpl-list { margin: 0 0 8px; padding-left: 18px; font-size: 13.6px; line-height: 1.6; color: var(--ink); }
+.tpl-list .tpl-en small { color: var(--muted); font-weight: 600; }
+.tpl-sample { background: var(--surface); border: 1px dashed var(--line-2); border-radius: 8px; padding: 9px 11px; }
+.tpl-sample b { display: block; font-size: 11.5px; font-weight: 800; color: var(--brand); margin-bottom: 2px; }
+.tpl-sample p.en { margin: 0; font-size: 13.5px; line-height: 1.65; color: var(--ink-2); }
+.course-preview { margin-top: 20px; }
+
+/* ---------- 코스 A4 학습지 ---------- */
+.paper.course-sheet .sheet-note { margin: -1mm 0 3mm; }
+.course-sheet .cs-sec-title {
+  font-size: 11.5pt; font-weight: 800; color: #111; margin: 4.5mm 0 2mm;
+  padding: 1.1mm 2.6mm; background: #f4f1ea; border-left: 3px solid #7a644e; break-after: avoid; page-break-after: avoid;
+}
+.course-sheet .cs-sec-title small { font-size: 8.6pt; font-weight: 700; color: #666; margin-left: 1.5mm; }
+.course-sheet .cs-sec-title:first-of-type { margin-top: 0; }
+.course-sheet .ab-grid { gap: 3.2mm 6mm; }
+.course-sheet .ab-cell { padding: 2mm 3mm 2.4mm; break-inside: avoid; page-break-inside: avoid; }
+.course-sheet .ab-wordhead { margin-bottom: 0.6mm; gap: 3mm; }
+.course-sheet .aw-model { font-size: 18pt; }
+.course-sheet .aw-sub { font-size: 8.2pt; font-weight: 700; color: #666; line-height: 1.3; display: block; }
+.course-sheet .ab-staff { margin-top: 0.4mm; }
+.course-sheet .rd-text { font-size: 10pt; line-height: 1.55; margin: 0 0 1.6mm; color: #111; }
+.course-sheet .reading-cell .rd-text { font-size: 9.4pt; }
+.course-sheet .ws-gram-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm 4mm; margin-bottom: 2mm; }
+.course-sheet .ws-gram { border: 1.2px solid #a9a9a9; border-radius: 2.4mm; padding: 2mm 2.8mm; break-inside: avoid; page-break-inside: avoid; }
+.course-sheet .ws-gram h4 { font-size: 9.6pt; font-weight: 800; margin: 0 0 0.8mm; }
+.course-sheet .ws-gram ul { margin: 0; padding-left: 4mm; font-size: 8.4pt; line-height: 1.42; color: #222; }
+.course-sheet .ws-gram .ws-ex { margin: 1mm 0 0; font-size: 8.2pt; color: #444; line-height: 1.4; }
+.course-sheet .ws-q-list { margin: 0 0 2mm; padding-left: 5.5mm; font-size: 9.6pt; line-height: 1.6; }
+.course-sheet .ws-q { margin-bottom: 1.4mm; break-inside: avoid; page-break-inside: avoid; }
+.course-sheet .ws-num { font-weight: 800; margin-right: 1mm; }
+.course-sheet .ws-opts { color: #444; font-weight: 600; font-size: 8.8pt; }
+.course-sheet .ws-ansline { display: inline-block; min-width: 18mm; border-bottom: 1.2px solid #555; margin-left: 1.5mm; height: 4mm; vertical-align: bottom; }
+.course-sheet .ws-ans-list { margin: 0; padding-left: 6mm; font-size: 10.5pt; line-height: 1.9; columns: 2; column-gap: 8mm; }
+.course-sheet .ws-rp { border: 1.2px solid #a9a9a9; border-radius: 2.4mm; padding: 2mm 2.8mm; margin-bottom: 2.4mm; break-inside: avoid; page-break-inside: avoid; }
+.course-sheet .ws-rp h4 { font-size: 9.8pt; font-weight: 800; margin: 0 0 0.6mm; }
+.course-sheet .ws-rp h4 small { font-size: 8pt; font-weight: 700; color: #666; }
+.course-sheet .ws-rp .ws-note { margin: 0 0 1mm; font-size: 8.2pt; color: #555; line-height: 1.4; }
+.course-sheet .ws-turn { font-size: 9.2pt; line-height: 1.5; margin: 0.5mm 0; }
+.course-sheet .ws-turn b { display: inline-block; width: 4.5mm; }
+.course-sheet .ws-turn.ws-mine { color: #555; display: flex; align-items: baseline; gap: 1.5mm; }
+.course-sheet .ws-blankline { flex: 1 1 auto; min-width: 0; display: block; border-bottom: 1.1px solid #666; height: 4.2mm; overflow: hidden; }
+.course-sheet .ws-table { width: 100%; border-collapse: collapse; font-size: 8.4pt; line-height: 1.45; margin-bottom: 2mm; }
+.course-sheet .ws-table th, .course-sheet .ws-table td { border: 1px solid #999; padding: 1mm 1.4mm; text-align: left; vertical-align: top; }
+.course-sheet .ws-table th { background: #f4f1ea; font-weight: 800; white-space: nowrap; }
+.course-sheet .ws-tpl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm 4mm; }
+.course-sheet .ws-tpl { border: 1.2px solid #a9a9a9; border-radius: 2.4mm; padding: 2mm 2.8mm; break-inside: avoid; page-break-inside: avoid; }
+.course-sheet .ws-tpl h4 { font-size: 9.6pt; font-weight: 800; margin: 0 0 0.8mm; }
+.course-sheet .ws-tpl h4 small { font-size: 7.8pt; font-weight: 700; color: #666; }
+.course-sheet .ws-tpl ul { margin: 0; padding-left: 4mm; font-size: 8.6pt; line-height: 1.5; }
+.course-sheet .ws-tpl li small { color: #666; font-weight: 600; }
+.course-sheet .print-page-break { border-top: 1px dashed #bbb; margin-top: 5mm; padding-top: 4mm; }
+.course-sheet .dict-bank { border: 1.2px solid #888; border-radius: 2.4mm; padding: 1.8mm 3mm; font-size: 9.6pt; line-height: 1.6; margin: 0 0 3mm; background: #faf8f4; }
+.course-sheet .dict-bank b { font-weight: 800; margin-right: 2.5mm; color: #333; }
+.course-sheet .dict-item { padding: 2.4mm 0 2.6mm; border-bottom: 1px dashed #c9c9c9; break-inside: avoid; page-break-inside: avoid; }
+.course-sheet .dict-line { font-size: 12pt; font-weight: 700; line-height: 1.95; letter-spacing: .01em; color: #111; }
+.course-sheet .dict-line .di-num { display: inline-block; width: 7mm; font-weight: 800; color: #555; }
+.course-sheet .dict-blank { display: inline-block; min-width: 20mm; border-bottom: 1.5px solid #333; margin: 0 1.2mm; height: 5mm; vertical-align: baseline; }
+.course-sheet .dict-write { height: 8.5mm; border-bottom: 1px solid #cfcfcf; margin: 0.6mm 0 0 7mm; }
+
+@media (max-width: 900px) {
+  .gram-grid { grid-template-columns: 1fr; }
+  .course-cards { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .course-tabs { flex-wrap: nowrap; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; margin-bottom: 10px; }
+  .course-tabs .tab { flex: 0 0 auto; padding: 7px 10px; font-size: 12.5px; }
+  .course-block { padding: 14px 13px; }
+  .course-toolbar .speed-group { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+  .course-toolbar .speed-group .tab { justify-content: center; padding: 8px 6px; }
+  .course-tools { width: 100%; }
+  .course-tools .btn { flex: 1 1 auto; justify-content: center; padding: 8px 10px; font-size: 12.8px; white-space: nowrap; }
+  .course-toolbar .name-inline { flex: 1 1 100%; }
+  .course-toolbar .name-inline input { flex: 1 1 auto; width: auto; }
+  .sight-item { grid-template-columns: minmax(0, 1fr) auto; }
+  .sight-ex { grid-column: 1 / -1; grid-row: 2; }
+  .sight-list .say-btn { grid-column: 2; grid-row: 1; }
+  .word-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .word-item { padding: 7px 8px; }
+  .word-item .wi-text b { font-size: 15px; }
+  .course-sheet .ws-gram-grid, .course-sheet .ws-tpl-grid { grid-template-columns: 1fr; }
+  .course-sheet .ab-grid { gap: 2.4mm 4mm; }
+}
+@media (max-width: 640px) {
+  .paper.course-sheet { padding: 6mm 5mm; }
+  .course-sheet .aw-model { font-size: 15px; }
+  .course-sheet .aw-sub { font-size: 10px; }
+  .course-sheet .cs-sec-title { font-size: 12px; }
+  .course-sheet .rd-text { font-size: 11px; }
+  .course-sheet .ws-table { font-size: 8px; }
+  .course-sheet .ws-table th, .course-sheet .ws-table td { padding: 1mm 1mm; }
+  .course-sheet .ws-q-list, .course-sheet .ws-rp .ws-turn { font-size: 9px; }
+}
+@media print {
+  #printArea .course-sheet .print-page-break { break-before: page; page-break-before: always; border: 0; margin: 0; padding: 0; }
+  #printArea .course-sheet .cs-sec-title { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #printArea .course-sheet .ws-gram, #printArea .course-sheet .ws-rp, #printArea .course-sheet .ws-tpl, #printArea .course-sheet .dict-item { break-inside: avoid; page-break-inside: avoid; }
+  #printArea .course-sheet .dict-bank { background: #fff !important; }
+  #printArea .course-sheet .ws-table th { background: #f4f1ea !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* 인쇄 시(페이지 폭 190mm≈718px) 모바일 미디어쿼리(≤768px)가 걸려 1열로 바뀌지 않도록 코스 학습지는 2열 고정 */
+@media print {
+  #printArea .course-sheet .ab-grid { grid-template-columns: 1fr 1fr !important; }
+  #printArea .course-sheet .ws-gram-grid,
+  #printArea .course-sheet .ws-tpl-grid { grid-template-columns: 1fr 1fr !important; }
+}

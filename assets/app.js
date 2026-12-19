@@ -168,7 +168,7 @@
     }
 
     /* 필터·탭 */
-    var filterEl = t.closest('[data-cat-filter],[data-filter],[data-view],[data-age-filter],[data-book-filter],[data-cont-filter],[data-region-filter],[data-type-filter],[data-hg-kind],[data-ab-kind],[data-ab-range]');
+    var filterEl = t.closest('[data-cat-filter],[data-filter],[data-view],[data-age-filter],[data-level-filter],[data-course-tab],[data-book-filter],[data-cont-filter],[data-region-filter],[data-type-filter],[data-hg-kind],[data-ab-kind],[data-ab-range]');
     if (filterEl) {
       track('filter_click', { page_path: pagePath(), filter_label: cleanLabel(filterEl) });
       return;
