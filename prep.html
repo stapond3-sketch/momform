@@ -52,30 +52,39 @@
     </a>
     <span class="header-spacer" aria-hidden="true"></span>
     <nav class="nav" id="nav" aria-label="주요 메뉴">
-      <a href="exp.html">체험학습</a>
-      <a href="sticker.html">칭찬스티커</a>
-      <a href="move.html">이사</a>
-      <a href="prep.html" aria-current="page">입학준비물</a>
-      <a href="absent.html">결석계</a>
-      <a href="coloring.html">색칠공부</a>
+      <div class="nav-group has-current">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navForm">서식 <span class="caret" aria-hidden="true">▼</span></button>
+        <div class="nav-sub" id="navForm">
+          <a href="exp.html">체험학습 신청서</a>
+          <a href="absent.html">결석계</a>
+          <a href="sticker.html">칭찬스티커</a>
+          <a href="move.html">이사 체크리스트</a>
+          <a href="prep.html" aria-current="page">입학준비물</a>
+        </div>
+      </div>
       <div class="nav-group">
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLearn">학습지 <span class="caret" aria-hidden="true">▼</span></button>
         <div class="nav-sub" id="navLearn">
           <a href="hangul.html">한글 따라쓰기</a>
           <a href="alphabet.html">알파벳 쓰기</a>
-          <a href="countries.html">세계 국기 색칠</a>
-          <a href="english-videos.html">영어 영상 추천</a>
+          <a href="countries.html">세계 국기·수도</a>
+          <a href="english-videos.html">연령별 영어 영상</a>
         </div>
       </div>
+      <a href="coloring.html">색칠공부</a>
       <div class="nav-group">
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navCalc">계산기 <span class="caret" aria-hidden="true">▼</span></button>
         <div class="nav-sub" id="navCalc">
+          <a href="salary-calc.html">연봉 실수령액</a>
+          <a href="unemployment-calc.html">실업급여</a>
+          <a href="severance-calc.html">퇴직금</a>
+          <a href="savings-calc.html">예적금 이자</a>
           <a href="tax-calc.html">세금 계산기</a>
           <a href="loan-calc.html">대출이자 계산기</a>
         </div>
       </div>
-      <a href="events.html">이벤트</a>
-      <a href="about.html">소개</a>
+      <a href="kids-places.html">나들이·호텔</a>
+      <a href="events.html">커피쿠폰·이벤트</a>
     </nav>
   </div>
 </header>
@@ -121,16 +130,7 @@
           <p class="hint" style="margin-top:10px">체크 표시는 이 브라우저에만 저장되며 서버로 보내지 않습니다.</p>
         </section>
 
-        <div class="panel no-print" style="margin-top:16px">
-          <h2><span class="dot"></span>3분류로 보는 이유</h2>
-          <ul class="small" style="margin:0;padding-left:20px;color:var(--muted);line-height:1.8">
-            <li><b>필수</b> — 가정에서 반드시 준비해야 하는 것</li>
-            <li><b>원 지급</b> — 원·학교에서 주거나 공동 구매하는 것 (사지 않아도 됨)</li>
-            <li><b>입소 후</b> — 첫 주에 적응한 뒤 사도 늦지 않는 것</li>
-          </ul>
-        </div>
-      </div>
-
+                <p class="tip-line no-print">필수(가정 준비) · 원 지급(사지 않아도 됨) · 입소 후(첫 주 뒤 구매) 세 가지로 나눠 보여 줍니다.</p>
       <section class="panel no-print" aria-label="준비물 체크리스트">
         <h2><span class="dot"></span><span id="listTitle">만 2세반 준비물</span></h2>
         <div id="prepList"></div>

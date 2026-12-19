@@ -1461,3 +1461,113 @@ body.sch-open .sch-extra { display: table-row; }
   .guide-accordion .guide-inner h2 { font-size: 19px; }
   .guide-accordion .guide-inner p, .guide-accordion .guide-inner ul, .guide-accordion .guide-inner ol { font-size: 14.6px; }
 }
+
+/* =========================================================
+   홈: 1줄 가로 스크롤 알약(pill) 카테고리 탭 (2026-12-19 개편)
+   ========================================================= */
+.cat-scroll {
+  overflow-x: auto; overflow-y: hidden; white-space: nowrap;
+  scrollbar-width: none; -ms-overflow-style: none; -webkit-overflow-scrolling: touch;
+  margin: 0 -18px 18px; padding: 2px 18px 4px;
+}
+.cat-scroll::-webkit-scrollbar { display: none; }
+.cat-tabs.pill-tabs {
+  display: inline-flex; flex-wrap: nowrap; gap: 8px; width: auto;
+  padding: 0; background: transparent; border-radius: 0; margin: 0;
+}
+.cat-tabs.pill-tabs .tab {
+  display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+  border-radius: 999px; padding: 10px 17px; font-size: 14.5px; font-weight: 700;
+  box-shadow: none; flex: 0 0 auto;
+}
+.cat-tabs.pill-tabs .tab[aria-selected="true"] {
+  background: var(--ink); color: var(--bg); border-color: var(--ink); box-shadow: none;
+}
+.cat-tabs.pill-tabs .tab .tab-n {
+  display: inline-block; min-width: 21px; margin-left: 2px; padding: 1px 6px;
+  border-radius: 999px; background: var(--bg-soft); color: var(--muted);
+  font-size: 11.5px; font-weight: 800; text-align: center;
+}
+.cat-tabs.pill-tabs .tab[aria-selected="true"] .tab-n { background: rgba(255, 255, 255, .18); color: var(--bg); }
+@media (max-width: 768px) {
+  .cat-scroll { margin: 0 -14px 14px; padding: 2px 14px 4px; }
+  .cat-tabs.pill-tabs { flex-wrap: nowrap; width: auto; }
+  .cat-tabs.pill-tabs .tab { padding: 8px 14px; font-size: 13.5px; }
+}
+
+/* =========================================================
+   가성비 나들이 · 키즈 호텔 (kids-places.html)
+   ========================================================= */
+.place-toolbar { display: grid; gap: 8px; margin-bottom: 16px; }
+.place-filter-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.place-filter-row .flabel { flex: 0 0 58px; font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: .02em; }
+.place-scroll { min-width: 0; flex: 1; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -ms-overflow-style: none; -webkit-overflow-scrolling: touch; }
+.place-scroll::-webkit-scrollbar { display: none; }
+.place-tabs { display: inline-flex; flex-wrap: nowrap; gap: 6px; padding: 0; margin: 0; background: transparent; border-radius: 0; }
+.place-tabs .tab {
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+  border-radius: 999px; padding: 7px 13px; font-size: 13px; font-weight: 700; white-space: nowrap; box-shadow: none;
+}
+.place-tabs .tab[aria-selected="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+.place-tabs .tab .tab-n { margin-left: 3px; font-size: 11px; font-weight: 800; opacity: .72; }
+.place-count { margin: 2px 0 0; font-size: 13px; font-weight: 700; color: var(--muted); }
+.place-count b { color: var(--brand); }
+.pl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.place-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px 17px 15px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow-s);
+}
+.place-card.hidden { display: none; }
+.pc-top { display: flex; flex-wrap: wrap; gap: 6px; }
+.pc-badge { font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; letter-spacing: -.01em; }
+.pc-badge.region { background: var(--bg-soft); color: var(--ink-2); }
+.pc-badge.spot { background: var(--ok-soft); color: var(--ok); }
+.pc-badge.hotel { background: var(--accent-soft); color: var(--accent); }
+.place-card h3 { font-size: 16.5px; font-weight: 800; line-height: 1.38; margin: 0; }
+.pc-sub { margin: -2px 0 0; font-size: 12.8px; color: var(--muted); line-height: 1.5; }
+.pc-meta { display: grid; gap: 5px; margin: 2px 0 0; font-size: 12.8px; color: var(--ink-2); }
+.pc-meta > div { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 8px; align-items: start; }
+.pc-meta dt { color: var(--muted); font-weight: 800; font-size: 12px; padding-top: 1px; }
+.pc-meta dd { margin: 0; line-height: 1.52; }
+.pc-links { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; padding-top: 4px; }
+.pc-links a {
+  font-size: 12.5px; font-weight: 800; color: var(--brand);
+  border: 1px solid var(--line-2); border-radius: 6px; padding: 5px 10px; background: var(--surface);
+}
+.pc-links a:hover { border-color: var(--brand); text-decoration: none; }
+.place-empty { padding: 40px 16px; text-align: center; color: var(--muted); font-size: 14.5px; border: 1px dashed var(--line-2); border-radius: var(--radius); }
+@media (max-width: 900px) { .pl-grid { grid-template-columns: 1fr; } }
+
+/* =========================================================
+   색칠공부: 고퀄 이미지 선화 도안(요정·변신로봇) (2026-12-19)
+   ========================================================= */
+.design-card img { width: 100%; height: auto; display: block; border-radius: 8px; background: #fff; aspect-ratio: 3 / 4; object-fit: contain; }
+.color-sheet.img-sheet .art { align-items: center; }
+.color-sheet.img-sheet .art img { width: 100%; height: auto; max-height: 236mm; object-fit: contain; display: block; margin: 0 auto; }
+.color-sheet .img-note { text-align: center; font-size: 10pt; color: #555; margin: 2.5mm 0 0; }
+@media print {
+  #printArea .color-sheet.img-sheet .art img { max-height: 252mm; }
+  #printArea .color-sheet.img-sheet .img-note { display: none; }
+}
+
+/* =========================================================
+   계산기: 연봉 비교표 · 요율 칩 (2026-12-19)
+   ========================================================= */
+.cmp-title { font-size: 11pt; font-weight: 800; margin: 3mm 0 1.5mm; }
+.cmp-table { width: 100%; border-collapse: collapse; font-size: 9pt; font-variant-numeric: tabular-nums; }
+.cmp-table th, .cmp-table td { border: 1px solid #9a9a9a; padding: 1.2mm 1.6mm; text-align: right; }
+.cmp-table th:first-child, .cmp-table td:first-child { text-align: left; }
+.cmp-table thead th { background: #f4f1ea; font-weight: 700; color: #111; text-align: right; }
+.cmp-table thead th:first-child { text-align: left; }
+.cmp-table tbody tr:nth-child(even) td { background: #fbfaf7; }
+.cmp-table tr.is-me td { font-weight: 800; background: var(--brand-soft); }
+.cmp-scroll { overflow-x: auto; }
+.calc-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.calc-badges span { font-size: 11.5px; font-weight: 700; color: var(--ink-2); background: var(--bg-soft); border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; }
+@media print {
+  #printArea .cmp-table thead th, #printArea .cmp-table tbody tr:nth-child(even) td, #printArea .cmp-table tr.is-me td { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #printArea .cmp-table { font-size: 8.6pt; }
+  #printArea .cmp-scroll { overflow: visible !important; }
+}
+.tip-line { margin: 14px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }

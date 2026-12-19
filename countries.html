@@ -55,30 +55,39 @@
     </a>
     <span class="header-spacer" aria-hidden="true"></span>
     <nav class="nav" id="nav" aria-label="주요 메뉴">
-      <a href="exp.html">체험학습</a>
-      <a href="sticker.html">칭찬스티커</a>
-      <a href="move.html">이사</a>
-      <a href="prep.html">입학준비물</a>
-      <a href="absent.html">결석계</a>
-      <a href="coloring.html">색칠공부</a>
+      <div class="nav-group">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navForm">서식 <span class="caret" aria-hidden="true">▼</span></button>
+        <div class="nav-sub" id="navForm">
+          <a href="exp.html">체험학습 신청서</a>
+          <a href="absent.html">결석계</a>
+          <a href="sticker.html">칭찬스티커</a>
+          <a href="move.html">이사 체크리스트</a>
+          <a href="prep.html">입학준비물</a>
+        </div>
+      </div>
       <div class="nav-group has-current">
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLearn">학습지 <span class="caret" aria-hidden="true">▼</span></button>
         <div class="nav-sub" id="navLearn">
           <a href="hangul.html">한글 따라쓰기</a>
           <a href="alphabet.html">알파벳 쓰기</a>
-          <a href="countries.html" aria-current="page">세계 국기 색칠</a>
-          <a href="english-videos.html">영어 영상 추천</a>
+          <a href="countries.html" aria-current="page">세계 국기·수도</a>
+          <a href="english-videos.html">연령별 영어 영상</a>
         </div>
       </div>
+      <a href="coloring.html">색칠공부</a>
       <div class="nav-group">
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navCalc">계산기 <span class="caret" aria-hidden="true">▼</span></button>
         <div class="nav-sub" id="navCalc">
+          <a href="salary-calc.html">연봉 실수령액</a>
+          <a href="unemployment-calc.html">실업급여</a>
+          <a href="severance-calc.html">퇴직금</a>
+          <a href="savings-calc.html">예적금 이자</a>
           <a href="tax-calc.html">세금 계산기</a>
           <a href="loan-calc.html">대출이자 계산기</a>
         </div>
       </div>
-      <a href="events.html">이벤트</a>
-      <a href="about.html">소개</a>
+      <a href="kids-places.html">나들이·호텔</a>
+      <a href="events.html">커피쿠폰·이벤트</a>
     </nav>
   </div>
 </header>
@@ -131,18 +140,6 @@
           <p class="hint" id="printListHint" style="margin-top:10px">‘현재 목록 인쇄’는 지금 고른 대륙·검색 결과의 나라를 한 나라 한 장씩 이어서 인쇄합니다.</p>
         </section>
 
-        <div class="panel no-print" style="margin-top:16px">
-          <h2><span class="dot"></span>활용 팁</h2>
-          <ul class="small" style="margin:0;padding-left:20px;color:var(--muted);line-height:1.8">
-            <li>먼저 국기 옆의 색칠 힌트(색 이름과 색 동그라미)를 보며 색칠해요. 국기마다 색이 왜 그런지 이야기해 보세요.</li>
-            <li>‘① 나라 이름 → ② 수도’ 순서로 따라 쓰고, 마지막 ‘③ 수도 맞추기’에서 ○표 해요.</li>
-            <li>대륙 탭으로 그날 배우고 싶은 대륙을 고르거나, 검색창에 ‘프랑스·파리·France’처럼 한글·영문으로 찾아보세요.</li>
-            <li>색칠한 국기를 오려 교실·집 벽에 붙이면 세계 지도 놀이로 이어집니다.</li>
-            <li>국기 선화는 색칠 학습용으로 단순화한 그림이에요. 복잡한 국장(문장)은 실제 국기와 조금 다를 수 있어요.</li>
-          </ul>
-        </div>
-      </div>
-
       <div class="preview">
         <div class="preview-bar no-print">
           <span id="currentName">대한민국 · 서울 · A4 미리보기</span>
@@ -153,7 +150,8 @@
     </div>
 
     <!-- ================= 가이드 ================= -->
-    <section class="guide">
+    <details class="guide-accordion">
+      <summary>국기 색칠 활용 안내 · 자주 묻는 질문 보기 <span class="acc-caret" aria-hidden="true">▾</span></summary>
       <div class="guide-inner">
         <h2>국기 색칠로 세계를 배워요</h2>
         <p>국기는 나라를 나타내는 가장 쉬운 상징입니다. 아이가 국기에 색을 칠하고 나라 이름과 수도(그 나라의 중심 도시)를 따라 쓰면, 지리와 세계 여러 나라에 대한 관심이 자연스럽게 생깁니다. 이 페이지에는 전 세계 <b>196개국(유엔 193개국 + 바티칸 시국 + 팔레스타인 + 대만)</b>의 국기 색칠 도안을 담았습니다.</p>
@@ -212,8 +210,10 @@
             <p>볼리비아(행정 수도 라파스·헌법상 수도 수크레), 남아프리카공화국(프리토리아·케이프타운·블룸폰테인)처럼 수도가 여러 곳인 나라는 학습지 아래 안내 문구에 함께 적었습니다.</p>
           </details>
         </div>
+      </div>
+    </details>
 
-        <div class="related no-print">
+<div class="related no-print">
           <h2>함께 쓰면 좋은 학습지</h2>
           <div class="related-grid">
             <a href="hangul.html">한글 가나다라 따라쓰기<span>자음·모음·기초 낱말 점선 학습지</span></a>
@@ -224,8 +224,7 @@
             <a href="sticker.html">칭찬스티커판<span>색칠·학습 후 붙이는 도장판</span></a>
           </div>
         </div>
-      </div>
-    </section>
+
 
     <div class="ad-slot no-print" aria-hidden="true">
       <div>
