@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>한글 따라쓰기 무료 인쇄 — 자음 ㄱ~ㅎ·모음 ㅏ~ㅣ·기초 낱말 점선 학습지 | 한장서식</title>
-<meta name="description" content="ㄱ~ㅎ 자음, ㅏ~ㅣ 모음, 가방·나비·다람쥐·사과·우산 등 기초 낱말을 골라 점선 따라쓰기와 그림으로 연습하는 무료 한글 학습지. 아이 이름을 넣어 A4로 바로 인쇄하세요.">
-<meta name="keywords" content="한글 따라쓰기, 한글 학습지, ㄱㄴㄷ 따라쓰기, 자음 모음 따라쓰기, 가나다라, 5세 한글, 유아 한글 공부, 낱말 따라쓰기, 무료 학습지 인쇄">
+<meta name="description" content="ㄱ~ㅎ 자음, ㅏ~ㅣ 모음, 강아지·고양이·사과·바나나·자동차·해·엄마 등 기초 낱말 40개(5개 테마)를 골라 점선 따라쓰기와 그림으로 연습하는 무료 한글 학습지. 아이 이름을 넣어 A4로 바로 인쇄하세요.">
+<meta name="keywords" content="한글 따라쓰기, 한글 학습지, ㄱㄴㄷ 따라쓰기, 자음 모음 따라쓰기, 가나다라, 5세 한글, 유아 한글 공부, 낱말 따라쓰기, 기초 낱말 40개, 낱말 카드, 무료 학습지 인쇄">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://momform.pages.dev/hangul">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="한장서식">
 <meta property="og:title" content="한글 따라쓰기 무료 인쇄 — 자음 ㄱ~ㅎ·모음 ㅏ~ㅣ·기초 낱말 점선 학습지 | 한장서식">
-<meta property="og:description" content="ㄱ~ㅎ 자음, ㅏ~ㅣ 모음, 가방·나비·다람쥐·사과·우산 등 기초 낱말을 골라 점선 따라쓰기와 그림으로 연습하는 무료 한글 학습지. 아이 이름을 넣어 A4로 바로 인쇄하세요.">
+<meta property="og:description" content="ㄱ~ㅎ 자음, ㅏ~ㅣ 모음, 강아지·고양이·사과·바나나·자동차·해·엄마 등 기초 낱말 40개(5개 테마)를 골라 점선 따라쓰기와 그림으로 연습하는 무료 한글 학습지. 아이 이름을 넣어 A4로 바로 인쇄하세요.">
 <meta property="og:url" content="https://momform.pages.dev/hangul">
 <meta property="og:locale" content="ko_KR">
 <meta name="theme-color" content="#FAF8F4">
@@ -40,6 +40,29 @@
 
   gtag('config', 'G-1XYWM0FQEH');
 </script>
+<style>
+/* 기초 낱말 40개 · 테마 빠른 선택 (hangul.html 전용) */
+.word-themes{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px;padding:9px 11px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface-2)}
+.word-themes[hidden]{display:none}
+.word-themes .wt-label{flex-basis:100%;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:1px}
+.word-themes button{border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:6px 12px;font:inherit;font-weight:800;font-size:13px;line-height:1.2;cursor:pointer;transition:.12s ease}
+.word-themes button:hover{border-color:var(--brand)}
+.word-themes button[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
+.word-themes button[aria-pressed="true"]::before{content:"✓ ";font-weight:800}
+.word-themes .wt-sep{width:1px;align-self:stretch;background:var(--line-2);margin:0 2px}
+.pick-grid .wg-label{flex-basis:100%;font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.02em;margin:7px 0 -2px}
+.pick-grid .wg-label:first-child{margin-top:0}
+/* 기초 낱말 시트: 2단 배치(한 장에 8개) — 4개·8개 모두 잘리지 않고 페이지가 나뉜다 */
+#printArea .hg-grid.words{grid-template-columns:repeat(2,1fr);gap:4mm 5mm}
+#printArea .hg-grid.words .hg-cell{padding:2.2mm 3mm 2.6mm}
+#printArea .hg-grid.words .hg-word-svg{width:20mm;height:20mm;padding:1.2mm}
+#printArea .hg-grid.words .hg-wordhead{gap:3.4mm;margin-bottom:1.2mm}
+#printArea .hg-grid.words .hg-wordhead .hw-model{font-size:23pt}
+#printArea .hg-grid.words .hg-wordhead .hw-sub{font-size:8.2pt}
+@media (max-width:768px){#printArea .hg-grid.words{grid-template-columns:1fr}}
+.hg-word-page + .hg-word-page{margin-top:7mm;padding-top:6mm;border-top:1px dashed var(--line-2)}
+@media print{#printArea .hg-grid.words{grid-template-columns:repeat(2,1fr) !important}#printArea .hg-word-page + .hg-word-page{margin-top:0 !important;padding-top:0 !important;border-top:0 !important;break-before:page !important;page-break-before:always !important}#printArea .hg-word-page{break-inside:avoid;page-break-inside:avoid}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -107,6 +130,7 @@
             <button class="tab" type="button" role="tab" aria-selected="false" data-hg-kind="vowel">모음 ㅏ~ㅣ</button>
             <button class="tab" type="button" role="tab" aria-selected="false" data-hg-kind="word">기초 낱말</button>
           </div>
+          <div class="word-themes" id="wordThemes" hidden></div>
           <div class="btn-row" style="margin-bottom:10px">
             <button class="btn btn-sm" type="button" id="pickAll">전체 선택</button>
             <button class="btn btn-sm" type="button" id="pickNone">선택 해제</button>
@@ -120,10 +144,11 @@
           <div class="btn-row" style="margin-top:6px">
             <button class="btn btn-primary" type="button" data-print>🖨 이 학습지 인쇄</button>
           </div>
-          <p class="hint" style="margin-top:10px">고른 항목이 모두 한 장에 이어지고, 한 장을 넘으면 다음 장으로 자동으로 나뉩니다.</p>
+          <p class="hint" style="margin-top:10px">고른 항목이 모두 한 장에 이어지고, 한 장을 넘으면 다음 장으로 자동으로 나뉩니다. 기초 낱말 40개는 한 장에 8개씩(2단) 배치되어 테마 하나가 딱 한 장이 됩니다.</p>
         </section>
 
                 <p class="tip-line no-print">처음에는 ㄱ·ㄴ·ㄷ·ㅁ, ㅏ·ㅓ·ㅗ·ㅜ처럼 쉬운 글자부터 — A4·배율 100%·여백 최소로 인쇄하세요.</p>
+      </div>
       <div class="preview">
         <div class="preview-bar no-print">
           <span id="currentName">자음 ㄱ~ㅎ · A4 미리보기</span>
@@ -138,17 +163,26 @@
       <summary>학습 안내 · 자주 묻는 질문 보기 <span class="acc-caret" aria-hidden="true">▾</span></summary>
       <div class="guide-inner">
         <h2>한글 따라쓰기, 이 순서로 하면 쉬워요</h2>
-        <p>한글은 ‘자음 + 모음’이 모여 한 글자가 됩니다. 아이가 낱글자를 어려워하면 글자 전체를 한꺼번에 외우게 하기보다, <b>자음(ㄱ~ㅎ) → 모음(ㅏ~ㅣ) → 아는 글자가 들어간 낱말(가방, 나비, 사과)</b> 순으로 이어 가면 훨씬 수월합니다.</p>
+        <p>한글은 ‘자음 + 모음’이 모여 한 글자가 됩니다. 아이가 낱글자를 어려워하면 글자 전체를 한꺼번에 외우게 하기보다, <b>자음(ㄱ~ㅎ) → 모음(ㅏ~ㅣ) → 아는 글자가 들어간 낱말(강아지, 사과, 자동차 등 40개)</b> 순으로 이어 가면 훨씬 수월합니다.</p>
         <div class="example">
           <strong>4~5세 추천 순서</strong>
-          1) ㅏ·ㅓ·ㅗ·ㅜ 기본 모음과 ㄱ·ㄴ·ㄷ·ㅁ 소리를 익히기 → 2) ‘가·나·다·마’처럼 모음과 만난 글자 따라쓰기 → 3) 가방·나비·사과처럼 그림이 있는 낱말로 놀이하듯 쓰기 → 4) 이름, 좋아하는 물건 이름으로 확장하기
+          1) ㅏ·ㅓ·ㅗ·ㅜ 기본 모음과 ㄱ·ㄴ·ㄷ·ㅁ 소리를 익히기 → 2) ‘가·나·다·마’처럼 모음과 만난 글자 따라쓰기 → 3) 강아지·사과·자동차처럼 그림이 있는 낱말로 놀이하듯 쓰기 → 4) 이름, 좋아하는 물건 이름으로 확장하기
         </div>
         <h2>점선 따라쓰기와 그림 낱말의 효과</h2>
         <ul>
           <li><b>점선 글씨는 형태를 기억하게 합니다.</b> 진하게 인쇄된 글씨를 덮어 따라 쓰다 보면 손이 글자 모양을 기억하게 됩니다. 마지막 칸은 점선이 없어도 혼자서 써 볼 수 있어요.</li>
-          <li><b>그림 낱말은 뜻과 소리를 연결합니다.</b> ‘사과’를 쓰면서 사과 그림에 빨간색을 칠하고, “사과는 빨간색, 달콤해요”처럼 말로 이어 주면 낱말과 뜻이 함께 남습니다.</li>
+          <li><b>그림 낱말은 뜻과 소리를 연결합니다.</b> ‘사과’를 쓰면서 사과 그림에 색칠을 하고, “사과는 빨간색, 달콤해요”처럼 말로 이어 주면 낱말과 뜻이 함께 남습니다. 동물·과일·음식·탈것·사물·자연·날씨·가족·생활, 5개 테마 40개 낱말이 모두 그림 아이콘과 짝지어져 있어요.</li>
           <li><b>소리 내어 읽기까지 붙여 주세요.</b> 따라 쓰기만 하면 기계적인 필사가 되기 쉽습니다. 글자를 쓰고 나면 낱말을 살짝 이어 읽어 주는 놀이로 마무리해 보세요.</li>
         </ul>
+        <h2>기초 낱말 40개, 5개 테마로 골라요</h2>
+        <ul>
+          <li><b>동물</b> — 강아지 · 고양이 · 토끼 · 다람쥐 · 나비 · 사자 · 코끼리 · 펭귄</li>
+          <li><b>과일·음식</b> — 사과 · 바나나 · 딸기 · 수박 · 포도 · 우유 · 빵 · 김밥</li>
+          <li><b>탈것·사물</b> — 자동차 · 버스 · 기차 · 비행기 · 가방 · 우산 · 연필 · 시계</li>
+          <li><b>자연·날씨</b> — 해 · 달 · 별 · 구름 · 무지개 · 꽃 · 나무 · 바다</li>
+          <li><b>가족·생활</b> — 엄마 · 아빠 · 아기 · 집 · 침대 · 책 · 공 · 신발</li>
+        </ul>
+        <p>‘기초 낱말’ 탭에서 테마 버튼을 누르면 그 테마 8개가 한 번에 골라지고, 한 장에 8개씩 깔끔하게 담깁니다. ‘추천 4개’는 처음 시작하기 좋은 네 낱말을 골라 줍니다.</p>
         <h2>자주 묻는 질문</h2>
         <div class="faq">
           <details>
@@ -161,7 +195,7 @@
           </details>
           <details>
             <summary>한 장에 몇 글자를 넣는 게 좋나요?</summary>
-            <p>아이 집중 시간에 맞춰 한 번에 4~6칸 정도를 추천합니다. ‘전체 선택’으로 여러 장을 인쇄해 두고 하루에 한 장씩 해도 좋습니다.</p>
+            <p>아이 집중 시간에 맞춰 한 번에 4~6칸 정도를 추천합니다. ‘전체 선택’으로 여러 장을 인쇄해 두고 하루에 한 장씩 해도 좋습니다. 기초 낱말은 한 장에 8개(2단)씩 딱 맞게 배치되어, 테마 하나를 고르면 한 장, 40개를 모두 골라도 5장으로 깔끔하게 나뉩니다.</p>
           </details>
           <details>
             <summary>인쇄는 A4 그대로 하면 되나요?</summary>
@@ -194,41 +228,15 @@
 </main>
 
 <div id="iconBank" hidden>
-<div data-icon="가방"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  <path d="M32 40h36a8 8 0 0 1 8 8v30a8 8 0 0 1-8 8H32a8 8 0 0 1-8-8V48a8 8 0 0 1 8-8z"/>
-  <path d="M38 40v-8a12 12 0 0 1 24 0v8"/>
-  <rect x="30" y="60" width="40" height="22" rx="5"/>
-  <path d="M44 60v5h12v-5M24 52c-4 4-6 10-6 16"/></svg></div>
-<div data-icon="나비"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  <ellipse cx="50" cy="56" rx="4.5" ry="18"/>
-  <circle cx="50" cy="34" r="6"/>
-  <path d="M46 30C40 16 30 12 24 14M54 30c6-14 16-18 22-16"/>
-  <path d="M46 46C28 22 8 34 16 52c4 10 20 8 30 0z"/>
-  <path d="M54 46c18-24 38-12 30 6-4 10-20 8-30 0z"/>
-  <path d="M46 62c-14 2-26 12-20 24 6 8 18 0 20-12z"/>
-  <path d="M54 62c14 2 26 12 20 24-6 8-18 0-20-12z"/>
-  <path d="M22 38l12 8M78 38L66 46M32 74l10-6M68 74l-10-6"/></svg></div>
-<div data-icon="다람쥐"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  <path d="M64 80c28-4 34-34 14-46-6 18-14 26-24 30"/>
-  <path d="M24 80c-4-24 6-40 22-42 16-2 26 12 24 42z"/>
-  <circle cx="42" cy="34" r="15"/>
-  <path d="M32 22l-4-12 12 8M50 20l6-10 2 12"/>
-  <circle cx="36" cy="34" r="2.4" fill="#111" stroke="none"/>
-  <circle cx="47" cy="34" r="2.4" fill="#111" stroke="none"/>
-  <path d="M42 41c4 0 6 2 6 4h-12c0-2 2-4 6-4z"/>
-  <path d="M36 62c4 4 10 4 14 0"/>
-  <path d="M26 80h30"/></svg></div>
-<div data-icon="사과"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  <path d="M50 30C36 16 14 28 16 52c2 22 20 34 34 28 14 6 32-6 34-28 2-24-20-36-34-22z"/>
-  <path d="M50 30c0-10 4-16 12-20"/>
-  <path d="M52 24c10-10 22-8 26-2-8 6-20 6-26 2z"/>
-  <path d="M30 46c2-6 6-10 12-12" opacity=".6"/></svg></div>
-<div data-icon="우산"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  <path d="M12 54C12 30 30 14 50 14s38 16 38 40z"/>
-  <path d="M12 54q9.5 10 19 0 9.5 10 19 0 9.5 10 19 0 9.5 10 19 0"/>
-  <path d="M50 54v22a9 9 0 0 1-18 0"/>
-  <path d="M50 14V8"/>
-  <path d="M28 34c6-8 14-12 22-12" opacity=".6"/></svg></div>
+<div data-icon="강아지"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M22 40C10 42 8 58 12 66c8 4 14 0 16-8M78 40c12 2 14 18 10 26-8 4-14 0-16-8"/>
+  <circle cx="50" cy="50" r="28"/>
+  <circle cx="40" cy="46" r="3" fill="#111" stroke="none"/>
+  <circle cx="60" cy="46" r="3" fill="#111" stroke="none"/>
+  <ellipse cx="50" cy="60" rx="12" ry="9"/>
+  <ellipse cx="50" cy="57" rx="4.5" ry="3.5" fill="#111" stroke="none"/>
+  <path d="M50 60v6M50 66c-2 4-8 4-10 0M50 66c2 4 8 4 10 0"/>
+  <path d="M44 76c2 4 10 4 12 0" opacity=".6"/></svg></div>
 <div data-icon="고양이"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   <path d="M26 44L20 18l22 14M74 44l6-26-22 14"/>
   <circle cx="50" cy="56" r="28"/>
@@ -237,7 +245,7 @@
   <path d="M46 62h8l-4 5z"/>
   <path d="M50 67c0 4-4 6-8 4M50 67c0 4 4 6 8 4"/>
   <path d="M20 56l-10-2M20 62l-10 4M80 56l10-2M80 62l10 4"/>
-  <path d="M28 26v10M36 30v8M72 26v10M64 30v8" class="thin"/></svg></div>
+  <path d="M28 26v10M36 30v8M72 26v10M64 30v8" opacity=".5"/></svg></div>
 <div data-icon="토끼"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   <ellipse cx="36" cy="22" rx="8" ry="20" transform="rotate(-8 36 22)"/>
   <ellipse cx="64" cy="22" rx="8" ry="20" transform="rotate(8 64 22)"/>
@@ -249,6 +257,94 @@
   <path d="M50 68v3M50 71c-2 4-8 4-10 0M50 71c2 4 8 4 10 0"/>
   <circle cx="32" cy="64" r="5" opacity=".5"/>
   <circle cx="68" cy="64" r="5" opacity=".5"/></svg></div>
+<div data-icon="다람쥐"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M64 80c28-4 34-34 14-46-6 18-14 26-24 30"/>
+  <path d="M24 80c-4-24 6-40 22-42 16-2 26 12 24 42z"/>
+  <circle cx="42" cy="34" r="15"/>
+  <path d="M32 22l-4-12 12 8M50 20l6-10 2 12"/>
+  <circle cx="36" cy="34" r="2.4" fill="#111" stroke="none"/>
+  <circle cx="47" cy="34" r="2.4" fill="#111" stroke="none"/>
+  <path d="M42 41c4 0 6 2 6 4h-12c0-2 2-4 6-4z"/>
+  <path d="M36 62c4 4 10 4 14 0"/>
+  <path d="M26 80h30"/></svg></div>
+<div data-icon="나비"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <ellipse cx="50" cy="56" rx="4.5" ry="18"/>
+  <circle cx="50" cy="34" r="6"/>
+  <path d="M46 30C40 16 30 12 24 14M54 30c6-14 16-18 22-16"/>
+  <path d="M46 46C28 22 8 34 16 52c4 10 20 8 30 0z"/>
+  <path d="M54 46c18-24 38-12 30 6-4 10-20 8-30 0z"/>
+  <path d="M46 62c-14 2-26 12-20 24 6 8 18 0 20-12z"/>
+  <path d="M54 62c14 2 26 12 20 24-6 8-18 0-20-12z"/>
+  <path d="M22 38l12 8M78 38L66 46M32 74l10-6M68 74l-10-6"/></svg></div>
+<div data-icon="사자"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <circle cx="50" cy="52" r="34" opacity=".55" stroke-dasharray="8 5"/>
+  <circle cx="50" cy="52" r="24"/>
+  <circle cx="41" cy="48" r="3" fill="#111" stroke="none"/>
+  <circle cx="59" cy="48" r="3" fill="#111" stroke="none"/>
+  <path d="M45 56h10l-5 5z"/>
+  <path d="M50 61v3M50 64c-2 4-7 4-9 0M50 64c2 4 7 4 9 0"/>
+  <path d="M24 34l4-8 8 2M76 34l-4-8-8 2"/></svg></div>
+<div data-icon="코끼리"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <ellipse cx="25" cy="44" rx="15" ry="21"/>
+  <ellipse cx="75" cy="44" rx="15" ry="21"/>
+  <ellipse cx="50" cy="44" rx="21" ry="20"/>
+  <circle cx="42" cy="41" r="2.8" fill="#111" stroke="none"/>
+  <circle cx="58" cy="41" r="2.8" fill="#111" stroke="none"/>
+  <path d="M51 61c0 13 1 26 12 26 6 0 9-4 9-9"/>
+  <path d="M41 62c-3 4-4 8-3 12M59 62c2 3 4 5 6 6"/></svg></div>
+<div data-icon="펭귄"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M50 16c-16 0-26 18-26 38 0 18 10 32 26 32s26-14 26-32c0-20-10-38-26-38z"/>
+  <path d="M50 38c-9 0-14 10-14 22 0 12 5 20 14 20s14-8 14-20c0-12-5-22-14-22z"/>
+  <circle cx="42" cy="34" r="2.6" fill="#111" stroke="none"/>
+  <circle cx="58" cy="34" r="2.6" fill="#111" stroke="none"/>
+  <path d="M44 42h12l-6 7z"/>
+  <path d="M26 56c-4 8-4 18 0 24M74 56c4 8 4 18 0 24"/>
+  <path d="M36 86c-4 1-6 3-6 4h12M64 86c4 1 6 3 6 4H58"/></svg></div>
+<div data-icon="사과"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M50 30C36 16 14 28 16 52c2 22 20 34 34 28 14 6 32-6 34-28 2-24-20-36-34-22z"/>
+  <path d="M50 30c0-10 4-16 12-20"/>
+  <path d="M52 24c10-10 22-8 26-2-8 6-20 6-26 2z"/>
+  <path d="M30 46c2-6 6-10 12-12" opacity=".6"/></svg></div>
+<div data-icon="바나나"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M20 28c2 30 24 52 54 52 6 0 8-6 4-10-24-4-42-20-48-42-2-5-8-6-10 0z"/>
+  <path d="M28 32c6 20 22 36 42 40" opacity=".6"/>
+  <path d="M22 27l-4-9"/>
+  <path d="M78 70l6 6"/></svg></div>
+<div data-icon="딸기"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M50 88C30 74 20 58 22 44c2-12 14-18 28-10 14-8 26-2 28 10 2 14-8 30-28 44z"/>
+  <path d="M50 34V18"/>
+  <path d="M50 34c-8-8-18-8-26-4 6 6 16 8 26 4zM50 34c8-8 18-8 26-4-6 6-16 8-26 4z"/>
+  <path d="M36 50v4M50 50v4M64 50v4M42 64v4M58 64v4M50 62v4M50 76v4"/></svg></div>
+<div data-icon="수박"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M10 34h80a40 40 0 0 1-80 0z"/>
+  <path d="M20 42a30 24 0 0 0 60 0"/>
+  <path d="M34 42h32" opacity=".55"/>
+  <ellipse cx="40" cy="55" rx="2.2" ry="3.4" fill="#111" stroke="none"/>
+  <ellipse cx="60" cy="55" rx="2.2" ry="3.4" fill="#111" stroke="none"/>
+  <ellipse cx="50" cy="62" rx="2.2" ry="3.4" fill="#111" stroke="none"/></svg></div>
+<div data-icon="포도"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <circle cx="38" cy="44" r="9"/><circle cx="62" cy="44" r="9"/><circle cx="50" cy="56" r="9"/>
+  <circle cx="34" cy="62" r="9"/><circle cx="66" cy="62" r="9"/><circle cx="42" cy="76" r="9"/>
+  <circle cx="58" cy="76" r="9"/><circle cx="50" cy="88" r="8"/>
+  <path d="M50 36V20c0-6 6-10 12-10"/>
+  <path d="M50 24c8-8 18-8 22-2-8 6-16 6-22 2z"/></svg></div>
+<div data-icon="우유"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M32 38l8-18h20l8 18v44a6 6 0 0 1-6 6H38a6 6 0 0 1-6-6z"/>
+  <path d="M32 38h36M40 20v18M60 20v18"/>
+  <path d="M50 48c-4 6-6 10-6 13a6 6 0 0 0 12 0c0-3-2-7-6-13z"/></svg></div>
+<div data-icon="빵"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M18 48c0-16 14-28 32-28s32 12 32 28v26a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6z"/>
+  <path d="M18 62h64"/>
+  <path d="M32 32l-6 10M50 26l-6 12M68 32l-6 10" opacity=".6"/></svg></div>
+<div data-icon="김밥"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <circle cx="62" cy="46" r="21"/>
+  <circle cx="62" cy="46" r="7"/>
+  <circle cx="37" cy="55" r="22"/>
+  <circle cx="37" cy="55" r="7"/>
+  <circle cx="37" cy="43" r="2.4" fill="#111" stroke="none"/>
+  <circle cx="49" cy="57" r="2.4" fill="#111" stroke="none"/>
+  <circle cx="38" cy="67" r="2.4" fill="#111" stroke="none"/>
+  <circle cx="26" cy="59" r="2.4" fill="#111" stroke="none"/></svg></div>
 <div data-icon="자동차"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   <path d="M10 68V54l12-20h42l14 20h8a6 6 0 0 1 6 6v8z"/>
   <path d="M26 54l8-14h30l10 14z"/>
@@ -257,6 +353,132 @@
   <circle cx="30" cy="68" r="4"/>
   <circle cx="72" cy="68" r="4"/>
   <path d="M42 54v14M58 54v14" opacity=".5"/></svg></div>
+<div data-icon="버스"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <rect x="12" y="24" width="76" height="44" rx="9"/>
+  <path d="M12 44h76"/>
+  <path d="M26 24v20M40 24v20M54 24v20" opacity=".55"/>
+  <path d="M70 44h18v24H70z"/>
+  <circle cx="28" cy="70" r="8"/><circle cx="72" cy="70" r="8"/>
+  <circle cx="28" cy="70" r="2.4" fill="#111" stroke="none"/>
+  <circle cx="72" cy="70" r="2.4" fill="#111" stroke="none"/></svg></div>
+<div data-icon="기차"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <rect x="24" y="20" width="52" height="42" rx="9"/>
+  <rect x="33" y="27" width="34" height="17" rx="4"/>
+  <circle cx="35" cy="53" r="3"/><circle cx="65" cy="53" r="3"/>
+  <circle cx="32" cy="70" r="8"/><circle cx="68" cy="70" r="8"/>
+  <path d="M18 80h64M38 20v-6h10v6"/>
+  <circle cx="64" cy="10" r="3.6"/><circle cx="75" cy="15" r="2.4"/></svg></div>
+<div data-icon="비행기"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M50 10c4 0 6 7 6 15v13l30 18v9L56 57v15l10 8v6l-16-4-16 4v-6l10-8V57L14 65v-9l30-18V25c0-8 2-15 6-15z"/>
+  <path d="M44 24h12" opacity=".55"/></svg></div>
+<div data-icon="가방"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M32 40h36a8 8 0 0 1 8 8v30a8 8 0 0 1-8 8H32a8 8 0 0 1-8-8V48a8 8 0 0 1 8-8z"/>
+  <path d="M38 40v-8a12 12 0 0 1 24 0v8"/>
+  <rect x="30" y="60" width="40" height="22" rx="5"/>
+  <path d="M44 60v5h12v-5M24 52c-4 4-6 10-6 16"/></svg></div>
+<div data-icon="우산"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M12 54C12 30 30 14 50 14s38 16 38 40z"/>
+  <path d="M12 54q9.5 10 19 0 9.5 10 19 0 9.5 10 19 0 9.5 10 19 0"/>
+  <path d="M50 54v22a9 9 0 0 1-18 0"/>
+  <path d="M50 14V8"/>
+  <path d="M28 34c6-8 14-12 22-12" opacity=".6"/></svg></div>
+<div data-icon="연필"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M16 84l4.3-15.7L72.3 16.3a8 8 0 0 1 11.4 11.4L31.7 79.7z"/>
+  <path d="M27 62l11 11M58 31l11 11"/>
+  <path d="M16 84l6-2.5-3.5-3.5z" fill="#111" stroke="none"/></svg></div>
+<div data-icon="시계"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <circle cx="50" cy="54" r="31"/>
+  <path d="M50 54V35M50 54l13 9"/>
+  <circle cx="50" cy="54" r="2.6" fill="#111" stroke="none"/>
+  <path d="M50 23v-5M81 54h5M50 85h5M19 54h5M50 23v5"/>
+  <path d="M24 26a13 13 0 0 1 20-11M76 26a13 13 0 0 0-20-11"/>
+  <path d="M30 80l-6 9M70 80l6 9"/></svg></div>
+<div data-icon="해"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <circle cx="50" cy="50" r="20"/>
+  <path d="M50 14v10M50 76v10M14 50h10M76 50h10M24 24l7 7M69 69l7 7M76 24l-7 7M31 69l-7 7"/></svg></div>
+<div data-icon="달"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M64 14a35 35 0 1 0 20 54 29 29 0 0 1-20-54z"/>
+  <path d="M34 62c6 6 14 8 22 6" opacity=".5"/></svg></div>
+<div data-icon="별"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M50 14l9.4 25.1 26.7 1.2-20.9 16.6 7.1 25.8L50 68l-22.3 14.7 7.1-25.8L13.9 40.3l26.7-1.2z"/></svg></div>
+<div data-icon="구름"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M28 74h40a17 17 0 0 0 2-33.8A24 24 0 0 0 27 36a19 19 0 0 0 1 38z"/></svg></div>
+<div data-icon="무지개"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M12 78a38 38 0 0 1 76 0"/>
+  <path d="M22 78a28 28 0 0 1 56 0"/>
+  <path d="M32 78a18 18 0 0 1 36 0"/>
+  <path d="M10 78h80"/></svg></div>
+<div data-icon="꽃"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <circle cx="50" cy="21" r="9.5"/>
+  <circle cx="66" cy="33" r="9.5"/>
+  <circle cx="60" cy="52" r="9.5"/>
+  <circle cx="40" cy="52" r="9.5"/>
+  <circle cx="34" cy="33" r="9.5"/>
+  <circle cx="50" cy="38" r="8" fill="#fff"/>
+  <circle cx="50" cy="38" r="2.6" fill="#111" stroke="none"/>
+  <path d="M50 60v28"/>
+  <path d="M50 76c-12-1-18-8-20-14 10-2 18 4 20 14z"/></svg></div>
+<div data-icon="나무"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M50 14c16 0 28 12 24 26 12 4 14 20 2 28 6 10-2 22-14 22H38c-12 0-20-12-14-22-12-8-10-24 2-28-4-14 8-26 24-26z"/>
+  <path d="M44 90V72M56 90V72M50 90V62"/>
+  <path d="M50 60V90" opacity=".5"/></svg></div>
+<div data-icon="바다"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <circle cx="72" cy="22" r="10"/>
+  <path d="M58 13l3-5M82 14l4-5M89 28l5-2" opacity=".6"/>
+  <path d="M8 48q8-10 16 0t16 0 16 0 16 0 16 0"/>
+  <path d="M8 64q8-10 16 0t16 0 16 0 16 0 16 0"/>
+  <path d="M8 80q8-10 16 0t16 0 16 0 16 0 16 0"/></svg></div>
+<div data-icon="엄마"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <circle cx="50" cy="16" r="7"/>
+  <circle cx="50" cy="46" r="19"/>
+  <path d="M31 44c-1-14 8-26 19-26s20 12 19 26c-4-8-10-12-19-12s-15 4-19 12z"/>
+  <circle cx="43" cy="46" r="2.6" fill="#111" stroke="none"/>
+  <circle cx="57" cy="46" r="2.6" fill="#111" stroke="none"/>
+  <path d="M44 54c4 4 8 4 12 0"/>
+  <path d="M24 88c0-14 12-24 26-24s26 10 26 24z"/></svg></div>
+<div data-icon="아빠"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <circle cx="50" cy="46" r="19"/>
+  <path d="M31 42c2-14 10-22 19-22s17 8 19 22c-4-6-10-9-19-9s-15 3-19 9z"/>
+  <circle cx="42" cy="46" r="6"/><circle cx="58" cy="46" r="6"/>
+  <path d="M48 46h4"/>
+  <circle cx="42" cy="46" r="2.2" fill="#111" stroke="none"/>
+  <circle cx="58" cy="46" r="2.2" fill="#111" stroke="none"/>
+  <path d="M45 58c3 3 7 3 10 0"/>
+  <path d="M22 88c0-14 12-24 28-24s28 10 28 24z"/></svg></div>
+<div data-icon="아기"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M50 26c0-8 8-10 10-4"/>
+  <circle cx="50" cy="48" r="23"/>
+  <circle cx="41" cy="47" r="2.8" fill="#111" stroke="none"/>
+  <circle cx="59" cy="47" r="2.8" fill="#111" stroke="none"/>
+  <path d="M42 57c4 6 12 6 16 0"/>
+  <circle cx="34" cy="56" r="4" opacity=".4"/>
+  <circle cx="66" cy="56" r="4" opacity=".4"/>
+  <path d="M28 88c0-12 10-20 22-20s22 8 22 20z"/></svg></div>
+<div data-icon="집"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M12 50L50 16l38 34"/>
+  <path d="M22 44v42h56V44"/>
+  <path d="M42 86V62a8 8 0 0 1 16 0v24"/>
+  <rect x="28" y="54" width="10" height="10" rx="1.5"/>
+  <path d="M66 30V16h8v22"/>
+  <circle cx="54" cy="70" r="2" fill="#111" stroke="none"/></svg></div>
+<div data-icon="침대"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M12 82V34M12 60h72a8 8 0 0 1 8 8v14H12"/>
+  <path d="M18 82v8M86 82v8"/>
+  <rect x="20" y="46" width="24" height="14" rx="4"/>
+  <path d="M54 60v22" opacity=".5"/></svg></div>
+<div data-icon="책"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M50 30c-10-6-24-8-38-6v46c14-2 28 0 38 6 10-6 24-8 38-6V24c-14-2-28 0-38 6z"/>
+  <path d="M50 30v46"/>
+  <path d="M22 38c6-1 12 0 18 2M22 48c6-1 12 0 18 2M60 40c6-2 12-3 18-2M60 50c6-2 12-3 18-2" opacity=".6"/></svg></div>
+<div data-icon="공"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <circle cx="50" cy="50" r="34"/>
+  <path d="M50 16c-12 10-18 22-18 34s6 24 18 34M50 16c12 10 18 22 18 34s-6 24-18 34"/>
+  <path d="M16 50h68"/>
+  <path d="M50 36l14 10-5 16H41l-5-16z"/></svg></div>
+<div data-icon="신발"><svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M14 60c8-2 16-8 22-14l4-10c2-4 8-4 10 0l8 12c8 4 18 8 24 10 6 2 8 6 8 10v6H14z"/>
+  <path d="M10 74h84v6a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z"/>
+  <path d="M44 44l8 8M52 40l8 8" opacity=".7"/></svg></div>
 </div>
 
 <footer class="site-footer no-print">
@@ -277,18 +499,29 @@
 <script>
 (function(){
   var $ = function(id){ return document.getElementById(id); };
-  var HG = {"consonant": [["ㄱ", "가"], ["ㄴ", "나"], ["ㄷ", "다"], ["ㄹ", "라"], ["ㅁ", "마"], ["ㅂ", "바"], ["ㅅ", "사"], ["ㅇ", "아"], ["ㅈ", "자"], ["ㅊ", "차"], ["ㅋ", "카"], ["ㅌ", "타"], ["ㅍ", "파"], ["ㅎ", "하"]], "vowel": [["ㅏ", "아"], ["ㅑ", "야"], ["ㅓ", "어"], ["ㅕ", "여"], ["ㅗ", "오"], ["ㅛ", "요"], ["ㅜ", "우"], ["ㅠ", "유"], ["ㅡ", "으"], ["ㅣ", "이"]], "word": [["가방", "가방"], ["나비", "나비"], ["다람쥐", "다람쥐"], ["사과", "사과"], ["우산", "우산"], ["고양이", "고양이"], ["토끼", "토끼"], ["자동차", "자동차"]]};
+  var WORD_THEMES = [
+    { id: 'animal', name: '동물', words: ['강아지','고양이','토끼','다람쥐','나비','사자','코끼리','펭귄'] },
+    { id: 'food', name: '과일·음식', words: ['사과','바나나','딸기','수박','포도','우유','빵','김밥'] },
+    { id: 'things', name: '탈것·사물', words: ['자동차','버스','기차','비행기','가방','우산','연필','시계'] },
+    { id: 'nature', name: '자연', words: ['해','달','별','구름','무지개','꽃','나무','바다'] },
+    { id: 'life', name: '가족·생활', words: ['엄마','아빠','아기','집','침대','책','공','신발'] }
+  ];
+  var WORDS = [];
+  WORD_THEMES.forEach(function(t){ t.words.forEach(function(w){ WORDS.push(w); }); });
+  var WORD_RECOMMEND = ['사과', '나비', '자동차', '고양이'];
+  var HG = {"consonant": [["ㄱ", "가"], ["ㄴ", "나"], ["ㄷ", "다"], ["ㄹ", "라"], ["ㅁ", "마"], ["ㅂ", "바"], ["ㅅ", "사"], ["ㅇ", "아"], ["ㅈ", "자"], ["ㅊ", "차"], ["ㅋ", "카"], ["ㅌ", "타"], ["ㅍ", "파"], ["ㅎ", "하"]], "vowel": [["ㅏ", "아"], ["ㅑ", "야"], ["ㅓ", "어"], ["ㅕ", "여"], ["ㅗ", "오"], ["ㅛ", "요"], ["ㅜ", "우"], ["ㅠ", "유"], ["ㅡ", "으"], ["ㅣ", "이"]], "word": WORDS.map(function(w){ return [w, w]; })};
   var KIND_NAME = { consonant: '자음 ㄱ~ㅎ', vowel: '모음 ㅏ~ㅣ', word: '기초 낱말' };
   var state = {
     kind: 'consonant',
     consonant: ['ㄱ','ㄴ','ㄷ','ㄹ','ㅁ','ㅂ'],
     vowel: ['ㅏ','ㅑ','ㅓ','ㅕ','ㅗ','ㅛ'],
-    word: ['가방','나비','다람쥐','사과']
+    word: WORD_RECOMMEND.slice()
   };
 
-  function traceLetter(ch, dotted){
-    var cls = dotted ? 'g-trace' : 'g-solid';
-    return '<text class="' + cls + '" x="0" y="0" text-anchor="middle" font-size="104">' + ch + '</text>';
+  function sameSet(a, b){
+    if (a.length !== b.length) return false;
+    for (var i = 0; i < b.length; i++){ if (a.indexOf(b[i]) < 0) return false; }
+    return true;
   }
 
   function letterSvg(ch){
@@ -329,25 +562,75 @@
     return el ? el.innerHTML : '';
   }
 
+  function addChip(pair){
+    var key = pair[0];
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pick-chip';
+    b.setAttribute('aria-pressed', state[state.kind].indexOf(key) >= 0 ? 'true' : 'false');
+    b.textContent = pair[1] === key ? key : key + ' (' + pair[1] + ')';
+    b.addEventListener('click', function(){
+      var arr = state[state.kind];
+      var i = arr.indexOf(key);
+      if (i >= 0) arr.splice(i, 1); else arr.push(key);
+      b.setAttribute('aria-pressed', arr.indexOf(key) >= 0 ? 'true' : 'false');
+      render();
+    });
+    $('itemGrid').appendChild(b);
+  }
+
   function buildGrid(){
     var grid = $('itemGrid');
     grid.innerHTML = '';
-    HG[state.kind].forEach(function(pair){
-      var key = pair[0];
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'pick-chip';
-      b.setAttribute('aria-pressed', state[state.kind].indexOf(key) >= 0 ? 'true' : 'false');
-      b.textContent = pair[1] === key ? key : key + ' (' + pair[1] + ')';
-      b.addEventListener('click', function(){
-        var arr = state[state.kind];
-        var i = arr.indexOf(key);
-        if (i >= 0) arr.splice(i, 1); else arr.push(key);
-        b.setAttribute('aria-pressed', arr.indexOf(key) >= 0 ? 'true' : 'false');
-        render();
+    if (state.kind === 'word'){
+      WORD_THEMES.forEach(function(t){
+        var lbl = document.createElement('div');
+        lbl.className = 'wg-label';
+        lbl.textContent = t.name + ' · ' + t.words.length + '개';
+        grid.appendChild(lbl);
+        t.words.forEach(function(w){ addChip([w, w]); });
       });
-      grid.appendChild(b);
+    } else {
+      HG[state.kind].forEach(addChip);
+    }
+  }
+
+  function syncWordThemes(){
+    var bar = $('wordThemes');
+    if (!bar) return;
+    bar.hidden = state.kind !== 'word';
+    if (bar.hidden) return;
+    bar.querySelectorAll('[data-theme]').forEach(function(b){
+      var id = b.getAttribute('data-theme'), t = null;
+      WORD_THEMES.forEach(function(x){ if (x.id === id) t = x; });
+      b.setAttribute('aria-pressed', (t && sameSet(state.word, t.words)) ? 'true' : 'false');
     });
+    var rec = bar.querySelector('[data-theme-rec]');
+    if (rec) rec.setAttribute('aria-pressed', sameSet(state.word, WORD_RECOMMEND) ? 'true' : 'false');
+  }
+
+  function buildThemeBar(){
+    var bar = $('wordThemes');
+    if (!bar) return;
+    var html = '<span class="wt-label">테마별 빠른 선택 — 누르면 그 테마 낱말 8개가 한 번에 골라져요</span>';
+    WORD_THEMES.forEach(function(t){
+      html += '<button type="button" data-theme="' + t.id + '" aria-pressed="false">' + t.name + '</button>';
+    });
+    html += '<span class="wt-sep" aria-hidden="true"></span>';
+    html += '<button type="button" data-theme-rec="1" aria-pressed="false">추천 4개</button>';
+    html += '<button type="button" data-theme-clear="1">해제</button>';
+    bar.innerHTML = html;
+    bar.querySelectorAll('[data-theme]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var id = b.getAttribute('data-theme');
+        WORD_THEMES.forEach(function(t){ if (t.id === id) state.word = t.words.slice(); });
+        buildGrid(); render();
+      });
+    });
+    var rec = bar.querySelector('[data-theme-rec]');
+    if (rec) rec.addEventListener('click', function(){ state.word = WORD_RECOMMEND.slice(); buildGrid(); render(); });
+    var clr = bar.querySelector('[data-theme-clear]');
+    if (clr) clr.addEventListener('click', function(){ state.word = []; buildGrid(); render(); });
   }
 
   function render(){
@@ -364,14 +647,17 @@
     if (!sel.length){
       html += '<div class="sheet-empty">따라쓰기 할 글자를 왼쪽에서 하나 이상 골라 주세요.</div>';
     } else if (kind === 'word'){
-      html += '<div class="hg-grid words">';
-      sel.forEach(function(p){
-        var w = p[0];
-        html += '<div class="hg-cell"><div class="hg-wordhead"><span class="hg-word-svg">' + iconFor(w) + '</span>';
-        html += '<div><span class="hw-model">' + w + '</span><span class="hw-sub">' + w.split('').join(' · ') + ' · ' + w.length + '글자</span></div></div>';
-        html += wordSvg(w) + '</div>';
-      });
-      html += '</div>';
+      var PER_PAGE = 8;
+      for (var g = 0; g < sel.length; g += PER_PAGE){
+        html += '<div class="hg-word-page"><div class="hg-grid words">';
+        sel.slice(g, g + PER_PAGE).forEach(function(p){
+          var w = p[0];
+          html += '<div class="hg-cell"><div class="hg-wordhead"><span class="hg-word-svg">' + iconFor(w) + '</span>';
+          html += '<div><span class="hw-model">' + w + '</span><span class="hw-sub">' + w.split('').join(' · ') + ' · ' + w.length + '글자</span></div></div>';
+          html += wordSvg(w) + '</div>';
+        });
+        html += '</div></div>';
+      }
     } else {
       html += '<div class="hg-grid">';
       sel.forEach(function(p){
@@ -385,6 +671,7 @@
     $('printArea').innerHTML = html;
     $('currentName').textContent = KIND_NAME[kind] + ' · ' + (sel.length ? sel.length + '개' : '선택 없음') + ' · A4 미리보기';
     applyName();
+    syncWordThemes();
   }
 
   function applyName(){
@@ -412,6 +699,7 @@
   });
   $('childName').addEventListener('input', applyName);
 
+  buildThemeBar();
   buildGrid();
   render();
 })();
