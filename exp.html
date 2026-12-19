@@ -13,7 +13,7 @@
 <meta property="og:title" content="교외체험학습 신청서·보고서 자동 작성 | 한장서식">
 <meta property="og:description" content="칸만 채우면 A4 한 장으로 완성되는 교외체험학습 신청서와 보고서. 작성 예시·제출 기한·나이스 안내 포함.">
 <meta property="og:url" content="https://momform.pages.dev/exp.html">
-<meta name="theme-color" content="#1d4ed8">
+<meta name="theme-color" content="#FAF8F4">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
@@ -46,8 +46,7 @@
 <header class="site-header no-print">
   <div class="wrap header-inner">
     <a class="logo" href="index.html" aria-label="한장서식 홈">
-      <span class="logo-mark" aria-hidden="true">한</span>
-      <span class="logo-text">한장서식<small>0원 생활 서식</small></span>
+      <span class="logo-en">MOMFORM</span><span class="logo-sep" aria-hidden="true">·</span><span class="logo-kr">한장서식</span>
     </a>
     <nav class="nav" id="nav" aria-label="주요 메뉴">
       <a href="exp.html" aria-current="page">체험학습</a>
@@ -81,14 +80,6 @@
 
     <div class="tool-head no-print">
       <h1>교외·현장체험학습 신청서 &amp; 보고서</h1>
-      <p>기간과 장소, 학습계획만 넣으면 학교에 낼 A4 서식이 바로 완성됩니다. 신청서와 보고서를 한 화면에서 오가며 만들 수 있고, 인쇄 창에서 ‘PDF로 저장’을 고르면 파일로도 남습니다.</p>
-      <ul class="chips">
-        <li>초·중·고 선택</li>
-        <li>기간 자동 표기</li>
-        <li>보고서 예시 문장</li>
-        <li>A4 인쇄·PDF</li>
-        <li>서버 저장 없음</li>
-      </ul>
     </div>
 
     <div class="tabs no-print" role="tablist" aria-label="서식 종류">
@@ -121,23 +112,23 @@
             </div>
             <div class="field">
               <label for="school">학교명</label>
-              <input type="text" id="school" value="OO초등학교" autocomplete="off">
+              <input type="text" id="school" placeholder="OO초등학교" data-example="OO초등학교" autocomplete="off">
             </div>
           </div>
           <div class="row2">
             <div class="field">
               <label for="student">학생 이름</label>
-              <input type="text" id="student" value="김하늘" autocomplete="off">
+              <input type="text" id="student" placeholder="김하늘" data-example="김하늘" autocomplete="off">
             </div>
             <div class="field">
               <label for="gradeClass">학년·반</label>
-              <input type="text" id="gradeClass" value="3학년 2반" autocomplete="off">
+              <input type="text" id="gradeClass" placeholder="3학년 2반" data-example="3학년 2반" autocomplete="off">
             </div>
           </div>
           <div class="row2">
             <div class="field">
               <label for="guardian">보호자 이름</label>
-              <input type="text" id="guardian" value="김보람" autocomplete="off">
+              <input type="text" id="guardian" placeholder="김보람" data-example="김보람" autocomplete="off">
             </div>
             <div class="field">
               <label for="phone">보호자 연락처</label>
@@ -157,7 +148,7 @@
           <p class="hint" id="periodHint" style="margin:-6px 0 13px;font-size:12.5px;color:var(--muted)"></p>
           <div class="field">
             <label for="place">체험 장소</label>
-            <input type="text" id="place" value="경주 불국사·국립경주박물관" autocomplete="off">
+            <input type="text" id="place" placeholder="경주 불국사·국립경주박물관" data-example="경주 불국사·국립경주박물관" autocomplete="off">
           </div>
           <div class="field">
             <label for="type">학습 형태</label>
@@ -172,18 +163,17 @@
           </div>
           <div class="field">
             <label for="withWhom">함께하는 사람</label>
-            <input type="text" id="withWhom" value="보호자 및 가족" autocomplete="off">
+            <input type="text" id="withWhom" placeholder="보호자 및 가족" data-example="보호자 및 가족" autocomplete="off">
           </div>
           <div class="field">
             <label for="plan">학습 계획</label>
-            <textarea id="plan" rows="5">1일차: 불국사와 석굴암을 방문하여 통일신라 시대의 건축과 불교 문화를 살펴봄
-2일차: 국립경주박물관에서 유물을 관찰하고, 보고 느낀 점을 기록장에 정리함
-3일차: 첨성대와 동궁과 월지를 둘러보며 과학 기술과 궁궐 생활을 비교해 봄</textarea>
+            <textarea id="plan" rows="5" placeholder="1일차: 불국사와 석굴암을 방문하여 통일신라 시대의 건축과 불교 문화를 살펴봄&#10;2일차: 국립경주박물관에서 유물을 관찰하고, 보고 느낀 점을 기록장에 정리함&#10;3일차: 첨성대와 동궁과 월지를 둘러보며 과학 기술과 궁궐 생활을 비교해 봄" data-example="1일차: 불국사와 석굴암을 방문하여 통일신라 시대의 건축과 불교 문화를 살펴봄&#10;2일차: 국립경주박물관에서 유물을 관찰하고, 보고 느낀 점을 기록장에 정리함&#10;3일차: 첨성대와 동궁과 월지를 둘러보며 과학 기술과 궁궐 생활을 비교해 봄"></textarea>
             <span class="hint">‘어디서 무엇을 보고 무엇을 배울지’를 날짜별로 적으면 가장 좋습니다.</span>
           </div>
           <div class="btn-row">
             <button class="btn btn-primary" type="button" data-print>🖨 인쇄 / PDF 저장</button>
-            <button class="btn btn-sm" type="button" id="resetApply">예시로 되돌리기</button>
+            <button class="btn btn-sm" type="button" id="fillApply" data-example-fill>예시 채우기</button>
+            <button class="btn btn-sm" type="button" id="resetApply" data-example-reset>비우기</button>
           </div>
         </section>
 
@@ -202,27 +192,27 @@
           </div>
           <div class="field">
             <label for="rPlace">체험 장소</label>
-            <input type="text" id="rPlace" value="경주 불국사·국립경주박물관" autocomplete="off">
+            <input type="text" id="rPlace" placeholder="경주 불국사·국립경주박물관" data-example="경주 불국사·국립경주박물관" autocomplete="off">
           </div>
           <div class="field">
             <label for="rWith">함께한 사람</label>
-            <input type="text" id="rWith" value="보호자 및 가족" autocomplete="off">
+            <input type="text" id="rWith" placeholder="보호자 및 가족" data-example="보호자 및 가족" autocomplete="off">
           </div>
           <div class="field">
             <label for="rActivity">활동 내용</label>
-            <textarea id="rActivity" rows="4">불국사와 석굴암을 방문해 통일신라 시대의 건축물을 직접 보았다. 국립경주박물관에서 금관과 토기를 관찰하고, 첨성대와 동궁과 월지를 둘러보았다.</textarea>
+            <textarea id="rActivity" rows="4" placeholder="불국사와 석굴암을 방문해 통일신라 시대의 건축물을 직접 보았다. 국립경주박물관에서 금관과 토기를 관찰하고, 첨성대와 동궁과 월지를 둘러보았다." data-example="불국사와 석굴암을 방문해 통일신라 시대의 건축물을 직접 보았다. 국립경주박물관에서 금관과 토기를 관찰하고, 첨성대와 동궁과 월지를 둘러보았다."></textarea>
             <span class="hint">무엇을 했는지 사실 위주로 적습니다.</span>
           </div>
           <div class="field">
             <label for="rLearn">배운 점</label>
-            <textarea id="rLearn" rows="3">석굴암이 자연 지형을 살려 만들어졌다는 점과, 경주에 남은 유물로 신라 사람들의 생활을 짐작할 수 있다는 점을 배웠다.</textarea>
+            <textarea id="rLearn" rows="3" placeholder="석굴암이 자연 지형을 살려 만들어졌다는 점과, 경주에 남은 유물로 신라 사람들의 생활을 짐작할 수 있다는 점을 배웠다." data-example="석굴암이 자연 지형을 살려 만들어졌다는 점과, 경주에 남은 유물로 신라 사람들의 생활을 짐작할 수 있다는 점을 배웠다."></textarea>
           </div>
           <div class="field">
             <label for="rFeel">느낀 점</label>
-            <textarea id="rFeel" rows="3">책으로만 보던 유물을 직접 보니 크기와 색이 생생하게 느껴졌다. 다음에는 역사책을 더 찾아 읽어 보고 싶다.</textarea>
+            <textarea id="rFeel" rows="3" placeholder="책으로만 보던 유물을 직접 보니 크기와 색이 생생하게 느껴졌다. 다음에는 역사책을 더 찾아 읽어 보고 싶다." data-example="책으로만 보던 유물을 직접 보니 크기와 색이 생생하게 느껴졌다. 다음에는 역사책을 더 찾아 읽어 보고 싶다."></textarea>
             <div class="btn-row" style="margin-top:8px">
-              <button class="btn btn-sm" type="button" id="exLow">저학년 예시 넣기</button>
-              <button class="btn btn-sm" type="button" id="exHigh">고학년 예시 넣기</button>
+              <button class="btn btn-sm" type="button" id="exLow" data-example-fill="low">저학년 예시 넣기</button>
+              <button class="btn btn-sm" type="button" id="exHigh" data-example-fill="high">고학년 예시 넣기</button>
             </div>
           </div>
           <div class="checkline">
@@ -231,6 +221,8 @@
           </div>
           <div class="btn-row">
             <button class="btn btn-primary" type="button" data-print>🖨 인쇄 / PDF 저장</button>
+            <button class="btn btn-sm" type="button" id="fillReport" data-example-fill>예시 채우기</button>
+            <button class="btn btn-sm" type="button" id="resetReport" data-example-reset>비우기</button>
           </div>
         </section>
 
@@ -355,7 +347,8 @@
     </div>
 
     <!-- ================= 가이드 ================= -->
-    <section class="guide">
+    <details class="guide-accordion">
+      <summary>작성 안내 · 자주 묻는 질문 보기 <span class="acc-caret" aria-hidden="true">▾</span></summary>
       <div class="guide-inner">
         <h2>교외체험학습, 무엇부터 확인해야 할까요</h2>
         <p>교외체험학습은 학생이 학교 밖에서 보호자와 함께 체험하고 배운 활동을, 학교장이 미리 허가해 <b>출석으로 인정</b>해 주는 제도입니다. 근거는 교육부의 「학교생활기록 작성 및 관리지침」 별표 8(출결상황 관리)로, ‘학교장의 허가를 받은 교외체험학습’을 출석인정 결석 사유로 두고 있습니다. 그래서 순서가 중요합니다. <b>다녀온 뒤에 신청하는 것이 아니라, 떠나기 전에 허가를 받아야</b> 합니다.</p>
@@ -412,16 +405,17 @@
           </details>
         </div>
 
-        <div class="related no-print">
+      </div>
+    </details>
+
+    <div class="related no-print">
           <h2>함께 쓰면 좋은 서식</h2>
           <div class="related-grid">
             <a href="absent.html">결석 신고서·결석계<span>질병·감염병·경조사 사유별 증빙 안내</span></a>
             <a href="prep.html">입학·입소 준비물<span>어린이집부터 초등 1학년까지</span></a>
             <a href="move.html">이사 체크리스트<span>전학·전입신고 일정까지</span></a>
           </div>
-        </div>
-      </div>
-    </section>
+    </div>
 
     <div class="ad-slot no-print" aria-hidden="true">
       <div>
@@ -462,6 +456,16 @@
     var t = (el.value || '').trim();
     return t ? t : (fb || '');
   }
+  /* 입력란이 비어 있으면 placeholder(예시)를 연한 예시 글씨로 보여 준다 */
+  function setText(sel, id, fb){
+    var out = document.querySelector(sel); if(!out) return;
+    var el = $(id);
+    var text = el ? (el.value || '').trim() : '';
+    var ex = el ? (el.getAttribute('data-example') || '') : '';
+    if(text){ out.textContent = text; out.classList.remove('is-example'); }
+    else if(ex){ out.textContent = ex; out.classList.add('is-example'); }
+    else { out.textContent = fb || ''; out.classList.remove('is-example'); }
+  }
 
   function setTab(which){
     var apply = which === 'apply';
@@ -477,15 +481,15 @@
     /* 공통 */
     $('pLevelTop').textContent = v('level', '초등학교');
     $('pDocTitle').textContent = v('docTitle', '교외체험학습 신청서');
-    document.querySelector('[data-f="school"]').textContent = v('school', 'OO초등학교');
-    document.querySelector('[data-f="gradeClass"]').textContent = v('gradeClass', '');
-    document.querySelector('[data-f="student"]').textContent = v('student', '');
-    document.querySelector('[data-f="guardian"]').textContent = v('guardian', '');
-    document.querySelector('[data-f="place"]').textContent = v('place', '');
+    setText('[data-f="school"]', 'school', 'OO초등학교');
+    setText('[data-f="gradeClass"]', 'gradeClass');
+    setText('[data-f="student"]', 'student');
+    setText('[data-f="guardian"]', 'guardian');
+    setText('[data-f="place"]', 'place');
     document.querySelector('[data-f="type"]').textContent = v('type', '');
-    document.querySelector('[data-f="withWhom"]').textContent = v('withWhom', '');
+    setText('[data-f="withWhom"]', 'withWhom');
     document.querySelector('[data-f="phone"]').textContent = v('phone', '000-0000-0000');
-    document.querySelector('[data-f="plan"]').textContent = v('plan', '');
+    setText('[data-f="plan"]', 'plan');
     document.querySelector('[data-f="applyDate"]').textContent = HJ.fmt(new Date());
 
     var s = fmtDate($('start').value), e = fmtDate($('end').value);
@@ -505,15 +509,15 @@
 
     /* 보고서 */
     document.querySelector('[data-f="school2"]').textContent = v('school', 'OO초등학교');
-    document.querySelector('[data-f="student2"]').textContent = v('student', '');
-    document.querySelector('[data-f="gradeClass2"]').textContent = v('gradeClass', '');
+    setText('[data-f="student2"]', 'student');
+    setText('[data-f="gradeClass2"]', 'gradeClass');
     var rs = fmtDate($('rStart').value), re = fmtDate($('rEnd').value);
     document.querySelector('[data-f="rPeriod"]').textContent = (rs && re) ? (rs + ' ~ ' + re) : (rs || re || '');
-    document.querySelector('[data-f="rPlace"]').textContent = v('rPlace', '');
-    document.querySelector('[data-f="rWith"]').textContent = v('rWith', '');
-    document.querySelector('[data-f="rActivity"]').textContent = v('rActivity', '');
-    document.querySelector('[data-f="rLearn"]').textContent = v('rLearn', '');
-    document.querySelector('[data-f="rFeel"]').textContent = v('rFeel', '');
+    setText('[data-f="rPlace"]', 'rPlace');
+    setText('[data-f="rWith"]', 'rWith');
+    setText('[data-f="rActivity"]', 'rActivity');
+    setText('[data-f="rLearn"]', 'rLearn');
+    setText('[data-f="rFeel"]', 'rFeel');
     document.querySelector('[data-f="reportDate"]').textContent = HJ.fmt(new Date());
     $('photoRow').classList.toggle('hidden', !$('withPhoto').checked);
   }
@@ -542,17 +546,26 @@
     update();
   });
 
-  $('resetApply').addEventListener('click', function(){
-    $('school').value = 'OO초등학교';
-    $('student').value = '김하늘';
-    $('gradeClass').value = '3학년 2반';
-    $('guardian').value = '김보람';
-    $('phone').value = '';
-    $('place').value = '경주 불국사·국립경주박물관';
-    $('withWhom').value = '보호자 및 가족';
-    $('plan').value = '1일차: 불국사와 석굴암을 방문하여 통일신라 시대의 건축과 불교 문화를 살펴봄\n2일차: 국립경주박물관에서 유물을 관찰하고, 보고 느낀 점을 기록장에 정리함\n3일차: 첨성대와 동궁과 월지를 둘러보며 과학 기술과 궁궐 생활을 비교해 봄';
+  var EXAMPLE_IDS = {
+    apply: ['school','student','gradeClass','guardian','place','withWhom','plan'],
+    report: ['rPlace','rWith','rActivity','rLearn','rFeel']
+  };
+  function fillExamples(scope){
+    (EXAMPLE_IDS[scope] || []).forEach(function(id){
+      var el = $(id); if(!el) return;
+      var ex = el.getAttribute('data-example') || el.getAttribute('placeholder') || '';
+      if(ex) el.value = ex;
+    });
     update();
-  });
+  }
+  function clearExamples(scope){
+    (EXAMPLE_IDS[scope] || []).forEach(function(id){ var el = $(id); if(el) el.value = ''; });
+    update();
+  }
+  $('fillApply').addEventListener('click', function(){ fillExamples('apply'); });
+  $('resetApply').addEventListener('click', function(){ clearExamples('apply'); });
+  $('fillReport').addEventListener('click', function(){ fillExamples('report'); });
+  $('resetReport').addEventListener('click', function(){ clearExamples('report'); });
 
   update();
 })();

@@ -14,7 +14,7 @@
 <meta property="og:description" content="마감 전인 공공기관·지자체·공기업 클린 경품 이벤트 69건을 바로 응모·출석체크·퀴즈 정답으로 정리했습니다.">
 <meta property="og:url" content="https://momform.pages.dev/events.html">
 <meta property="og:locale" content="ko_KR">
-<meta name="theme-color" content="#1d4ed8">
+<meta name="theme-color" content="#FAF8F4">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
@@ -539,8 +539,7 @@
 <header class="site-header no-print">
   <div class="wrap header-inner">
     <a class="logo" href="index.html" aria-label="한장서식 홈">
-      <span class="logo-mark" aria-hidden="true">한</span>
-      <span class="logo-text">한장서식<small>0원 생활 서식</small></span>
+      <span class="logo-en">MOMFORM</span><span class="logo-sep" aria-hidden="true">·</span><span class="logo-kr">한장서식</span>
     </a>
     <nav class="nav" id="nav" aria-label="주요 메뉴">
       <a href="exp.html">체험학습</a>
@@ -575,16 +574,14 @@
     <div class="tool-head">
       <span class="eyebrow">매일 갱신 · 오늘의 클린 이벤트</span>
       <h1>오늘의 클린 이벤트 모음</h1>
-      <p>로그인·앱 설치 없이 참여할 수 있는 공공기관·지자체·공기업 경품 이벤트를 한곳에 모았습니다. 마감이 가까운 순서로 정리했고, 퀴즈는 정답까지 확인해 두었습니다. 블로그 이웃추가·댓글처럼 추가 조건이 있는 건은 카드의 ‘방법’에 함께 적었습니다.</p>
-      <ul class="chips">
-        <li>기준일 <time datetime="2026-12-19">2026. 12. 19. (토)</time> 오전</li>
-        <li>참여 가능 <b>69</b>건</li>
-        <li>퀴즈 정답 확인 완료</li>
-        <li>마감 임박순</li>
-      </ul>
     </div>
 
-    <div class="event-toolbar no-print">
+    <div class="view-tabs no-print" role="tablist" aria-label="보기 방식">
+      <button class="tab" type="button" role="tab" aria-selected="true" data-view="list">목록 보기 <span class="tab-n">69</span></button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-view="calendar">📅 캘린더 보기</button>
+    </div>
+
+    <div class="event-toolbar no-print" id="eventToolbar">
       <div class="tabs" role="tablist" aria-label="이벤트 분류">
         <button class="tab" type="button" role="tab" aria-selected="true" data-filter="all">전체 <span class="tab-n">69</span></button>
         <button class="tab" type="button" role="tab" aria-selected="false" data-filter="now">바로 응모 <span class="tab-n">33</span></button>
@@ -605,7 +602,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>이디야 아이스 아메리카노 (60명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-20">2026. 12. 20.(일) 23:30</time></dd></div><div><dt>방법</dt><dd>네이버폼 만족도 설문 · 로그인 불필요</dd></div><div><dt>발표</dt><dd>12/23(수) 예정</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/JwRc40jOXhC" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/JwRc40jOXhC" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="2026년 홈페이지 만족도 조사" data-ev-org="새만금개발공사" data-ev-cat="now">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="now">
         <div class="ev-top">
@@ -617,7 +614,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>올리브영 5천원권 (50명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-20">2026. 12. 20.(일) 23:59</time></dd></div><div><dt>방법</dt><dd>네이버폼 2쪽 설문 · 누구나 참여 가능</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/ILvbAn4zlZu" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/ILvbAn4zlZu" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="교통약자 배려문화·임산부 배려석 설문" data-ev-org="서울교통공사" data-ev-cat="now">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="now">
         <div class="ev-top">
@@ -629,7 +626,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>커피 기프티콘 5,000원 상당 (25명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-20">2026. 12. 20.(일) 23:59</time></dd></div><div><dt>방법</dt><dd>네이버폼 6쪽 23문항 · 로그인 불필요</dd></div><div><dt>발표</dt><dd>12/30(수) 개별 안내</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/FZMiiZpMAaY" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/FZMiiZpMAaY" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="인문네트워크 이용자 만족도 조사" data-ev-org="한국문화예술교육진흥원 인문네트워크" data-ev-cat="now">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="now">
         <div class="ev-top">
@@ -641,7 +638,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>올리브영 모바일상품권 2만원권 (30명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-20">2026. 12. 20.(일)</time></dd></div><div><dt>방법</dt><dd>구글폼 만족도 설문 · 로그인 불필요</dd></div><div><dt>발표</dt><dd>12/23(수) 개별 통지</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://docs.google.com/forms/d/e/1FAIpQLSe9W_TFhpwSO7SP9OE5DnK8O9bmBKIshc4BiREwvV8GdbrYbg/viewform" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://docs.google.com/forms/d/e/1FAIpQLSe9W_TFhpwSO7SP9OE5DnK8O9bmBKIshc4BiREwvV8GdbrYbg/viewform" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="2026년 한국잡월드 누리집 만족도 조사" data-ev-org="한국잡월드" data-ev-cat="now">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="now">
         <div class="ev-top">
@@ -653,7 +650,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>모바일 커피쿠폰 (35명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-20">2026. 12. 20.(일)</time></dd></div><div><dt>방법</dt><dd>네이버폼 2쪽 설문 · 짧은 편</dd></div><div><dt>발표</dt><dd>12/27(일)</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/4NCnNLpiDSS" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/4NCnNLpiDSS" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="2차 국가어항 인식도 설문조사" data-ev-org="한국어촌어항공단" data-ev-cat="now">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="now">
         <div class="ev-top">
@@ -665,7 +662,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>다이소 모바일 상품권 5,000원권 (100명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-20">2026. 12. 20.(일)</time></dd></div><div><dt>방법</dt><dd>구글폼 설문 · 서비스가 처음이어도 응답 가능</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://docs.google.com/forms/d/e/1FAIpQLSextsK-IyWnNwUEPnyl4WN-xvSpbR5g2QPeaGyZHaxthWstCg/viewform" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://docs.google.com/forms/d/e/1FAIpQLSextsK-IyWnNwUEPnyl4WN-xvSpbR5g2QPeaGyZHaxthWstCg/viewform" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="[서점ON] 2026 서비스 이용자 만족도 조사" data-ev-org="한국서점연합회(서점ON)" data-ev-cat="now">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="now">
         <div class="ev-top">
@@ -677,7 +674,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>모바일 상품권 2만원 (27명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-20">2026. 12. 20.(일)</time></dd></div><div><dt>방법</dt><dd>서초구 공식 누리집에 새해 소원 작성</dd></div><div><dt>발표</dt><dd>2027-01-04 이후 문자</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://www.seocho.go.kr/site/seocho/ex/poll/PollUserFForm.do?plIdx=PL00000250&amp;searchType=S" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://www.seocho.go.kr/site/seocho/ex/poll/PollUserFForm.do?plIdx=PL00000250&amp;searchType=S" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="서초구 소식지 12월호 새해 소원" data-ev-org="서울특별시 서초구" data-ev-cat="now">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="now">
         <div class="ev-top">
@@ -689,7 +686,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>우수응답 30만원(1)·10만원(3)·5만원(6) + 네이버페이 5천원(10)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-20">2026. 12. 20.(일)</time></dd></div><div><dt>방법</dt><dd>구글폼 4쪽 · 주관식 의견 3건</dd></div><div><dt>발표</dt><dd>12/28(월)</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://forms.gle/y8seVd2prmHmaRTo9" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://forms.gle/y8seVd2prmHmaRTo9" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="우리 지역, 어떤 미래를 꿈꾸나요? 국민 의견 수렴 설문" data-ev-org="지방시대위원회" data-ev-cat="now">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="now">
         <div class="ev-top">
@@ -701,7 +698,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>메가컴포즈 아이스 아메리카노 (50명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-20">2026. 12. 20.(일)</time></dd></div><div><dt>방법</dt><dd>네이버폼 11쪽 · 채널을 구독하지 않아도 응답 가능</dd></div><div><dt>발표</dt><dd>12/23(수) 공식 블로그</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/ATYFIGQHErI" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/ATYFIGQHErI" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="2026 인천관광공사 SNS 채널 만족도 조사" data-ev-org="인천관광공사" data-ev-cat="now">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="now">
         <div class="ev-top">
@@ -713,7 +710,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>컴포즈커피 5,000원권 (60명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-21">2026. 12. 21.(월) 12:00</time></dd></div><div><dt>방법</dt><dd>구글폼 17문항</dd></div><div><dt>발표</dt><dd>개별 안내</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://forms.gle/pa4QU1EJc1RRc55D7" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://forms.gle/pa4QU1EJc1RRc55D7" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="2026 온라인 홍보 채널 만족도 조사" data-ev-org="한국건강가정진흥원" data-ev-cat="now">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="now">
         <div class="ev-top">
@@ -725,7 +722,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>메가MGC커피 아메리카노 (50명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-21">2026. 12. 21.(월) 23:59</time></dd></div><div><dt>방법</dt><dd>구글폼 3쪽 · 사업 5개 선택·이유·수요·개선점</dd></div><div><dt>발표</dt><dd>12/23(수)</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://docs.google.com/forms/d/e/1FAIpQLSf9y29lrsF2QpPkBiu3j5f0kwpPaRRD6vOjMYAcI4tF80yqEg/viewform" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://docs.google.com/forms/d/e/1FAIpQLSf9y29lrsF2QpPkBiu3j5f0kwpPaRRD6vOjMYAcI4tF80yqEg/viewform" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="2026 경기도농수산진흥원 10대 사업 선정 및 2027년 사업 수요조사" data-ev-org="경기도농수산진흥원(GAFI)" data-ev-cat="now">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="now">
         <div class="ev-top">
@@ -737,7 +734,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>커피 상품권 (100명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-21">2026. 12. 21.(월)</time></dd></div><div><dt>방법</dt><dd>코리안메모리·온나루를 둘러본 뒤 구글폼 설문</dd></div><div><dt>발표</dt><dd>12/29(화)</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://forms.gle/cV9t8FCJhVwjMgQj8" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://forms.gle/cV9t8FCJhVwjMgQj8" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="2026년도 코리안메모리 및 온나루 만족도 조사" data-ev-org="국립중앙도서관" data-ev-cat="now">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="now">
         <div class="ev-top">
@@ -749,7 +746,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>다이소 5천원권(55명) + 메가커피 아메리카노(100명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-21">2026. 12. 21.(월) 24:00</time></dd></div><div><dt>방법</dt><dd>구글폼 · 찬성 여부와 의견 작성</dd></div><div><dt>발표</dt><dd>12/24(목) 16:00</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://forms.gle/YytLufREVg8Ksws5A" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://forms.gle/YytLufREVg8Ksws5A" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="2026 남원 IC 명칭 변경 시민 의견 수렴 이벤트" data-ev-org="남원시" data-ev-cat="now">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="now">
         <div class="ev-top">
@@ -761,7 +758,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>배달의민족 1만원권 (40명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-21">2026. 12. 21.(월)</time></dd></div><div><dt>방법</dt><dd>네이버폼 10쪽 설문</dd></div><div><dt>발표</dt><dd>개별 안내</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/JP2bBVAwEOb" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/JP2bBVAwEOb" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="하반기 올림픽스포츠센터 홍보효과성 설문조사" data-ev-org="한국체육산업개발" data-ev-cat="now">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="now">
         <div class="ev-top">
@@ -773,7 +770,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>커피 기프티콘 (120명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-22">2026. 12. 22.(화) 23:59</time></dd></div><div><dt>방법</dt><dd>포털 자체 설문 12문항 · 로그인 불필요</dd></div><div><dt>발표</dt><dd>포털 공지</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://www.itstat.go.kr/itstat/kor/svy/SurveyDetail.html" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://www.itstat.go.kr/itstat/kor/svy/SurveyDetail.html" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="2026년 ICT 통계포털(ITSTAT) 이용자 만족도 조사" data-ev-org="정보통신정책연구원(ITSTAT)" data-ev-cat="now">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="now">
         <div class="ev-top">
@@ -785,7 +782,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>네이버페이 포인트 1만원권 (250명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-22">2026. 12. 22.(화)</time></dd></div><div><dt>방법</dt><dd>구글폼 6쪽 · 네이버 블로그 이웃추가 필요</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://docs.google.com/forms/d/e/1FAIpQLSer5svNIxdIAvZyer8WhShEMBpy9j-CVBhc3_HZT8nu2ARFPA/viewform" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://docs.google.com/forms/d/e/1FAIpQLSer5svNIxdIAvZyer8WhShEMBpy9j-CVBhc3_HZT8nu2ARFPA/viewform" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="2026년 순천시 SNS 공식채널 만족도 조사" data-ev-org="순천시" data-ev-cat="now">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="now">
         <div class="ev-top">
@@ -797,7 +794,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>이디야 밀크티 (50명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-22">2026. 12. 22.(화)</time></dd></div><div><dt>방법</dt><dd>구글폼 1문항 투표 · 우수사업 1개 선택</dd></div><div><dt>발표</dt><dd>12/28(월) 발표</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfP2EzC7thLffWeKJUJoIiLKqKFC65vWmEn-yoJP9_5awKNBg/viewform" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfP2EzC7thLffWeKJUJoIiLKqKFC65vWmEn-yoJP9_5awKNBg/viewform" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="2026 용인문화재단 5대사업을 뽑아주세요!" data-ev-org="용인문화재단" data-ev-cat="now">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="now">
         <div class="ev-top">
@@ -809,7 +806,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>배달의민족 상품권 1만원권 (10명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-22">2026. 12. 22.(화)</time></dd></div><div><dt>방법</dt><dd>구글폼 투표 · 로그인 불필요</dd></div><div><dt>발표</dt><dd>12/24(목)</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://forms.gle/q7wcTnAjvMRakC1S6" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://forms.gle/q7wcTnAjvMRakC1S6" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="서울 전략산업 전망 투표" data-ev-org="서울투자진흥재단" data-ev-cat="now">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="now">
         <div class="ev-top">
@@ -821,7 +818,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>신세계 상품권(커피쿠폰) (100명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-23">2026. 12. 23.(수)</time></dd></div><div><dt>방법</dt><dd>네이버폼 2쪽 · 콘텐츠 2건 선택 + 의견</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/8GbtwkPqIWb" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/8GbtwkPqIWb" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="광진구시설관리공단 2026 BEST 콘텐츠 투표" data-ev-org="광진구시설관리공단" data-ev-cat="now">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="now">
         <div class="ev-top">
@@ -833,7 +830,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>갤럭시 워치9 · 버즈4 프로 · 아메리카노 (총 1,000명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-23">2026. 12. 23.(수)</time></dd></div><div><dt>방법</dt><dd>네이버폼 투표</dd></div><div><dt>발표</dt><dd>12/29(화)</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/4xuXAnzHhCB" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/4xuXAnzHhCB" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="내가 뽑은 정책소통 K 4분기 국민심사" data-ev-org="문화체육관광부" data-ev-cat="now">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="now">
         <div class="ev-top">
@@ -845,7 +842,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>커피 기프티콘 (200명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-24">2026. 12. 24.(목) 21:00</time></dd></div><div><dt>방법</dt><dd>네이버폼 3단계 · 로그인 불필요</dd></div><div><dt>발표</dt><dd>개별 통보</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/1IPjRH3zNb5" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/1IPjRH3zNb5" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="2026년 광명시 대표홈페이지 만족도 조사" data-ev-org="광명시" data-ev-cat="now">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="now">
         <div class="ev-top">
@@ -857,7 +854,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>커피쿠폰 2만원 상당 (100명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-24">2026. 12. 24.(목)</time></dd></div><div><dt>방법</dt><dd>정책 16개 중 3개 투표 · 로그인 불필요</dd></div><div><dt>발표</dt><dd>12/30(수)~31(목) 문자 발송</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://mpb.opentest.kr/" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://mpb.opentest.kr/" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="2026년 기획예산처 정책 MVP를 뽑아주세요!" data-ev-org="기획예산처" data-ev-cat="now">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="now">
         <div class="ev-top">
@@ -869,7 +866,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>모바일 커피쿠폰 (30명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-24">2026. 12. 24.(목)</time></dd></div><div><dt>방법</dt><dd>구글폼 5쪽 여론조사</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdtQtXfT4QWZrSIOwnGz47eZlPvrHZdhew5u0XGy1ewPqmVxw/viewform" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdtQtXfT4QWZrSIOwnGz47eZlPvrHZdhew5u0XGy1ewPqmVxw/viewform" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="제66회 통영한산대첩축제 개최시기 관련 시민 여론조사" data-ev-org="통영문화재단" data-ev-cat="now">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="now">
         <div class="ev-top">
@@ -881,7 +878,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>네이버페이 3만원(10명) + 이디야 5천원(500명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-24">2026. 12. 24.(목)</time></dd></div><div><dt>방법</dt><dd>진흥원 자체 설문 30여 문항(약 10분) · 회원·비회원</dd></div><div><dt>발표</dt><dd>1/4(월) 개인 발송</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://edu.kocca.kr/edu/bbs/B0000048/view.do?delCode=0&amp;menuNo=500203&amp;nttId=76113&amp;pageIndex=1" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://edu.kocca.kr/edu/bbs/B0000048/view.do?delCode=0&amp;menuNo=500203&amp;nttId=76113&amp;pageIndex=1" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="2026년 에듀코카 통합 만족도 및 2027년 교육 콘텐츠 수요조사" data-ev-org="한국콘텐츠진흥원(에듀코카)" data-ev-cat="now">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="now">
         <div class="ev-top">
@@ -893,7 +890,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>모바일 상품권 5,000원 상당 (100명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-27">2026. 12. 27.(일)</time></dd></div><div><dt>방법</dt><dd>구글폼 · 첫 방문자도 응답 가능</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://docs.google.com/forms/d/e/1FAIpQLScRb7gTeoVK-5d10OwS96I7W-TPrBMXVC0_FqEi05XZP7iPaQ/viewform" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://docs.google.com/forms/d/e/1FAIpQLScRb7gTeoVK-5d10OwS96I7W-TPrBMXVC0_FqEi05XZP7iPaQ/viewform" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="국가데이터통합플랫폼(원-윈도우) 홈페이지 만족도 설문조사" data-ev-org="한국지능정보사회진흥원(NIA)" data-ev-cat="now">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="now">
         <div class="ev-top">
@@ -905,7 +902,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>투썸플레이스 아메리카노 (20명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-27">2026. 12. 27.(일)</time></dd></div><div><dt>방법</dt><dd>네이버폼 4쪽 · 강원을 방문하지 않았어도 응답 가능</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/12Gs1ftPefJ" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/12Gs1ftPefJ" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="2026 비짓강원 SNS 만족도 설문조사" data-ev-org="강원특별자치도" data-ev-cat="now">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="now">
         <div class="ev-top">
@@ -917,7 +914,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>아이스 아메리카노 L 모바일 교환권 (100명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-27">2026. 12. 27.(일)</time></dd></div><div><dt>방법</dt><dd>네이버폼 설문 · 공식 블로그 이웃추가 후 참여</dd></div><div><dt>발표</dt><dd>2027-01-04(월)</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/F3wdl4sNccc" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/F3wdl4sNccc" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="2026 SNS 만족도 조사" data-ev-org="한국지식재산보호원" data-ev-cat="now">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="now">
         <div class="ev-top">
@@ -929,7 +926,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>투썸플레이스 아메리카노 T (100명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-31">2026. 12. 31.(목) 18:00</time></dd></div><div><dt>방법</dt><dd>네이버폼 7쪽 설문 · 전략 자료 확인 후 응답</dd></div><div><dt>발표</dt><dd>2027-01-06(수)</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/BTPcSQhcKOc" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/BTPcSQhcKOc" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="「비전 2040」 전략 공유도 설문조사" data-ev-org="한국중부발전" data-ev-cat="now">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="now">
         <div class="ev-top">
@@ -941,7 +938,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>배달앱 모바일상품권 1만원권 (30명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-31">2026. 12. 31.(목) 18:00</time></dd></div><div><dt>방법</dt><dd>네이버폼에서 뉴스 3건 선택 + 공식 블로그에 &#x27;참여완료&#x27; 댓글</dd></div><div><dt>발표</dt><dd>2027-01-05(화)</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/8pXfjd8D7eK" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/8pXfjd8D7eK" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="2026 예산군 10대 뉴스 투표" data-ev-org="예산군" data-ev-cat="now">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="now">
         <div class="ev-top">
@@ -953,7 +950,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>최우수 10만·우수 5만 + 커피 1만원(165명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-31">2026. 12. 31.(목) 23:30</time></dd></div><div><dt>방법</dt><dd>네이버폼 · 국민추천제 홍보 문구 응모</dd></div><div><dt>발표</dt><dd>2027년 1월 중</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/8KdmBcTRjYg" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/8KdmBcTRjYg" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="국민추천제 홍보 문구 공모 (국민이 찾은 인재, 국민 곁의 공직)" data-ev-org="인사혁신처" data-ev-cat="now">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="now">
         <div class="ev-top">
@@ -965,7 +962,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>올리브영 1만원 상품권 (100명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-31">2026. 12. 31.(목) 23:59</time></dd></div><div><dt>방법</dt><dd>구글폼 설문 · 로그인 불필요</dd></div><div><dt>발표</dt><dd>2027-01-16 이메일</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://docs.google.com/forms/d/e/1FAIpQLSepWVP2pp28ewURFFATHQcGavi7hbooYWSwwS_U29jJQtJbAQ/viewform" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://docs.google.com/forms/d/e/1FAIpQLSepWVP2pp28ewURFFATHQcGavi7hbooYWSwwS_U29jJQtJbAQ/viewform" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="2026 산업연구원 홈페이지 제2차 만족도 조사" data-ev-org="산업연구원(KIET)" data-ev-cat="now">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="now">
         <div class="ev-top">
@@ -977,7 +974,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>올리브영 상품권 1만원권 (30명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-31">2026. 12. 31.(목)</time></dd></div><div><dt>방법</dt><dd>네이버폼 20문항</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/2qAFTy4CL17" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/2qAFTy4CL17" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="한국전력기술 SNS 만족도 조사 EVENT" data-ev-org="한국전력기술" data-ev-cat="now">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="now">
         <div class="ev-top">
@@ -989,7 +986,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>부산 온기 꾸러미 (150명)</dd></div><div><dt>마감</dt><dd><time datetime="2027-01-04">2027. 1. 4.(월)</time></dd></div><div><dt>방법</dt><dd>네이버폼 · 주소 입력(경품 배송)</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/1I1QjQVzdER" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/1I1QjQVzdER" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="올 겨울, 나에게 필요한 부산처방은?" data-ev-org="부산관광공사" data-ev-cat="now">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="attend">
         <div class="ev-top">
@@ -1001,7 +998,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>모바일 문화상품권 2만원권 (5명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-20">2026. 12. 20.(일)</time></dd></div><div><dt>방법</dt><dd>이웃추가 + 게시글 공감·댓글 + 출석 대댓글(#도란도란하루한마디) · 12/19·12/20 모두 출석해야 완주</dd></div><div><dt>발표</dt><dd>12/24(목)</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://blog.naver.com/mcstkorea/224498557157" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://blog.naver.com/mcstkorea/224498557157" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="문체부 &#x27;도란도란 문화놀이터&#x27; 12월 출석체크 (완출)" data-ev-org="문화체육관광부" data-ev-cat="attend">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="attend">
         <div class="ev-top">
@@ -1013,7 +1010,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>커피 교환권 (20명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-31">2026. 12. 31.(목)</time></dd></div><div><dt>방법</dt><dd>매일 방문 + 게시물 댓글·공감 + 이벤트 글에 &#x27;출석체크&#x27; 댓글(연속 출석은 내 댓글에 대댓글) · 하루 1개 인정</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://blog.naver.com/mofe_korea/224499746311" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://blog.naver.com/mofe_korea/224499746311" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="재정경제부 12월 출석체크 이벤트 ⛄" data-ev-org="재정경제부" data-ev-cat="attend">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="attend">
         <div class="ev-top">
@@ -1025,7 +1022,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>모바일 커피 쿠폰 (20명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-31">2026. 12. 31.(목)</time></dd></div><div><dt>방법</dt><dd>이웃추가 + 이벤트 글 출석 댓글(연속은 대댓글) · 다른 포스팅 공감·댓글 시 당첨 확률 UP</dd></div><div><dt>발표</dt><dd>2027-01-06</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://blog.naver.com/dapapr/224499749820" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://blog.naver.com/dapapr/224499749820" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="12월 방위사업청 블로그 출석체크 이벤트" data-ev-org="방위사업청" data-ev-cat="attend">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="attend">
         <div class="ev-top">
@@ -1037,7 +1034,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>커피상품권 5,000원권 (10명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-31">2026. 12. 31.(목)</time></dd></div><div><dt>방법</dt><dd>이웃추가 + 게시글 공감·댓글 + 출석 대댓글</dd></div><div><dt>발표</dt><dd>2027-01-07</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://blog.naver.com/we_are_youth/224499411325" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://blog.naver.com/we_are_youth/224499411325" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="12월 청년정책 출석체크 이벤트" data-ev-org="청년정책 공식블로그" data-ev-cat="attend">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="quiz">
         <div class="ev-top">
@@ -1049,7 +1046,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>모바일 커피 쿠폰 아메리카노 (100명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-20">2026. 12. 20.(일) 23:00</time></dd></div><div><dt>정답</dt><dd><strong class="ev-answer">① 2027년 1월 6일 ② 쓴 만큼 혜택·실시간 캐시백 지급</strong></dd></div><div><dt>방법</dt><dd>네이버폼 2문항 퀴즈 + 만족도 설문</dd></div><div><dt>발표</dt><dd>12/23(수) 생생부천 공지사항</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/7f6ZRebqA34" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/7f6ZRebqA34" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="생생부천 시민참여 &#x27;부천페이&#x27; 퀴즈" data-ev-org="부천시(생생부천)" data-ev-cat="quiz">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="quiz">
         <div class="ev-top">
@@ -1061,7 +1058,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>기프티콘 (추첨)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-20">2026. 12. 20.(일) 23:30</time></dd></div><div><dt>정답</dt><dd><strong class="ev-answer">가로 눈꽃·연말정산·붕어빵·들말두레소리·곶감 / 세로 눈사람·지정석·어린이·보건소·감탄사</strong></dd></div><div><dt>방법</dt><dd>네이버폼에 10칸 정답 입력</dd></div><div><dt>발표</dt><dd>개별 문자</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/6bPFs7yGQOI" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/6bPFs7yGQOI" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="대덕라이프 12월호 십자말풀이" data-ev-org="대전 대덕구" data-ev-cat="quiz">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="quiz">
         <div class="ev-top">
@@ -1073,7 +1070,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>모바일 상품권 5,000원 (10명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-20">2026. 12. 20.(일)</time></dd></div><div><dt>정답</dt><dd><strong class="ev-answer">핫</strong></dd></div><div><dt>방법</dt><dd>대구시 누리집 자체 퀴즈 폼에 정답 입력</dd></div><div><dt>발표</dt><dd>다음 주 월요일 개별 문자</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://www.daegu.go.kr/front/quiz/responseQuiz.do?round=383" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://www.daegu.go.kr/front/quiz/responseQuiz.do?round=383" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="대구시 금주의 퀴즈 제383회" data-ev-org="대구광역시" data-ev-cat="quiz">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="quiz">
         <div class="ev-top">
@@ -1085,7 +1082,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>이마트 3만원권 (20명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-20">2026. 12. 20.(일)</time></dd></div><div><dt>정답</dt><dd><strong class="ev-answer">가로 스마트쉼터·전통시장 / 세로 글로벌빌리지센터·어깨동무장학회</strong></dd></div><div><dt>방법</dt><dd>퍼즐 4단어 입력 · 로그인 불필요</dd></div><div><dt>발표</dt><dd>2027-01-01 이후 발표</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://www.gangnam.go.kr/gangnamlife/2026/html/vol376/sub02_06.html" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://www.gangnam.go.kr/gangnamlife/2026/html/vol376/sub02_06.html" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="강남라이프 12월 가로세로 퀴즈" data-ev-org="서울시 강남구" data-ev-cat="quiz">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="quiz">
         <div class="ev-top">
@@ -1097,7 +1094,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>이디야 딸기주스 (100명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-20">2026. 12. 20.(일) 24:00</time></dd></div><div><dt>정답</dt><dd><strong class="ev-answer">① 주도산업 ② 주주환원</strong></dd></div><div><dt>방법</dt><dd>네이버폼 2문항 정답 입력</dd></div><div><dt>발표</dt><dd>2027-01-08</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/BHYVR6InSQX" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/BHYVR6InSQX" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="1Q 200커버드콜액티브 ETF 신규 상장 퀴즈" data-ev-org="하나자산운용" data-ev-cat="quiz">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="quiz">
         <div class="ev-top">
@@ -1109,7 +1106,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>커피 쿠폰 (10명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-20">2026. 12. 20.(일)</time></dd></div><div><dt>정답</dt><dd><strong class="ev-answer">월세 세액공제</strong></dd></div><div><dt>방법</dt><dd>네이버 블로그 이웃추가·공감 + 댓글에 정답 작성</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://blog.naver.com/mofe_korea/224515515499" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://blog.naver.com/mofe_korea/224515515499" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="[이게모냥] 월세 세액공제 퀴즈" data-ev-org="재정경제부" data-ev-cat="quiz">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="quiz">
         <div class="ev-top">
@@ -1121,7 +1118,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>통합온라인상품권 3만원(1명)·치킨(3명)·커피(200명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-21">2026. 12. 21.(월) 23:59</time></dd></div><div><dt>정답</dt><dd><strong class="ev-answer">O</strong></dd></div><div><dt>방법</dt><dd>1문항 OX · 로그인 불필요</dd></div><div><dt>발표</dt><dd>12/23(수) 예정</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://www.mediastat.or.kr/kor/event/EventPage.html" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://www.mediastat.or.kr/kor/event/EventPage.html" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="방송통계포털 12월 OX 퀴즈" data-ev-org="정보통신정책연구원·방미통위" data-ev-cat="quiz">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="quiz">
         <div class="ev-top">
@@ -1133,7 +1130,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>음료 기프티콘 (10명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-21">2026. 12. 21.(월) 23:59</time></dd></div><div><dt>정답</dt><dd><strong class="ev-answer">실질적 평등</strong></dd></div><div><dt>방법</dt><dd>네이버폼 · 로그인 불필요</dd></div><div><dt>발표</dt><dd>1월호 독자마당</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/5ICuoJLc9MS" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/5ICuoJLc9MS" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="웹진 〈장애인과 일터〉 12월 초성퀴즈" data-ev-org="한국장애인고용공단" data-ev-cat="quiz">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="quiz">
         <div class="ev-top">
@@ -1145,7 +1142,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>네이버페이 5,000원 (매주 50명·총 200명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-21">2026. 12. 21.(월)</time></dd></div><div><dt>정답</dt><dd><strong class="ev-answer">철도망</strong></dd></div><div><dt>방법</dt><dd>네이버폼에 숨은 글자 입력 · 뉴스레터 132호 확인</dd></div><div><dt>발표</dt><dd>12/30(수)</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/Ls7MXaHMEvA" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/Ls7MXaHMEvA" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="나의 경기도 핫 연말 숨은 글자 퀴즈 4주차" data-ev-org="경기도청" data-ev-cat="quiz">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="quiz">
         <div class="ev-top">
@@ -1157,7 +1154,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>커피+베이글 세트 (10명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-21">2026. 12. 21.(월) 24:00</time></dd></div><div><dt>정답</dt><dd><strong class="ev-answer">아시아물위원회</strong></dd></div><div><dt>방법</dt><dd>이벤트 글에 비밀댓글로 정답·이름·휴대폰 작성</dd></div><div><dt>발표</dt><dd>1월 중 블로그 발표</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://blog.naver.com/kwater_magazine/224500043674" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://blog.naver.com/kwater_magazine/224500043674" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="[2026년 12월호] 빈칸 채우기" data-ev-org="한국수자원공사(사보 물, 자연 그리고 사람)" data-ev-cat="quiz">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="quiz">
         <div class="ev-top">
@@ -1169,7 +1166,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>TIGER 인형+도서+투썸 5,000원권 (50명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-21">2026. 12. 21.(월)</time></dd></div><div><dt>정답</dt><dd><strong class="ev-answer">3개</strong></dd></div><div><dt>방법</dt><dd>네이버폼에 정답 입력</dd></div><div><dt>발표</dt><dd>12월 중</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/GYZbGz0SoHE" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/GYZbGz0SoHE" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="TIGER 미국3개지수액티브 ETF 상장 퀴즈" data-ev-org="미래에셋자산운용" data-ev-cat="quiz">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="quiz">
         <div class="ev-top">
@@ -1181,7 +1178,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>모바일상품권 (100명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-22">2026. 12. 22.(화) 23:30</time></dd></div><div><dt>정답</dt><dd><strong class="ev-answer">비밀결사 / 김정득</strong></dd></div><div><dt>방법</dt><dd>네이버폼에 정답 2개 입력</dd></div><div><dt>발표</dt><dd>12/23(수)</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/CkfCVXOWgEk" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/CkfCVXOWgEk" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="12월 보훈문화 종합포털 퀴즈" data-ev-org="국가보훈부" data-ev-cat="quiz">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="quiz">
         <div class="ev-top">
@@ -1193,7 +1190,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>네이버페이 포인트 1만원권 (10명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-22">2026. 12. 22.(화)</time></dd></div><div><dt>정답</dt><dd><strong class="ev-answer">O</strong></dd></div><div><dt>방법</dt><dd>공식 블로그 댓글에 정답 + 네이버폼 제출</dd></div><div><dt>발표</dt><dd>12/31(목)</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/FzLlJamw0qw" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/FzLlJamw0qw" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="12월 이달의 수산물 OX 퀴즈 이벤트" data-ev-org="한국수산회(어식백세)" data-ev-cat="quiz">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="quiz">
         <div class="ev-top">
@@ -1205,7 +1202,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>네이버페이 포인트 1만원권 (50명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-23">2026. 12. 23.(수)</time></dd></div><div><dt>정답</dt><dd><strong class="ev-answer">안전계약컨설팅</strong></dd></div><div><dt>방법</dt><dd>네이버 블로그 이웃추가·공감·댓글 + 네이버폼 제출</dd></div><div><dt>발표</dt><dd>12/29(화) 블로그 공지</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://blog.naver.com/khug_official/224510111940" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://blog.naver.com/khug_official/224510111940" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="HUG 「나의 333 안전계약 아카데미」 초성퀴즈" data-ev-org="주택도시보증공사(HUG)" data-ev-cat="quiz">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="quiz">
         <div class="ev-top">
@@ -1217,7 +1214,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>메가커피 카페라떼 기프티콘 (100명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-24">2026. 12. 24.(목) 18:00</time></dd></div><div><dt>정답</dt><dd><strong class="ev-answer">① ISO 통합인증 ② 모바일 청렴 클린콜 ③ 퇴직자 윤리 행동지침</strong></dd></div><div><dt>방법</dt><dd>네이버폼 퀴즈 3문항</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/IMG7wP92VsG" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/IMG7wP92VsG" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="SH 청렴일보 - 도전! 시민 팩트체커" data-ev-org="서울주택도시개발공사(SH)" data-ev-cat="quiz">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="quiz">
         <div class="ev-top">
@@ -1229,7 +1226,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>편의점 기프티콘 (15명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-25">2026. 12. 25.(금) 23:30</time></dd></div><div><dt>정답</dt><dd><strong class="ev-answer">O · O · O</strong></dd></div><div><dt>방법</dt><dd>네이버폼 OX 3문항</dd></div><div><dt>발표</dt><dd>12/31(목) 17:00</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/GPydxAZDVPH" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/GPydxAZDVPH" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="웹진 〈내 곁에 국민연금〉 OX 퀴즈" data-ev-org="국민연금공단" data-ev-cat="quiz">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="quiz">
         <div class="ev-top">
@@ -1241,7 +1238,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>커피 기프티콘 (15명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-25">2026. 12. 25.(금) 23:59</time></dd></div><div><dt>정답</dt><dd><strong class="ev-answer">치매안심재산관리서비스</strong></dd></div><div><dt>방법</dt><dd>네이버폼에 초성 정답 입력</dd></div><div><dt>발표</dt><dd>12/31(목) 17:00 웹진 공고</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/85CTF0wqK8r" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/85CTF0wqK8r" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="〈내 곁에 국민연금〉 2026년 하반기호 초성 퀴즈" data-ev-org="국민연금공단" data-ev-cat="quiz">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="quiz">
         <div class="ev-top">
@@ -1253,7 +1250,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>메가커피 아메리카노 (500명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-25">2026. 12. 25.(금)</time></dd></div><div><dt>정답</dt><dd><strong class="ev-answer">12월 16일</strong></dd></div><div><dt>방법</dt><dd>네이버폼에 정답 입력</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/HIEL5ludKJ0" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/HIEL5ludKJ0" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="SOL 마이크론커버드콜채권혼합 ETF 상장 퀴즈" data-ev-org="신한자산운용" data-ev-cat="quiz">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="quiz">
         <div class="ev-top">
@@ -1265,7 +1262,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>네이버페이 포인트 1만원 상품권 (추첨)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-25">2026. 12. 25.(금)</time></dd></div><div><dt>정답</dt><dd><strong class="ev-answer">3번</strong></dd></div><div><dt>방법</dt><dd>재단 홈페이지 자체 퀴즈 폼에 객관식 정답 선택</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://1894.or.kr/main/?menu=346&amp;no=23" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://1894.or.kr/main/?menu=346&amp;no=23" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="2026년 12월 홈페이지 퀴즈 이벤트" data-ev-org="동학농민혁명기념재단" data-ev-cat="quiz">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="quiz">
         <div class="ev-top">
@@ -1277,7 +1274,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>네이버페이 포인트 1만원 (50명·만점자 추첨)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-27">2026. 12. 27.(일)</time></dd></div><div><dt>정답</dt><dd><strong class="ev-answer">① 자연경관 감상 ② 가족/친지 ③ 일반 렌터카 ④ 3.75일 ⑤ 산/오름/올레길 트레킹</strong></dd></div><div><dt>방법</dt><dd>2025 방문관광객 실태조사 보고서 확인 후 네이버폼 5문항</dd></div><div><dt>발표</dt><dd>12/28(월)</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/6HNYBNx9kx1" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/6HNYBNx9kx1" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="12월 제주 관광 데이터 한 판! (설문 데이터로 만나는 제주 여행 이야기)" data-ev-org="제주관광공사 제주관광빅데이터플랫폼" data-ev-cat="quiz">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="quiz">
         <div class="ev-top">
@@ -1289,7 +1286,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>투썸플레이스 디저트 세트 (10명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-30">2026. 12. 30.(수)</time></dd></div><div><dt>정답</dt><dd><strong class="ev-answer">가로 시민·상생협력·책임의정 / 세로 알파쉽·기초의원·도시경쟁력</strong></dd></div><div><dt>방법</dt><dd>웹진 이벤트 페이지에서 낱말퀴즈 풀기</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://webzine.smc.seoul.kr/2026/12/event.html" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://webzine.smc.seoul.kr/2026/12/event.html" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="월간 〈서울의회〉 웹진 vol.290 가로세로 낱말퀴즈" data-ev-org="서울특별시의회" data-ev-cat="quiz">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="quiz">
         <div class="ev-top">
@@ -1301,7 +1298,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>메가MGC커피 아메리카노 Tall (500명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-31">2026. 12. 31.(목) 13:00</time></dd></div><div><dt>정답</dt><dd><strong class="ev-answer">① 마벨·루멘텀·코히런트</strong></dd></div><div><dt>방법</dt><dd>네이버폼 2단계 정답 입력</dd></div><div><dt>발표</dt><dd>2027-01-15</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/5IJ47nZMnTU" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/5IJ47nZMnTU" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="SOL 미국AI광통신TOP2플러스 ETF 상장 퀴즈" data-ev-org="신한자산운용" data-ev-cat="quiz">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="quiz">
         <div class="ev-top">
@@ -1313,7 +1310,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>고체탈취제 (10명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-31">2026. 12. 31.(목) 13:00</time></dd></div><div><dt>정답</dt><dd><strong class="ev-answer">맥스아웃</strong></dd></div><div><dt>방법</dt><dd>네이버폼에 정답 입력</dd></div><div><dt>발표</dt><dd>2027-01-04</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/HSGkut819au" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/HSGkut819au" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="12월 선물 주는 금융 퀴즈" data-ev-org="미래에셋증권 웹진" data-ev-cat="quiz">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="quiz">
         <div class="ev-top">
@@ -1325,7 +1322,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>BHC 치킨 15명 · 메가커피 150명 · 케이크·피자·커피 (3종 합산 495명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-31">2026. 12. 31.(목) 23:59</time></dd></div><div><dt>정답</dt><dd><strong class="ev-answer">① 기본·협력 ② 시작은 씩씩하게·기본은 탄탄하게·성장은 다양하게 ③ 책임교육</strong></dd></div><div><dt>방법</dt><dd>캠페인 페이지에서 드래그 퀴즈·짝짓기·카드 선택 후 폼 제출</dd></div><div><dt>발표</dt><dd>2027-01-08(금) 11:00</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://campaign.daum-kg.net/edu4all/" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://campaign.daum-kg.net/edu4all/" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="「서울, 모두를 위한 기본교육」 3종 퀴즈 (비전·지표·정책)" data-ev-org="서울시교육청 × 다음" data-ev-cat="quiz">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="quiz">
         <div class="ev-top">
@@ -1337,7 +1334,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>모바일 상품권 (추첨)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-31">2026. 12. 31.(목)</time></dd></div><div><dt>정답</dt><dd><strong class="ev-answer">사회정서</strong></dd></div><div><dt>방법</dt><dd>누리집 이벤트 폼에 빈칸 정답 입력</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://happyedu.moe.go.kr/happy/happyEventPopup.do" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://happyedu.moe.go.kr/happy/happyEventPopup.do" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="행복한교육 2026 겨울호 빈칸 퀴즈" data-ev-org="교육부" data-ev-cat="quiz">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="quiz">
         <div class="ev-top">
@@ -1349,7 +1346,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>모바일 커피쿠폰 (30명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-31">2026. 12. 31.(목)</time></dd></div><div><dt>정답</dt><dd><strong class="ev-answer">3번 (2030년)</strong></dd></div><div><dt>방법</dt><dd>자체 웹 퀴즈 · 로그인 불필요</dd></div><div><dt>발표</dt><dd>2027년 1월 초 공지사항</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://www.nabo.go.kr/ko/fiscalQuiz/quiz.do?key=2507040020" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://www.nabo.go.kr/ko/fiscalQuiz/quiz.do?key=2507040020" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="2026년 12월 재정퀴즈" data-ev-org="국회예산정책처" data-ev-cat="quiz">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="quiz">
         <div class="ev-top">
@@ -1361,7 +1358,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>여행용 파우치</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-31">2026. 12. 31.(목)</time></dd></div><div><dt>정답</dt><dd><strong class="ev-answer">과속 · 횡단 · 몸비 · 휴식 · 벨트 · 점검</strong></dd></div><div><dt>방법</dt><dd>구글폼 6문항 · 로그인 불필요</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdgQQPmujJ7KgR00-Dz9VDljWS_rsOFtfe1noVprMLVuCxoXg/viewform" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdgQQPmujJ7KgR00-Dz9VDljWS_rsOFtfe1noVprMLVuCxoXg/viewform" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="2026 TS매거진 겨울호 안전수칙 퀴즈" data-ev-org="한국교통안전공단" data-ev-cat="quiz">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="quiz">
         <div class="ev-top">
@@ -1373,7 +1370,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>문화상품권 (30명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-31">2026. 12. 31.(목)</time></dd></div><div><dt>정답</dt><dd><strong class="ev-answer">2번(특정직 / 51.7) · O</strong></dd></div><div><dt>방법</dt><dd>2문항 · 로그인 불필요</dd></div><div><dt>발표</dt><dd>2027-01-14</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://gsis.kwdi.re.kr/gsis/kr/event/EventView.html" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://gsis.kwdi.re.kr/gsis/kr/event/EventView.html" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="성인지통계 12월 퀴즈" data-ev-org="한국여성정책연구원" data-ev-cat="quiz">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="quiz">
         <div class="ev-top">
@@ -1385,7 +1382,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>투썸플레이스 아메리카노 (100명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-31">2026. 12. 31.(목)</time></dd></div><div><dt>정답</dt><dd><strong class="ev-answer">① 11년 ② 약 9분 ③ 혁신상 5관왕</strong></dd></div><div><dt>방법</dt><dd>3문항 정답 입력 · 휴대전화 인증 필요</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://kepcoquiz.kr/" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://kepcoquiz.kr/" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="전력을 다해 맞혀라! 전력퀴즈 2차" data-ev-org="한국전력" data-ev-cat="quiz">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="quiz">
         <div class="ev-top">
@@ -1397,7 +1394,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>커피 기프티콘 (10명)</dd></div><div><dt>마감</dt><dd><time datetime="2026-12-31">2026. 12. 31.(목)</time></dd></div><div><dt>정답</dt><dd><strong class="ev-answer">가로 탄소국경조정제도 · 세로 탄소누출 / 4지선다 ➍</strong></dd></div><div><dt>방법</dt><dd>구글폼에 낱말퍼즐과 4지선다 정답 입력</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://docs.google.com/forms/d/e/1FAIpQLScOnW3xys3HdnMbbLmEPsfjemUeR-AeHGpK2WkqHhEvIYTkGw/viewform" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://docs.google.com/forms/d/e/1FAIpQLScOnW3xys3HdnMbbLmEPsfjemUeR-AeHGpK2WkqHhEvIYTkGw/viewform" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="월간 [통상] 12월 퀴즈 EVENT" data-ev-org="산업통상부(월간 통상)" data-ev-cat="quiz">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="quiz">
         <div class="ev-top">
@@ -1409,7 +1406,7 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>커피 기프티콘 (10명)</dd></div><div><dt>마감</dt><dd><time datetime="2027-01-31">2027. 1. 31.(일)</time></dd></div><div><dt>정답</dt><dd><strong class="ev-answer">① 심근경색 ② 관상동맥우회술 ③ 부정맥</strong></dd></div><div><dt>방법</dt><dd>웹진 겨울호를 읽고 네이버폼에 3문항 정답 입력</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/KhUm4JnbYck" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://form.naver.com/response/KhUm4JnbYck" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="겨울호 웹진 퀴즈 이벤트 (FOR YOU+)" data-ev-org="강동경희대학교병원" data-ev-cat="quiz">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
       <article class="card ev-card" data-cat="quiz">
         <div class="ev-top">
@@ -1421,8 +1418,27 @@
         <dl class="ev-meta">
           <div><dt>경품</dt><dd>컬쳐랜드 전국편의점금액권 2만원권 (15명)</dd></div><div><dt>마감</dt><dd><time datetime="2027-02-26">2027. 2. 26.(금)</time></dd></div><div><dt>정답</dt><dd><strong class="ev-answer">전나무</strong></dd></div><div><dt>방법</dt><dd>이모지(플러그+나무)가 가리키는 정답을 응모란에 제출</dd></div><div><dt>발표</dt><dd>2027-03-15 경품 발송</dd></div>
         </dl>
-        <a class="btn btn-primary btn-sm ev-link" href="https://ehistory.cafe24.com/wp/bio202612/" target="_blank" rel="noopener noreferrer nofollow">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm ev-link" href="https://ehistory.cafe24.com/wp/bio202612/" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="생물지기 겨울호 이모지 퀴즈" data-ev-org="국립생물자원관(웹진 생물지기)" data-ev-cat="quiz">이벤트 참여하러 가기 <span aria-hidden="true">→</span></a>
       </article>
+    </div>
+
+    <div class="ev-calendar hidden" id="evCalendar" aria-label="이벤트 캘린더">
+      <div class="ev-cal-panel">
+        <div class="ev-cal-head">
+          <h2 class="ev-cal-title" id="evCalTitle">2026년 12월</h2>
+          <div class="ev-cal-nav">
+            <button type="button" id="evCalPrev" aria-label="이전 달">‹</button>
+            <button type="button" id="evCalNext" aria-label="다음 달">›</button>
+          </div>
+        </div>
+        <ul class="ev-cal-legend">
+          <li><span class="dot deadline" aria-hidden="true"></span>마감일</li>
+          <li><span class="dot announce" aria-hidden="true"></span>발표일</li>
+          <li class="ev-cal-legend-note">날짜를 누르면 그날 마감·발표하는 이벤트가 아래에 나옵니다.</li>
+        </ul>
+        <div class="ev-cal-grid" id="evCalGrid"></div>
+        <div class="ev-cal-detail" id="evCalDetail" aria-live="polite"></div>
+      </div>
     </div>
 
     <div class="notice warn" style="margin-top:26px">
@@ -1430,7 +1446,8 @@
       <p>마감 시각·경품·당첨 인원은 주최 측 사정에 따라 바뀔 수 있습니다. 카드를 누르기 전에 이벤트 원문에서 기간을 한 번 더 확인하고, 마케팅 수신 동의 등 선택 항목은 체크하지 않아도 참여할 수 있는지 살펴보세요.</p>
     </div>
 
-    <div class="guide">
+    <details class="guide-accordion">
+      <summary>이벤트 안내 · 자주 묻는 질문 보기 <span class="acc-caret" aria-hidden="true">▾</span></summary>
       <div class="guide-inner">
         <h2>오늘의 클린 이벤트란?</h2>
         <p>오늘의 클린 이벤트 모음은 <b>공공기관·지자체·공기업·공공재단</b>이 주최하는 무료 경품 이벤트 가운데, 개인정보를 마케팅에 이용하지 않고 누구나 브라우저에서 바로 참여할 수 있는 것만 골라 정리한 목록입니다. 매일 오전에 기준일을 새로 잡고, 마감된 이벤트는 빼고 새로 열린 설문·퀴즈·출석체크를 더합니다. 로그인, 앱 설치, 본인인증, SNS 인증샷 첨부가 필수인 이벤트는 원칙적으로 넣지 않았고, 블로그 이벤트(이웃추가·댓글) 참여가 필요한 몇 건은 조건을 카드의 ‘방법’에 적어 두었습니다.</p>
@@ -1485,14 +1502,15 @@
         </details>
         </div>
 
-        <div class="related">
-          <h2>한장서식의 다른 도구</h2>
-          <div class="related-grid">
-            <a href="exp.html">교외·현장체험학습 신청서<span>학교에 낼 신청서·보고서를 A4 한 장으로</span></a>
-            <a href="sticker.html">칭찬스티커판<span>이름·칸수·테마를 골라 바로 인쇄</span></a>
-            <a href="move.html">이사 체크리스트<span>이사일만 넣으면 D-30~D+14 날짜 자동 계산</span></a>
-          </div>
-        </div>
+      </div>
+    </details>
+
+    <div class="related no-print">
+      <h2>한장서식의 다른 도구</h2>
+      <div class="related-grid">
+        <a href="exp.html">교외·현장체험학습 신청서<span>학교에 낼 신청서·보고서를 A4 한 장으로</span></a>
+        <a href="sticker.html">칭찬스티커판<span>이름·칸수·테마를 골라 바로 인쇄</span></a>
+        <a href="move.html">이사 체크리스트<span>이사일만 넣으면 D-30~D+14 날짜 자동 계산</span></a>
       </div>
     </div>
   </div>
@@ -1540,5 +1558,202 @@
   }
 })();
 </script>
+<script>
+window.EVF_CAL = [{"t": "2026년 홈페이지 만족도 조사", "o": "새만금개발공사", "c": "now", "k": "바로 응모", "dl": "2026-12-20", "tm": "23:30", "an": "2026-12-23", "ax": "12/23(수) 예정", "p": "이디야 아이스 아메리카노 (60명)", "u": "https://form.naver.com/response/JwRc40jOXhC", "m": "네이버폼 만족도 설문 · 로그인 불필요"}, {"t": "교통약자 배려문화·임산부 배려석 설문", "o": "서울교통공사", "c": "now", "k": "바로 응모", "dl": "2026-12-20", "tm": "23:59", "an": "", "ax": "", "p": "올리브영 5천원권 (50명)", "u": "https://form.naver.com/response/ILvbAn4zlZu", "m": "네이버폼 2쪽 설문 · 누구나 참여 가능"}, {"t": "인문네트워크 이용자 만족도 조사", "o": "한국문화예술교육진흥원 인문네트워크", "c": "now", "k": "바로 응모", "dl": "2026-12-20", "tm": "23:59", "an": "2026-12-30", "ax": "12/30(수) 개별 안내", "p": "커피 기프티콘 5,000원 상당 (25명)", "u": "https://form.naver.com/response/FZMiiZpMAaY", "m": "네이버폼 6쪽 23문항 · 로그인 불필요"}, {"t": "2026년 한국잡월드 누리집 만족도 조사", "o": "한국잡월드", "c": "now", "k": "바로 응모", "dl": "2026-12-20", "tm": "", "an": "2026-12-23", "ax": "12/23(수) 개별 통지", "p": "올리브영 모바일상품권 2만원권 (30명)", "u": "https://docs.google.com/forms/d/e/1FAIpQLSe9W_TFhpwSO7SP9OE5DnK8O9bmBKIshc4BiREwvV8GdbrYbg/viewform", "m": "구글폼 만족도 설문 · 로그인 불필요"}, {"t": "2차 국가어항 인식도 설문조사", "o": "한국어촌어항공단", "c": "now", "k": "바로 응모", "dl": "2026-12-20", "tm": "", "an": "2026-12-27", "ax": "12/27(일)", "p": "모바일 커피쿠폰 (35명)", "u": "https://form.naver.com/response/4NCnNLpiDSS", "m": "네이버폼 2쪽 설문 · 짧은 편"}, {"t": "[서점ON] 2026 서비스 이용자 만족도 조사", "o": "한국서점연합회(서점ON)", "c": "now", "k": "바로 응모", "dl": "2026-12-20", "tm": "", "an": "", "ax": "", "p": "다이소 모바일 상품권 5,000원권 (100명)", "u": "https://docs.google.com/forms/d/e/1FAIpQLSextsK-IyWnNwUEPnyl4WN-xvSpbR5g2QPeaGyZHaxthWstCg/viewform", "m": "구글폼 설문 · 서비스가 처음이어도 응답 가능"}, {"t": "서초구 소식지 12월호 새해 소원", "o": "서울특별시 서초구", "c": "now", "k": "바로 응모", "dl": "2026-12-20", "tm": "", "an": "2027-01-04", "ax": "2027-01-04 이후 문자", "p": "모바일 상품권 2만원 (27명)", "u": "https://www.seocho.go.kr/site/seocho/ex/poll/PollUserFForm.do?plIdx=PL00000250&searchType=S", "m": "서초구 공식 누리집에 새해 소원 작성"}, {"t": "우리 지역, 어떤 미래를 꿈꾸나요? 국민 의견 수렴 설문", "o": "지방시대위원회", "c": "now", "k": "바로 응모", "dl": "2026-12-20", "tm": "", "an": "2026-12-28", "ax": "12/28(월)", "p": "우수응답 30만원(1)·10만원(3)·5만원(6) + 네이버페이 5천원(10)", "u": "https://forms.gle/y8seVd2prmHmaRTo9", "m": "구글폼 4쪽 · 주관식 의견 3건"}, {"t": "2026 인천관광공사 SNS 채널 만족도 조사", "o": "인천관광공사", "c": "now", "k": "바로 응모", "dl": "2026-12-20", "tm": "", "an": "2026-12-23", "ax": "12/23(수) 공식 블로그", "p": "메가컴포즈 아이스 아메리카노 (50명)", "u": "https://form.naver.com/response/ATYFIGQHErI", "m": "네이버폼 11쪽 · 채널을 구독하지 않아도 응답 가능"}, {"t": "2026 온라인 홍보 채널 만족도 조사", "o": "한국건강가정진흥원", "c": "now", "k": "바로 응모", "dl": "2026-12-21", "tm": "12:00", "an": "", "ax": "개별 안내", "p": "컴포즈커피 5,000원권 (60명)", "u": "https://forms.gle/pa4QU1EJc1RRc55D7", "m": "구글폼 17문항"}, {"t": "2026 경기도농수산진흥원 10대 사업 선정 및 2027년 사업 수요조사", "o": "경기도농수산진흥원(GAFI)", "c": "now", "k": "바로 응모", "dl": "2026-12-21", "tm": "23:59", "an": "2026-12-23", "ax": "12/23(수)", "p": "메가MGC커피 아메리카노 (50명)", "u": "https://docs.google.com/forms/d/e/1FAIpQLSf9y29lrsF2QpPkBiu3j5f0kwpPaRRD6vOjMYAcI4tF80yqEg/viewform", "m": "구글폼 3쪽 · 사업 5개 선택·이유·수요·개선점"}, {"t": "2026년도 코리안메모리 및 온나루 만족도 조사", "o": "국립중앙도서관", "c": "now", "k": "바로 응모", "dl": "2026-12-21", "tm": "", "an": "2026-12-29", "ax": "12/29(화)", "p": "커피 상품권 (100명)", "u": "https://forms.gle/cV9t8FCJhVwjMgQj8", "m": "코리안메모리·온나루를 둘러본 뒤 구글폼 설문"}, {"t": "2026 남원 IC 명칭 변경 시민 의견 수렴 이벤트", "o": "남원시", "c": "now", "k": "바로 응모", "dl": "2026-12-21", "tm": "24:00", "an": "2026-12-24", "ax": "12/24(목) 16:00", "p": "다이소 5천원권(55명) + 메가커피 아메리카노(100명)", "u": "https://forms.gle/YytLufREVg8Ksws5A", "m": "구글폼 · 찬성 여부와 의견 작성"}, {"t": "하반기 올림픽스포츠센터 홍보효과성 설문조사", "o": "한국체육산업개발", "c": "now", "k": "바로 응모", "dl": "2026-12-21", "tm": "", "an": "", "ax": "개별 안내", "p": "배달의민족 1만원권 (40명)", "u": "https://form.naver.com/response/JP2bBVAwEOb", "m": "네이버폼 10쪽 설문"}, {"t": "2026년 ICT 통계포털(ITSTAT) 이용자 만족도 조사", "o": "정보통신정책연구원(ITSTAT)", "c": "now", "k": "바로 응모", "dl": "2026-12-22", "tm": "23:59", "an": "", "ax": "포털 공지", "p": "커피 기프티콘 (120명)", "u": "https://www.itstat.go.kr/itstat/kor/svy/SurveyDetail.html", "m": "포털 자체 설문 12문항 · 로그인 불필요"}, {"t": "2026년 순천시 SNS 공식채널 만족도 조사", "o": "순천시", "c": "now", "k": "바로 응모", "dl": "2026-12-22", "tm": "", "an": "", "ax": "", "p": "네이버페이 포인트 1만원권 (250명)", "u": "https://docs.google.com/forms/d/e/1FAIpQLSer5svNIxdIAvZyer8WhShEMBpy9j-CVBhc3_HZT8nu2ARFPA/viewform", "m": "구글폼 6쪽 · 네이버 블로그 이웃추가 필요"}, {"t": "2026 용인문화재단 5대사업을 뽑아주세요!", "o": "용인문화재단", "c": "now", "k": "바로 응모", "dl": "2026-12-22", "tm": "", "an": "2026-12-28", "ax": "12/28(월) 발표", "p": "이디야 밀크티 (50명)", "u": "https://docs.google.com/forms/d/e/1FAIpQLSfP2EzC7thLffWeKJUJoIiLKqKFC65vWmEn-yoJP9_5awKNBg/viewform", "m": "구글폼 1문항 투표 · 우수사업 1개 선택"}, {"t": "서울 전략산업 전망 투표", "o": "서울투자진흥재단", "c": "now", "k": "바로 응모", "dl": "2026-12-22", "tm": "", "an": "2026-12-24", "ax": "12/24(목)", "p": "배달의민족 상품권 1만원권 (10명)", "u": "https://forms.gle/q7wcTnAjvMRakC1S6", "m": "구글폼 투표 · 로그인 불필요"}, {"t": "광진구시설관리공단 2026 BEST 콘텐츠 투표", "o": "광진구시설관리공단", "c": "now", "k": "바로 응모", "dl": "2026-12-23", "tm": "", "an": "", "ax": "", "p": "신세계 상품권(커피쿠폰) (100명)", "u": "https://form.naver.com/response/8GbtwkPqIWb", "m": "네이버폼 2쪽 · 콘텐츠 2건 선택 + 의견"}, {"t": "내가 뽑은 정책소통 K 4분기 국민심사", "o": "문화체육관광부", "c": "now", "k": "바로 응모", "dl": "2026-12-23", "tm": "", "an": "2026-12-29", "ax": "12/29(화)", "p": "갤럭시 워치9 · 버즈4 프로 · 아메리카노 (총 1,000명)", "u": "https://form.naver.com/response/4xuXAnzHhCB", "m": "네이버폼 투표"}, {"t": "2026년 광명시 대표홈페이지 만족도 조사", "o": "광명시", "c": "now", "k": "바로 응모", "dl": "2026-12-24", "tm": "21:00", "an": "", "ax": "개별 통보", "p": "커피 기프티콘 (200명)", "u": "https://form.naver.com/response/1IPjRH3zNb5", "m": "네이버폼 3단계 · 로그인 불필요"}, {"t": "2026년 기획예산처 정책 MVP를 뽑아주세요!", "o": "기획예산처", "c": "now", "k": "바로 응모", "dl": "2026-12-24", "tm": "", "an": "2026-12-30", "ax": "12/30(수)~31(목) 문자 발송", "p": "커피쿠폰 2만원 상당 (100명)", "u": "https://mpb.opentest.kr/", "m": "정책 16개 중 3개 투표 · 로그인 불필요"}, {"t": "제66회 통영한산대첩축제 개최시기 관련 시민 여론조사", "o": "통영문화재단", "c": "now", "k": "바로 응모", "dl": "2026-12-24", "tm": "", "an": "", "ax": "", "p": "모바일 커피쿠폰 (30명)", "u": "https://docs.google.com/forms/d/e/1FAIpQLSdtQtXfT4QWZrSIOwnGz47eZlPvrHZdhew5u0XGy1ewPqmVxw/viewform", "m": "구글폼 5쪽 여론조사"}, {"t": "2026년 에듀코카 통합 만족도 및 2027년 교육 콘텐츠 수요조사", "o": "한국콘텐츠진흥원(에듀코카)", "c": "now", "k": "바로 응모", "dl": "2026-12-24", "tm": "", "an": "2027-01-04", "ax": "1/4(월) 개인 발송", "p": "네이버페이 3만원(10명) + 이디야 5천원(500명)", "u": "https://edu.kocca.kr/edu/bbs/B0000048/view.do?delCode=0&menuNo=500203&nttId=76113&pageIndex=1", "m": "진흥원 자체 설문 30여 문항(약 10분) · 회원·비회원"}, {"t": "국가데이터통합플랫폼(원-윈도우) 홈페이지 만족도 설문조사", "o": "한국지능정보사회진흥원(NIA)", "c": "now", "k": "바로 응모", "dl": "2026-12-27", "tm": "", "an": "", "ax": "", "p": "모바일 상품권 5,000원 상당 (100명)", "u": "https://docs.google.com/forms/d/e/1FAIpQLScRb7gTeoVK-5d10OwS96I7W-TPrBMXVC0_FqEi05XZP7iPaQ/viewform", "m": "구글폼 · 첫 방문자도 응답 가능"}, {"t": "2026 비짓강원 SNS 만족도 설문조사", "o": "강원특별자치도", "c": "now", "k": "바로 응모", "dl": "2026-12-27", "tm": "", "an": "", "ax": "", "p": "투썸플레이스 아메리카노 (20명)", "u": "https://form.naver.com/response/12Gs1ftPefJ", "m": "네이버폼 4쪽 · 강원을 방문하지 않았어도 응답 가능"}, {"t": "2026 SNS 만족도 조사", "o": "한국지식재산보호원", "c": "now", "k": "바로 응모", "dl": "2026-12-27", "tm": "", "an": "2027-01-04", "ax": "2027-01-04(월)", "p": "아이스 아메리카노 L 모바일 교환권 (100명)", "u": "https://form.naver.com/response/F3wdl4sNccc", "m": "네이버폼 설문 · 공식 블로그 이웃추가 후 참여"}, {"t": "「비전 2040」 전략 공유도 설문조사", "o": "한국중부발전", "c": "now", "k": "바로 응모", "dl": "2026-12-31", "tm": "18:00", "an": "2027-01-06", "ax": "2027-01-06(수)", "p": "투썸플레이스 아메리카노 T (100명)", "u": "https://form.naver.com/response/BTPcSQhcKOc", "m": "네이버폼 7쪽 설문 · 전략 자료 확인 후 응답"}, {"t": "2026 예산군 10대 뉴스 투표", "o": "예산군", "c": "now", "k": "바로 응모", "dl": "2026-12-31", "tm": "18:00", "an": "2027-01-05", "ax": "2027-01-05(화)", "p": "배달앱 모바일상품권 1만원권 (30명)", "u": "https://form.naver.com/response/8pXfjd8D7eK", "m": "네이버폼에서 뉴스 3건 선택 + 공식 블로그에 '참여완료' 댓글"}, {"t": "국민추천제 홍보 문구 공모 (국민이 찾은 인재, 국민 곁의 공직)", "o": "인사혁신처", "c": "now", "k": "바로 응모", "dl": "2026-12-31", "tm": "23:30", "an": "", "ax": "2027년 1월 중", "p": "최우수 10만·우수 5만 + 커피 1만원(165명)", "u": "https://form.naver.com/response/8KdmBcTRjYg", "m": "네이버폼 · 국민추천제 홍보 문구 응모"}, {"t": "2026 산업연구원 홈페이지 제2차 만족도 조사", "o": "산업연구원(KIET)", "c": "now", "k": "바로 응모", "dl": "2026-12-31", "tm": "23:59", "an": "2027-01-16", "ax": "2027-01-16 이메일", "p": "올리브영 1만원 상품권 (100명)", "u": "https://docs.google.com/forms/d/e/1FAIpQLSepWVP2pp28ewURFFATHQcGavi7hbooYWSwwS_U29jJQtJbAQ/viewform", "m": "구글폼 설문 · 로그인 불필요"}, {"t": "한국전력기술 SNS 만족도 조사 EVENT", "o": "한국전력기술", "c": "now", "k": "바로 응모", "dl": "2026-12-31", "tm": "", "an": "", "ax": "", "p": "올리브영 상품권 1만원권 (30명)", "u": "https://form.naver.com/response/2qAFTy4CL17", "m": "네이버폼 20문항"}, {"t": "올 겨울, 나에게 필요한 부산처방은?", "o": "부산관광공사", "c": "now", "k": "바로 응모", "dl": "2027-01-04", "tm": "", "an": "", "ax": "", "p": "부산 온기 꾸러미 (150명)", "u": "https://form.naver.com/response/1I1QjQVzdER", "m": "네이버폼 · 주소 입력(경품 배송)"}, {"t": "문체부 '도란도란 문화놀이터' 12월 출석체크 (완출)", "o": "문화체육관광부", "c": "attend", "k": "매일 출석체크", "dl": "2026-12-20", "tm": "", "an": "2026-12-24", "ax": "12/24(목)", "p": "모바일 문화상품권 2만원권 (5명)", "u": "https://blog.naver.com/mcstkorea/224498557157", "m": "이웃추가 + 게시글 공감·댓글 + 출석 대댓글(#도란도란하루한마디) · 12/19·12/20 모두 출석해야 완주"}, {"t": "재정경제부 12월 출석체크 이벤트 ⛄", "o": "재정경제부", "c": "attend", "k": "매일 출석체크", "dl": "2026-12-31", "tm": "", "an": "", "ax": "", "p": "커피 교환권 (20명)", "u": "https://blog.naver.com/mofe_korea/224499746311", "m": "매일 방문 + 게시물 댓글·공감 + 이벤트 글에 '출석체크' 댓글(연속 출석은 내 댓글에 대댓글) · 하루 1개 인정"}, {"t": "12월 방위사업청 블로그 출석체크 이벤트", "o": "방위사업청", "c": "attend", "k": "매일 출석체크", "dl": "2026-12-31", "tm": "", "an": "2027-01-06", "ax": "2027-01-06", "p": "모바일 커피 쿠폰 (20명)", "u": "https://blog.naver.com/dapapr/224499749820", "m": "이웃추가 + 이벤트 글 출석 댓글(연속은 대댓글) · 다른 포스팅 공감·댓글 시 당첨 확률 UP"}, {"t": "12월 청년정책 출석체크 이벤트", "o": "청년정책 공식블로그", "c": "attend", "k": "매일 출석체크", "dl": "2026-12-31", "tm": "", "an": "2027-01-07", "ax": "2027-01-07", "p": "커피상품권 5,000원권 (10명)", "u": "https://blog.naver.com/we_are_youth/224499411325", "m": "이웃추가 + 게시글 공감·댓글 + 출석 대댓글"}, {"t": "생생부천 시민참여 '부천페이' 퀴즈", "o": "부천시(생생부천)", "c": "quiz", "k": "퀴즈·정답", "dl": "2026-12-20", "tm": "23:00", "an": "2026-12-23", "ax": "12/23(수) 생생부천 공지사항", "p": "모바일 커피 쿠폰 아메리카노 (100명)", "u": "https://form.naver.com/response/7f6ZRebqA34", "m": "네이버폼 2문항 퀴즈 + 만족도 설문"}, {"t": "대덕라이프 12월호 십자말풀이", "o": "대전 대덕구", "c": "quiz", "k": "퀴즈·정답", "dl": "2026-12-20", "tm": "23:30", "an": "", "ax": "개별 문자", "p": "기프티콘 (추첨)", "u": "https://form.naver.com/response/6bPFs7yGQOI", "m": "네이버폼에 10칸 정답 입력"}, {"t": "대구시 금주의 퀴즈 제383회", "o": "대구광역시", "c": "quiz", "k": "퀴즈·정답", "dl": "2026-12-20", "tm": "", "an": "2026-12-21", "ax": "다음 주 월요일 개별 문자", "p": "모바일 상품권 5,000원 (10명)", "u": "https://www.daegu.go.kr/front/quiz/responseQuiz.do?round=383", "m": "대구시 누리집 자체 퀴즈 폼에 정답 입력"}, {"t": "강남라이프 12월 가로세로 퀴즈", "o": "서울시 강남구", "c": "quiz", "k": "퀴즈·정답", "dl": "2026-12-20", "tm": "", "an": "2027-01-01", "ax": "2027-01-01 이후 발표", "p": "이마트 3만원권 (20명)", "u": "https://www.gangnam.go.kr/gangnamlife/2026/html/vol376/sub02_06.html", "m": "퍼즐 4단어 입력 · 로그인 불필요"}, {"t": "1Q 200커버드콜액티브 ETF 신규 상장 퀴즈", "o": "하나자산운용", "c": "quiz", "k": "퀴즈·정답", "dl": "2026-12-20", "tm": "24:00", "an": "2027-01-08", "ax": "2027-01-08", "p": "이디야 딸기주스 (100명)", "u": "https://form.naver.com/response/BHYVR6InSQX", "m": "네이버폼 2문항 정답 입력"}, {"t": "[이게모냥] 월세 세액공제 퀴즈", "o": "재정경제부", "c": "quiz", "k": "퀴즈·정답", "dl": "2026-12-20", "tm": "", "an": "", "ax": "", "p": "커피 쿠폰 (10명)", "u": "https://blog.naver.com/mofe_korea/224515515499", "m": "네이버 블로그 이웃추가·공감 + 댓글에 정답 작성"}, {"t": "방송통계포털 12월 OX 퀴즈", "o": "정보통신정책연구원·방미통위", "c": "quiz", "k": "퀴즈·정답", "dl": "2026-12-21", "tm": "23:59", "an": "2026-12-23", "ax": "12/23(수) 예정", "p": "통합온라인상품권 3만원(1명)·치킨(3명)·커피(200명)", "u": "https://www.mediastat.or.kr/kor/event/EventPage.html", "m": "1문항 OX · 로그인 불필요"}, {"t": "웹진 〈장애인과 일터〉 12월 초성퀴즈", "o": "한국장애인고용공단", "c": "quiz", "k": "퀴즈·정답", "dl": "2026-12-21", "tm": "23:59", "an": "", "ax": "1월호 독자마당", "p": "음료 기프티콘 (10명)", "u": "https://form.naver.com/response/5ICuoJLc9MS", "m": "네이버폼 · 로그인 불필요"}, {"t": "나의 경기도 핫 연말 숨은 글자 퀴즈 4주차", "o": "경기도청", "c": "quiz", "k": "퀴즈·정답", "dl": "2026-12-21", "tm": "", "an": "2026-12-30", "ax": "12/30(수)", "p": "네이버페이 5,000원 (매주 50명·총 200명)", "u": "https://form.naver.com/response/Ls7MXaHMEvA", "m": "네이버폼에 숨은 글자 입력 · 뉴스레터 132호 확인"}, {"t": "[2026년 12월호] 빈칸 채우기", "o": "한국수자원공사(사보 물, 자연 그리고 사람)", "c": "quiz", "k": "퀴즈·정답", "dl": "2026-12-21", "tm": "24:00", "an": "", "ax": "1월 중 블로그 발표", "p": "커피+베이글 세트 (10명)", "u": "https://blog.naver.com/kwater_magazine/224500043674", "m": "이벤트 글에 비밀댓글로 정답·이름·휴대폰 작성"}, {"t": "TIGER 미국3개지수액티브 ETF 상장 퀴즈", "o": "미래에셋자산운용", "c": "quiz", "k": "퀴즈·정답", "dl": "2026-12-21", "tm": "", "an": "", "ax": "12월 중", "p": "TIGER 인형+도서+투썸 5,000원권 (50명)", "u": "https://form.naver.com/response/GYZbGz0SoHE", "m": "네이버폼에 정답 입력"}, {"t": "12월 보훈문화 종합포털 퀴즈", "o": "국가보훈부", "c": "quiz", "k": "퀴즈·정답", "dl": "2026-12-22", "tm": "23:30", "an": "2026-12-23", "ax": "12/23(수)", "p": "모바일상품권 (100명)", "u": "https://form.naver.com/response/CkfCVXOWgEk", "m": "네이버폼에 정답 2개 입력"}, {"t": "12월 이달의 수산물 OX 퀴즈 이벤트", "o": "한국수산회(어식백세)", "c": "quiz", "k": "퀴즈·정답", "dl": "2026-12-22", "tm": "", "an": "2026-12-31", "ax": "12/31(목)", "p": "네이버페이 포인트 1만원권 (10명)", "u": "https://form.naver.com/response/FzLlJamw0qw", "m": "공식 블로그 댓글에 정답 + 네이버폼 제출"}, {"t": "HUG 「나의 333 안전계약 아카데미」 초성퀴즈", "o": "주택도시보증공사(HUG)", "c": "quiz", "k": "퀴즈·정답", "dl": "2026-12-23", "tm": "", "an": "2026-12-29", "ax": "12/29(화) 블로그 공지", "p": "네이버페이 포인트 1만원권 (50명)", "u": "https://blog.naver.com/khug_official/224510111940", "m": "네이버 블로그 이웃추가·공감·댓글 + 네이버폼 제출"}, {"t": "SH 청렴일보 - 도전! 시민 팩트체커", "o": "서울주택도시개발공사(SH)", "c": "quiz", "k": "퀴즈·정답", "dl": "2026-12-24", "tm": "18:00", "an": "", "ax": "", "p": "메가커피 카페라떼 기프티콘 (100명)", "u": "https://form.naver.com/response/IMG7wP92VsG", "m": "네이버폼 퀴즈 3문항"}, {"t": "웹진 〈내 곁에 국민연금〉 OX 퀴즈", "o": "국민연금공단", "c": "quiz", "k": "퀴즈·정답", "dl": "2026-12-25", "tm": "23:30", "an": "2026-12-31", "ax": "12/31(목) 17:00", "p": "편의점 기프티콘 (15명)", "u": "https://form.naver.com/response/GPydxAZDVPH", "m": "네이버폼 OX 3문항"}, {"t": "〈내 곁에 국민연금〉 2026년 하반기호 초성 퀴즈", "o": "국민연금공단", "c": "quiz", "k": "퀴즈·정답", "dl": "2026-12-25", "tm": "23:59", "an": "2026-12-31", "ax": "12/31(목) 17:00 웹진 공고", "p": "커피 기프티콘 (15명)", "u": "https://form.naver.com/response/85CTF0wqK8r", "m": "네이버폼에 초성 정답 입력"}, {"t": "SOL 마이크론커버드콜채권혼합 ETF 상장 퀴즈", "o": "신한자산운용", "c": "quiz", "k": "퀴즈·정답", "dl": "2026-12-25", "tm": "", "an": "", "ax": "", "p": "메가커피 아메리카노 (500명)", "u": "https://form.naver.com/response/HIEL5ludKJ0", "m": "네이버폼에 정답 입력"}, {"t": "2026년 12월 홈페이지 퀴즈 이벤트", "o": "동학농민혁명기념재단", "c": "quiz", "k": "퀴즈·정답", "dl": "2026-12-25", "tm": "", "an": "", "ax": "", "p": "네이버페이 포인트 1만원 상품권 (추첨)", "u": "https://1894.or.kr/main/?menu=346&no=23", "m": "재단 홈페이지 자체 퀴즈 폼에 객관식 정답 선택"}, {"t": "12월 제주 관광 데이터 한 판! (설문 데이터로 만나는 제주 여행 이야기)", "o": "제주관광공사 제주관광빅데이터플랫폼", "c": "quiz", "k": "퀴즈·정답", "dl": "2026-12-27", "tm": "", "an": "2026-12-28", "ax": "12/28(월)", "p": "네이버페이 포인트 1만원 (50명·만점자 추첨)", "u": "https://form.naver.com/response/6HNYBNx9kx1", "m": "2025 방문관광객 실태조사 보고서 확인 후 네이버폼 5문항"}, {"t": "월간 〈서울의회〉 웹진 vol.290 가로세로 낱말퀴즈", "o": "서울특별시의회", "c": "quiz", "k": "퀴즈·정답", "dl": "2026-12-30", "tm": "", "an": "", "ax": "", "p": "투썸플레이스 디저트 세트 (10명)", "u": "https://webzine.smc.seoul.kr/2026/12/event.html", "m": "웹진 이벤트 페이지에서 낱말퀴즈 풀기"}, {"t": "SOL 미국AI광통신TOP2플러스 ETF 상장 퀴즈", "o": "신한자산운용", "c": "quiz", "k": "퀴즈·정답", "dl": "2026-12-31", "tm": "13:00", "an": "2027-01-15", "ax": "2027-01-15", "p": "메가MGC커피 아메리카노 Tall (500명)", "u": "https://form.naver.com/response/5IJ47nZMnTU", "m": "네이버폼 2단계 정답 입력"}, {"t": "12월 선물 주는 금융 퀴즈", "o": "미래에셋증권 웹진", "c": "quiz", "k": "퀴즈·정답", "dl": "2026-12-31", "tm": "13:00", "an": "2027-01-04", "ax": "2027-01-04", "p": "고체탈취제 (10명)", "u": "https://form.naver.com/response/HSGkut819au", "m": "네이버폼에 정답 입력"}, {"t": "「서울, 모두를 위한 기본교육」 3종 퀴즈 (비전·지표·정책)", "o": "서울시교육청 × 다음", "c": "quiz", "k": "퀴즈·정답", "dl": "2026-12-31", "tm": "23:59", "an": "2027-01-08", "ax": "2027-01-08(금) 11:00", "p": "BHC 치킨 15명 · 메가커피 150명 · 케이크·피자·커피 (3종 합산 495명)", "u": "https://campaign.daum-kg.net/edu4all/", "m": "캠페인 페이지에서 드래그 퀴즈·짝짓기·카드 선택 후 폼 제출"}, {"t": "행복한교육 2026 겨울호 빈칸 퀴즈", "o": "교육부", "c": "quiz", "k": "퀴즈·정답", "dl": "2026-12-31", "tm": "", "an": "", "ax": "", "p": "모바일 상품권 (추첨)", "u": "https://happyedu.moe.go.kr/happy/happyEventPopup.do", "m": "누리집 이벤트 폼에 빈칸 정답 입력"}, {"t": "2026년 12월 재정퀴즈", "o": "국회예산정책처", "c": "quiz", "k": "퀴즈·정답", "dl": "2026-12-31", "tm": "", "an": "", "ax": "2027년 1월 초 공지사항", "p": "모바일 커피쿠폰 (30명)", "u": "https://www.nabo.go.kr/ko/fiscalQuiz/quiz.do?key=2507040020", "m": "자체 웹 퀴즈 · 로그인 불필요"}, {"t": "2026 TS매거진 겨울호 안전수칙 퀴즈", "o": "한국교통안전공단", "c": "quiz", "k": "퀴즈·정답", "dl": "2026-12-31", "tm": "", "an": "", "ax": "", "p": "여행용 파우치", "u": "https://docs.google.com/forms/d/e/1FAIpQLSdgQQPmujJ7KgR00-Dz9VDljWS_rsOFtfe1noVprMLVuCxoXg/viewform", "m": "구글폼 6문항 · 로그인 불필요"}, {"t": "성인지통계 12월 퀴즈", "o": "한국여성정책연구원", "c": "quiz", "k": "퀴즈·정답", "dl": "2026-12-31", "tm": "", "an": "2027-01-14", "ax": "2027-01-14", "p": "문화상품권 (30명)", "u": "https://gsis.kwdi.re.kr/gsis/kr/event/EventView.html", "m": "2문항 · 로그인 불필요"}, {"t": "전력을 다해 맞혀라! 전력퀴즈 2차", "o": "한국전력", "c": "quiz", "k": "퀴즈·정답", "dl": "2026-12-31", "tm": "", "an": "", "ax": "", "p": "투썸플레이스 아메리카노 (100명)", "u": "https://kepcoquiz.kr/", "m": "3문항 정답 입력 · 휴대전화 인증 필요"}, {"t": "월간 [통상] 12월 퀴즈 EVENT", "o": "산업통상부(월간 통상)", "c": "quiz", "k": "퀴즈·정답", "dl": "2026-12-31", "tm": "", "an": "", "ax": "", "p": "커피 기프티콘 (10명)", "u": "https://docs.google.com/forms/d/e/1FAIpQLScOnW3xys3HdnMbbLmEPsfjemUeR-AeHGpK2WkqHhEvIYTkGw/viewform", "m": "구글폼에 낱말퍼즐과 4지선다 정답 입력"}, {"t": "겨울호 웹진 퀴즈 이벤트 (FOR YOU+)", "o": "강동경희대학교병원", "c": "quiz", "k": "퀴즈·정답", "dl": "2027-01-31", "tm": "", "an": "", "ax": "", "p": "커피 기프티콘 (10명)", "u": "https://form.naver.com/response/KhUm4JnbYck", "m": "웹진 겨울호를 읽고 네이버폼에 3문항 정답 입력"}, {"t": "생물지기 겨울호 이모지 퀴즈", "o": "국립생물자원관(웹진 생물지기)", "c": "quiz", "k": "퀴즈·정답", "dl": "2027-02-26", "tm": "", "an": "2027-03-15", "ax": "2027-03-15 경품 발송", "p": "컬쳐랜드 전국편의점금액권 2만원권 (15명)", "u": "https://ehistory.cafe24.com/wp/bio202612/", "m": "이모지(플러그+나무)가 가리키는 정답을 응모란에 제출"}];
+</script>
+<script>
+(function () {
+  var data = window.EVF_CAL || [];
+  var grid = document.getElementById('evCalGrid');
+  var title = document.getElementById('evCalTitle');
+  var detail = document.getElementById('evCalDetail');
+  var prevBtn = document.getElementById('evCalPrev');
+  var nextBtn = document.getElementById('evCalNext');
+  if (!grid || !title || !detail) return;
+
+  var BASE = '2026-12-19';
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+
+  function iso(y, m, d) {
+    return y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+  }
+  function parts(s) {
+    var p = String(s).split('-');
+    return [Number(p[0]), Number(p[1]), Number(p[2])];
+  }
+  function fmtLong(s) {
+    var p = parts(s);
+    var d = new Date(p[0], p[1] - 1, p[2]);
+    return p[1] + '월 ' + p[2] + '일 (' + WD[d.getDay()] + ')';
+  }
+  function fmtFull(s) {
+    var p = parts(s);
+    var d = new Date(p[0], p[1] - 1, p[2]);
+    return p[0] + '. ' + p[1] + '. ' + p[2] + '.(' + WD[d.getDay()] + ')';
+  }
+
+  /* 날짜별 색인: 마감(deadline) / 발표(announce) */
+  var byDate = {};
+  function push(day, item) {
+    if (!byDate[day]) byDate[day] = [];
+    byDate[day].push(item);
+  }
+  data.forEach(function (e) {
+    push(e.dl, { type: 'deadline', ev: e, date: e.dl });
+    if (e.an) push(e.an, { type: 'announce', ev: e, date: e.an });
+  });
+
+  var dates = Object.keys(byDate).sort();
+  var minYM = BASE.slice(0, 7);
+  var maxYM = '2026-12';
+  dates.forEach(function (d) { if (d.slice(0, 7) > maxYM) maxYM = d.slice(0, 7); });
+  if (maxYM < minYM) maxYM = minYM;
+
+  var todayISO = BASE;
+  var viewY = Number(BASE.slice(0, 4));
+  var viewM = Number(BASE.slice(5, 7));
+  var selected = null;
+
+  if (byDate[todayISO]) {
+    selected = todayISO;
+  } else {
+    for (var di = 0; di < dates.length; di++) {
+      if (dates[di] >= todayISO) { selected = dates[di]; break; }
+    }
+    if (!selected) selected = dates[dates.length - 1] || todayISO;
+    if (selected.slice(0, 7) !== minYM) { viewY = Number(BASE.slice(0, 4)); viewM = Number(BASE.slice(5, 7)); }
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function counts(dayISO) {
+    var items = byDate[dayISO] || [];
+    var dead = 0, ann = 0;
+    items.forEach(function (it) { if (it.type === 'deadline') dead++; else ann++; });
+    return { items: items, dead: dead, ann: ann };
+  }
+
+  function renderGrid() {
+    title.textContent = viewY + '년 ' + viewM + '월';
+    var ym = viewY + '-' + String(viewM).padStart(2, '0');
+    prevBtn.disabled = ym <= minYM;
+    nextBtn.disabled = ym >= maxYM;
+
+    var first = new Date(viewY, viewM - 1, 1);
+    var startDow = first.getDay();
+    var daysInMonth = new Date(viewY, viewM, 0).getDate();
+    var cells = [];
+    for (var w = 0; w < 7; w++) {
+      cells.push('<div class="ev-cal-wd' + (w === 0 ? ' sun' : '') + '" aria-hidden="true">' + WD[w] + '</div>');
+    }
+    for (var b = 0; b < startDow; b++) cells.push('<div class="ev-cal-cell is-empty" aria-hidden="true"></div>');
+    for (var d = 1; d <= daysInMonth; d++) {
+      var dayISO = iso(viewY, viewM, d);
+      var c = counts(dayISO);
+      var dow = new Date(viewY, viewM - 1, d).getDay();
+      var cls = 'ev-cal-cell';
+      if (dow === 0) cls += ' is-sun';
+      if (dayISO === todayISO) cls += ' is-today';
+      if (dayISO === selected) cls += ' is-selected';
+      var marks = '';
+      if (c.dead) marks += '<span class="ev-cal-mark deadline"><span class="dot" aria-hidden="true"></span>마감 ' + c.dead + '</span>';
+      if (c.ann) marks += '<span class="ev-cal-mark announce"><span class="dot" aria-hidden="true"></span>발표 ' + c.ann + '</span>';
+      cells.push('<button type="button" class="' + cls + '" data-date="' + dayISO + '" aria-pressed="' + (dayISO === selected ? 'true' : 'false') + '"' +
+        ' aria-label="' + viewY + '년 ' + viewM + '월 ' + d + '일 ' + WD[dow] + '요일' +
+        (c.dead || c.ann ? ', 마감 ' + c.dead + '건, 발표 ' + c.ann + '건' : ', 일정 없음') + '">' +
+        '<span class="d">' + d + '</span><span class="ev-cal-marks">' + marks + '</span></button>');
+    }
+    grid.innerHTML = cells.join('');
+
+    grid.querySelectorAll('.ev-cal-cell[data-date]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        selected = btn.getAttribute('data-date');
+        renderGrid();
+        renderDetail();
+      });
+    });
+  }
+
+  function renderDetail() {
+    var c = counts(selected);
+    var items = c.items.slice();
+    var parts = [];
+    parts.push('<h3>' + fmtLong(selected) + ' 일정</h3>');
+    parts.push('<p class="ev-cal-detail-sub">마감 ' + c.dead + '건 · 발표 ' + c.ann + '건</p>');
+
+    if (!items.length) {
+      parts.push('<p class="ev-cal-empty">이 날 마감하거나 발표하는 이벤트가 없습니다. 다른 날짜를 눌러 보세요.</p>');
+    } else {
+      items.sort(function (a, b) {
+        if (a.type !== b.type) return a.type === 'deadline' ? -1 : 1;
+        return String(a.ev.t).localeCompare(String(b.ev.t));
+      });
+      parts.push('<div class="ev-cal-list">');
+      items.forEach(function (it) {
+        var e = it.ev;
+        var isDead = it.type === 'deadline';
+        parts.push('<article class="ev-cal-item ' + (isDead ? 'ev-cal-deadline' : 'ev-cal-announce') + '">');
+        parts.push('<div class="ev-cal-item-top">' +
+          '<span class="ev-cat cat-' + esc(e.c) + '">' + esc(e.k) + '</span>' +
+          '<span class="ev-cal-mark ' + (isDead ? 'deadline' : 'announce') + '"><span class="dot" aria-hidden="true"></span>' + (isDead ? '마감' : '발표') + '</span>' +
+          '</div>');
+        parts.push('<h4>' + esc(e.t) + '</h4>');
+        var meta = [];
+        if (isDead) {
+          meta.push('마감 <b>' + fmtFull(e.dl) + (e.tm ? ' ' + esc(e.tm) : '') + '</b>');
+          if (e.ax) meta.push('발표 <b>' + esc(e.ax) + '</b>');
+        } else {
+          meta.push('발표 <b>' + esc(e.ax || fmtFull(e.an)) + '</b>');
+          meta.push('마감 <b>' + fmtFull(e.dl) + (e.tm ? ' ' + esc(e.tm) : '') + '</b>');
+        }
+        meta.push('경품 <b>' + esc(e.p) + '</b>');
+        parts.push('<p class="ev-cal-item-meta">' + esc(e.o) + ' · ' + meta.join(' · ') + '</p>');
+        parts.push('<a class="ev-link-out" href="' + esc(e.u) + '" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="' + esc(e.t) + '" data-ev-org="' + esc(e.o) + '" data-ev-cat="' + esc(e.c) + '">' + (isDead ? '이벤트 참여하러 가기' : '발표 확인하러 가기') + ' →</a>');
+        parts.push('</article>');
+      });
+      parts.push('</div>');
+    }
+    detail.innerHTML = parts.join('');
+  }
+
+  prevBtn.addEventListener('click', function () {
+    if (prevBtn.disabled) return;
+    viewM--; if (viewM < 1) { viewM = 12; viewY--; }
+    renderGrid();
+  });
+  nextBtn.addEventListener('click', function () {
+    if (nextBtn.disabled) return;
+    viewM++; if (viewM > 12) { viewM = 1; viewY++; }
+    renderGrid();
+  });
+
+  /* 목록 보기 ↔ 캘린더 보기 */
+  var viewTabs = document.querySelectorAll('[data-view]');
+  var toolbar = document.getElementById('eventToolbar');
+  var evGrid = document.getElementById('evGrid');
+  var calBox = document.getElementById('evCalendar');
+  function setView(v) {
+    var cal = v === 'calendar';
+    for (var i = 0; i < viewTabs.length; i++) {
+      viewTabs[i].setAttribute('aria-selected', viewTabs[i].getAttribute('data-view') === v ? 'true' : 'false');
+    }
+    if (toolbar) toolbar.classList.toggle('hidden', cal);
+    if (evGrid) evGrid.classList.toggle('hidden', cal);
+    if (calBox) calBox.classList.toggle('hidden', !cal);
+    if (cal) { renderGrid(); renderDetail(); }
+  }
+  for (var vi = 0; vi < viewTabs.length; vi++) {
+    viewTabs[vi].addEventListener('click', function () { setView(this.getAttribute('data-view')); });
+  }
+
+  renderGrid();
+  renderDetail();
+})();
+</script>
+
 </body>
 </html>

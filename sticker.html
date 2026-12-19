@@ -13,7 +13,7 @@
 <meta property="og:title" content="맞춤 칭찬스티커판 만들기 | 한장서식">
 <meta property="og:description" content="이름·칸수·테마·보상을 넣어 A4로 바로 인쇄하는 칭찬스티커판. 활용법과 인쇄 팁까지.">
 <meta property="og:url" content="https://momform.pages.dev/sticker.html">
-<meta name="theme-color" content="#1d4ed8">
+<meta name="theme-color" content="#FAF8F4">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
@@ -46,8 +46,7 @@
 <header class="site-header no-print">
   <div class="wrap header-inner">
     <a class="logo" href="index.html" aria-label="한장서식 홈">
-      <span class="logo-mark" aria-hidden="true">한</span>
-      <span class="logo-text">한장서식<small>0원 생활 서식</small></span>
+      <span class="logo-en">MOMFORM</span><span class="logo-sep" aria-hidden="true">·</span><span class="logo-kr">한장서식</span>
     </a>
     <nav class="nav" id="nav" aria-label="주요 메뉴">
       <a href="exp.html">체험학습</a>
@@ -81,14 +80,6 @@
 
     <div class="tool-head no-print">
       <h1>맞춤 칭찬스티커판</h1>
-      <p>아이 이름과 목표, 칸수, 테마만 고르면 우리 아이 전용 칭찬판이 완성됩니다. 칸을 눌러 도장을 미리 찍어 보고, A4로 바로 인쇄하세요. 이름을 넣어도 서버에는 아무것도 저장되지 않습니다.</p>
-      <ul class="chips">
-        <li>10·20·30·50칸</li>
-        <li>5가지 테마</li>
-        <li>도장 미리보기</li>
-        <li>A4 인쇄</li>
-        <li>이메일 요구 없음</li>
-      </ul>
     </div>
 
     <div class="workspace">
@@ -102,11 +93,11 @@
           </div>
           <div class="field">
             <label for="goal">목표 문구</label>
-            <input type="text" id="goal" value="스스로 양치하기" autocomplete="off" maxlength="40">
+            <input type="text" id="goal" placeholder="스스로 양치하기" data-example="스스로 양치하기" autocomplete="off" maxlength="40">
           </div>
           <div class="field">
             <label for="reward">보상 문구</label>
-            <input type="text" id="reward" value="다 채우면 놀이공원 가기!" autocomplete="off" maxlength="40">
+            <input type="text" id="reward" placeholder="다 채우면 놀이공원 가기!" data-example="다 채우면 놀이공원 가기!" autocomplete="off" maxlength="40">
           </div>
           <div class="row2">
             <div class="field">
@@ -131,7 +122,7 @@
           </div>
           <div class="field">
             <label for="unit">한 칸의 뜻</label>
-            <input type="text" id="unit" value="오늘 스스로 양치했으면 한 칸!" autocomplete="off" maxlength="40">
+            <input type="text" id="unit" placeholder="오늘 스스로 양치했으면 한 칸!" data-example="오늘 스스로 양치했으면 한 칸!" autocomplete="off" maxlength="40">
           </div>
           <div class="checkline">
             <input type="checkbox" id="showNum" checked>
@@ -143,6 +134,8 @@
           </div>
           <div class="btn-row" style="margin-top:14px">
             <button class="btn btn-primary" type="button" data-print>🖨 인쇄 / PDF 저장</button>
+            <button class="btn btn-sm" type="button" id="fillSticker" data-example-fill>예시 채우기</button>
+            <button class="btn btn-sm" type="button" id="resetSticker" data-example-reset>비우기</button>
             <button class="btn btn-sm" type="button" id="clearStamps">도장 지우기</button>
           </div>
           <p class="hint" style="margin-top:10px">인쇄는 A4 · 배율 100%로 하면 칸 크기가 그대로 나옵니다. 스티커 지름 15~20mm를 추천합니다.</p>
@@ -187,7 +180,8 @@
     </div>
 
     <!-- ================= 가이드 ================= -->
-    <section class="guide">
+    <details class="guide-accordion">
+      <summary>작성 안내 · 자주 묻는 질문 보기 <span class="acc-caret" aria-hidden="true">▾</span></summary>
       <div class="guide-inner">
         <h2>칭찬스티커판, 왜 효과가 있을까요</h2>
         <p>아이에게 “잘했어”라고 말해 주는 것은 그 순간에 끝나지만, 스티커판은 그 칭찬을 <b>눈에 보이는 기록</b>으로 남깁니다. 칸이 하나씩 채워지는 것을 보면서 아이는 ‘내가 해냈다’는 감각을 스스로 확인하고, 남은 칸을 보며 다음 행동을 예상합니다. 즉, 부모의 잔소리 대신 <b>아이 스스로를 움직이는 장치</b>를 만드는 셈입니다. 그래서 칭찬스티커판은 벌을 주는 도구가 아니라, 잘한 일을 모아 보여 주는 도구로 쓸 때 오래갑니다.</p>
@@ -245,16 +239,17 @@
           </details>
         </div>
 
-        <div class="related no-print">
+      </div>
+    </details>
+
+    <div class="related no-print">
           <h2>함께 쓰면 좋은 서식</h2>
           <div class="related-grid">
             <a href="coloring.html">색칠공부 도안<span>공룡·로봇·공주·곰돌이 4종</span></a>
             <a href="prep.html">입학·입소 준비물<span>연령반별 체크리스트</span></a>
             <a href="absent.html">결석 신고서<span>어린이집·유치원용 포함</span></a>
           </div>
-        </div>
-      </div>
-    </section>
+    </div>
 
     <div class="ad-slot no-print" aria-hidden="true">
       <div>
@@ -300,11 +295,19 @@
     var n = Number($('count').value);
     var theme = $('theme').value;
 
+    /* 입력란이 비어 있으면 placeholder(예시)를 연한 예시 글씨로 보여 준다 */
+    var goalEx = goal || $('goal').getAttribute('data-example') || '';
+    var rewardEx = reward || $('reward').getAttribute('data-example') || '';
+    var unitEx = unit || $('unit').getAttribute('data-example') || '';
+
     $('pTitle').textContent = (name ? name + '의' : '우리 아이의') + ' 칭찬스티커판';
-    $('pGoal').textContent = goal ? '목표: ' + goal : '목표: ____________';
-    $('pReward').textContent = reward || '다 채우면 ________';
-    $('pReward').style.display = reward ? '' : 'none';
-    $('pUnit').textContent = unit || '';
+    $('pGoal').textContent = goalEx ? '목표: ' + goalEx : '목표: ____________';
+    $('pGoal').classList.toggle('is-example', !goal && !!goalEx);
+    $('pReward').textContent = rewardEx || '다 채우면 ________';
+    $('pReward').style.display = rewardEx ? '' : 'none';
+    $('pReward').classList.toggle('is-example', !reward && !!rewardEx);
+    $('pUnit').textContent = unitEx || '';
+    $('pUnit').classList.toggle('is-example', !unit && !!unitEx);
     $('pNameFoot').textContent = name || '________';
     $('deco').innerHTML = THEMES[theme] || '';
 
@@ -345,6 +348,19 @@
   $('clearStamps').addEventListener('click', function(){
     document.querySelectorAll('#grid .sticker-cell.on').forEach(function(c){ c.classList.remove('on'); });
     countStamps();
+  });
+
+  $('fillSticker').addEventListener('click', function(){
+    ['goal','reward','unit'].forEach(function(id){
+      var el = $(id);
+      var ex = el.getAttribute('data-example') || el.getAttribute('placeholder') || '';
+      if(ex) el.value = ex;
+    });
+    update();
+  });
+  $('resetSticker').addEventListener('click', function(){
+    ['goal','reward','unit'].forEach(function(id){ $(id).value = ''; });
+    update();
   });
 
   $('printStamps').addEventListener('change', function(){

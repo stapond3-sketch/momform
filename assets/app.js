@@ -121,6 +121,105 @@
     }
   });
 
+  /* =========================================================
+     GA4 클릭·인쇄 추적 (gtag가 있을 때만 전송)
+     · tool_card_click / nav_click / filter_click / print_form
+     · fill_example / event_outbound_click / guide_toggle
+     ========================================================= */
+  function track(name, params) {
+    if (typeof window.gtag !== 'function') return;
+    try { window.gtag('event', name, params || {}); } catch (e) {}
+  }
+  function absUrl(a) {
+    try { return a && a.href ? a.href : ''; } catch (e) { return ''; }
+  }
+  function pagePath() {
+    return (window.location && window.location.pathname) ? window.location.pathname : '';
+  }
+  function cleanLabel(el) {
+    if (!el) return '';
+    if (el.getAttribute && el.getAttribute('data-track-label')) return el.getAttribute('data-track-label');
+    var clone = el.cloneNode(true);
+    if (clone.querySelectorAll) {
+      var counts = clone.querySelectorAll('.tab-n');
+      for (var i = 0; i < counts.length; i++) counts[i].parentNode.removeChild(counts[i]);
+    }
+    return (clone.textContent || '').replace(/\s+/g, ' ').trim();
+  }
+  function formTitle() {
+    var h1 = document.querySelector('main h1, h1');
+    return h1 ? (h1.textContent || '').replace(/\s+/g, ' ').trim() : (document.title || '').split('|')[0].trim();
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+
+    /* 홈 도구 카드 */
+    var toolCard = t.closest('#toolGrid .card');
+    if (toolCard) {
+      var h3 = toolCard.querySelector('h3');
+      track('tool_card_click', {
+        tool_name: h3 ? h3.textContent.trim() : '',
+        target_url: absUrl(toolCard),
+        category: toolCard.getAttribute('data-cat') || ''
+      });
+      return;
+    }
+
+    /* 상단·푸터 내비게이션 */
+    var navLink = t.closest('.site-header .nav a, .site-footer .footer-links a');
+    if (navLink) {
+      track('nav_click', { link_text: cleanLabel(navLink), target_url: absUrl(navLink) });
+      return;
+    }
+
+    /* 이벤트 외부 링크 */
+    var evLink = t.closest('.ev-link, .ev-link-out');
+    if (evLink) {
+      var src = evLink.hasAttribute('data-ev-title') ? evLink : (evLink.closest('[data-ev-title]') || evLink);
+      track('event_outbound_click', {
+        event_title: src.getAttribute('data-ev-title') || cleanLabel(evLink),
+        org: src.getAttribute('data-ev-org') || '',
+        category: src.getAttribute('data-ev-cat') || ''
+      });
+      return;
+    }
+
+    /* 필터·탭 */
+    var filterEl = t.closest('[data-cat-filter],[data-filter],[data-view],[data-age-filter],[data-book-filter],[data-cont-filter],[data-hg-kind],[data-ab-kind],[data-ab-range]');
+    if (filterEl) {
+      track('filter_click', { page_path: pagePath(), filter_label: cleanLabel(filterEl) });
+      return;
+    }
+
+    /* 인쇄 / PDF 저장 */
+    var printBtn = t.closest('[data-print]');
+    if (printBtn) {
+      track('print_form', { page_path: pagePath(), form_title: formTitle() });
+      return;
+    }
+
+    /* 예시 채우기 / 초기화 */
+    var exFill = t.closest('[data-example-fill]');
+    if (exFill) {
+      track('fill_example', { page_path: pagePath(), action: exFill.getAttribute('data-example-fill') || 'fill' });
+      return;
+    }
+    var exReset = t.closest('[data-example-reset]');
+    if (exReset) {
+      track('fill_example', { page_path: pagePath(), action: 'reset' });
+      return;
+    }
+  });
+
+  /* 안내 아코디언 열기 */
+  document.querySelectorAll('details.guide-accordion').forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open) track('guide_toggle', { page_path: pagePath() });
+    });
+  });
+
   /* 공용 저장소 — 이 브라우저에만 저장되고 어디로도 전송되지 않습니다. */
   window.HJ = {
     get: function (k, fallback) {

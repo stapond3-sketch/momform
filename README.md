@@ -16,8 +16,9 @@ life-templates-site/
 ├── coloring.html         색칠공부 도안 — 창작 4종 + 스토리텔링 색칠북 2종(아기돼지 3형제, 코가 길어지는 약속 동화)
 ├── hangul.html           한글 가나다라 · 기초 낱말 따라쓰기 (자음·모음·낱말 + 그림 SVG)
 ├── alphabet.html         알파벳 A~Z · 기초 영단어 쓰기 (4선지 점선 따라쓰기)
-├── countries.html        세계 국기 색칠 · 수도 학습지 (12개국, 따라쓰기·맞추기)
+├── countries.html        세계 국기 색칠 · 수도 학습지 (17개국, 대륙별 탭·카드에 수도 표시·따라쓰기·맞추기)
 ├── english-videos.html   연령별 영어 영상 추천 가이드 (2~3세 ~ 초등 저학년 15편)
+├── events.html           오늘의 클린 이벤트 모음 (목록/캘린더 보기, tmp/build_events_page.py로 매일 생성)
 ├── about.html            사이트 소개 (애드센스 필수)
 ├── privacy.html          개인정보처리방침 (애드센스 필수, 쿠키·구글 광고·GA4 통계 안내 포함)
 ├── contact.html          문의 안내 (애드센스 필수)
@@ -26,8 +27,8 @@ life-templates-site/
 ├── sitemap.xml           페이지 15개 목록
 ├── googlefe7c8546568153fb.html / naver69e685eac009aa6848444ef883ec5f1d.html  검색 소유확인 파일
 ├── assets/
-│   ├── style.css         공통 스타일 (라이트/다크, A4 인쇄)
-│   ├── app.js            공통 스크립트 (테마·메뉴·인쇄·저장소)
+│   ├── style.css         공통 스타일 (캄 웜 아이보리 테마 · 라이트/다크, A4 인쇄)
+│   ├── app.js            공통 스크립트 (테마·메뉴·인쇄·저장소·GA4 클릭 추적)
 │   └── favicon.svg       파비콘
 └── README.md             이 파일
 ```

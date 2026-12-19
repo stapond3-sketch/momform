@@ -13,7 +13,7 @@
 <meta property="og:title" content="결석 신고서·결석계 자동 작성 | 한장서식">
 <meta property="og:description" content="사유별 증빙서류 자동 안내, 학교·어린이집 서식, A4 인쇄.">
 <meta property="og:url" content="https://momform.pages.dev/absent.html">
-<meta name="theme-color" content="#1d4ed8">
+<meta name="theme-color" content="#FAF8F4">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
@@ -46,8 +46,7 @@
 <header class="site-header no-print">
   <div class="wrap header-inner">
     <a class="logo" href="index.html" aria-label="한장서식 홈">
-      <span class="logo-mark" aria-hidden="true">한</span>
-      <span class="logo-text">한장서식<small>0원 생활 서식</small></span>
+      <span class="logo-en">MOMFORM</span><span class="logo-sep" aria-hidden="true">·</span><span class="logo-kr">한장서식</span>
     </a>
     <nav class="nav" id="nav" aria-label="주요 메뉴">
       <a href="exp.html">체험학습</a>
@@ -81,14 +80,6 @@
 
     <div class="tool-head no-print">
       <h1>결석 신고서 · 결석계</h1>
-      <p>아이가 아프거나 집안일로 학교·원에 못 갈 때 내는 서식입니다. 사유를 고르면 <b>필요한 증빙서류</b>와 <b>제출 기한</b>이 함께 정리되고, 학교용과 어린이집·유치원용을 각각 A4로 인쇄할 수 있습니다.</p>
-      <ul class="chips">
-        <li>증빙 자동 안내</li>
-        <li>결석일수 계산</li>
-        <li>5일 이내 규정</li>
-        <li>어린이집용</li>
-        <li>A4 인쇄</li>
-      </ul>
     </div>
 
     <div class="tabs no-print" role="tablist" aria-label="서식 종류">
@@ -103,26 +94,26 @@
           <h2><span class="dot"></span>결석 내용</h2>
           <div class="field">
             <label for="school">학교명</label>
-            <input type="text" id="school" value="OO초등학교" autocomplete="off">
+            <input type="text" id="school" placeholder="OO초등학교" data-example="OO초등학교" autocomplete="off">
           </div>
           <div class="row2">
             <div class="field">
               <label for="grade">학년·반</label>
-              <input type="text" id="grade" value="2학년 1반" autocomplete="off">
+              <input type="text" id="grade" placeholder="2학년 1반" data-example="2학년 1반" autocomplete="off">
             </div>
             <div class="field">
               <label for="num">번호</label>
-              <input type="text" id="num" value="7" autocomplete="off">
+              <input type="text" id="num" placeholder="7" data-example="7" autocomplete="off">
             </div>
           </div>
           <div class="row2">
             <div class="field">
               <label for="student">학생 이름</label>
-              <input type="text" id="student" value="김하늘" autocomplete="off">
+              <input type="text" id="student" placeholder="김하늘" data-example="김하늘" autocomplete="off">
             </div>
             <div class="field">
               <label for="guardian">보호자 이름</label>
-              <input type="text" id="guardian" value="김보람" autocomplete="off">
+              <input type="text" id="guardian" placeholder="김보람" data-example="김보람" autocomplete="off">
             </div>
           </div>
           <div class="field">
@@ -151,7 +142,7 @@
           </div>
           <div class="field">
             <label for="detail">사유 상세</label>
-            <textarea id="detail" rows="3">12월 16일 밤부터 38도 이상의 열이 나고 구토 증상이 있어 병원 진료를 받았습니다. 12월 17일부터 18일까지 이틀간 안정이 필요하다는 의사 소견에 따라 결석합니다.</textarea>
+            <textarea id="detail" rows="3" placeholder="12월 16일 밤부터 38도 이상의 열이 나고 구토 증상이 있어 병원 진료를 받았습니다. 12월 17일부터 18일까지 이틀간 안정이 필요하다는 의사 소견에 따라 결석합니다." data-example="12월 16일 밤부터 38도 이상의 열이 나고 구토 증상이 있어 병원 진료를 받았습니다. 12월 17일부터 18일까지 이틀간 안정이 필요하다는 의사 소견에 따라 결석합니다."></textarea>
           </div>
 
           <div class="notice green" id="evidenceBox" style="margin:6px 0 14px;padding:14px 16px">
@@ -162,6 +153,8 @@
 
           <div class="btn-row">
             <button class="btn btn-primary" type="button" data-print>🖨 인쇄 / PDF 저장</button>
+            <button class="btn btn-sm" type="button" id="fillSchool" data-example-fill>예시 채우기</button>
+            <button class="btn btn-sm" type="button" id="resetSchool" data-example-reset>비우기</button>
           </div>
         </section>
 
@@ -170,20 +163,20 @@
           <h2><span class="dot"></span>어린이집·유치원용</h2>
           <div class="field">
             <label for="center">어린이집·유치원 이름</label>
-            <input type="text" id="center" value="OO어린이집" autocomplete="off">
+            <input type="text" id="center" placeholder="OO어린이집" data-example="OO어린이집" autocomplete="off">
           </div>
           <div class="field">
             <label for="class">반</label>
-            <input type="text" id="class" value="햇님반" autocomplete="off">
+            <input type="text" id="class" placeholder="햇님반" data-example="햇님반" autocomplete="off">
           </div>
           <div class="row2">
             <div class="field">
               <label for="cChild">영아·유아 이름</label>
-              <input type="text" id="cChild" value="김하늘" autocomplete="off">
+              <input type="text" id="cChild" placeholder="김하늘" data-example="김하늘" autocomplete="off">
             </div>
             <div class="field">
               <label for="cGuardian">보호자 이름</label>
-              <input type="text" id="cGuardian" value="김보람" autocomplete="off">
+              <input type="text" id="cGuardian" placeholder="김보람" data-example="김보람" autocomplete="off">
             </div>
           </div>
           <div class="field">
@@ -221,10 +214,12 @@
           </div>
           <div class="field">
             <label for="cDetail">사유 상세</label>
-            <textarea id="cDetail" rows="3">12월 16일 밤부터 발열과 구토가 있어 병원 진료를 받았고, 17일부터 18일까지 안정이 필요하다는 의사 소견에 따라 결석합니다.</textarea>
+            <textarea id="cDetail" rows="3" placeholder="12월 16일 밤부터 발열과 구토가 있어 병원 진료를 받았고, 17일부터 18일까지 안정이 필요하다는 의사 소견에 따라 결석합니다." data-example="12월 16일 밤부터 발열과 구토가 있어 병원 진료를 받았고, 17일부터 18일까지 안정이 필요하다는 의사 소견에 따라 결석합니다."></textarea>
           </div>
           <div class="btn-row">
             <button class="btn btn-primary" type="button" data-print>🖨 인쇄 / PDF 저장</button>
+            <button class="btn btn-sm" type="button" id="fillCare" data-example-fill>예시 채우기</button>
+            <button class="btn btn-sm" type="button" id="resetCare" data-example-reset>비우기</button>
           </div>
         </section>
 
@@ -342,7 +337,8 @@
     </div>
 
     <!-- ================= 가이드 ================= -->
-    <section class="guide">
+    <details class="guide-accordion">
+      <summary>작성 안내 · 자주 묻는 질문 보기 <span class="acc-caret" aria-hidden="true">▾</span></summary>
       <div class="guide-inner">
         <h2>결석은 세 가지로 나뉩니다</h2>
         <p>같은 결석이라도 처리 방식이 다릅니다. <b>출석인정 결석</b>은 결석으로 기록되지만 출석으로 인정되는 경우(천재지변, 법정 감염병 등교중지, 학교장 허가 교외체험학습, 경조사 등), <b>질병 결석</b>은 진단서 등 증빙을 붙여 학교장 승인을 받는 경우, <b>미인정 결석</b>은 사유가 인정되지 않는 경우입니다. 학교생활기록부에는 결석일수가 <b>질병·미인정·기타</b>로 나뉘어 기록되므로, 어떤 서류를 언제 내는지가 생각보다 중요합니다.</p>
@@ -400,16 +396,17 @@
           </details>
         </div>
 
-        <div class="related no-print">
+      </div>
+    </details>
+
+    <div class="related no-print">
           <h2>함께 쓰면 좋은 서식</h2>
           <div class="related-grid">
             <a href="exp.html">체험학습 신청서<span>결석이 아닌 사전 허가</span></a>
             <a href="prep.html">입학·입소 준비물<span>신학기 준비 한 장</span></a>
             <a href="move.html">이사 체크리스트<span>전학·전입 일정</span></a>
           </div>
-        </div>
-      </div>
-    </section>
+    </div>
 
     <div class="ad-slot no-print" aria-hidden="true">
       <div>
@@ -458,6 +455,17 @@
     var t = (el.value || '').trim();
     return t ? t : (fb || '');
   }
+  function exOf(id){ var el = $(id); return el ? (el.getAttribute('data-example') || '') : ''; }
+  /* 입력란이 비어 있으면 placeholder(예시)를 연한 예시 글씨로 보여 준다 */
+  function setText(sel, id, fb){
+    var out = document.querySelector(sel); if(!out) return;
+    var el = $(id);
+    var text = el ? (el.value || '').trim() : '';
+    var ex = el ? (el.getAttribute('data-example') || '') : '';
+    if(text){ out.textContent = text; out.classList.remove('is-example'); }
+    else if(ex){ out.textContent = ex; out.classList.add('is-example'); }
+    else { out.textContent = fb || ''; out.classList.remove('is-example'); }
+  }
 
   /* 오늘 기준 어제·오늘 기본값 */
   var t = new Date();
@@ -502,10 +510,18 @@
   function update(){
     /* 학교용 */
     var gradeNum = v('grade','') + (v('num','') ? ' ' + v('num','') + '번' : '');
-    document.querySelector('[data-f="schoolTop"]').textContent = v('school','OO초등학교');
-    document.querySelector('[data-f="gradeNum"]').textContent = gradeNum;
-    document.querySelector('[data-f="studentTop"]').textContent = v('student','');
-    document.querySelector('[data-f="guardianTop"]').textContent = v('guardian','');
+    var gradeNumOut = document.querySelector('[data-f="gradeNum"]');
+    if(!gradeNum){
+      var exGn = exOf('grade') + (exOf('num') ? ' ' + exOf('num') + '번' : '');
+      gradeNumOut.textContent = exGn;
+      gradeNumOut.classList.toggle('is-example', !!exGn);
+    } else {
+      gradeNumOut.textContent = gradeNum;
+      gradeNumOut.classList.remove('is-example');
+    }
+    setText('[data-f="schoolTop"]', 'school', 'OO초등학교');
+    setText('[data-f="studentTop"]', 'student');
+    setText('[data-f="guardianTop"]', 'guardian');
     document.querySelector('[data-f="phoneTop"]').textContent = v('phone','000-0000-0000');
 
     var s = fmtDate($('start').value), e = fmtDate($('end').value);
@@ -529,7 +545,7 @@
     document.querySelector('[data-f="days"]').textContent = (ds && de && de >= ds)
       ? (days + '일 (주말 제외 평일 기준, 실제 수업일 확인)') : '';
 
-    document.querySelector('[data-f="detail"]').textContent = v('detail','');
+    setText('[data-f="detail"]', 'detail');
     document.querySelector('[data-f="submitDate"]').textContent = HJ.fmt(new Date());
 
     var reason = $('reason').value;
@@ -545,15 +561,15 @@
     }).join('<br>');
 
     /* 어린이집용 */
-    document.querySelector('[data-f="centerTop"]').textContent = v('center','OO어린이집');
-    document.querySelector('[data-f="classTop"]').textContent = v('class','');
-    document.querySelector('[data-f="cChildTop"]').textContent = v('cChild','');
-    document.querySelector('[data-f="cGuardianTop"]').textContent = v('cGuardian','');
+    setText('[data-f="centerTop"]', 'center', 'OO어린이집');
+    setText('[data-f="classTop"]', 'class');
+    setText('[data-f="cChildTop"]', 'cChild');
+    setText('[data-f="cGuardianTop"]', 'cGuardian');
     document.querySelector('[data-f="cPhoneTop"]').textContent = v('cPhone','000-0000-0000');
     var cs = fmtDate($('cStart').value), ce = fmtDate($('cEnd').value);
     document.querySelector('[data-f="cPeriod"]').textContent = (cs && ce) ? (cs + ' ~ ' + ce) : (cs || ce || '');
     document.querySelector('[data-f="cReasonTop"]').textContent = v('cReason','선택');
-    document.querySelector('[data-f="cDetail"]').textContent = v('cDetail','');
+    setText('[data-f="cDetail"]', 'cDetail');
     document.querySelector('[data-f="cDate"]').textContent = HJ.fmt(new Date());
     $('careSub').textContent = '(' + v('cKind','결석') + ')';
   }
@@ -576,6 +592,27 @@
     el.addEventListener('change', update);
   });
   $('reason').addEventListener('change', function(){ renderEvidence(); update(); });
+
+  var EXAMPLE_IDS = {
+    school: ['school','grade','num','student','guardian','detail'],
+    care: ['center','class','cChild','cGuardian','cDetail']
+  };
+  function fillExamples(scope){
+    (EXAMPLE_IDS[scope] || []).forEach(function(id){
+      var el = $(id); if(!el) return;
+      var ex = el.getAttribute('data-example') || el.getAttribute('placeholder') || '';
+      if(ex) el.value = ex;
+    });
+    update();
+  }
+  function clearExamples(scope){
+    (EXAMPLE_IDS[scope] || []).forEach(function(id){ var el = $(id); if(el) el.value = ''; });
+    update();
+  }
+  $('fillSchool').addEventListener('click', function(){ fillExamples('school'); });
+  $('resetSchool').addEventListener('click', function(){ clearExamples('school'); });
+  $('fillCare').addEventListener('click', function(){ fillExamples('care'); });
+  $('resetCare').addEventListener('click', function(){ clearExamples('care'); });
 
   renderEvidence();
   update();
