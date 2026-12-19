@@ -1,0 +1,148 @@
+<svg class="fl" xmlns="http://www.w3.org/2000/svg" id="flag-icons-in" viewBox="0 0 640 480"><style>.fl *{fill:#fff;stroke:#111;stroke-width:2.8;stroke-linejoin:round;stroke-linecap:round;fill-opacity:1;stroke-opacity:1;opacity:1;fill-rule:nonzero}.fl .nf{fill:none}.fl defs,.fl clipPath,.fl mask{stroke:none}</style>
+  <path fill="#f93" d="M0 0h640v160H0z" />
+  <path fill="#fff" d="M0 160h640v160H0z" />
+  <path fill="#128807" d="M0 320h640v160H0z" />
+  <g transform="matrix(3.2 0 0 3.2 320 240)">
+    <circle r="20" fill="#008" style="stroke-width:0.875px" />
+    <circle r="17.5" fill="#fff" style="stroke-width:0.875px" />
+    <circle r="3.5" fill="#008" style="stroke-width:0.875px" />
+    <g id="in-d">
+      <g id="in-c">
+        <g id="in-b">
+          <g id="in-a" fill="#008">
+            <circle r=".9" transform="rotate(7.5 -8.8 133.5)" style="stroke-width:0.875px" />
+            <path d="M0 17.5.6 7 0 2l-.6 5z" style="stroke-width:0.875px" />
+          </g>
+          <g transform="rotate(15)"><g fill="#008">
+            <circle r=".9" transform="rotate(7.5 -8.8 133.5)" style="stroke-width:0.875px" />
+            <path d="M0 17.5.6 7 0 2l-.6 5z" style="stroke-width:0.875px" />
+          </g>
+          </g></g>
+        <g transform="rotate(30)"><g>
+          <g id="in-a" fill="#008">
+            <circle r=".9" transform="rotate(7.5 -8.8 133.5)" style="stroke-width:0.875px" />
+            <path d="M0 17.5.6 7 0 2l-.6 5z" style="stroke-width:0.875px" />
+          </g>
+          <g transform="rotate(15)"><g fill="#008">
+            <circle r=".9" transform="rotate(7.5 -8.8 133.5)" style="stroke-width:0.875px" />
+            <path d="M0 17.5.6 7 0 2l-.6 5z" style="stroke-width:0.875px" />
+          </g>
+          </g></g>
+        </g></g>
+      <g transform="rotate(60)"><g>
+        <g id="in-b">
+          <g id="in-a" fill="#008">
+            <circle r=".9" transform="rotate(7.5 -8.8 133.5)" style="stroke-width:0.875px" />
+            <path d="M0 17.5.6 7 0 2l-.6 5z" style="stroke-width:0.875px" />
+          </g>
+          <g transform="rotate(15)"><g fill="#008">
+            <circle r=".9" transform="rotate(7.5 -8.8 133.5)" style="stroke-width:0.875px" />
+            <path d="M0 17.5.6 7 0 2l-.6 5z" style="stroke-width:0.875px" />
+          </g>
+          </g></g>
+        <g transform="rotate(30)"><g>
+          <g id="in-a" fill="#008">
+            <circle r=".9" transform="rotate(7.5 -8.8 133.5)" style="stroke-width:0.875px" />
+            <path d="M0 17.5.6 7 0 2l-.6 5z" style="stroke-width:0.875px" />
+          </g>
+          <g transform="rotate(15)"><g fill="#008">
+            <circle r=".9" transform="rotate(7.5 -8.8 133.5)" style="stroke-width:0.875px" />
+            <path d="M0 17.5.6 7 0 2l-.6 5z" style="stroke-width:0.875px" />
+          </g>
+          </g></g>
+        </g></g>
+      </g></g>
+    <g transform="rotate(120)"><g>
+      <g id="in-c">
+        <g id="in-b">
+          <g id="in-a" fill="#008">
+            <circle r=".9" transform="rotate(7.5 -8.8 133.5)" style="stroke-width:0.875px" />
+            <path d="M0 17.5.6 7 0 2l-.6 5z" style="stroke-width:0.875px" />
+          </g>
+          <g transform="rotate(15)"><g fill="#008">
+            <circle r=".9" transform="rotate(7.5 -8.8 133.5)" style="stroke-width:0.875px" />
+            <path d="M0 17.5.6 7 0 2l-.6 5z" style="stroke-width:0.875px" />
+          </g>
+          </g></g>
+        <g transform="rotate(30)"><g>
+          <g id="in-a" fill="#008">
+            <circle r=".9" transform="rotate(7.5 -8.8 133.5)" style="stroke-width:0.875px" />
+            <path d="M0 17.5.6 7 0 2l-.6 5z" style="stroke-width:0.875px" />
+          </g>
+          <g transform="rotate(15)"><g fill="#008">
+            <circle r=".9" transform="rotate(7.5 -8.8 133.5)" style="stroke-width:0.875px" />
+            <path d="M0 17.5.6 7 0 2l-.6 5z" style="stroke-width:0.875px" />
+          </g>
+          </g></g>
+        </g></g>
+      <g transform="rotate(60)"><g>
+        <g id="in-b">
+          <g id="in-a" fill="#008">
+            <circle r=".9" transform="rotate(7.5 -8.8 133.5)" style="stroke-width:0.875px" />
+            <path d="M0 17.5.6 7 0 2l-.6 5z" style="stroke-width:0.875px" />
+          </g>
+          <g transform="rotate(15)"><g fill="#008">
+            <circle r=".9" transform="rotate(7.5 -8.8 133.5)" style="stroke-width:0.875px" />
+            <path d="M0 17.5.6 7 0 2l-.6 5z" style="stroke-width:0.875px" />
+          </g>
+          </g></g>
+        <g transform="rotate(30)"><g>
+          <g id="in-a" fill="#008">
+            <circle r=".9" transform="rotate(7.5 -8.8 133.5)" style="stroke-width:0.875px" />
+            <path d="M0 17.5.6 7 0 2l-.6 5z" style="stroke-width:0.875px" />
+          </g>
+          <g transform="rotate(15)"><g fill="#008">
+            <circle r=".9" transform="rotate(7.5 -8.8 133.5)" style="stroke-width:0.875px" />
+            <path d="M0 17.5.6 7 0 2l-.6 5z" style="stroke-width:0.875px" />
+          </g>
+          </g></g>
+        </g></g>
+      </g></g>
+    </g><g transform="rotate(-120)"><g>
+      <g id="in-c">
+        <g id="in-b">
+          <g id="in-a" fill="#008">
+            <circle r=".9" transform="rotate(7.5 -8.8 133.5)" style="stroke-width:0.875px" />
+            <path d="M0 17.5.6 7 0 2l-.6 5z" style="stroke-width:0.875px" />
+          </g>
+          <g transform="rotate(15)"><g fill="#008">
+            <circle r=".9" transform="rotate(7.5 -8.8 133.5)" style="stroke-width:0.875px" />
+            <path d="M0 17.5.6 7 0 2l-.6 5z" style="stroke-width:0.875px" />
+          </g>
+          </g></g>
+        <g transform="rotate(30)"><g>
+          <g id="in-a" fill="#008">
+            <circle r=".9" transform="rotate(7.5 -8.8 133.5)" style="stroke-width:0.875px" />
+            <path d="M0 17.5.6 7 0 2l-.6 5z" style="stroke-width:0.875px" />
+          </g>
+          <g transform="rotate(15)"><g fill="#008">
+            <circle r=".9" transform="rotate(7.5 -8.8 133.5)" style="stroke-width:0.875px" />
+            <path d="M0 17.5.6 7 0 2l-.6 5z" style="stroke-width:0.875px" />
+          </g>
+          </g></g>
+        </g></g>
+      <g transform="rotate(60)"><g>
+        <g id="in-b">
+          <g id="in-a" fill="#008">
+            <circle r=".9" transform="rotate(7.5 -8.8 133.5)" style="stroke-width:0.875px" />
+            <path d="M0 17.5.6 7 0 2l-.6 5z" style="stroke-width:0.875px" />
+          </g>
+          <g transform="rotate(15)"><g fill="#008">
+            <circle r=".9" transform="rotate(7.5 -8.8 133.5)" style="stroke-width:0.875px" />
+            <path d="M0 17.5.6 7 0 2l-.6 5z" style="stroke-width:0.875px" />
+          </g>
+          </g></g>
+        <g transform="rotate(30)"><g>
+          <g id="in-a" fill="#008">
+            <circle r=".9" transform="rotate(7.5 -8.8 133.5)" style="stroke-width:0.875px" />
+            <path d="M0 17.5.6 7 0 2l-.6 5z" style="stroke-width:0.875px" />
+          </g>
+          <g transform="rotate(15)"><g fill="#008">
+            <circle r=".9" transform="rotate(7.5 -8.8 133.5)" style="stroke-width:0.875px" />
+            <path d="M0 17.5.6 7 0 2l-.6 5z" style="stroke-width:0.875px" />
+          </g>
+          </g></g>
+        </g></g>
+      </g></g>
+    </g></g>
+</svg>

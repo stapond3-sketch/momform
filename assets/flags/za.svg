@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="flag-art" role="img" aria-label="남아프리카공화국 국기 색칠 도안" viewBox="0 0 640 480"><style>.flag-art{fill:none;stroke:#111;stroke-width:5.5;stroke-linejoin:round;stroke-linecap:round}.flag-art .occlude{fill:#fff}.flag-art .thin{stroke-width:3.2}.flag-art .hint{fill:#98a1ac;stroke:none;font-size:15px;font-weight:800;text-anchor:middle;font-family:"Pretendard Variable",Pretendard,"Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif}.flag-art .hint.sm{font-size:12px}</style><g transform="translate(0 40) scale(1.33333)">
+  <defs><clipPath id="zaClip"><rect x="4" y="4" width="472" height="292" rx="8"/></clipPath></defs>
+  <g clip-path="url(#zaClip)">
+    <rect class="occlude" x="4" y="4" width="472" height="292"/>
+    <path class="occlude" d="M 4.0 115.0 230.0 115.0 560.0 -89.1 560.0 -6.8 306.5 150.0 560.0 306.8 560.0 389.1 230.0 185.0 4.0 185.0 Z" stroke-width="4.5"/>
+    <line x1="306.5" y1="150" x2="476" y2="150" stroke-width="4.5"/>
+    <path class="occlude" d="M 4.0 125.0 232.9 125.0 560.0 -77.4 560.0 -18.6 287.5 150.0 560.0 318.6 560.0 377.4 232.9 175.0 4.0 175.0 Z" stroke-width="5"/>
+    <path class="occlude" d="M4 78 L4 222 L248 150 Z" stroke-width="5"/>
+    <path class="occlude" d="M4 90 L4 210 L234 150 Z" stroke-width="5"/>
+  </g>
+  <rect x="4" y="4" width="472" height="292" rx="8" fill="none" stroke-width="5.5"/>
+  <text class="hint" x="372" y="60">빨강</text>
+  <text class="hint" x="372" y="256">파랑</text>
+  <text class="hint" x="112" y="126">노랑</text>
+  <text class="hint" x="74" y="156">검정</text>
+  <text class="hint" x="196" y="156">초록</text>
+  <text class="hint" x="330" y="164">흰 띠</text>
+</g></svg>

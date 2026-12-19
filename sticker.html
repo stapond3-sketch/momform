@@ -7,12 +7,12 @@
 <meta name="description" content="아이 이름과 목표, 10·20·30·50칸, 테마를 고르면 맞춤 칭찬스티커판이 완성됩니다. 회원가입·이메일 없이 A4로 바로 인쇄하고, 화면에서 도장을 찍어 미리 써 볼 수 있어요.">
 <meta name="keywords" content="칭찬스티커판, 칭찬스티커판 도안, 칭찬스티커 판 만들기, 10칸 칭찬판, 30칸 칭찬판, 무료 칭찬스티커 인쇄">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://momform.pages.dev/sticker.html">
+<link rel="canonical" href="https://momform.pages.dev/sticker">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="한장서식">
 <meta property="og:title" content="맞춤 칭찬스티커판 만들기 | 한장서식">
 <meta property="og:description" content="이름·칸수·테마·보상을 넣어 A4로 바로 인쇄하는 칭찬스티커판. 활용법과 인쇄 팁까지.">
-<meta property="og:url" content="https://momform.pages.dev/sticker.html">
+<meta property="og:url" content="https://momform.pages.dev/sticker">
 <meta name="theme-color" content="#FAF8F4">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
@@ -45,9 +45,12 @@
 
 <header class="site-header no-print">
   <div class="wrap header-inner">
+    <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><span aria-hidden="true">☰</span></button>
     <a class="logo" href="index.html" aria-label="한장서식 홈">
-      <span class="logo-en">MOMFORM</span><span class="logo-sep" aria-hidden="true">·</span><span class="logo-kr">한장서식</span>
+      <svg class="logo-sym" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8.5 4.5h10.6L24.5 10v17.5h-16z"/><path d="M19.1 4.5V10h5.4"/><path d="M12.2 15.4h8.2M12.2 19.6h5.4"/></svg>
+      <span class="logo-type"><span class="logo-en">MOMFORM</span><span class="logo-kr">한장서식</span></span>
     </a>
+    <span class="header-spacer" aria-hidden="true"></span>
     <nav class="nav" id="nav" aria-label="주요 메뉴">
       <a href="exp.html">체험학습</a>
       <a href="sticker.html" aria-current="page">칭찬스티커</a>
@@ -67,10 +70,6 @@
       <a href="events.html">이벤트</a>
       <a href="about.html">소개</a>
     </nav>
-    <div class="header-actions">
-      <button class="icon-btn" id="themeBtn" type="button" aria-label="다크 모드로 보기">🌙</button>
-      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav">☰</button>
-    </div>
   </div>
 </header>
 

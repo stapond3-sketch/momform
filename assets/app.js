@@ -1,47 +1,13 @@
 /* 한장서식 — 공통 스크립트
-   · 다크 모드 전환(브라우저 저장)
    · 모바일 메뉴
    · 인쇄 버튼
-   · localStorage 안전 저장/불러오기 (서버 전송 없음) */
+   · localStorage 안전 저장/불러오기 (서버 전송 없음)
+   ※ 2026-12-19: 야간모드(🌙) 토글 삭제 — 웜 아이보리 라이트 한 가지 모드로 고정 */
 (function () {
   'use strict';
   var KEY = 'hj.';
-  var root = document.documentElement;
-
-  /* 저장된 테마가 있으면 적용 */
-  try {
-    var t = localStorage.getItem(KEY + 'theme');
-    if (t === 'dark' || t === 'light') root.setAttribute('data-theme', t);
-  } catch (e) {}
-
-  function currentTheme() {
-    var attr = root.getAttribute('data-theme');
-    if (attr) return attr;
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  }
-
-  function paintThemeBtn() {
-    var btn = document.getElementById('themeBtn');
-    if (!btn) return;
-    var dark = currentTheme() === 'dark';
-    btn.textContent = dark ? '☀️' : '🌙';
-    btn.setAttribute('aria-label', dark ? '라이트 모드로 보기' : '다크 모드로 보기');
-    btn.title = dark ? '라이트 모드' : '다크 모드';
-  }
 
   document.addEventListener('DOMContentLoaded', function () {
-    paintThemeBtn();
-
-    var themeBtn = document.getElementById('themeBtn');
-    if (themeBtn) {
-      themeBtn.addEventListener('click', function () {
-        var next = currentTheme() === 'dark' ? 'light' : 'dark';
-        root.setAttribute('data-theme', next);
-        try { localStorage.setItem(KEY + 'theme', next); } catch (e) {}
-        paintThemeBtn();
-      });
-    }
-
     var menuBtn = document.getElementById('menuBtn');
     var nav = document.getElementById('nav');
     if (menuBtn && nav) {

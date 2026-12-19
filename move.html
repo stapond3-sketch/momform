@@ -7,12 +7,12 @@
 <meta name="description" content="이사 날짜를 입력하면 D-30부터 D+14까지 할 일과 날짜가 자동으로 계산됩니다. 체크한 진행률은 브라우저에 저장되고, 전입신고·확정일자·공과금 정산까지 1장으로 인쇄하세요.">
 <meta name="keywords" content="이사 체크리스트, 이사 준비물 체크리스트, 전입신고 14일, 확정일자, 이사 후 주소변경, 이사 D-30, 공과금 정산">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://momform.pages.dev/move.html">
+<link rel="canonical" href="https://momform.pages.dev/move">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="한장서식">
 <meta property="og:title" content="날짜 자동 계산 이사 체크리스트 | 한장서식">
 <meta property="og:description" content="이사일을 넣으면 D-30~D+14 일정이 자동으로. 진행률 저장 + 1장 요약 인쇄.">
-<meta property="og:url" content="https://momform.pages.dev/move.html">
+<meta property="og:url" content="https://momform.pages.dev/move">
 <meta name="theme-color" content="#FAF8F4">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
@@ -45,9 +45,12 @@
 
 <header class="site-header no-print">
   <div class="wrap header-inner">
+    <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><span aria-hidden="true">☰</span></button>
     <a class="logo" href="index.html" aria-label="한장서식 홈">
-      <span class="logo-en">MOMFORM</span><span class="logo-sep" aria-hidden="true">·</span><span class="logo-kr">한장서식</span>
+      <svg class="logo-sym" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8.5 4.5h10.6L24.5 10v17.5h-16z"/><path d="M19.1 4.5V10h5.4"/><path d="M12.2 15.4h8.2M12.2 19.6h5.4"/></svg>
+      <span class="logo-type"><span class="logo-en">MOMFORM</span><span class="logo-kr">한장서식</span></span>
     </a>
+    <span class="header-spacer" aria-hidden="true"></span>
     <nav class="nav" id="nav" aria-label="주요 메뉴">
       <a href="exp.html">체험학습</a>
       <a href="sticker.html">칭찬스티커</a>
@@ -67,10 +70,6 @@
       <a href="events.html">이벤트</a>
       <a href="about.html">소개</a>
     </nav>
-    <div class="header-actions">
-      <button class="icon-btn" id="themeBtn" type="button" aria-label="다크 모드로 보기">🌙</button>
-      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav">☰</button>
-    </div>
   </div>
 </header>
 

@@ -1,0 +1,14 @@
+<svg class="fl" xmlns="http://www.w3.org/2000/svg" id="flag-icons-bj" viewBox="0 0 640 480"><style>.fl *{fill:#fff;stroke:#111;stroke-width:2.8;stroke-linejoin:round;stroke-linecap:round;fill-opacity:1;stroke-opacity:1;opacity:1;fill-rule:nonzero}.fl .nf{fill:none}.fl defs,.fl clipPath,.fl mask{stroke:none}</style>
+  <defs>
+    <clipPath id="bj-a">
+      <path fill="gray" d="M67.6-154h666v666h-666z" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#bj-a)" transform="matrix(.961 0 0 .7207 -65 111)">
+    <g fill-rule="evenodd" stroke-width="1pt">
+      <path fill="#319400" d="M0-154h333v666H0z" style="stroke-width:3.364px" />
+      <path fill="#ffd600" d="M333-154h666v333H333z" style="stroke-width:3.364px" />
+      <path fill="#de2110" d="M333 179h666v333H333z" style="stroke-width:3.364px" />
+    </g>
+  </g>
+</svg>

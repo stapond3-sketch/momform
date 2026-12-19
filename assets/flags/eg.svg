@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="flag-art" role="img" aria-label="이집트 국기 색칠 도안" viewBox="0 0 640 480"><style>.flag-art{fill:none;stroke:#111;stroke-width:5.5;stroke-linejoin:round;stroke-linecap:round}.flag-art .occlude{fill:#fff}.flag-art .thin{stroke-width:3.2}.flag-art .hint{fill:#98a1ac;stroke:none;font-size:15px;font-weight:800;text-anchor:middle;font-family:"Pretendard Variable",Pretendard,"Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif}.flag-art .hint.sm{font-size:12px}</style><g transform="translate(0 40) scale(1.33333)">
+  <defs><clipPath id="egClip"><rect x="4" y="4" width="472" height="292" rx="8"/></clipPath></defs>
+  <g clip-path="url(#egClip)">
+    <rect class="occlude" x="4" y="4" width="472" height="292"/>
+    <line x1="4" y1="101.3" x2="476" y2="101.3" stroke-width="5"/>
+    <line x1="4" y1="198.7" x2="476" y2="198.7" stroke-width="5"/>
+    <circle class="occlude" cx="240" cy="150" r="34" stroke-width="4.5"/>
+    <path d="M240 133c-4 0-7 3-7 7 0 3 2 5 4 6-8 1-15 5-20 11 7 1 13-1 18-4-3 6-7 11-12 15 8 0 15-4 17-10 2 6 9 10 17 10-5-4-9-9-12-15 5 3 11 5 18 4-5-6-12-10-20-11 2-1 4-3 4-6 0-4-3-7-7-7z" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M234 168c4 4 8 4 12 0" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <rect x="4" y="4" width="472" height="292" rx="8" fill="none" stroke-width="5.5"/>
+  <text class="hint" x="82" y="56">빨강</text>
+  <text class="hint" x="398" y="56">빨강</text>
+  <text class="hint" x="108" y="156">흰색</text>
+  <text class="hint" x="240" y="238">검정</text>
+  <text class="hint" x="240" y="58">금색 독수리</text>
+</g></svg>

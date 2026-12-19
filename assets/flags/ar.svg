@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="flag-art" role="img" aria-label="아르헨티나 국기 색칠 도안" viewBox="0 0 640 480"><style>.flag-art{fill:none;stroke:#111;stroke-width:5.5;stroke-linejoin:round;stroke-linecap:round}.flag-art .occlude{fill:#fff}.flag-art .thin{stroke-width:3.2}.flag-art .hint{fill:#98a1ac;stroke:none;font-size:15px;font-weight:800;text-anchor:middle;font-family:"Pretendard Variable",Pretendard,"Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif}.flag-art .hint.sm{font-size:12px}</style><g transform="translate(0 40) scale(1.33333)">
+  <defs><clipPath id="arClip"><rect x="4" y="4" width="472" height="292" rx="8"/></clipPath></defs>
+  <g clip-path="url(#arClip)">
+    <rect class="occlude" x="4" y="4" width="472" height="292"/>
+    <line x1="4" y1="101.3" x2="476" y2="101.3" stroke-width="5"/>
+    <line x1="4" y1="198.7" x2="476" y2="198.7" stroke-width="5"/>
+    <circle class="occlude" cx="240" cy="150" r="26" stroke-width="4.5"/>
+    <line x1="270.0" y1="150.0" x2="282.0" y2="150.0" stroke-width="3.2"/><line x1="266.0" y1="165.0" x2="276.4" y2="171.0" stroke-width="3.2"/><line x1="255.0" y1="176.0" x2="261.0" y2="186.4" stroke-width="3.2"/><line x1="240.0" y1="180.0" x2="240.0" y2="192.0" stroke-width="3.2"/><line x1="225.0" y1="176.0" x2="219.0" y2="186.4" stroke-width="3.2"/><line x1="214.0" y1="165.0" x2="203.6" y2="171.0" stroke-width="3.2"/><line x1="210.0" y1="150.0" x2="198.0" y2="150.0" stroke-width="3.2"/><line x1="214.0" y1="135.0" x2="203.6" y2="129.0" stroke-width="3.2"/><line x1="225.0" y1="124.0" x2="219.0" y2="113.6" stroke-width="3.2"/><line x1="240.0" y1="120.0" x2="240.0" y2="108.0" stroke-width="3.2"/><line x1="255.0" y1="124.0" x2="261.0" y2="113.6" stroke-width="3.2"/><line x1="266.0" y1="135.0" x2="276.4" y2="129.0" stroke-width="3.2"/>
+  </g>
+  <rect x="4" y="4" width="472" height="292" rx="8" fill="none" stroke-width="5.5"/>
+  <text class="hint" x="82" y="56">하늘색</text>
+  <text class="hint" x="398" y="56">하늘색</text>
+  <text class="hint" x="82" y="252">하늘색</text>
+  <text class="hint" x="398" y="252">하늘색</text>
+  <text class="hint" x="96" y="155">흰색</text>
+  <text class="hint" x="330" y="155">노랑 해</text>
+</g></svg>
