@@ -1697,3 +1697,11 @@ body.verse-soon .only-v1 { display: none !important; }
   #printArea .hero-sheet .hw-trace { color: #a7a195 !important; }
 }
 .hero-table th:first-child, .hero-table td:first-child { white-space: nowrap; width: 1%; }
+
+/* 2026-12-20 — heroes.html 정렬 토글 (🎵 노래 순 / 👑 왕·역사 순) */
+.sort-tabs { display: flex; width: 100%; margin-bottom: 8px; }
+.sort-tabs .tab { flex: 1 1 0; justify-content: center; text-align: center; white-space: nowrap; }
+.sort-tabs .tab[aria-pressed="true"] { background: var(--brand); color: #fff; box-shadow: var(--shadow-s); }
+@media (max-width: 768px) {
+  .sort-tabs .tab { padding: 7px 8px; font-size: 12.5px; }
+}
