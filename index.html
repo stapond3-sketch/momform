@@ -61,132 +61,115 @@
 </header>
 
 <main id="main">
-  <section class="hero">
+  <section class="hero hero-compact">
     <div class="wrap">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <span class="badge">회원가입 <b>없음</b> · 결제 <b>없음</b> · 설치 <b>없음</b></span>
-          <h1 class="hero-title">한 장이면 끝,<br><em>0원 생활 서식</em></h1>
-          <p class="hero-lead">
-            학교에 낼 체험학습 신청서부터 아이 칭찬스티커판, 이사 체크리스트까지.
-            칸을 채우면 A4 한 장으로 바로 인쇄되고 PDF로 저장됩니다.
-            입력한 내용은 서버로 보내지 않고 브라우저 안에서만 처리합니다.
-          </p>
-          <div class="btn-row">
-            <a class="btn btn-primary" href="#tools">서식 6종 바로 쓰기</a>
-            <a class="btn btn-ghost" href="exp.html">체험학습 신청서 만들기</a>
-          </div>
-          <ul class="hero-points">
-            <li>로그인 없이 바로 인쇄</li>
-            <li>휴대폰에서도 A4 그대로</li>
-            <li>작성 예시·주의사항 함께</li>
-            <li>이사 체크는 진행률 저장</li>
-          </ul>
-        </div>
-        <aside class="hero-card" aria-label="사용 방법">
-          <h2>이렇게 쓰면 됩니다</h2>
-          <ol>
-            <li><span><b>필요한 서식을 고르세요</b>6가지 중 지금 필요한 한 장을 누르면 됩니다.</span></li>
-            <li><span><b>칸을 채우세요</b>이름·기간·장소만 넣으면 오른쪽 종이에 바로 반영됩니다.</span></li>
-            <li><span><b>인쇄 또는 PDF 저장</b>인쇄 창에서 ‘PDF로 저장’을 고르면 파일로도 남습니다.</span></li>
-          </ol>
-          <div class="hero-mini">입력값은 이 브라우저에만 남습니다. 서버 저장·전송 없음.</div>
-        </aside>
-      </div>
+      <span class="badge">회원가입 <b>없음</b> · 결제 <b>없음</b> · 설치 <b>없음</b></span>
+      <h1 class="hero-title">한 장이면 끝, <em>0원 생활 서식</em></h1>
+      <p class="hero-lead">체험학습 신청서부터 칭찬스티커판, 이사 체크리스트까지. 칸을 채우면 A4 한 장으로 바로 인쇄·PDF 저장되고, 입력한 내용은 브라우저 안에서만 처리됩니다.</p>
     </div>
   </section>
 
-  <section class="section" id="tools">
+  <section class="section tools-section" id="tools">
     <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">6가지 생활 서식</span>
-        <h2>지금 필요한 서식부터</h2>
-        <p>모두 무료이고, 인쇄용 종이는 A4 한 장에 맞춰져 있습니다. 각 페이지 아래에는 작성 예시와 자주 틀리는 부분, 제출처별 안내를 함께 정리했습니다.</p>
+      <div class="cat-toolbar no-print">
+        <div class="tabs cat-tabs" role="tablist" aria-label="서식 카테고리">
+          <button class="tab" type="button" role="tab" aria-selected="true" data-cat-filter="all">전체 <span class="tab-n">7</span></button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-cat-filter="school">학교·원 서식 <span class="tab-n">3</span></button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-cat-filter="kid">아이·육아 <span class="tab-n">2</span></button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-cat-filter="home">이사·살림 <span class="tab-n">1</span></button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-cat-filter="event">오늘의 이벤트 <span class="tab-n">1</span></button>
+        </div>
       </div>
-      <div class="cards">
-        <a class="card" href="exp.html">
+      <h2 class="sr-only">카테고리별 생활 서식</h2>
+      <div class="cards tool-cards" id="toolGrid">
+        <a class="card card-compact" href="exp.html" data-cat="school">
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 12h7M9 16h5"/></svg>
           </span>
-          <h3>교외·현장체험학습 신청서 &amp; 보고서</h3>
-          <p>학교급·기간·장소·학습계획을 넣으면 제출용 신청서가 완성됩니다. 체험 후에는 같은 화면에서 보고서까지.</p>
-          <div class="tags"><span class="tag">신청서</span><span class="tag">보고서</span><span class="tag">나이스 안내</span></div>
-          <span class="go">만들기</span>
-        </a>
-        <a class="card" href="sticker.html">
-          <span class="card-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 12 3 3 5-6"/></svg>
+          <span class="card-body">
+            <span class="card-cat">학교·원 서식</span>
+            <h3>교외·현장체험학습 신청서 &amp; 보고서</h3>
+            <p>학교급·기간·장소·학습계획을 넣으면 제출용 신청서와 보고서가 완성됩니다.</p>
+            <span class="go">만들기</span>
           </span>
-          <h3>맞춤 칭찬스티커판</h3>
-          <p>아이 이름·칸수(10/20/30/50)·테마·보상을 고르면 바로 인쇄. 화면에서 도장을 찍어 미리 써 볼 수도 있습니다.</p>
-          <div class="tags"><span class="tag">10~50칸</span><span class="tag">5가지 테마</span><span class="tag">도장 테스트</span></div>
-          <span class="go">만들기</span>
         </a>
-        <a class="card" href="move.html">
-          <span class="card-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 3l9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg>
-          </span>
-          <h3>날짜 자동 이사 체크리스트</h3>
-          <p>이사일만 넣으면 D-30부터 D+14까지 날짜가 계산됩니다. 체크한 진행률은 브라우저에 저장되고 요약 1장으로 인쇄됩니다.</p>
-          <div class="tags"><span class="tag">D-30~D+14</span><span class="tag">진행률 저장</span><span class="tag">전입신고</span></div>
-          <span class="go">만들기</span>
-        </a>
-        <a class="card" href="prep.html">
-          <span class="card-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7V5a4 4 0 0 1 8 0v2"/><rect x="3" y="7" width="18" height="14" rx="3"/><path d="M8 12h8"/></svg>
-          </span>
-          <h3>어린이집·유치원·초등 준비물</h3>
-          <p>연령반을 고르면 필수 / 원에서 지급 / 입소 후 구매로 나눠 보여 줍니다. 중복 구매를 줄이는 체크리스트.</p>
-          <div class="tags"><span class="tag">0·1·2세</span><span class="tag">유치원</span><span class="tag">초등 1년</span></div>
-          <span class="go">만들기</span>
-        </a>
-        <a class="card" href="absent.html">
+        <a class="card card-compact" href="absent.html" data-cat="school">
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/><path d="M9 15h6"/></svg>
           </span>
-          <h3>결석 신고서 · 결석계</h3>
-          <p>질병·법정감염병·경조사 사유를 고르면 필요한 증빙서류가 자동으로 정리됩니다. 학교용과 어린이집용 모두.</p>
-          <div class="tags"><span class="tag">증빙 자동 안내</span><span class="tag">5일 이내</span><span class="tag">어린이집용</span></div>
-          <span class="go">만들기</span>
+          <span class="card-body">
+            <span class="card-cat">학교·원 서식</span>
+            <h3>결석 신고서 · 결석계</h3>
+            <p>질병·감염병·경조사 사유를 고르면 필요한 증빙서류가 자동으로 정리됩니다. 학교용·어린이집용.</p>
+            <span class="go">만들기</span>
+          </span>
         </a>
-        <a class="card" href="coloring.html">
+        <a class="card card-compact" href="prep.html" data-cat="school">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7V5a4 4 0 0 1 8 0v2"/><rect x="3" y="7" width="18" height="14" rx="3"/><path d="M8 12h8"/></svg>
+          </span>
+          <span class="card-body">
+            <span class="card-cat">학교·원 서식</span>
+            <h3>어린이집·유치원·초등 준비물</h3>
+            <p>연령반을 고르면 필수 / 원에서 지급 / 입소 후 구매로 나눠 보여 주는 체크리스트.</p>
+            <span class="go">만들기</span>
+          </span>
+        </a>
+        <a class="card card-compact" href="sticker.html" data-cat="kid">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 12 3 3 5-6"/></svg>
+          </span>
+          <span class="card-body">
+            <span class="card-cat">아이·육아</span>
+            <h3>맞춤 칭찬스티커판</h3>
+            <p>아이 이름·칸수(10/20/30/50)·테마·보상을 고르면 바로 인쇄, 도장 테스트도 가능합니다.</p>
+            <span class="go">만들기</span>
+          </span>
+        </a>
+        <a class="card card-compact" href="coloring.html" data-cat="kid">
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 0-4h-1a2 2 0 0 1 0-4h4a4 4 0 0 0 4-4c0-3.3-3.6-6-8-6z"/><circle cx="8" cy="9" r="1.2"/><circle cx="12" cy="7" r="1.2"/><circle cx="7" cy="14" r="1.2"/></svg>
           </span>
-          <h3>창작 색칠공부 도안 4종</h3>
-          <p>공룡·로봇·공주·곰돌이를 직접 그린 선화로 준비했습니다. 아이 이름을 넣어 A4 가득 인쇄하세요.</p>
-          <div class="tags"><span class="tag">자체 제작</span><span class="tag">저작권 걱정 없음</span><span class="tag">이름 넣기</span></div>
-          <span class="go">만들기</span>
+          <span class="card-body">
+            <span class="card-cat">아이·육아</span>
+            <h3>창작 색칠공부 도안 4종</h3>
+            <p>공룡·로봇·공주·곰돌이를 직접 그린 선화. 아이 이름을 넣어 A4 가득 인쇄하세요.</p>
+            <span class="go">만들기</span>
+          </span>
+        </a>
+        <a class="card card-compact" href="move.html" data-cat="home">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 3l9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg>
+          </span>
+          <span class="card-body">
+            <span class="card-cat">이사·살림</span>
+            <h3>날짜 자동 이사 체크리스트</h3>
+            <p>이사일만 넣으면 D-30부터 D+14까지 날짜가 계산되고, 체크한 진행률이 저장됩니다.</p>
+            <span class="go">만들기</span>
+          </span>
+        </a>
+        <a class="card card-compact card-event" href="events.html" data-cat="event">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13"/><path d="M12 8c-2.5 0-4-1.2-4-2.5S9.1 3 10.2 3C11.7 3 12 5 12 8zM12 8c2.5 0 4-1.2 4-2.5S14.9 3 13.8 3C12.3 3 12 5 12 8z"/></svg>
+          </span>
+          <span class="card-body">
+            <span class="card-cat">오늘의 이벤트 · 매일 오전 갱신</span>
+            <h3>오늘의 클린 이벤트 모음</h3>
+            <p>공공기관·지자체 무료 경품 이벤트를 마감 임박순으로. 퀴즈 정답과 마감 시간까지 한눈에.</p>
+            <span class="go">이벤트 보기</span>
+          </span>
         </a>
       </div>
     </div>
   </section>
 
-  <section class="section" style="padding-top:0">
+  <section class="section info-compact">
     <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">이용 안내</span>
-        <h2>왜 무료이고, 무엇을 저장하나요</h2>
-        <p>광고로 운영되는 무료 서식 사이트입니다. 개인정보를 팔거나 가입을 요구하지 않습니다.</p>
+      <div class="mini-notes">
+        <div class="mini-note"><b>서버에 저장하지 않아요</b><span>이름·연락처는 브라우저 안에서만 쓰이고 전송·보관되지 않습니다.</span></div>
+        <div class="mini-note"><b>체크 표시만 내 브라우저에</b><span>이사·준비물 체크는 localStorage에 남고, 브라우저 데이터를 지우면 사라집니다.</span></div>
+        <div class="mini-note"><b>인쇄가 안 되면</b><span>용지 A4 · 배율 100% · 여백 ‘기본’. 휴대폰은 ‘PDF로 저장’을 고르세요.</span></div>
       </div>
-      <div class="steps">
-        <div class="step">
-          <div class="num">1</div>
-          <h3>서버에 저장하지 않습니다</h3>
-          <p>이름·연락처·주소 같은 입력값은 브라우저 메모리에서만 쓰이고, 인쇄 화면을 만드는 데만 사용됩니다. 서버로 전송되거나 보관되지 않습니다.</p>
-        </div>
-        <div class="step">
-          <div class="num">2</div>
-          <h3>체크한 것만 내 브라우저에</h3>
-          <p>이사·준비물 체크리스트의 체크 표시만 브라우저 저장소(localStorage)에 남습니다. 쿠키를 지우면 함께 사라집니다.</p>
-        </div>
-        <div class="step">
-          <div class="num">3</div>
-          <h3>인쇄가 안 되면</h3>
-          <p>인쇄 창에서 용지를 A4, 배율 100%, 여백 ‘기본’으로 두세요. 휴대폰은 ‘PDF로 저장’을 고르면 파일로 받을 수 있습니다.</p>
-        </div>
-      </div>
-
       <div class="ad-slot" aria-hidden="true">
         <div>
           <div class="ad-label">ADVERTISEMENT</div>
@@ -195,74 +178,19 @@
       </div>
     </div>
   </section>
-
-  <section class="section" style="padding-top:0">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">자주 찾는 서식</span>
-        <h2>이런 때 쓰세요</h2>
-      </div>
-      <div class="cards">
-        <a class="card" href="exp.html">
-          <h3 style="font-size:16.5px">“다음 주에 가족여행 가는데 학교에 뭘 내야 하지?”</h3>
-          <p>체험학습 신청서와 보고서를 한 화면에서. 제출 기한과 나이스 입력 방법도 함께 확인하세요.</p>
-          <span class="go">체험학습 서식</span>
-        </a>
-        <a class="card" href="move.html">
-          <h3 style="font-size:16.5px">“이사 3주 남았는데 뭐부터 해야 하지?”</h3>
-          <p>이사일을 넣으면 오늘 해야 할 일과 전입신고 마감일까지 날짜로 알려 줍니다.</p>
-          <span class="go">이사 체크리스트</span>
-        </a>
-        <a class="card" href="sticker.html">
-          <h3 style="font-size:16.5px">“겨울방학인데 아이 습관 잡아 볼까?”</h3>
-          <p>이름과 목표를 넣은 칭찬스티커판을 바로 인쇄해 냉장고에 붙여 보세요.</p>
-          <span class="go">칭찬스티커판</span>
-        </a>
-        <a class="card" href="events.html">
-          <h3 style="font-size:16.5px">“오늘 응모할 무료 경품 뭐 있지?”</h3>
-          <p>공공기관·지자체 클린 이벤트를 매일 오전에 갱신합니다. 퀴즈 정답과 마감 시간까지 한눈에.</p>
-          <span class="go">오늘의 클린 이벤트</span>
-        </a>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer class="site-footer no-print">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div>
-        <a class="logo" href="index.html">
-          <span class="logo-mark" aria-hidden="true">한</span>
-          <span class="logo-text">한장서식<small>0원 생활 서식</small></span>
-        </a>
-        <p>학교·집·아이 때문에 급하게 필요해지는 종이 서식을, 회원가입 없이 A4 한 장으로 만들어 드립니다.</p>
-      </div>
-      <div>
-        <h3>서식</h3>
-        <ul>
-          <li><a href="exp.html">교외·현장체험학습</a></li>
-          <li><a href="sticker.html">칭찬스티커판</a></li>
-          <li><a href="move.html">이사 체크리스트</a></li>
-          <li><a href="prep.html">입학·입소 준비물</a></li>
-          <li><a href="absent.html">결석 신고서</a></li>
-          <li><a href="coloring.html">색칠공부 도안</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>사이트</h3>
-        <ul>
-          <li><a href="events.html">오늘의 클린 이벤트</a></li>
-          <li><a href="about.html">사이트 소개</a></li>
-          <li><a href="privacy.html">개인정보처리방침</a></li>
-          <li><a href="contact.html">문의하기</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© <span data-year>2026</span> 한장서식. 입력한 정보는 서버에 저장되지 않습니다.</span>
-      <span>이 사이트의 서식은 일반적인 안내용이며, 최종 제출 서식은 학교·기관 안내를 따르세요.</span>
-    </div>
+  <div class="wrap footer-slim">
+    <nav class="footer-links" aria-label="푸터 메뉴">
+      <a href="about.html">사이트 소개</a>
+      <span aria-hidden="true">·</span>
+      <a href="privacy.html">개인정보처리방침</a>
+      <span aria-hidden="true">·</span>
+      <a href="contact.html">문의하기</a>
+    </nav>
+    <p class="footer-copy">© 2026 한장서식 (momform.pages.dev). All rights reserved.</p>
+    <p class="footer-note">가정·학교·원 내 개인 인쇄 무료 · 무단 복제·재배포 및 상업적 판매 금지 · 입력 정보는 서버에 저장되지 않습니다.</p>
   </div>
 </footer>
 

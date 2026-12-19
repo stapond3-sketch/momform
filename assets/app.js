@@ -61,6 +61,26 @@
     document.querySelectorAll('[data-year]').forEach(function (el) {
       el.textContent = String(new Date().getFullYear());
     });
+
+    /* 홈 카테고리 필터 탭 */
+    var catTabs = document.querySelectorAll('[data-cat-filter]');
+    var catCards = document.querySelectorAll('#toolGrid [data-cat]');
+    if (catTabs.length && catCards.length) {
+      var filterCats = function (cat) {
+        for (var i = 0; i < catCards.length; i++) {
+          var on = cat === 'all' || catCards[i].getAttribute('data-cat') === cat;
+          catCards[i].classList.toggle('hidden', !on);
+        }
+        for (var j = 0; j < catTabs.length; j++) {
+          catTabs[j].setAttribute('aria-selected', catTabs[j].getAttribute('data-cat-filter') === cat ? 'true' : 'false');
+        }
+      };
+      for (var k = 0; k < catTabs.length; k++) {
+        catTabs[k].addEventListener('click', function () {
+          filterCats(this.getAttribute('data-cat-filter'));
+        });
+      }
+    }
   });
 
   /* 공용 저장소 — 이 브라우저에만 저장되고 어디로도 전송되지 않습니다. */

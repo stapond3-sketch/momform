@@ -421,20 +421,20 @@ select { appearance: none; background-image:
 .ad-slot .ad-label { font-size: 10.5px; color: var(--muted); letter-spacing: .12em; font-weight: 700; }
 .ad-slot .ad-note { font-size: 12px; color: var(--muted); }
 
-/* ---------- 푸터 ---------- */
+/* ---------- 푸터 (슬림 1단) ---------- */
 .site-footer {
   border-top: 1px solid var(--line); background: var(--surface);
-  margin-top: 70px; padding: 40px 0 44px;
+  margin-top: 48px; padding: 24px 0 28px;
 }
-.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; }
-.footer-grid h3 { font-size: 13px; color: var(--ink); letter-spacing: .04em; margin-bottom: 10px; }
-.footer-grid p { font-size: 13.3px; color: var(--muted); margin: 10px 0 0; }
-.footer-grid ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 7px; }
-.footer-grid ul a { font-size: 13.5px; color: var(--ink-2); }
-.footer-bottom {
-  margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--line);
-  font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between;
+.footer-slim { display: flex; flex-direction: column; align-items: center; gap: 7px; text-align: center; }
+.footer-links {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 4px;
+  font-size: 13.5px; font-weight: 700; color: var(--muted);
 }
+.footer-links a { color: var(--ink-2); padding: 4px 8px; border-radius: 7px; }
+.footer-links a:hover { background: var(--bg-soft); color: var(--ink); text-decoration: none; }
+.footer-copy { margin: 0; font-size: 12.5px; color: var(--muted); }
+.footer-note { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.55; }
 
 /* ---------- 유틸 ---------- */
 .muted { color: var(--muted); }
@@ -541,7 +541,6 @@ select { appearance: none; background-image:
   .preview { margin-top: 6px; }
   .hero-grid { grid-template-columns: 1fr; gap: 30px; }
   .cards { grid-template-columns: repeat(2, 1fr); }
-  .footer-grid { grid-template-columns: 1fr 1fr; }
   .related-grid { grid-template-columns: repeat(2, 1fr); }
   .design-grid { grid-template-columns: repeat(4, 1fr); }
 }
@@ -561,7 +560,6 @@ select { appearance: none; background-image:
   .cards { grid-template-columns: 1fr; }
   .related-grid { grid-template-columns: 1fr; }
   .design-grid { grid-template-columns: repeat(2, 1fr); }
-  .footer-grid { grid-template-columns: 1fr; gap: 22px; }
   .paper { padding: 8mm 7mm; font-size: 10pt; }
   .paper .doc-title { font-size: 16pt; }
   .guide-inner { padding: 20px 16px; }
@@ -710,3 +708,60 @@ select { appearance: none; background-image:
 }
 
 .tool-head .eyebrow { display: inline-block; margin-bottom: 6px; }
+
+/* ---------- 홈: 콤팩트 히어로 · 카테고리 탭 · 콤팩트 카드 ---------- */
+.hero-compact .wrap { padding-top: 30px; padding-bottom: 26px; }
+.hero-compact .hero-title { font-size: clamp(24px, 3.2vw, 36px); margin: 12px 0 8px; }
+.hero-compact .hero-lead { font-size: clamp(14.5px, 1.5vw, 16px); margin: 0; max-width: 48em; }
+
+.tools-section { padding: 22px 0 30px; }
+.cat-toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.cat-tabs { margin-bottom: 0; }
+.cat-tabs .tab { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.cat-tabs .tab-n {
+  display: inline-block; min-width: 20px; margin-left: 3px; padding: 1px 6px;
+  border-radius: 999px; background: var(--bg-soft); color: var(--muted);
+  font-size: 11.5px; font-weight: 800; text-align: center;
+}
+.cat-tabs .tab[aria-selected="true"] .tab-n { background: var(--brand-soft); color: var(--brand); }
+
+.tool-cards { gap: 14px; }
+.card-compact {
+  flex-direction: row; align-items: flex-start; gap: 13px;
+  padding: 17px 17px 15px; border-radius: var(--radius-s);
+}
+.card-compact .card-icon { width: 44px; height: 44px; border-radius: 12px; flex: 0 0 auto; }
+.card-compact .card-icon svg { width: 22px; height: 22px; }
+.card-compact .card-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.card-compact .card-cat { font-size: 11.5px; font-weight: 800; color: var(--brand); letter-spacing: -.01em; }
+.card-compact h3 { font-size: 16px; font-weight: 800; line-height: 1.36; }
+.card-compact p { font-size: 13.3px; line-height: 1.5; color: var(--muted); flex: 1; }
+.card-compact .go { margin-top: 5px; font-size: 13px; }
+.card-compact.card-event { background: linear-gradient(155deg, var(--accent-soft) 0%, var(--surface) 58%); }
+.card-compact.card-event .card-icon { background: var(--surface); color: var(--accent); }
+.card-compact.card-event .card-cat,
+.card-compact.card-event .go { color: var(--accent); }
+
+.info-compact { padding: 8px 0 36px; }
+.mini-notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.mini-note {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  padding: 12px 14px; display: flex; flex-direction: column; gap: 3px;
+}
+.mini-note b { font-size: 13px; color: var(--ink); }
+.mini-note span { font-size: 12.3px; color: var(--muted); line-height: 1.5; }
+.info-compact .ad-slot { margin-top: 16px; }
+
+@media (max-width: 1000px) {
+  .mini-notes { grid-template-columns: 1fr; }
+}
+@media (max-width: 780px) {
+  .hero-compact .wrap { padding-top: 20px; padding-bottom: 18px; }
+  .hero-compact .hero-title { margin: 10px 0 6px; }
+  .tools-section { padding: 14px 0 26px; }
+  .cat-toolbar { margin-bottom: 12px; }
+  .cat-tabs { display: flex; flex-wrap: wrap; width: 100%; }
+  .cat-tabs .tab { padding: 8px 11px; font-size: 13px; }
+  .card-compact { padding: 14px 14px 13px; }
+  .site-footer { margin-top: 34px; padding: 20px 0 24px; }
+}
