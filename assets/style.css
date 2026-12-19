@@ -1636,3 +1636,64 @@ body.hj-png-busy [data-save-png]{opacity:.6;pointer-events:none}
   .ctry-card .ctry-ref{top:6px;right:6px;width:20px;height:15px}
   .panel{padding:16px 13px}
 }
+
+/* =========================================================
+   2026-12-20 — 한국을 빛낸 100명의 위인들 색칠공부 (heroes.html)
+   ========================================================= */
+.hero-tabs { margin-bottom: 10px; }
+.hero-tabs .tab { display: inline-flex; align-items: center; gap: 5px; }
+.hero-tabs .tab-n { font-size: 11px; font-weight: 800; background: var(--bg-soft); color: var(--muted); border-radius: 999px; padding: 1px 7px; }
+.hero-tabs .tab[aria-selected="true"] .tab-n { background: var(--brand-soft); color: var(--brand); }
+.hero-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; max-height: 360px; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 2px 4px 4px 2px; }
+.hero-card { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; padding: 5px 5px 6px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--surface); cursor: pointer; text-align: center; font: inherit; color: var(--ink); transition: .15s ease; }
+.hero-card img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: contain; display: block; border-radius: 5px; border: 1px solid var(--line); background: #fff; }
+.hero-card b { font-size: 12.5px; font-weight: 800; line-height: 1.25; }
+.hero-card small { font-size: 10.5px; font-weight: 700; color: var(--muted); line-height: 1.1; }
+.hero-card:hover { border-color: var(--line-2); }
+.hero-card[aria-pressed="true"] { border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand-soft); }
+.hero-card[aria-pressed="true"] b { color: var(--brand); }
+.hero-soon { padding: 14px 14px 12px; border: 1px dashed var(--line-2); border-radius: 8px; background: var(--bg-soft); font-size: 13px; color: var(--ink-2); line-height: 1.6; }
+.hero-soon b { display: block; font-size: 14px; color: var(--ink); margin-bottom: 4px; }
+.hero-soon p { margin: 0; }
+
+/* A4 위인 도안 */
+.color-sheet.hero-sheet { min-height: 250mm; }
+.hero-sheet .hero-head { text-align: center; padding-bottom: 3mm; border-bottom: 1.5px solid #333; margin-bottom: 3.5mm; }
+.hero-sheet .hero-kicker { margin: 0 0 1.6mm; font-size: 9.5pt; font-weight: 800; letter-spacing: .08em; color: #444; }
+.hero-sheet .hero-title { margin: 0; font-size: 23pt; font-weight: 800; letter-spacing: .02em; line-height: 1.2; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1.5mm 2.5mm; }
+.hero-sheet .hero-era { font-size: 10.5pt; font-weight: 800; color: #333; border: 1.2px solid #555; border-radius: 999px; padding: 0.5mm 3mm; letter-spacing: 0; line-height: 1.4; }
+.hero-sheet .hero-lyric { margin: 2mm 0 0; font-size: 12.5pt; font-weight: 700; color: #1c1c1c; line-height: 1.4; }
+.hero-sheet .hero-deed { margin: 1.2mm 0 0; font-size: 10.5pt; color: #3d3d3d; line-height: 1.45; }
+.hero-sheet .hero-facts { margin: 2.2mm 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 1.4mm 1.8mm; }
+.hero-sheet .hero-fact { display: inline-flex; align-items: baseline; gap: 1.3mm; padding: 0.6mm 2.8mm; border: 1px solid #b9b4a8; border-radius: 999px; background: #f6f4ee; font-size: 9.6pt; font-weight: 700; color: #222; line-height: 1.35; }
+.hero-sheet .hero-fact b { font-size: 8.4pt; font-weight: 800; color: #666; letter-spacing: .02em; }
+.hero-sheet .art { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; min-height: 0; }
+.color-sheet.hero-sheet .art img { width: 100%; height: auto; max-height: 196mm; object-fit: contain; display: block; margin: 0 auto; }
+.hero-sheet .hero-write { display: flex; align-items: flex-end; gap: 3mm; border-top: 1.5px solid #333; margin-top: 3mm; padding-top: 2.4mm; }
+.hero-sheet .hw-label { flex: 0 0 auto; font-size: 9.5pt; font-weight: 800; color: #333; padding-bottom: 1.2mm; white-space: nowrap; }
+.hero-sheet .hw-trace { flex: 0 0 auto; font-size: 19pt; font-weight: 800; letter-spacing: .14em; line-height: 1.1; color: #b7b1a5; padding-bottom: 0.4mm; white-space: nowrap; }
+.hero-sheet .hw-line { flex: 1 1 auto; min-width: 18mm; height: 9mm; border-bottom: 1.3px dashed #777; }
+body.verse-soon .only-v1 { display: none !important; }
+.soon-sheet { display: flex; align-items: center; justify-content: center; text-align: center; }
+.soon-sheet .soon-inner { max-width: 360px; margin: 0 auto; padding: 20mm 0; }
+.soon-sheet .soon-kicker { display: inline-block; margin: 0 0 10px; padding: 3px 11px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); font-size: 11.5px; font-weight: 800; }
+.soon-sheet h2 { margin: 0 0 10px; font-size: 20px; font-weight: 800; color: #222; }
+.soon-sheet p { margin: 0 0 14px; font-size: 13.5px; line-height: 1.65; color: #555; }
+
+@media screen {
+  .color-sheet.hero-sheet { min-height: 0; }
+  .color-sheet.hero-sheet .art img { max-height: 186mm; }
+}
+@media (max-width: 768px) {
+  .hero-grid { max-height: 280px; gap: 6px; }
+  .hero-card b { font-size: 12px; }
+  .hero-tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+  .hero-tabs .tab { flex: 0 0 auto; white-space: nowrap; }
+}
+@media print {
+  #printArea .color-sheet.hero-sheet { min-height: 0; height: auto; }
+  #printArea .color-sheet.hero-sheet .art img { max-height: 198mm; }
+  #printArea .hero-sheet .hero-fact { background: #fff !important; border-color: #888 !important; }
+  #printArea .hero-sheet .hw-trace { color: #a7a195 !important; }
+}
+.hero-table th:first-child, .hero-table td:first-child { white-space: nowrap; width: 1%; }
