@@ -1,19 +1,21 @@
 # 한장서식 — 0원 생활 서식 (정적 사이트)
 
-회원가입 없이 칸을 채워 A4로 인쇄하는 생활 서식 도구 6종 + 애드센스 심사용 페이지로 구성된 **완전한 정적 웹사이트**입니다.
+회원가입 없이 칸을 채워 A4로 인쇄하는 생활 서식·학습지·색칠북·계산기 도구 13종 + 애드센스 심사용 페이지로 구성된 **완전한 정적 웹사이트**입니다.
 서버·데이터베이스·빌드 과정이 필요 없습니다. 폴더를 그대로 올리면 바로 서비스됩니다.
 
 ## 1. 폴더 구조
 
 ```
 life-templates-site/
-├── index.html            메인 (도구 11개 카드, 카테고리 탭, 사용 안내)
+├── index.html            메인 (도구 13개 카드, 카테고리 탭, 사용 안내)
 ├── exp.html              교외·현장체험학습 신청서 & 보고서
 ├── sticker.html          맞춤 칭찬스티커판
 ├── move.html             날짜 자동 이사 체크리스트 (진행률 localStorage 저장)
 ├── prep.html             어린이집·유치원·초등 입학 준비물 체크리스트
 ├── absent.html           결석 신고서·결석계 (학교 / 어린이집)
-├── coloring.html         색칠공부 도안 — 창작 4종 + 스토리텔링 색칠북 2종(아기돼지 3형제, 코가 길어지는 약속 동화)
+├── coloring.html         색칠공부 도안 — 창작 4종 + 스토리텔링 색칠북 8종 32장면(아기돼지 3형제, 코가 길어지는 약속 동화, 해와 달이 된 오누이, 토끼와 거북이, 흥부와 놀부, 개미와 베짱이, 빨간 모자, 미운 오리 새끼) = 36장면
+├── tax-calc.html         세금 계산기 (프리랜서 3.3% 원천징수·종합소득세·증여세·주택 취득세, 결과 A4 인쇄)
+├── loan-calc.html        대출이자 계산기 (원리금균등·원금균등·만기일시, 거치기간, 회차별 상환 스케줄)
 ├── hangul.html           한글 가나다라 · 기초 낱말 따라쓰기 (자음·모음·낱말 + 그림 SVG)
 ├── alphabet.html         알파벳 A~Z · 기초 영단어 쓰기 (4선지 점선 따라쓰기)
 ├── countries.html        세계 국기 색칠 · 수도 학습지 (전 세계 196개국, 대륙별 탭·검색·색칠 선화 assets/flags/·따라쓰기·맞추기)
@@ -24,7 +26,7 @@ life-templates-site/
 ├── contact.html          문의 안내 (애드센스 필수)
 ├── 404.html              없는 페이지 안내
 ├── robots.txt            검색 로봇 안내 + sitemap 위치
-├── sitemap.xml           페이지 15개 목록 (확장자 없는 클린 URL — Cloudflare Pages 308 리다이렉트에 맞춤)
+├── sitemap.xml           페이지 17개 목록 (확장자 없는 클린 URL — Cloudflare Pages 308 리다이렉트에 맞춤)
 ├── googlefe7c8546568153fb.html / naver69e685eac009aa6848444ef883ec5f1d.html  검색 소유확인 파일
 ├── assets/
 │   ├── style.css         공통 스타일 (캄 웜 아이보리 #FAF8F4 고정 · A4 인쇄 · 2026-12-19 야간모드 삭제)
@@ -38,7 +40,7 @@ life-templates-site/
 
 1. **주소(도메인)** — 지금은 `https://momform.pages.dev`이라는 임시 주소가 들어 있습니다.
    배포 후 실제 주소로 아래 파일의 `https://momform.pages.dev`을 모두 바꾸세요.
-   - `sitemap.xml` (15곳, `/events`·`/countries`처럼 확장자 없는 클린 URL)
+   - `sitemap.xml` (17곳, `/events`·`/countries`처럼 확장자 없는 클린 URL)
    - `robots.txt` (1곳)
    - 각 HTML의 `<link rel="canonical">`, `og:url` (확장자 없는 클린 URL)
 
@@ -96,7 +98,7 @@ life-templates-site/
 
 - 모든 페이지는 **상대 경로**(`exp.html`, `assets/style.css`)를 씁니다. 파일을 다른 폴더로 옮기지 마세요.
 - `move.html`, `prep.html`의 체크 상태는 `localStorage`(키 접두사 `hj.`)에 저장됩니다. 서버 저장은 없습니다.
-- 색칠 도안 SVG는 `coloring.html` 안에 직접 들어 있습니다. 도안을 추가하려면 `<article class="paper color-sheet" data-key="..." data-label="...">` 블록을 복사해 SVG를 바꾸면 카드도 자동으로 생깁니다.
+- 색칠 도안은 `tmp/build_coloring.py`(+ `tmp/gen_story.py`, `tmp/gen_story2.py`)로 `coloring.html`을 다시 만듭니다. 계산기 페이지는 `tmp/build_calc_pages.py`로 생성하고, 상단 내비게이션은 `tmp/learn_common.py`·`tmp/build_events_page.py`와 각 HTML을 같이 맞춥니다.
 - 서식 문구를 고칠 때는 화면 입력 폼과 `<div id="printArea">` 안의 값을 **함께** 고쳐야 합니다(미리보기는 JS가 입력값으로 덮어씁니다).
 - 안내 문구의 근거: 학교생활기록 작성 및 관리지침 별표 8(출결), 주민등록법 제16·37조, 자동차관리법 제11조, 정부24 전입신고 안내. 제도가 바뀌면 해당 문단을 갱신하세요.
 
