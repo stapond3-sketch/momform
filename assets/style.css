@@ -1705,3 +1705,44 @@ body.verse-soon .only-v1 { display: none !important; }
 @media (max-width: 768px) {
   .sort-tabs .tab { padding: 7px 8px; font-size: 12.5px; }
 }
+
+/* =========================================================
+   2026-12-20 — 모바일 배율·중복 버튼 정리 (heroes.html · coloring.html)
+   · ≤900px: 미리보기 바의 중복 인쇄/PNG 버튼 숨김, 제목 1줄 유지
+   · ≤640px(화면): A4 시트의 제목·가사·업적·배지·이름 줄을 모바일 비율로 축소
+   · @media print 규칙은 건드리지 않음
+   ========================================================= */
+@media (max-width: 900px) {
+  .preview-bar {
+    padding: 9px 13px; gap: 8px; font-size: 12.5px; min-height: 0;
+  }
+  .preview-bar > span,
+  .preview-bar #currentName {
+    flex: 1 1 auto; min-width: 0;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    line-height: 1.35;
+  }
+  .preview-bar .btn-row { display: none; }
+  .panel .btn-row .btn { white-space: nowrap; }
+}
+@media screen and (max-width: 640px) {
+  .paper.color-sheet { padding: 4.5mm 4mm; }
+  /* 위인 색칠 도안 */
+  .hero-sheet .hero-head { padding-bottom: 2mm; margin-bottom: 2.4mm; }
+  .hero-sheet .hero-kicker { font-size: 8.5px; letter-spacing: .05em; margin-bottom: 1mm; }
+  .hero-sheet .hero-title { font-size: 21px; letter-spacing: .01em; gap: 1mm 1.8mm; }
+  .hero-sheet .hero-era { font-size: 11px; padding: .3mm 2.3mm; border-width: 1px; }
+  .hero-sheet .hero-lyric { font-size: 13px; margin-top: 1.3mm; }
+  .hero-sheet .hero-deed { font-size: 11.5px; margin-top: .8mm; }
+  .hero-sheet .hero-facts { margin-top: 1.4mm; gap: 1mm 1.2mm; }
+  .hero-sheet .hero-fact { font-size: 11px; padding: .45mm 2.3mm; gap: 1mm; }
+  .hero-sheet .hero-fact b { font-size: 9.5px; }
+  .hero-sheet .hero-write { margin-top: 2.2mm; padding-top: 1.8mm; gap: 2mm; }
+  .hero-sheet .hw-label { font-size: 10px; padding-bottom: .8mm; }
+  .hero-sheet .hw-trace { font-size: 15px; padding-bottom: .3mm; }
+  .hero-sheet .hw-line { height: 7mm; }
+  /* 고퀄 색칠 도안(coloring.html) */
+  .color-sheet .name-bar { font-size: 11px; gap: 4mm; padding-bottom: 2mm; margin-bottom: 2.6mm; }
+  .color-sheet .name-bar .nb-name { font-size: 13.5px; }
+  .color-sheet .img-note { font-size: 11px; margin-top: 2mm; }
+}

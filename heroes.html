@@ -539,14 +539,13 @@
           </div>
           <div class="field only-v1" style="margin-top:14px">
             <label for="childName">아이 이름</label>
-            <input type="text" id="childName" placeholder="예: 유안" autocomplete="off" maxlength="12">
-            <span class="hint">도안 아래 ‘이름 따라 쓰기’에 연한 회색 글씨로 들어갑니다. 비워 두면 ○○○로 나와요.</span>
+            <input type="text" id="childName" placeholder="예: 하준" autocomplete="off" maxlength="12">
+            <span class="hint">‘이름 따라 쓰기’에 회색 글씨로 들어가요</span>
           </div>
           <div class="btn-row only-v1" style="margin-top:6px">
-            <button class="btn btn-primary" type="button" data-print>🖨 이 위인 인쇄</button>
+            <button class="btn btn-primary" type="button" data-print>🖨 인쇄</button>
             <button class="btn btn-sm" type="button" id="printAll">1절 18명 전체 인쇄</button>
           </div>
-          <p class="hint only-v1" style="margin-top:10px">인쇄는 A4·배율 100%·여백 최소로 하면 그림이 가장 크게 나옵니다. 카카오톡 안에서 열었다면 인쇄 버튼을 눌러 크롬으로 바로 넘어가세요.</p>
         </section>
       </div>
 
@@ -2159,7 +2158,7 @@
 
   function updatePrintLabel(){
     if (mode === 'time') {
-      $('printAll').textContent = '전체 ' + TIME_ORDER.length + '명 역사 순 인쇄';
+      $('printAll').textContent = '전체 ' + TIME_ORDER.length + '명 전체 인쇄';
     } else {
       $('printAll').textContent = verse + '절 ' + (VERSE_COUNT[verse] || 0) + '명 전체 인쇄';
     }

@@ -163,13 +163,12 @@
           <div class="field" style="margin-top:16px">
             <label for="childName">아이 이름</label>
             <input type="text" id="childName" placeholder="예: 하늘" autocomplete="off" maxlength="12">
-            <span class="hint">인쇄물 위쪽에 ‘이름’으로 들어갑니다. 비워 두면 ○○○로 나옵니다.</span>
+            <span class="hint">인쇄물 위쪽 ‘이름’ 칸에 들어가요</span>
           </div>
           <div class="btn-row" style="margin-top:6px">
-            <button class="btn btn-primary" type="button" data-print>🖨 이 도안 인쇄</button>
-            <button class="btn btn-sm" type="button" id="printAll">이 테마 4장 모두 인쇄</button>
+            <button class="btn btn-primary" type="button" data-print>🖨 인쇄</button>
+            <button class="btn btn-sm" type="button" id="printAll">4장 전체 인쇄</button>
           </div>
-          <p class="hint" style="margin-top:10px">인쇄는 A4·배율 100%·여백 최소로 하면 그림이 가장 크게 나옵니다. 카카오톡 안에서 열었다면 인쇄 버튼을 눌러 크롬으로 바로 넘어가세요.</p>
         </section>
 
       </div>
@@ -346,7 +345,7 @@
         <p>인터넷에 돌아다니는 색칠 도안 중에는 캐릭터를 그대로 옮긴 것이 많아, 어린이집·유치원 수업 자료로 쓰기 망설여지는 경우가 있습니다. 이 페이지의 고퀄 색칠 도안 14종은 이 사이트에서 직접 그린 창작 선화입니다. <b>가정, 어린이집, 유치원, 학교 수업</b>처럼 아이들과 함께 쓰는 용도로는 자유롭게 인쇄해 사용하세요. 인쇄물을 판매하거나 유료 상품에 넣는 상업적 이용만 삼가 주시면 됩니다.</p>
 
         <h2>고퀄 색칠 도안 14종 — 탭으로 골라 바로 인쇄</h2>
-        <p><b>✨ 요정·변신로봇</b> 4종, <b>🦄 프린세스·바다·겨울</b> 4종, <b>🚒 탈것·동물</b> 4종, <b>🎂 파티·자연</b> 2종까지 서점 색칠책 같은 고퀄리티 창작 선화 14종입니다. 위쪽 탭에서 테마를 고르고 도안을 누른 뒤 <b>‘이 도안 인쇄’</b> 또는 <b>‘PNG 저장’</b>으로 A4 한 장에 꽉 차게 칠해요. 첫 화면에는 가장 화사한 <b>✨ 요정·변신로봇</b> 도안이 먼저 보여요.</p>
+        <p><b>✨ 요정·변신로봇</b> 4종, <b>🦄 프린세스·바다·겨울</b> 4종, <b>🚒 탈것·동물</b> 4종, <b>🎂 파티·자연</b> 2종까지 서점 색칠책 같은 고퀄리티 창작 선화 14종입니다. 위쪽 탭에서 테마를 고르고 도안을 누른 뒤 <b>‘🖨 인쇄’</b> 또는 <b>‘🖼 PNG 저장’</b>으로 A4 한 장에 꽉 차게 칠해요. 첫 화면에는 가장 화사한 <b>✨ 요정·변신로봇</b> 도안이 먼저 보여요.</p>
         <h3>✨ 요정·변신로봇 (4장면)</h3>
         <ul>
           <li><b>하트 마법봉 요정 공주</b> — 고퀄 창작 선화</li>
@@ -503,7 +502,7 @@
     var first = sheets.filter(function(s){ return s.getAttribute('data-book') === book; })[0];
     currentKey = first ? first.getAttribute('data-key') : currentKey;
     var n = BOOK_COUNT[book] || 0;
-    $('printAll').textContent = '이 테마 ' + n + '장 모두 인쇄';
+    $('printAll').textContent = n + '장 전체 인쇄';
     buildGrid(book);
     select(currentKey);
   }
