@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무한 미로찾기 프린트 — 난이도별 어린이 미로 학습지 무료 인쇄 | 한장서식</title>
+<meta name="description" content="누를 때마다 새로 만들어지는 무료 미로찾기 프린트. 쉬움 8×8(4~6세)·보통 12×12(7~8세)·어려움 16×16(9세+) 난이도와 꿀벌→꿀단지, 자동차→집, 로켓→별, 강아지→뼈다귀, 토끼→당근 5가지 테마를 골라 아이 이름과 함께 A4로 인쇄하고 PNG로 저장하세요. 정답 길 보기·포함 토글.">
+<meta name="keywords" content="미로찾기, 미로찾기 프린트, 어린이 미로, 유아 미로, 무료 미로, 미로 도안, 미로 학습지, 간단한 미로, 쉬운 미로, 어려운 미로, 8x8 미로, 12x12 미로, 16x16 미로, 꿀벌 미로, 자동차 미로, 로켓 미로, 강아지 미로, 토끼 미로, 미로 정답, 미로 A4 인쇄, 미로 PNG">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://momform.pages.dev/maze">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="한장서식">
+<meta property="og:title" content="무한 미로찾기 프린트 — 난이도별 어린이 미로 학습지 무료 인쇄 | 한장서식">
+<meta property="og:description" content="누를 때마다 새로 만들어지는 무료 미로찾기 프린트. 쉬움 8×8(4~6세)·보통 12×12(7~8세)·어려움 16×16(9세+) 난이도와 꿀벌→꿀단지, 자동차→집, 로켓→별, 강아지→뼈다귀, 토끼→당근 5가지 테마를 골라 아이 이름과 함께 A4로 인쇄하고 PNG로 저장하세요. 정답 길 보기·포함 토글.">
+<meta property="og:url" content="https://momform.pages.dev/maze">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#FAF8F4">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "미로는 정말 누를 때마다 새로 만들어지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. ‘🔄 새 미로 뽑기’를 누를 때마다 브라우저 안에서 재귀 백트래킹(DFS) 방식으로 새 미로를 만들고 SVG로 바로 그립니다. 모든 칸이 서로 이어져 있어 출발점에서 도착점까지 반드시 길이 있어요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "난이도는 어떻게 고르나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "쉬움은 8×8(4~6세), 보통은 12×12(7~8세), 어려움은 16×16(9세 이상)입니다. 아이가 집중하는 시간에 맞춰 칸 수를 골라 주세요. 쉬움은 큰 길을 고르는 연습에, 어려움은 끝까지 집중하는 연습에 좋아요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "정답 길은 어떻게 보나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "‘💡 정답 길 보기’ 버튼을 누르면 미리보기와 인쇄에 주황색 정답 길이 나타납니다. 인쇄·PNG 저장 시에는 기본적으로 정답 길이 숨겨져 있고, 버튼을 켰을 때만 함께 들어갑니다. 같은 내용은 ‘인쇄·PNG에도 정답 길 포함’ 체크박스로도 바꿀 수 있어요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "A4 한 장에 꽉 차게 인쇄하려면 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "인쇄 창에서 용지를 A4, 배율 100%, 여백은 ‘기본’ 또는 ‘최소’로 두세요. 미로가 A4 한 장에 크게 담기도록 만들었고, ‘페이지에 맞추기’를 켜면 여백이 생겨 작아질 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "아이 이름은 어디에 들어가나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "왼쪽(모바일은 위쪽) ‘아이 이름’ 칸에 이름을 넣으면 미로 위쪽 이름 칸에 바로 들어갑니다. 비워 두면 ○○○로 표시됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "인쇄나 PNG 저장이 안 될 때는 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "카카오톡·네이버 같은 인앱 브라우저에서는 인쇄 창이 열리지 않을 수 있어요. 인쇄 버튼을 누르면 뜨는 안내에서 ‘크롬으로 바로 열기’를 누르거나, 일반 브라우저에서 ‘🖼 PNG 저장’으로 고해상도 이미지로 저장하세요."
+      }
+    }
+  ]
+}
+</script>
+<meta name="google-adsense-account" content="ca-pub-6839692053072323">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6839692053072323" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1XYWM0FQEH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-1XYWM0FQEH');
+</script><style>
+/* maze.html 전용 — A4 가득 미로 + 테마 선택 */
+.paper.maze-sheet { display:flex; flex-direction:column; min-height:250mm; padding:11mm 11mm 9mm; }
+.maze-top { display:flex; justify-content:space-between; align-items:flex-end; gap:6mm; border-bottom:1.6px solid #222; padding-bottom:2.6mm; margin-bottom:2.2mm; }
+.maze-kicker { font-size:8.8pt; font-weight:800; letter-spacing:.12em; color:#6b6459; }
+.maze-title { font-size:24pt; font-weight:800; letter-spacing:.08em; margin:.3mm 0 0; line-height:1.05; }
+.maze-prompt { font-size:10.2pt; font-weight:700; color:#333; margin:1mm 0 0; }
+.maze-meta { text-align:right; font-size:9.5pt; line-height:1.7; white-space:nowrap; }
+.maze-meta .nb-name { display:inline-block; min-width:22mm; border-bottom:1.3px solid #222; text-align:center; font-weight:800; font-size:11pt; }
+.maze-badgebar { display:flex; justify-content:space-between; align-items:center; gap:4mm; font-size:8.6pt; color:#57524a; margin-bottom:1.6mm; }
+.maze-badgebar b { display:inline-block; border:1.2px solid #777; border-radius:999px; padding:.3mm 2.6mm; font-size:8.8pt; color:#222; background:#f6f4ee; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.maze-board-wrap { flex:1 1 auto; min-height:0; display:flex; align-items:center; justify-content:center; }
+.maze-board-wrap svg { width:100%; height:100%; max-height:100%; display:block; }
+.maze-foot { margin:1.2mm 0 0; text-align:center; font-size:8.8pt; color:#666; }
+.maze-sheet .maze-solution { display:none; }
+.maze-sheet.show-solution .maze-solution { display:inline; }
+.maze-theme-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin-bottom:12px; }
+.maze-theme-btn { display:flex; align-items:center; gap:6px; min-width:0; border:1.5px solid var(--line-2); background:var(--surface); color:var(--ink-2); border-radius:8px; padding:7px 8px; font:inherit; font-size:12.5px; font-weight:700; line-height:1.25; cursor:pointer; text-align:left; transition:.12s ease; }
+.maze-theme-btn:hover { border-color:var(--brand); }
+.maze-theme-btn[aria-pressed="true"] { border-color:var(--brand); background:var(--brand-soft); color:var(--brand); box-shadow:0 0 0 2px var(--brand-soft); }
+.maze-theme-btn > span:last-child { min-width:0; }
+.maze-theme-ic { width:52px; height:26px; flex:0 0 52px; display:flex; align-items:center; gap:1px; }
+.maze-theme-ic svg { width:25px; height:25px; display:block; flex:0 0 25px; }
+.maze-theme-btn:last-child:nth-child(odd) { grid-column:1 / -1; }
+.maze-actions { margin-bottom:2px; }
+.maze-actions .btn { flex:1 1 auto; }
+.maze-actions .btn[aria-pressed="true"] { background:var(--accent-soft); border-color:var(--accent); color:var(--accent); }
+@media (max-width: 640px) {
+  .paper.maze-sheet { padding:4.5mm 4mm 4mm; min-height:0; }
+  .maze-top { gap:3mm; padding-bottom:2mm; margin-bottom:1.8mm; }
+  .maze-kicker { font-size:8px; }
+  .maze-title { font-size:19px; }
+  .maze-prompt { font-size:11px; margin-top:.7mm; }
+  .maze-meta { font-size:10px; line-height:1.55; }
+  .maze-meta .nb-name { min-width:15mm; font-size:11px; }
+  .maze-badgebar { font-size:10px; margin-bottom:1.2mm; }
+  .maze-badgebar b { font-size:10px; padding:.2mm 2mm; }
+  .maze-foot { font-size:10px; }
+  .maze-theme-btn { font-size:12px; padding:6px 7px; }
+}
+@media print {
+  #printArea .maze-sheet { height: 274mm; min-height: 0; padding: 0; display:flex; flex-direction:column; }
+  #printArea .maze-sheet .maze-solution { display:none !important; }
+  #printArea .maze-sheet.print-sol .maze-solution { display:inline !important; }
+  #printArea .maze-badgebar b { background:#fff !important; border-color:#555 !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header no-print">
+  <div class="wrap header-inner">
+    <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><span aria-hidden="true">☰</span></button>
+    <a class="logo" href="index.html" aria-label="한장서식 홈">
+      <svg class="logo-sym" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8.5 4.5h10.6L24.5 10v17.5h-16z"/><path d="M19.1 4.5V10h5.4"/><path d="M12.2 15.4h8.2M12.2 19.6h5.4"/></svg>
+      <span class="logo-type"><span class="logo-en">MOMFORM</span><span class="logo-kr">한장서식</span></span>
+    </a>
+    <span class="header-spacer" aria-hidden="true"></span>
+    <nav class="nav" id="nav" aria-label="주요 메뉴">
+      <div class="nav-group">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navForm">서식 <span class="caret" aria-hidden="true">▼</span></button>
+        <div class="nav-sub" id="navForm">
+          <a href="exp.html">체험학습 신청서</a>
+          <a href="absent.html">결석계</a>
+          <a href="sticker.html">칭찬스티커</a>
+          <a href="move.html">이사 체크리스트</a>
+          <a href="prep.html">입학준비물</a>
+        </div>
+      </div>
+      <div class="nav-group has-current">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLearn">학습지 <span class="caret" aria-hidden="true">▼</span></button>
+        <div class="nav-sub" id="navLearn">
+          <a href="hangul.html">한글 따라쓰기</a>
+          <a href="alphabet.html">알파벳 쓰기</a>
+          <a href="countries.html">세계 국기·수도</a>
+          <a href="english-videos.html">연령별 영어 영상</a>
+          <a href="maze.html" aria-current="page">미로찾기</a>
+          <a href="math-print.html">시계·구구단·숫자</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navColor">색칠공부 <span class="caret" aria-hidden="true">▼</span></button>
+        <div class="nav-sub" id="navColor">
+          <a href="coloring.html">고퀄 색칠 14종</a>
+          <a href="heroes.html">100명의 위인들</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navCalc">계산기 <span class="caret" aria-hidden="true">▼</span></button>
+        <div class="nav-sub" id="navCalc">
+          <a href="salary-calc.html">연봉 실수령액</a>
+          <a href="unemployment-calc.html">실업급여</a>
+          <a href="severance-calc.html">퇴직금</a>
+          <a href="savings-calc.html">예적금 이자</a>
+          <a href="tax-calc.html">세금 계산기</a>
+          <a href="loan-calc.html">대출이자 계산기</a>
+        </div>
+      </div>
+      <a href="kids-places.html">나들이·호텔</a>
+      <a href="events.html">커피쿠폰·이벤트</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="tool">
+  <div class="wrap">
+    <nav class="breadcrumb no-print" aria-label="위치"><a href="index.html">홈</a> <span aria-hidden="true">›</span> <span>미로찾기</span></nav>
+
+    <div class="tool-head no-print">
+      <h1>무한 미로찾기 프린트</h1>
+      <p>난이도 3단계(8×8 · 12×12 · 16×16)와 5가지 출발→도착 테마로 누를 때마다 새 미로가 나옵니다. 아이 이름을 넣어 A4 한 장에 크게 인쇄하고, 필요할 때만 정답 길을 함께 담아요.</p>
+    </div>
+
+    <div class="workspace">
+      <div>
+        <section class="panel no-print" aria-label="미로 설정">
+          <h2><span class="dot"></span>미로 설정</h2>
+
+          <div class="field">
+            <span class="label">난이도</span>
+            <div class="tabs sort-tabs" role="group" aria-label="미로 난이도">
+              <button class="tab" type="button" data-maze-diff="easy" aria-pressed="true">쉬움 8×8</button>
+              <button class="tab" type="button" data-maze-diff="normal" aria-pressed="false">보통 12×12</button>
+              <button class="tab" type="button" data-maze-diff="hard" aria-pressed="false">어려움 16×16</button>
+            </div>
+            <span class="hint" id="diffHint">쉬움 8×8 · 4~6세에게 좋아요</span>
+          </div>
+
+          <div class="field">
+            <span class="label">출발 → 도착 테마</span>
+            <div class="maze-theme-grid" id="themeGrid" role="group" aria-label="미로 테마">
+              <button class="maze-theme-btn" type="button" data-theme="beeHoney" aria-pressed="true"><span class="maze-theme-ic" aria-hidden="true"></span><span>꿀벌 → 꿀단지</span></button>
+              <button class="maze-theme-btn" type="button" data-theme="carHouse" aria-pressed="false"><span class="maze-theme-ic" aria-hidden="true"></span><span>자동차 → 집</span></button>
+              <button class="maze-theme-btn" type="button" data-theme="rocketStar" aria-pressed="false"><span class="maze-theme-ic" aria-hidden="true"></span><span>로켓 → 별</span></button>
+              <button class="maze-theme-btn" type="button" data-theme="dogBone" aria-pressed="false"><span class="maze-theme-ic" aria-hidden="true"></span><span>강아지 → 뼈다귀</span></button>
+              <button class="maze-theme-btn" type="button" data-theme="rabbitCarrot" aria-pressed="false"><span class="maze-theme-ic" aria-hidden="true"></span><span>토끼 → 당근</span></button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="childName">아이 이름</label>
+            <input type="text" id="childName" placeholder="예: 하늘" autocomplete="off" maxlength="12">
+            <span class="hint">미로 위쪽 ‘이름’ 칸에 들어갑니다. 비워 두면 ○○○로 나와요.</span>
+          </div>
+
+          <div class="btn-row maze-actions">
+            <button class="btn btn-primary" type="button" id="newMaze">🔄 새 미로 뽑기</button>
+            <button class="btn" type="button" id="toggleSolution" aria-pressed="false">💡 정답 길 보기</button>
+          </div>
+          <label class="checkline" for="includeSolution">
+            <input type="checkbox" id="includeSolution">
+            <span>인쇄·PNG에도 정답 길 포함 <small class="muted">(기본 숨김)</small></span>
+          </label>
+
+          <div class="btn-row" style="margin-top:10px">
+            <button class="btn" type="button" data-print>🖨 인쇄</button>
+          </div>
+          <p class="tip-line">미로는 누를 때마다 새로 만들어지고, 어디서 막혀도 도착점까지 갈 수 있는 길이 반드시 있어요.</p>
+        </section>
+      </div>
+
+      <div class="preview">
+        <div class="preview-bar no-print">
+          <span id="currentMazeLabel">쉬움 8×8 · 꿀벌 → 꿀단지 · A4 미리보기</span>
+          <div class="btn-row"><button class="btn btn-sm" type="button" data-print>인쇄 / PDF</button></div>
+        </div>
+
+        <div id="printArea">
+          <article class="paper maze-sheet" id="mazeSheet" data-label="미로찾기-쉬움8x8">
+            <div class="maze-top">
+              <div>
+                <div class="maze-kicker">두뇌 쑥쑥 미로찾기</div>
+                <h2 class="maze-title">미로찾기</h2>
+                <p class="maze-prompt" id="mazePrompt">꿀벌을 따라 꿀단지까지 길을 찾아보세요!</p>
+              </div>
+              <div class="maze-meta">
+                <div>이름 <b class="nb-name">○○○</b></div>
+                <div>날짜 ____년 __월 __일</div>
+              </div>
+            </div>
+            <div class="maze-badgebar">
+              <span><b id="mazeLevelBadge">쉬움 · 8×8</b></span>
+              <span>연필로 천천히, 끝까지!</span>
+            </div>
+            <div class="maze-board-wrap" id="mazeBoard" aria-live="polite"></div>
+            <p class="maze-foot">출발점에서 도착점까지 이어진 길을 찾아 선을 그어 보세요.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="ad-slot no-print" aria-hidden="true">
+      <div>
+        <div class="ad-label">ADVERTISEMENT</div>
+        <div class="ad-note">애드센스 승인 후 이 자리에 광고가 표시됩니다.</div>
+      </div>
+    </div>
+
+    <!-- ================= 가이드 ================= -->
+    <details class="guide-accordion">
+      <summary>미로 활용 안내 · 난이도별 추천 · 자주 묻는 질문 보기 <span class="acc-caret" aria-hidden="true">▾</span></summary>
+      <div class="guide-inner">
+        <h2>누를 때마다 새로 나오는 미로찾기</h2>
+        <p>이 페이지의 미로는 그림 파일을 돌려 쓰는 것이 아니라, 브라우저 안에서 <b>재귀 백트래킹(DFS) 미로 생성 알고리즘</b>으로 매번 새로 만듭니다. 길을 뚫으며 모든 칸을 한 번씩 방문하기 때문에 <b>출발점에서 도착점까지 반드시 길이 있고, 모든 칸이 연결된 미로</b>가 됩니다. 아이가 한 장을 다 풀면 ‘🔄 새 미로 뽑기’로 바로 다음 장을 만들어 주세요.</p>
+
+        <h2>난이도 3단계, 언제 고르면 좋을까요?</h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>난이도</th><th>칸 수</th><th>추천 나이</th><th>연습 포인트</th></tr></thead>
+            <tbody>
+              <tr><td><b>쉬움</b></td><td>8×8</td><td>4~6세</td><td>큰 길을 눈으로 좇으며 연필을 멈추지 않고 이어 긋기</td></tr>
+              <tr><td><b>보통</b></td><td>12×12</td><td>7~8세</td><td>막힌 길을 기억하고 다른 갈래로 돌아가기</td></tr>
+              <tr><td><b>어려움</b></td><td>16×16</td><td>9세 이상</td><td>긴 호흡으로 집중하고, 지나온 길을 표시하며 풀기</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="example">
+          <strong>미로 풀이 팁</strong>
+          1) 시작 아이콘에서 출발해 연필로 길을 이어 긋습니다. 2) 막힌 곳을 만나면 뒤로 돌아와 아직 가지 않은 길을 찾습니다. 3) 다 풀고 나면 ‘💡 정답 길 보기’로 자기 길과 비교해 보세요. 4) 같은 미로를 다시 풀고 싶으면 인쇄하기 전에 그대로 두면 됩니다.
+        </div>
+
+        <h2>5가지 출발→도착 테마</h2>
+        <ul>
+          <li><b>🐝 꿀벌 → 꿀단지</b> — 꿀벌이 꿀을 모아 꿀단지까지 갑니다.</li>
+          <li><b>🚗 자동차 → 집</b> — 자동차가 집으로 돌아가는 길을 찾습니다.</li>
+          <li><b>🚀 로켓 → 별</b> — 로켓이 반짝이는 별에 도착합니다.</li>
+          <li><b>🐶 강아지 → 뼈다귀</b> — 강아지가 맛있는 뼈다귀를 찾아갑니다.</li>
+          <li><b>🐰 토끼 → 당근</b> — 토끼가 아삭한 당근을 찾아갑니다.</li>
+        </ul>
+        <p>모든 테마 아이콘은 이 사이트에서 직접 그린 인라인 SVG라 인쇄해도 흐릿해지지 않고, PNG 저장에도 그대로 담깁니다.</p>
+
+        <h2>인쇄·정답·PNG 저장</h2>
+        <ul>
+          <li><b>인쇄</b> — ‘🖨 인쇄’를 누르면 A4 한 장에 미로가 크게 담깁니다. 용지 A4, 배율 100%, 여백 ‘기본’ 또는 ‘최소’를 추천합니다.</li>
+          <li><b>정답 길</b> — 기본은 꺼져 있습니다. ‘💡 정답 길 보기’를 켜면 미리보기와 인쇄·PNG에 주황색 길이 함께 들어갑니다.</li>
+          <li><b>PNG 저장</b> — 인쇄 버튼 옆 ‘🖼 PNG 저장’을 누르면 현재 미로를 고해상도 이미지로 저장합니다.</li>
+          <li><b>인앱 브라우저</b> — 카카오톡·네이버 등 앱 안 브라우저에서는 인쇄가 막힐 수 있어 ‘크롬으로 바로 열기’ 안내가 뜹니다.</li>
+        </ul>
+
+        <h2>자주 묻는 질문</h2>
+        <div class="faq">
+          <details>
+            <summary>미로는 정말 누를 때마다 새로 만들어지나요?</summary>
+            <p>네. ‘🔄 새 미로 뽑기’를 누를 때마다 브라우저 안에서 재귀 백트래킹(DFS) 방식으로 새 미로를 만들고 SVG로 바로 그립니다. 모든 칸이 서로 이어져 있어 출발점에서 도착점까지 반드시 길이 있어요.</p>
+          </details>
+          <details>
+            <summary>난이도는 어떻게 고르나요?</summary>
+            <p>쉬움은 8×8(4~6세), 보통은 12×12(7~8세), 어려움은 16×16(9세 이상)입니다. 아이가 집중하는 시간에 맞춰 칸 수를 골라 주세요.</p>
+          </details>
+          <details>
+            <summary>정답 길은 어떻게 보나요?</summary>
+            <p>‘💡 정답 길 보기’ 버튼을 누르면 미리보기와 인쇄에 주황색 정답 길이 나타납니다. 인쇄·PNG 저장 시에는 기본적으로 숨겨져 있고, 버튼을 켰을 때만 함께 들어갑니다.</p>
+          </details>
+          <details>
+            <summary>A4 한 장에 꽉 차게 인쇄하려면 어떻게 하나요?</summary>
+            <p>인쇄 창에서 용지를 A4, 배율 100%, 여백은 ‘기본’ 또는 ‘최소’로 두세요. ‘페이지에 맞추기’를 켜면 여백이 생겨 작아질 수 있습니다.</p>
+          </details>
+          <details>
+            <summary>아이 이름은 어디에 들어가나요?</summary>
+            <p>왼쪽(모바일은 위쪽) ‘아이 이름’ 칸에 이름을 넣으면 미로 위쪽 이름 칸에 바로 들어갑니다. 비워 두면 ○○○로 표시됩니다.</p>
+          </details>
+          <details>
+            <summary>인쇄나 PNG 저장이 안 될 때는 어떻게 하나요?</summary>
+            <p>카카오톡·네이버 같은 인앱 브라우저에서는 인쇄 창이 열리지 않을 수 있어요. 인쇄 버튼을 누르면 뜨는 안내에서 ‘크롬으로 바로 열기’를 누르거나, 일반 브라우저에서 ‘🖼 PNG 저장’으로 고해상도 이미지로 저장하세요.</p>
+          </details>
+        </div>
+      </div>
+    </details>
+  </div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var ICON = {
+    bee: '<ellipse cx="24" cy="20" rx="11" ry="7" transform="rotate(-28 24 20)" fill="#EAF4FF" stroke="#71849A" stroke-width="2.5"/><ellipse cx="36" cy="17" rx="10" ry="6" transform="rotate(20 36 17)" fill="#EAF4FF" stroke="#71849A" stroke-width="2.5"/><ellipse cx="29" cy="35" rx="16" ry="11" fill="#FFD34E" stroke="#3A2E1E" stroke-width="2.8"/><path d="M24 26c3 6 3 13 0 18M32 25c3 7 3 13 0 20" fill="none" stroke="#3A2E1E" stroke-width="3.6" stroke-linecap="round"/><circle cx="46" cy="33" r="7" fill="#3A2E1E"/><circle cx="48" cy="31" r="1.8" fill="#fff"/><path d="M44 27l3-7M48 28l5-5" fill="none" stroke="#3A2E1E" stroke-width="2.2" stroke-linecap="round"/><path d="M13 36l-4 4" fill="none" stroke="#3A2E1E" stroke-width="3" stroke-linecap="round"/>',
+    honey: '<path d="M21 27h22l-2.5 25a6 6 0 0 1-6 5h-5a6 6 0 0 1-6-5z" fill="#F2B441" stroke="#5A3A12" stroke-width="3"/><path d="M18 27c7 4 21 4 28 0" fill="none" stroke="#5A3A12" stroke-width="3"/><rect x="16" y="18" width="32" height="9" rx="4" fill="#EAD8B5" stroke="#5A3A12" stroke-width="3"/><circle cx="32" cy="15" r="5" fill="#F2B441" stroke="#5A3A12" stroke-width="3"/><rect x="23" y="36" width="18" height="13" rx="3" fill="#FFF8E7" stroke="#5A3A12" stroke-width="2.2"/><path d="M32 40c-4 3-4 7 0 7s4-4 0-7z" fill="#E88922"/>',
+    car: '<path d="M6 43V34l8-11h29l8 11h7v9z" fill="#E85D4A" stroke="#3B2B26" stroke-width="3" stroke-linejoin="round"/><path d="M18 34l5-8h17l6 8z" fill="#CFE6F7" stroke="#3B2B26" stroke-width="2.2" stroke-linejoin="round"/><circle cx="19" cy="45" r="8" fill="#2E2E2E"/><circle cx="19" cy="45" r="3" fill="#BFC4C9"/><circle cx="50" cy="45" r="8" fill="#2E2E2E"/><circle cx="50" cy="45" r="3" fill="#BFC4C9"/><circle cx="57" cy="37" r="2.5" fill="#FFD34E"/>',
+    house: '<path d="M7 31L32 9l25 22" fill="#D96B43" stroke="#3B2B26" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="14" y="29" width="36" height="27" fill="#FFF1D6" stroke="#3B2B26" stroke-width="3"/><rect x="28" y="42" width="10" height="14" fill="#A85A3A" stroke="#3B2B26" stroke-width="2.2"/><rect x="18" y="35" width="7" height="7" fill="#BCE3F2" stroke="#3B2B26" stroke-width="2"/><rect x="41" y="35" width="7" height="7" fill="#BCE3F2" stroke="#3B2B26" stroke-width="2"/><rect x="43" y="13" width="6" height="11" fill="#D96B43" stroke="#3B2B26" stroke-width="2.2"/>',
+    rocket: '<path d="M32 5c10 8 15 21 11 36H21C17 26 22 13 32 5z" fill="#F4F6F9" stroke="#2E3A4A" stroke-width="3"/><path d="M32 5c5 4 8 9 10 15H22c2-6 5-11 10-15z" fill="#E85D4A" stroke="#2E3A4A" stroke-width="2.6"/><circle cx="32" cy="29" r="5.5" fill="#8FD3F4" stroke="#2E3A4A" stroke-width="2.5"/><path d="M21 38l-9 11 11-4zM43 38l9 11-11-4z" fill="#E85D4A" stroke="#2E3A4A" stroke-width="2.6" stroke-linejoin="round"/><path d="M27 43h10l-5 16z" fill="#F2B441" stroke="#7A4A12" stroke-width="2.4" stroke-linejoin="round"/><path d="M32 48l3 6-3 7-3-7z" fill="#FFF3B8"/>',
+    star: '<path d="M32 5l8.2 17 18.8 2.7-13.6 13.2 3.2 18.7L32 48l-16.6 8.6 3.2-18.7L5 24.7 23.8 22z" fill="#FFD34E" stroke="#7A5A12" stroke-width="3" stroke-linejoin="round"/><path d="M32 13l4 9.5 10 1.4-7.3 7 1.7 10L32 36l-8.4 4.9 1.7-10-7.3-7 10-1.4z" fill="#FFF3B8"/>',
+    dog: '<path d="M18 18C6 21 5 39 16 42zM46 18c12 3 13 21 2 24z" fill="#8B5E3C" stroke="#4A2E1C" stroke-width="2.8" stroke-linejoin="round"/><circle cx="32" cy="33" r="20" fill="#C68B59" stroke="#4A2E1C" stroke-width="3"/><ellipse cx="32" cy="41" rx="11" ry="8" fill="#F3DFC6"/><circle cx="24" cy="30" r="2.7" fill="#2B1C12"/><circle cx="40" cy="30" r="2.7" fill="#2B1C12"/><ellipse cx="32" cy="37" rx="4" ry="3" fill="#2B1C12"/><path d="M32 40v3M32 43c-2 3-6 3-8 0M32 43c2 3 6 3 8 0" fill="none" stroke="#2B1C12" stroke-width="2.2" stroke-linecap="round"/>',
+    bone: '<g transform="rotate(-24 32 32)"><path d="M19 24a6 6 0 1 1 8-8h10a6 6 0 1 1 8 8 6 6 0 0 1 0 16 6 6 0 1 1-8 8H27a6 6 0 1 1-8-8 6 6 0 0 1 0-16z" fill="#FFF8E8" stroke="#6A5135" stroke-width="3" stroke-linejoin="round"/></g>',
+    rabbit: '<ellipse cx="24" cy="17" rx="6" ry="15" fill="#FFF8F0" stroke="#6B5A4C" stroke-width="2.8"/><ellipse cx="40" cy="17" rx="6" ry="15" fill="#FFF8F0" stroke="#6B5A4C" stroke-width="2.8"/><path d="M24 10v10M40 10v10" fill="none" stroke="#F4A7B9" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="40" r="18" fill="#FFF8F0" stroke="#6B5A4C" stroke-width="3"/><circle cx="25" cy="37" r="2.5" fill="#3A2E1E"/><circle cx="39" cy="37" r="2.5" fill="#3A2E1E"/><path d="M29 44h6l-3 3z" fill="#F08CA5"/><path d="M32 47v3M32 50c-2 3-6 3-8 0M32 50c2 3 6 3 8 0" fill="none" stroke="#6B5A4C" stroke-width="2.2" stroke-linecap="round"/>',
+    carrot: '<path d="M32 59c-7-9-14-23-11-34 3-9 19-9 22 0 3 11-4 25-11 34z" fill="#F28C28" stroke="#7A3E12" stroke-width="3" stroke-linejoin="round"/><path d="M32 27c-8-2-12-8-10-18 7 3 11 9 10 18zM32 27c6-4 8-11 5-18-6 4-8 11-5 18zM32 27c0-7 3-12 9-15" fill="#5C9B4B" stroke="#2F5B2A" stroke-width="2.5" stroke-linejoin="round"/><path d="M26 37l4 2M25 46l4 1" fill="none" stroke="#B65D15" stroke-width="2.5" stroke-linecap="round"/>'
+  };
+
+  var DIFFS = {
+    easy:   { n: 8,  label: '쉬움',   age: '4~6세',     hint: '쉬움 8×8 · 4~6세에게 좋아요', badge: '쉬움 · 8×8' },
+    normal: { n: 12, label: '보통',   age: '7~8세',     hint: '보통 12×12 · 7~8세에게 좋아요', badge: '보통 · 12×12' },
+    hard:   { n: 16, label: '어려움', age: '9세 이상',  hint: '어려움 16×16 · 9세 이상에게 좋아요', badge: '어려움 · 16×16' }
+  };
+
+  var THEMES = {
+    beeHoney:       { start: 'bee',    end: 'honey',  label: '꿀벌 → 꿀단지', prompt: '꿀벌이 꿀단지까지 갈 수 있도록 길을 찾아보세요!' },
+    carHouse:       { start: 'car',    end: 'house',  label: '자동차 → 집',   prompt: '자동차가 집으로 돌아갈 수 있도록 길을 찾아보세요!' },
+    rocketStar:     { start: 'rocket', end: 'star',   label: '로켓 → 별',     prompt: '로켓이 반짝이는 별까지 날아갈 수 있도록 길을 찾아보세요!' },
+    dogBone:        { start: 'dog',    end: 'bone',   label: '강아지 → 뼈다귀', prompt: '강아지가 뼈다귀를 찾아갈 수 있도록 길을 찾아보세요!' },
+    rabbitCarrot:   { start: 'rabbit', end: 'carrot', label: '토끼 → 당근',   prompt: '토끼가 아삭한 당근을 찾아갈 수 있도록 길을 찾아보세요!' }
+  };
+
+  var state = { diff: 'easy', theme: 'beeHoney', solution: false, lastSig: '' };
+  var sheet = document.getElementById('mazeSheet');
+  var board = document.getElementById('mazeBoard');
+  var nameInput = document.getElementById('childName');
+  var includeBox = document.getElementById('includeSolution');
+  var solBtn = document.getElementById('toggleSolution');
+
+  function iconSvg(name) {
+    return '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">' + ICON[name] + '</svg>';
+  }
+  function iconGroup(name, cx, cy, size) {
+    var s = size / 64;
+    return '<g transform="translate(' + (cx - size / 2) + ' ' + (cy - size / 2) + ') scale(' + s + ')">' + ICON[name] + '</g>';
+  }
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function idx(x, y, n) { return y * n + x; }
+  function makeMaze(n) {
+    var total = n * n;
+    var cells = [];
+    for (var i = 0; i < total; i++) {
+      cells.push({ N: true, E: true, S: true, W: true, seen: false });
+    }
+    var dirs = [
+      { dx: 0, dy: -1, a: 'N', b: 'S' },
+      { dx: 1, dy: 0,  a: 'E', b: 'W' },
+      { dx: 0, dy: 1,  a: 'S', b: 'N' },
+      { dx: -1, dy: 0, a: 'W', b: 'E' }
+    ];
+    var sx = 0, sy = n - 1, gx = n - 1, gy = 0;
+    var stack = [{ x: sx, y: sy }];
+    cells[idx(sx, sy, n)].seen = true;
+    var visited = 1;
+
+    while (stack.length) {
+      var cur = stack[stack.length - 1];
+      var opts = [];
+      for (var d = 0; d < 4; d++) {
+        var nx = cur.x + dirs[d].dx, ny = cur.y + dirs[d].dy;
+        if (nx >= 0 && nx < n && ny >= 0 && ny < n && !cells[idx(nx, ny, n)].seen) {
+          opts.push({ x: nx, y: ny, dir: dirs[d] });
+        }
+      }
+      if (!opts.length) {
+        stack.pop();
+        continue;
+      }
+      var pick = opts[Math.floor(Math.random() * opts.length)];
+      var ci = idx(cur.x, cur.y, n), ni = idx(pick.x, pick.y, n);
+      cells[ci][pick.dir.a] = false;
+      cells[ni][pick.dir.b] = false;
+      cells[ni].seen = true;
+      visited += 1;
+      stack.push({ x: pick.x, y: pick.y });
+    }
+
+    // 모든 칸이 연결되어 있는지 생성 직후 한 번 더 확인
+    function reachableCount() {
+      var seen = new Array(total);
+      var q = [idx(sx, sy, n)];
+      seen[q[0]] = true;
+      var head = 0, count = 1;
+      while (head < q.length) {
+        var v = q[head++];
+        var vx = v % n, vy = Math.floor(v / n), c = cells[v];
+        var nb = [];
+        if (!c.N && vy > 0) nb.push(idx(vx, vy - 1, n));
+        if (!c.E && vx < n - 1) nb.push(idx(vx + 1, vy, n));
+        if (!c.S && vy < n - 1) nb.push(idx(vx, vy + 1, n));
+        if (!c.W && vx > 0) nb.push(idx(vx - 1, vy, n));
+        for (var k = 0; k < nb.length; k++) {
+          if (!seen[nb[k]]) { seen[nb[k]] = true; count += 1; q.push(nb[k]); }
+        }
+      }
+      return count;
+    }
+    var reachable = reachableCount();
+    if (reachable !== total) throw new Error('maze is not fully connected');
+
+    // 출발 → 도착 최단 경로 (완전 미로라 유일한 길)
+    var start = idx(sx, sy, n), goal = idx(gx, gy, n);
+    var prev = new Array(total);
+    var queue = [start];
+    prev[start] = start;
+    var head = 0;
+    while (head < queue.length) {
+      var v = queue[head++];
+      if (v === goal) break;
+      var vx = v % n, vy = Math.floor(v / n), c = cells[v];
+      var nb = [];
+      if (!c.N && vy > 0) nb.push(idx(vx, vy - 1, n));
+      if (!c.E && vx < n - 1) nb.push(idx(vx + 1, vy, n));
+      if (!c.S && vy < n - 1) nb.push(idx(vx, vy + 1, n));
+      if (!c.W && vx > 0) nb.push(idx(vx - 1, vy, n));
+      for (var m = 0; m < nb.length; m++) {
+        if (prev[nb[m]] === undefined) { prev[nb[m]] = v; queue.push(nb[m]); }
+      }
+    }
+    var path = [];
+    var p = goal;
+    while (p !== start) {
+      path.push(p);
+      p = prev[p];
+      if (p === undefined) throw new Error('no solution path');
+    }
+    path.push(start);
+    path.reverse();
+
+    // 출발(왼쪽 아래)과 도착(오른쪽 위) 바깥 벽에 입구를 낸다
+    cells[start].S = false;
+    cells[goal].N = false;
+
+    var sig = '';
+    for (var s = 0; s < total; s++) {
+      sig += (cells[s].E ? '0' : '1') + (cells[s].S ? '0' : '1');
+    }
+    return { n: n, cells: cells, sx: sx, sy: sy, gx: gx, gy: gy, path: path, reachable: reachable, total: total, signature: sig };
+  }
+
+  function buildSvg(m) {
+    var n = m.n, cw = 100, ch = 126, pad = 24;
+    var W = n * cw + pad * 2;
+    var H = n * ch + pad * 2;
+    var theme = THEMES[state.theme];
+    var lines = [];
+
+    // 출발·도착 칸 은은한 바탕
+    var sr = '<rect x="' + (pad + m.sx * cw + 8) + '" y="' + (pad + m.sy * ch + 8) + '" width="' + (cw - 16) + '" height="' + (ch - 16) + '" rx="16" fill="#F7EFE1"/>';
+    var gr = '<rect x="' + (pad + m.gx * cw + 8) + '" y="' + (pad + m.gy * ch + 8) + '" width="' + (cw - 16) + '" height="' + (ch - 16) + '" rx="16" fill="#EEF3E5"/>';
+
+    for (var y = 0; y < n; y++) {
+      for (var x = 0; x < n; x++) {
+        var c = m.cells[idx(x, y, n)];
+        var x0 = pad + x * cw, x1 = x0 + cw;
+        var y0 = pad + y * ch, y1 = y0 + ch;
+        if (c.N) lines.push('M' + x0 + ' ' + y0 + 'H' + x1);
+        if (c.W) lines.push('M' + x0 + ' ' + y0 + 'V' + y1);
+        if (x === n - 1 && c.E) lines.push('M' + x1 + ' ' + y0 + 'V' + y1);
+        if (y === n - 1 && c.S) lines.push('M' + x0 + ' ' + y1 + 'H' + x1);
+      }
+    }
+    var wallPath = lines.join(' ');
+
+    var pts = [];
+    for (var i = 0; i < m.path.length; i++) {
+      var cell = m.path[i];
+      var px = pad + (cell % n) * cw + cw / 2;
+      var py = pad + Math.floor(cell / n) * ch + ch / 2;
+      pts.push(px + ',' + py);
+    }
+    var scx = pad + m.sx * cw + cw / 2, scy = pad + m.sy * ch + ch / 2;
+    var gcx = pad + m.gx * cw + cw / 2, gcy = pad + m.gy * ch + ch / 2;
+    var strokeW = n <= 8 ? 11 : (n <= 12 ? 10 : 9);
+    var solW = n <= 8 ? 17 : (n <= 12 ? 15 : 13);
+
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + DIFFS[state.diff].label + ' ' + n + ' 곱하기 ' + n + ' 미로, ' + theme.label + '">' +
+      sr + gr +
+      '<path class="maze-walls" d="' + wallPath + '" fill="none" stroke="#1F1E1B" stroke-width="' + strokeW + '" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<polyline class="maze-solution" points="' + pts.join(' ') + '" fill="none" stroke="#D9662B" stroke-width="' + solW + '" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>' +
+      '<g class="maze-start-icon"><circle cx="' + scx + '" cy="' + scy + '" r="36" fill="#FFFFFF" stroke="#B48B61" stroke-width="2.6"/>' + iconGroup(theme.start, scx, scy, 50) + '</g>' +
+      '<g class="maze-goal-icon"><circle cx="' + gcx + '" cy="' + gcy + '" r="36" fill="#FFFFFF" stroke="#7F9B64" stroke-width="2.6"/>' + iconGroup(theme.end, gcx, gcy, 50) + '</g>' +
+      '</svg>';
+  }
+
+  function updateLabels() {
+    var d = DIFFS[state.diff], t = THEMES[state.theme];
+    document.getElementById('diffHint').textContent = d.hint;
+    document.getElementById('mazePrompt').textContent = t.prompt;
+    document.getElementById('mazeLevelBadge').textContent = d.badge;
+    document.getElementById('currentMazeLabel').textContent = d.label + ' ' + d.n + '×' + d.n + ' · ' + t.label + ' · A4 미리보기';
+    sheet.setAttribute('data-label', '미로찾기-' + d.label + d.n + 'x' + d.n + '-' + t.label.replace(/\s*→\s*/g, '에서'));
+  }
+
+  function drawMaze(forceNew) {
+    var d = DIFFS[state.diff];
+    var m, tries = 0;
+    do {
+      m = makeMaze(d.n);
+      tries += 1;
+    } while (forceNew && m.signature === state.lastSig && tries < 8);
+    state.lastSig = m.signature;
+    board.innerHTML = buildSvg(m);
+    sheet.classList.toggle('show-solution', state.solution);
+    sheet.classList.toggle('print-sol', state.solution);
+    updateLabels();
+    window.__maze = {
+      n: m.n, difficulty: state.diff, theme: state.theme,
+      cells: m.total, reachable: m.reachable, pathLength: m.path.length,
+      signature: m.signature, solutionShown: state.solution,
+      start: { x: m.sx, y: m.sy }, goal: { x: m.gx, y: m.gy }
+    };
+  }
+
+  function setSolution(on) {
+    state.solution = !!on;
+    solBtn.setAttribute('aria-pressed', state.solution ? 'true' : 'false');
+    solBtn.textContent = state.solution ? '💡 정답 길 숨기기' : '💡 정답 길 보기';
+    includeBox.checked = state.solution;
+    sheet.classList.toggle('show-solution', state.solution);
+    sheet.classList.toggle('print-sol', state.solution);
+    if (window.__maze) window.__maze.solutionShown = state.solution;
+  }
+
+  // 테마 버튼에 아이콘 두 개씩 채우기
+  document.querySelectorAll('.maze-theme-btn').forEach(function (btn) {
+    var th = THEMES[btn.getAttribute('data-theme')];
+    var ic = btn.querySelector('.maze-theme-ic');
+    if (th && ic) ic.innerHTML = iconSvg(th.start) + iconSvg(th.end);
+    btn.addEventListener('click', function () {
+      state.theme = btn.getAttribute('data-theme');
+      document.querySelectorAll('.maze-theme-btn').forEach(function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      drawMaze(false);
+    });
+  });
+
+  document.querySelectorAll('[data-maze-diff]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.diff = btn.getAttribute('data-maze-diff');
+      document.querySelectorAll('[data-maze-diff]').forEach(function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      drawMaze(true);
+    });
+  });
+
+  document.getElementById('newMaze').addEventListener('click', function () { drawMaze(true); });
+  solBtn.addEventListener('click', function () { setSolution(!state.solution); });
+  includeBox.addEventListener('change', function () { setSolution(includeBox.checked); });
+  nameInput.addEventListener('input', function () {
+    var v = nameInput.value.trim() || '○○○';
+    document.querySelectorAll('#mazeSheet .nb-name').forEach(function (el) { el.textContent = v; });
+  });
+
+  setSolution(false);
+  drawMaze(false);
+})();
+</script>
+
+<footer class="site-footer no-print">
+  <div class="wrap footer-slim">
+    <nav class="footer-links" aria-label="푸터 메뉴">
+      <a href="about.html">사이트 소개</a>
+      <span aria-hidden="true">·</span>
+      <a href="privacy.html">개인정보처리방침</a>
+      <span aria-hidden="true">·</span>
+      <a href="contact.html">문의하기</a>
+    </nav>
+    <p class="footer-copy">© 2026 한장서식 (momform.pages.dev). All rights reserved.</p>
+    <p class="footer-note">가정·학교·원 내 개인 인쇄 무료 · 무단 복제·재배포 및 상업적 판매 금지 · 입력 정보는 서버에 저장되지 않습니다.</p>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
