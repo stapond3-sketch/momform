@@ -7,19 +7,24 @@
 
 ```
 life-templates-site/
-├── index.html            메인 (도구 6개 카드, 사용법, 운영 안내)
+├── index.html            메인 (도구 11개 카드, 카테고리 탭, 사용 안내)
 ├── exp.html              교외·현장체험학습 신청서 & 보고서
 ├── sticker.html          맞춤 칭찬스티커판
 ├── move.html             날짜 자동 이사 체크리스트 (진행률 localStorage 저장)
 ├── prep.html             어린이집·유치원·초등 입학 준비물 체크리스트
 ├── absent.html           결석 신고서·결석계 (학교 / 어린이집)
-├── coloring.html         창작 색칠공부 도안 4종 (자체 SVG)
+├── coloring.html         색칠공부 도안 — 창작 4종 + 스토리텔링 색칠북 2종(아기돼지 3형제, 코가 길어지는 약속 동화)
+├── hangul.html           한글 가나다라 · 기초 낱말 따라쓰기 (자음·모음·낱말 + 그림 SVG)
+├── alphabet.html         알파벳 A~Z · 기초 영단어 쓰기 (4선지 점선 따라쓰기)
+├── countries.html        세계 국기 색칠 · 수도 학습지 (12개국, 따라쓰기·맞추기)
+├── english-videos.html   연령별 영어 영상 추천 가이드 (2~3세 ~ 초등 저학년 15편)
 ├── about.html            사이트 소개 (애드센스 필수)
-├── privacy.html          개인정보처리방침 (애드센스 필수, 쿠키·구글 광고 안내 포함)
+├── privacy.html          개인정보처리방침 (애드센스 필수, 쿠키·구글 광고·GA4 통계 안내 포함)
 ├── contact.html          문의 안내 (애드센스 필수)
 ├── 404.html              없는 페이지 안내
 ├── robots.txt            검색 로봇 안내 + sitemap 위치
-├── sitemap.xml           페이지 10개 목록
+├── sitemap.xml           페이지 15개 목록
+├── googlefe7c8546568153fb.html / naver69e685eac009aa6848444ef883ec5f1d.html  검색 소유확인 파일
 ├── assets/
 │   ├── style.css         공통 스타일 (라이트/다크, A4 인쇄)
 │   ├── app.js            공통 스크립트 (테마·메뉴·인쇄·저장소)

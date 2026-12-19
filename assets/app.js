@@ -54,6 +54,44 @@
       });
     }
 
+    /* 상단 메뉴 그룹(학습지) 드롭다운 */
+    var navGroups = document.querySelectorAll('.nav-group');
+    navGroups.forEach(function (g) {
+      var t = g.querySelector('.nav-toggle');
+      if (!t) return;
+      t.addEventListener('click', function (e) {
+        e.preventDefault();
+        var open = !g.classList.contains('open');
+        navGroups.forEach(function (o) {
+          if (o !== g) {
+            o.classList.remove('open');
+            var ot = o.querySelector('.nav-toggle');
+            if (ot) ot.setAttribute('aria-expanded', 'false');
+          }
+        });
+        g.classList.toggle('open', open);
+        t.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest || !e.target.closest('.nav-group')) {
+        navGroups.forEach(function (g) {
+          g.classList.remove('open');
+          var t = g.querySelector('.nav-toggle');
+          if (t) t.setAttribute('aria-expanded', 'false');
+        });
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        navGroups.forEach(function (g) {
+          g.classList.remove('open');
+          var t = g.querySelector('.nav-toggle');
+          if (t) t.setAttribute('aria-expanded', 'false');
+        });
+      }
+    });
+
     document.querySelectorAll('[data-print]').forEach(function (b) {
       b.addEventListener('click', function () { window.print(); });
     });
