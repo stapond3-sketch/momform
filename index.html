@@ -48,6 +48,18 @@
 .cat-head::before { content: ""; width: 4px; height: 15px; border-radius: 2px; background: var(--brand); }
 .cat-head em { font-style: normal; font-size: 11.5px; font-weight: 800; color: var(--brand); background: var(--brand-soft); border-radius: 99px; padding: 1px 8px; }
 @media (max-width: 640px) { .cat-head { font-size: 13.5px; margin-top: 4px; } }
+@media (max-width: 768px) {
+  #toolGrid.tool-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: stretch; }
+  #toolGrid .cat-head { grid-column: 1 / -1; }
+  #toolGrid .card-compact { flex-direction: column; align-items: flex-start; gap: 5px; padding: 10px 10px 11px; min-width: 0; }
+  #toolGrid .card-compact .card-body { width: 100%; gap: 2px; }
+  #toolGrid .card-compact .card-icon { width: 32px; height: 32px; border-radius: 8px; }
+  #toolGrid .card-compact .card-icon svg { width: 17px; height: 17px; }
+  #toolGrid .card-compact .card-cat { font-size: 10px; }
+  #toolGrid .card-compact h3 { font-size: 13.2px; line-height: 1.32; letter-spacing: -.01em; word-break: keep-all; }
+  #toolGrid .card-compact p { font-size: 11.2px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+  #toolGrid .card-compact .go { margin-top: auto; padding-top: 2px; font-size: 10.8px; }
+}
 </style>
 </head>
 <body>

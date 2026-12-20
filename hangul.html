@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>한글 따라쓰기 무료 인쇄 — 자음 ㄱ~ㅎ·모음 ㅏ~ㅣ·기초 낱말 86개 점선 학습지 | 한장서식</title>
-<meta name="description" content="ㄱ~ㅎ 자음, ㅏ~ㅣ 모음, 가방·강아지·고양이·사과·자동차·밥·닭 등 기초 낱말 86개(가나다 순·6개 테마, 받침 있는 낱말 포함)를 골라 점선 따라쓰기와 그림으로 연습하는 무료 한글 학습지. 아이 이름을 넣어 A4로 바로 인쇄하세요.">
-<meta name="keywords" content="한글 따라쓰기, 한글 학습지, ㄱㄴㄷ 따라쓰기, 자음 모음 따라쓰기, 가나다라, 5세 한글, 유아 한글 공부, 낱말 따라쓰기, 기초 낱말 86개, 받침 있는 낱말, 낱말 카드, 무료 학습지 인쇄">
+<title>한글 따라쓰기 무료 인쇄 — 자음 ㄱ~ㅎ·모음 ㅏ~ㅣ·내 이름 따라쓰기·기초 낱말 86개 점선 학습지 | 한장서식</title>
+<meta name="description" content="ㄱ~ㅎ 자음, ㅏ~ㅣ 모음, 가방·강아지·고양이·사과·자동차·밥·닭 등 기초 낱말 86개(가나다 순·6개 테마, 받침 있는 낱말 포함)를 골라 점선 따라쓰기, 내 이름 따라쓰기와 그림으로 연습하는 무료 한글 학습지. 아이 이름을 넣어 A4로 바로 인쇄하세요.">
+<meta name="keywords" content="한글 따라쓰기, 한글 학습지, ㄱㄴㄷ 따라쓰기, 자음 모음 따라쓰기, 가나다라, 5세 한글, 유아 한글 공부, 낱말 따라쓰기, 내 이름 따라쓰기, 이름 점선 따라쓰기, 기초 낱말 86개, 받침 있는 낱말, 낱말 카드, 무료 학습지 인쇄">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://momform.pages.dev/hangul">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="한장서식">
 <meta property="og:title" content="한글 따라쓰기 무료 인쇄 — 자음 ㄱ~ㅎ·모음 ㅏ~ㅣ·기초 낱말 점선 학습지 | 한장서식">
-<meta property="og:description" content="ㄱ~ㅎ 자음, ㅏ~ㅣ 모음, 가방·강아지·고양이·사과·자동차·밥·닭 등 기초 낱말 86개(가나다 순·6개 테마, 받침 있는 낱말 포함)를 골라 점선 따라쓰기와 그림으로 연습하는 무료 한글 학습지. 아이 이름을 넣어 A4로 바로 인쇄하세요.">
+<meta property="og:description" content="ㄱ~ㅎ 자음, ㅏ~ㅣ 모음, 가방·강아지·고양이·사과·자동차·밥·닭 등 기초 낱말 86개(가나다 순·6개 테마, 받침 있는 낱말 포함)를 골라 점선 따라쓰기, 내 이름 따라쓰기와 그림으로 연습하는 무료 한글 학습지. 아이 이름을 넣어 A4로 바로 인쇄하세요.">
 <meta property="og:url" content="https://momform.pages.dev/hangul">
 <meta property="og:locale" content="ko_KR">
 <meta name="theme-color" content="#FAF8F4">
@@ -77,6 +77,28 @@
 @media (max-width:768px){#printArea .hg-grid.words{grid-template-columns:1fr}}
 .hg-word-page + .hg-word-page{margin-top:7mm;padding-top:6mm;border-top:1px dashed var(--line-2)}
 @media print{#printArea .hg-grid.words{grid-template-columns:repeat(2,1fr) !important}#printArea .hg-word-page + .hg-word-page{margin-top:0 !important;padding-top:0 !important;border-top:0 !important;break-before:page !important;page-break-before:always !important}#printArea .hg-word-page{break-inside:avoid;page-break-inside:avoid}}
+
+/* ===== 내 이름 따라쓰기 (2026-12-21) ===== */
+.hn-grid { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 3.5mm; margin-top: 1mm; }
+.hn-cell { position: relative; height: 41mm; border: 1.6px solid #777; border-radius: 2.5mm; background: #fff; overflow: hidden; break-inside: avoid; page-break-inside: avoid; }
+.hn-cell::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1.2px dashed #d3c4b2; }
+.hn-cell::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1.2px dashed #d3c4b2; }
+.hn-svg { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; z-index: 1; }
+.hn-svg text { font-family: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif; font-weight: 800; }
+.hn-svg .hn-solid { fill: #1b1b1b; stroke: none; }
+.hn-svg .hn-trace { fill: none; stroke: #a7aeb7; stroke-width: 2.6; stroke-dasharray: 7 6; stroke-linejoin: round; stroke-linecap: round; }
+.hn-svg .hn-guide { stroke: #e3d6c6; stroke-width: 1.1; stroke-dasharray: 4 5; }
+.hn-blank-tag { position: absolute; left: 2mm; top: 1.4mm; z-index: 2; font-size: 7pt; font-weight: 700; color: #b8ada0; letter-spacing: .02em; }
+.hn-foot { margin-top: 3mm; font-size: 8.6pt; color: #555; line-height: 1.5; }
+.hn-empty { font-size: 11pt; color: #777; text-align: center; padding: 26mm 0; line-height: 1.7; }
+@media (max-width: 768px) { .hn-cell { height: 30mm; } }
+#itemGrid[hidden], #nameTraceField[hidden], #wordThemes[hidden], #wordFilter[hidden] { display: none !important; }
+
+@media print {
+  #printArea .hn-grid { grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)) !important; }
+  #printArea .hn-cell { break-inside: avoid; page-break-inside: avoid; }
+  #printArea .hn-cell::before, #printArea .hn-cell::after { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
 </style>
 </head>
 <body>
@@ -165,9 +187,15 @@
             <button class="tab" type="button" role="tab" aria-selected="true" data-hg-kind="consonant">자음 ㄱ~ㅎ</button>
             <button class="tab" type="button" role="tab" aria-selected="false" data-hg-kind="vowel">모음 ㅏ~ㅣ</button>
             <button class="tab" type="button" role="tab" aria-selected="false" data-hg-kind="word">기초 낱말</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-hg-name-tab="1">🖋 내 이름 따라쓰기</button>
           </div>
           <div class="word-themes" id="wordThemes" hidden></div>
           <div class="word-filter" id="wordFilter" hidden role="tablist" aria-label="낱말 테마 보기"></div>
+          <div class="field" id="nameTraceField" hidden style="margin-top:14px">
+            <label for="traceName">내 이름 따라쓰기 — 아이 이름</label>
+            <input type="text" id="traceName" placeholder="예: 서연" autocomplete="off" maxlength="4" inputmode="text">
+            <span class="hint">한글 이름 1~4글자를 넣으면 큰 4분할 칸에 이름이 점선으로 반복돼요. (예: 서연, 지우, 하람)</span>
+          </div>
           <div class="btn-row" style="margin-bottom:10px">
             <button class="btn btn-sm" type="button" id="pickAll">전체 선택</button>
             <button class="btn btn-sm" type="button" id="pickNone">선택 해제</button>
@@ -211,6 +239,8 @@
           <li><b>그림 낱말은 뜻과 소리를 연결합니다.</b> ‘사과’를 쓰면서 사과 그림에 색칠을 하고, “사과는 빨간색, 달콤해요”처럼 말로 이어 주면 낱말과 뜻이 함께 남습니다. 동물·과일·음식·탈것·사물·자연·가족·생활·받침 있는 낱말, 6개 테마 86개 낱말이 모두 그림 아이콘과 짝지어져 있어요.</li>
           <li><b>소리 내어 읽기까지 붙여 주세요.</b> 따라 쓰기만 하면 기계적인 필사가 되기 쉽습니다. 글자를 쓰고 나면 낱말을 살짝 이어 읽어 주는 놀이로 마무리해 보세요.</li>
         </ul>
+        <h2>🖋 내 이름 따라쓰기 — 이름으로 시작하는 첫 한글</h2>
+        <p>아이에게 가장 먼저 가르치고 싶은 글자는 <b>자기 이름</b>이에요. ‘🖋 내 이름 따라쓰기’ 탭에서 이름(1~4글자)을 넣으면 A4 한 장에 <b>십(+)자 점선으로 네 칸이 나뉜 큰 칸</b>이 줄마다 이어지고, 이름이 <b>5줄</b>로 반복돼요. 1번째 줄은 진한 글씨(모델)와 흐린 점선, 2~4번째 줄은 흐린 점선 트레이싱, 마지막 5번째 줄은 가이드만 있는 빈칸이라 혼자서 써 볼 수 있어요. 한글 이름 2~4글자를 넣어 보세요(예: 서연). 인쇄·PNG 저장은 다른 탭과 똑같이 쓸 수 있어요.</p>
         <h2>기초 낱말 86개, 6개 테마로 골라요</h2>
         <ul>
           <li><b>동물</b> — 강아지 · 거북이 · 고양이 · 나비 · 다람쥐 · 돼지 · 병아리 · 사자 · 양 · 여우 · 오리 · 코끼리 · 토끼 · 펭귄</li>
@@ -234,6 +264,10 @@
           <details>
             <summary>한 장에 몇 글자를 넣는 게 좋나요?</summary>
             <p>아이 집중 시간에 맞춰 한 번에 4~6칸 정도를 추천합니다. ‘전체 선택’으로 여러 장을 인쇄해 두고 하루에 한 장씩 해도 좋습니다. 기초 낱말은 한 장에 8개(2단)씩 딱 맞게 배치되어, 테마 하나를 고르면 2장, 86개를 모두 골라도 11장으로 깔끔하게 나뉩니다.</p>
+          </details>
+          <details>
+            <summary>내 이름 따라쓰기는 어떻게 쓰나요?</summary>
+            <p>‘🖋 내 이름 따라쓰기’ 탭을 누르고 왼쪽 입력란에 아이 이름(한글 1~4글자, 예: 서연)을 적으면 A4 미리보기에 따라쓰기 시트가 바로 만들어져요. 큰 4분할 칸(십자 점선) 5줄로 이름이 반복되고, 첫 줄은 진한 모델과 점선, 2~4줄은 흐린 점선, 마지막 줄은 빈칸이에요. 이름을 바꾸면 시트도 바로 바뀌고, ‘인쇄’와 ‘🖼 PNG 저장’을 그대로 쓸 수 있습니다.</p>
           </details>
           <details>
             <summary>인쇄는 A4 그대로 하면 되나요?</summary>
@@ -1032,6 +1066,111 @@
   buildWordFilter();
   buildGrid();
   render();
+})();
+</script>
+
+<script>
+/* ===== 내 이름 따라쓰기 (2026-12-21) — 기존 한글 학습지 IIFE 와 독립해서 동작 ===== */
+(function () {
+  var area = document.getElementById('printArea');
+  var curName = document.getElementById('currentName');
+  var field = document.getElementById('nameTraceField');
+  var nameTab = document.querySelector('[data-hg-name-tab]');
+  var traceInput = document.getElementById('traceName');
+  var itemGrid = document.getElementById('itemGrid');
+  var pickRow = document.getElementById('pickAll') ? document.getElementById('pickAll').parentElement : null;
+  var wordThemes = document.getElementById('wordThemes');
+  var wordFilter = document.getElementById('wordFilter');
+  var kindTabs = document.querySelectorAll('[data-hg-kind]');
+  var childName = document.getElementById('childName');
+  if (!area || !nameTab || !traceInput) return;
+  var nameMode = false;
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; });
+  }
+  function cleanName() {
+    var raw = (traceInput.value || '').replace(/\s+/g, '');
+    var chars = raw.split('');
+    var out = [];
+    for (var i = 0; i < chars.length && out.length < 4; i++) {
+      // 한글 음절·영문·숫자만 허용
+      if (/[가-힣A-Za-z0-9]/.test(chars[i])) out.push(chars[i]);
+    }
+    return out;
+  }
+  function cellSvg(ch, kind, size) {
+    // kind: 'solid' | 'trace' | 'blank'
+    var glyph = kind === 'blank' || !ch ? '' :
+      '<text class="' + (kind === 'solid' ? 'hn-solid' : 'hn-trace') + '" x="60" y="' + (size === 'small' ? 90 : 93) + '" text-anchor="middle" font-size="' + (size === 'small' ? 78 : 88) + '" textLength="' + (size === 'small' ? 74 : 84) + '" lengthAdjust="spacingAndGlyphs">' + esc(ch) + '</text>';
+    return '<svg class="hg-trace hn-svg" viewBox="0 0 120 120" aria-hidden="true">' + glyph + '</svg>';
+  }
+  function renderName() {
+    var chars = cleanName();
+    var child = ((childName && childName.value) || '').trim() || '○○○';
+    var html = '<div class="paper sheet hg-name-sheet">';
+    html += '<div class="sheet-head"><div class="sh-title"><small>한장서식 · 한글 학습지</small>내 이름 따라쓰기' + (chars.length ? ' — ' + esc(chars.join('')) : '') + '</div>';
+    html += '<div class="sh-meta">이름 <b class="sh-name">' + esc(child) + '</b><br>날짜 ____년 __월 __일</div></div>';
+    if (!chars.length) {
+      html += '<p class="sheet-note">왼쪽 ‘내 이름 따라쓰기 — 아이 이름’ 칸에 이름을 적으면 여기에 큰 4분할 칸이 만들어져요.</p>';
+      html += '<div class="hn-empty">예: 서연 · 지우 · 하람<br>한글 이름 1~4글자를 넣어 보세요.</div>';
+      html += '</div>';
+      area.innerHTML = html;
+      curName.textContent = '내 이름 따라쓰기 · 이름을 넣어 주세요 · A4 미리보기';
+      return;
+    }
+    var n = chars.length;
+    var perRow = Math.floor(4 / n);
+    if (perRow < 1) perRow = 1;
+    var cols = n * perRow;
+    var ROWS = 5;
+    var size = cols >= 4 ? 'small' : 'big';
+    html += '<p class="sheet-note">큰 네 칸(십자 점선) 안의 글씨를 따라 쓰고, 첫 칸의 진한 글씨를 보며 써 보세요. 마지막 줄은 점선 없이 혼자 써 봐요.</p>';
+    html += '<div class="hn-grid" style="--cols:' + cols + '">';
+    for (var r = 0; r < ROWS; r++) {
+      for (var c = 0; c < cols; c++) {
+        var ch = chars[c % n];
+        var kind;
+        if (r === 0) kind = (c < n) ? 'solid' : 'trace';
+        else if (r === ROWS - 1) kind = 'blank';
+        else kind = 'trace';
+        html += '<div class="hn-cell hn-' + kind + '">' + cellSvg(ch, kind, size) + (kind === 'blank' ? '<span class="hn-blank-tag">혼자 쓰기</span>' : '') + '</div>';
+      }
+    }
+    html += '</div>';
+    html += '<p class="hn-foot">‘' + esc(chars.join('')) + '’ — ' + n + '글자 · 4분할 칸 ' + (ROWS * cols) + '칸 (진한 모델 1줄 + 점선 ' + (ROWS - 2) + '줄 + 빈칸 1줄)</p>';
+    html += '</div>';
+    area.innerHTML = html;
+    curName.textContent = '내 이름 따라쓰기 · ' + chars.join('') + ' · ' + n + '글자 · A4 미리보기';
+  }
+
+  function applyMode() {
+    if (field) field.hidden = !nameMode;
+    if (itemGrid) itemGrid.hidden = nameMode;
+    if (pickRow) pickRow.style.display = nameMode ? 'none' : '';
+    if (nameMode) {
+      if (wordThemes) wordThemes.hidden = true;
+      if (wordFilter) wordFilter.hidden = true;
+      renderName();
+    }
+  }
+
+  nameTab.addEventListener('click', function () {
+    nameMode = true;
+    kindTabs.forEach(function (o) { o.setAttribute('aria-selected', 'false'); });
+    nameTab.setAttribute('aria-selected', 'true');
+    applyMode();
+    traceInput.focus();
+  });
+  kindTabs.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      nameMode = false;
+      nameTab.setAttribute('aria-selected', 'false');
+      applyMode();
+    });
+  });
+  traceInput.addEventListener('input', function () { if (nameMode) renderName(); });
+  if (childName) childName.addEventListener('input', function () { if (nameMode) renderName(); });
 })();
 </script>
 </body>
