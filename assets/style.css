@@ -2955,3 +2955,102 @@ textarea { min-height: 96px; }
   .gr-table thead th:last-child, .gr-table td.gr-food { display: none; }
   .gr-table tbody th { white-space: normal; }
 }
+
+/* =========================================================
+   2026-12-21d — 크리스마스 모달 썸네일 · 나들이·영어영상 모바일 2열 컴팩트 · 알레프/림림 카드
+   ========================================================= */
+#cfModal .gf-modal-thumb { width: 104px; height: 104px; border-radius: 14px; }
+#cfModal .gf-modal-thumb img { border-radius: 14px; }
+#cfModal .gf-modal-head { align-items: center; }
+
+/* ---------- 알레프키즈 · 림림월드 콘텐츠 카드 ---------- */
+.al-sec { margin: 26px 0 22px; }
+.al-h2 { font-size: clamp(18px, 2.2vw, 22px); font-weight: 800; letter-spacing: -.02em; margin: 0 0 6px; color: var(--ink); line-height: 1.35; }
+.al-h2 small { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-top: 3px; letter-spacing: 0; }
+.al-h3 { font-size: 15.5px; font-weight: 800; letter-spacing: -.01em; margin: 18px 0 8px; color: var(--ink); line-height: 1.4; }
+.al-h3 span { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-left: 6px; }
+.al-note { margin: 8px 0 0; font-size: 12px; line-height: 1.6; color: var(--muted); }
+.al-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 720px) { .al-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } }
+.al-grid.al-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.al-card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; min-width: 0; }
+.al-thumb { aspect-ratio: 16 / 7; display: grid; place-items: center; font-size: clamp(24px, 6vw, 32px); line-height: 1; }
+.al-thumb-pink { background: linear-gradient(145deg, #FDE8E8, #F8D2D2); }
+.al-thumb-blue { background: linear-gradient(145deg, #E8F1FB, #D5E6F8); }
+.al-thumb-yellow { background: linear-gradient(145deg, #FBF3D9, #F4E5B5); }
+.al-thumb-green { background: linear-gradient(145deg, #E7F4EC, #D2EBDD); }
+.al-thumb-orange { background: linear-gradient(145deg, #FDF0E4, #F8E0CC); }
+.al-thumb-purple { background: linear-gradient(145deg, #EEEAFB, #DDD5F6); }
+.al-body { padding: 9px 10px 10px; display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.al-meta { margin: 0; font-size: 10.5px; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.al-title { margin: 0; font-size: 13px; font-weight: 800; line-height: 1.34; color: var(--ink); letter-spacing: -.01em; word-break: keep-all; }
+.al-title small { display: block; font-size: 10.5px; font-weight: 700; color: var(--muted); margin-top: 1px; }
+.al-fit { margin: 2px 0 0; font-size: 11px; font-weight: 800; color: var(--brand); line-height: 1.4; word-break: keep-all; }
+.al-desc { margin: 0; font-size: 11.3px; color: var(--ink-2); line-height: 1.5; word-break: keep-all; }
+.al-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); max-width: 100%; }
+.al-table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 12.3px; }
+.al-table th, .al-table td { padding: 7px 9px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; line-height: 1.45; }
+.al-table thead th { background: var(--bg-soft); font-size: 11.3px; color: var(--ink-2); font-weight: 800; white-space: nowrap; }
+.al-table tbody th { font-weight: 800; color: var(--ink); white-space: nowrap; }
+.al-table tbody th small { display: block; font-weight: 600; color: var(--muted); font-size: 10.3px; }
+.al-table tbody tr:last-child th, .al-table tbody tr:last-child td { border-bottom: 0; }
+@media (min-width: 720px) {
+  .al-body { padding: 12px 13px 13px; }
+  .al-title { font-size: 14px; }
+  .al-desc { font-size: 12.2px; }
+}
+
+/* ---------- 나들이·키즈 호텔 (kids-places) 모바일 2열 컴팩트 카드 ---------- */
+.pc-thumb { display: none; }
+.pc-sum { display: none; }
+.pc-modal-top { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 6px; }
+.pc-modal-sub { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+#placeModal .gf-modal-meta { margin-top: 12px; }
+#placeModal .pc-links { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); }
+#placeModal .pc-links a { font-size: 12.5px; }
+#placeModal .gf-modal h2, #placeModal h2 { margin: 0; }
+#placeModal .pc-meta { font-size: 12.8px; display: grid; gap: 5px; }
+#placeModal .pc-meta > div { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 8px; align-items: start; }
+#placeModal .pc-meta dt { color: var(--muted); font-weight: 800; font-size: 12px; padding-top: 1px; }
+#placeModal .pc-meta dd { margin: 0; line-height: 1.55; }
+
+@media (max-width: 768px) {
+  .pl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .place-card { position: relative; padding: 0 0 9px; border-radius: 12px; gap: 3px; overflow: hidden; cursor: pointer; box-shadow: none; }
+  .place-card:active { transform: scale(.99); }
+  .pc-thumb { display: grid; place-items: center; width: 100%; aspect-ratio: 1 / 1; overflow: hidden; }
+  .pc-thumb-emoji { font-size: clamp(32px, 9vw, 44px); line-height: 1; filter: drop-shadow(0 2px 3px rgba(31, 30, 27, .12)); }
+  .pc-thumb-spot { background: linear-gradient(145deg, #E7F4EC, #D2EBDD); }
+  .pc-thumb-class { background: linear-gradient(145deg, #FDF0E4, #F8E0CC); }
+  .pc-thumb-hotel { background: linear-gradient(145deg, #FBF3D9, #F4E5B5); }
+  .place-card .pc-top { position: absolute; left: 5px; top: 5px; right: 5px; z-index: 2; gap: 3px; flex-wrap: wrap; pointer-events: none; }
+  .place-card .pc-badge { font-size: 9px; padding: 1px 5px; border-radius: 999px; background: rgba(255, 255, 255, .94); box-shadow: 0 1px 2px rgba(31, 30, 27, .08); line-height: 1.4; color: var(--ink-2); }
+  .place-card .pc-badge.spot { color: #16704F; }
+  .place-card .pc-badge.hotel { color: #7A4B12; }
+  .place-card h3 { padding: 5px 10px 0; font-size: 12.8px; line-height: 1.34; letter-spacing: -.01em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: calc(1.34em * 2); word-break: keep-all; }
+  .place-card .pc-sub { padding: 0 10px; margin: 0; font-size: 10.5px; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .place-card .pc-sum { display: block; margin: 0; padding: 0 10px; font-size: 10.6px; font-weight: 600; color: var(--ink-2); line-height: 1.45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .place-card .pc-sum b { color: var(--brand); font-weight: 800; margin-right: 4px; }
+  .place-card .pc-meta, .place-card .pc-links { display: none; }
+}
+
+/* ---------- 연령별 영어 영상 (english-videos) 썸네일 + 모바일 2열 컴팩트 ---------- */
+.vid-thumb { width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: var(--surface-2); }
+.vid-thumb-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 768px) {
+  .vid-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .vid-card { padding: 0 0 9px; border-radius: 12px; gap: 3px; overflow: hidden; box-shadow: none; cursor: pointer; }
+  .vid-thumb { border-radius: 0; }
+  .vid-card .vid-head { padding: 6px 10px 0; gap: 4px; flex-direction: column; align-items: flex-start; }
+  .vid-card h3 { font-size: 12.8px; line-height: 1.34; letter-spacing: -.01em; word-break: keep-all; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .vid-card h3 small { font-size: 10.2px; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .vid-badges { justify-content: flex-start; gap: 3px; }
+  .vid-badge { font-size: 9px; padding: 2px 5px; border-radius: 999px; }
+  .vid-card p { padding: 0 10px; font-size: 11px; line-height: 1.45; }
+  .vid-card > p:not(.vid-meta):not(.vid-src) { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: keep-all; }
+  .vid-card .vid-meta, .vid-card .vid-src, .vid-card .vid-tip { display: none; }
+  .vid-card .vid-actions { padding: 4px 10px 0; gap: 5px; margin-top: auto; }
+  .vid-card .vid-actions .vid-play-btn { flex: 1 1 100%; justify-content: center; padding: 6px 8px; font-size: 11px; border-radius: 8px; }
+  .vid-card .vid-actions .vid-out, .vid-card .vid-actions .vid-ws-link { font-size: 10px; }
+  .vid-player { border-radius: 0; }
+}
