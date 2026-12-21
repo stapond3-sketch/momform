@@ -463,9 +463,15 @@
     });
   });
 
-  /* ---------- 🔊 듣기 (Web Speech API) ---------- */
+  /* ---------- 🔊 듣기 (원어민 MP3 우선 · Web Speech API 폴백) ---------- */
   var synth = window.speechSynthesis || null;
   var voices = [];
+  var TTS_DELAY_MS = 60;   /* 안드로이드 크롬: cancel() 직후 speak()하면 버퍼가 잘려 뭉개짐 */
+  var ttsTimer = null;
+  var curAudio = null;
+  var speakSeq = 0;
+  /* assets/audio/en/{word}.mp3 로 실제 저장된 단어만 넣는다 (dictionaryapi.dev 원어민 발음) */
+  var AUDIO_WORDS = new Set(['all', 'an', 'and', 'at', 'bat', 'bath', 'big', 'bike', 'bone', 'bun', 'but', 'by', 'cake', 'can', 'cat', 'chair', 'cheese', 'cherry', 'chick', 'come', 'dig', 'do', 'dog', 'each', 'fan', 'fish', 'five', 'fog', 'from', 'fun', 'game', 'go', 'had', 'hat', 'have', 'help', 'home', 'how', 'in', 'it', 'jog', 'lake', 'like', 'log', 'make', 'man', 'mat', 'mouth', 'name', 'nine', 'nose', 'not', 'of', 'on', 'one', 'or', 'pan', 'pig', 'play', 'rose', 'run', 'said', 'see', 'shell', 'ship', 'shoe', 'sun', 'that', 'the', 'there', 'they', 'this', 'three', 'thumb', 'we', 'what', 'when', 'which', 'wig', 'will', 'you']);
   function loadVoices(){
     if (!synth) return;
     try { voices = synth.getVoices() || []; } catch (e) { voices = []; }
@@ -476,12 +482,18 @@
   }
   function pickVoice(){
     if (!voices.length) loadVoices();
-    var best = null;
+    var best = null, bestScore = 0;
     for (var i = 0; i < voices.length; i++) {
       var v = voices[i];
-      if (!/^en[-_]/i.test(v.lang || '')) continue;
-      if (/Google US English|Samantha|Microsoft Aria|Microsoft Jenny|Daniel|Alex|Karen/i.test(v.name || '')) return v;
-      if (!best) best = v;
+      var lang = (v.lang || '').replace('_', '-');
+      if (!/^en-/i.test(lang)) continue;
+      var name = v.name || '';
+      var score = /^en-US$/i.test(lang) ? 30 : (/^en-GB$/i.test(lang) ? 20 : 5);
+      if (/Google US English/i.test(name)) score += 100;
+      else if (/Microsoft Aria/i.test(name)) score += 90;
+      else if (/Samantha/i.test(name)) score += 85;
+      else if (/Microsoft (Jenny|Guy)|Alex|Daniel|Karen|Google UK English/i.test(name)) score += 60;
+      if (score > bestScore) { bestScore = score; best = v; }
     }
     return best;
   }
@@ -497,19 +509,72 @@
     if (lastTargetBtn) lastTargetBtn.classList.add('is-target');
     if (pronNowText) pronNowText.textContent = lastTarget || '—';
   }
-  function speak(text){
+  function audioKey(text){
+    var key = (text || '').trim().toLowerCase();
+    return AUDIO_WORDS.has(key) ? key : null;
+  }
+  function stopAudio(){
+    if (curAudio) {
+      try { curAudio.pause(); curAudio.currentTime = 0; } catch (e) {}
+      curAudio = null;
+    }
+  }
+  function playAudio(key, seq, onEnded, onFail){
+    stopAudio();
+    var a;
+    try { a = new Audio('assets/audio/en/' + key + '.mp3'); } catch (e) { if (seq === speakSeq && onFail) onFail(); return; }
+    curAudio = a;
+    a.playbackRate = speed;
+    a.onended = function(){ if (curAudio === a) curAudio = null; if (seq === speakSeq && onEnded) onEnded(); };
+    a.onerror = function(){ if (curAudio === a) curAudio = null; if (seq === speakSeq && onFail) onFail(); };
+    try {
+      var p = a.play();
+      if (p && typeof p.catch === 'function') p.catch(function(){ if (curAudio === a) curAudio = null; if (seq === speakSeq && onFail) onFail(); });
+    } catch (e) { if (curAudio === a) curAudio = null; if (seq === speakSeq && onFail) onFail(); }
+  }
+  function speakTTS(text){
     if (!synth) {
       showStatus('🔊 이 브라우저에서는 음성 듣기(Web Speech API)를 지원하지 않아요. 크롬(Chrome) 최신 버전에서 열어 주세요.', 'is-bad');
       return;
     }
+    if (ttsTimer) { clearTimeout(ttsTimer); ttsTimer = null; }
     try { synth.cancel(); } catch (e) {}
-    var u = new SpeechSynthesisUtterance(text);
-    u.lang = 'en-US';
-    u.rate = speed;
-    u.pitch = 1;
-    var v = pickVoice();
-    if (v) u.voice = v;
-    try { synth.speak(u); } catch (e) {}
+    /* 안드로이드 오디오 버퍼 짤림·뭉개짐 방지: cancel() 뒤 60ms 기다렸다 speak() */
+    ttsTimer = setTimeout(function(){
+      ttsTimer = null;
+      try {
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US';
+        u.rate = speed;
+        u.pitch = 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        synth.speak(u);
+      } catch (e) {}
+    }, TTS_DELAY_MS);
+  }
+  function speak(text){
+    var raw = (text || '').trim();
+    if (!raw) return;
+    var seq = ++speakSeq;
+    stopAudio();
+    if (ttsTimer) { clearTimeout(ttsTimer); ttsTimer = null; }
+    try { if (synth) synth.cancel(); } catch (e) {}
+    var key = audioKey(raw);
+    if (key) {
+      playAudio(key, seq, null, function(){ speakTTS(raw); });
+      return;
+    }
+    /* 3단계 사이트워드("the. The sun is bright."): 단어는 원어민 MP3, 예문은 TTS */
+    var m = /^([A-Za-z]+)\.\s+(.+)$/.exec(raw);
+    if (m) {
+      var wkey = audioKey(m[1]);
+      if (wkey) {
+        playAudio(wkey, seq, function(){ speakTTS(m[2]); }, function(){ speakTTS(raw); });
+        return;
+      }
+    }
+    speakTTS(raw);
   }
   document.addEventListener('click', function(e){
     var btn = e.target.closest ? e.target.closest('[data-say]') : null;
