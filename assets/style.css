@@ -1758,6 +1758,8 @@ body.verse-soon .only-v1 { display: none !important; }
 .vid-play-btn { font-weight: 700; }
 .vid-out { font-size: 12.5px; font-weight: 700; color: var(--muted); border-bottom: 1px dashed var(--line-2); }
 .vid-out:hover { color: var(--brand); text-decoration: none; border-bottom-color: var(--brand); }
+.vid-ws-link { display: inline-flex; align-items: center; gap: 3px; font-size: 12.5px; font-weight: 800; color: var(--brand); background: var(--brand-soft); border-radius: 999px; padding: 4px 11px; line-height: 1.3; }
+.vid-ws-link:hover { text-decoration: none; filter: brightness(.96); }
 .vid-player { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 10px; overflow: hidden; }
 .vid-player[hidden] { display: none !important; }
 .vid-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
