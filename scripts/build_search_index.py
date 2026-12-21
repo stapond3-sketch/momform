@@ -65,6 +65,7 @@ PAGES = [
  ('heritage.html', '한국 문화유산 12종', '색칠공부'),
  ('heroes.html', '우리나라를 빛낸 100명의 위인들 색칠공부', '색칠공부'),
  ('countries.html', '세계 국기 색칠 196개국', '색칠공부'),
+ ('origami.html', '종이접기 12종 — 단계별 접기 도해', '종이접기'),
  ('hangul.html', '한글 따라쓰기', '학습지'),
  ('alphabet.html', '알파벳 쓰기', '학습지'),
  ('math-print.html', '수학 학습지 — 시계·구구단·초등 연산', '학습지'),
@@ -187,6 +188,40 @@ if os.path.exists('kids-news.html'):
         for a in json.loads(km.group(1)):
             kw = ', '.join([a['title'], a['cat'], '어린이 기사', '배경지식', '문해력 퀴즈', '어린이 신문'] + [w[0] for w in a.get('words', [])])
             add(a['title'], '학습지', 'kids-news.html#article-' + a['id'], a['fact'], kw)
+
+# ---------- 7) 종이접기 12종 (origami.html#id) ----------
+if os.path.exists('origami.html'):
+    osrc = open('origami.html', encoding='utf-8').read()
+    om = re.search(r'window\.OG_DATA = (\[.*?\]);', osrc, re.S)
+    if om:
+        for d in json.loads(om.group(1)):
+            kws = [d['name'], d['emoji'] + ' ' + d['name'], '종이접기', '종이접기 도해', d['levelLabel'], d['papers'], '쉬운 종이접기', '색종이 접기']
+            if d['id'] == 'claw':
+                kws += ['용발톱 접기', '아이스크림 접기', '종이 발톱', '할로윈 발톱']
+            if d['id'] == 'ttakji':
+                kws += ['딱지 접기', '딱지 만들기', '고무줄 딱지']
+            if d['id'] == 'boat':
+                kws += ['종이배 접기', '배 접기', '물에 뜨는 배']
+            if d['id'] == 'frog':
+                kws += ['점프 개구리', '뛰는 개구리', '개구리 접기']
+            if d['id'] == 'plane':
+                kws += ['종이비행기 접기', '비행기 접기', '다트 비행기']
+            if d['id'] == 'crown':
+                kws += ['왕관 접기', '종이 왕관', '공주 왕관']
+            if d['id'] == 'dog':
+                kws += ['강아지 얼굴 접기', '강아지 접기']
+            if d['id'] == 'heart':
+                kws += ['하트 접기', '종이 하트', '하트 만들기']
+            if d['id'] == 'fox':
+                kws += ['여우 얼굴 접기', '고양이 얼굴 접기', '여우 접기', '고양이 접기']
+            if d['id'] == 'cup':
+                kws += ['종이컵 접기', '컵 접기', '소꿉놀이 컵']
+            if d['id'] == 'crane':
+                kws += ['종이학 접기', '학 접기', '두루미 접기', '학접기 기본형']
+            if d['id'] == 'starbox':
+                kws += ['별상자', '사각 상자 접기', '종이 상자', '상자 접기']
+            desc = d['summary'] + ' ' + d['papers'] + ' · ' + str(len(d['steps'])) + '단계 · ' + d['time'] + '. ' + ' '.join(d['tips'][:1])
+            add(d['name'] + ' 종이접기 도해', '종이접기', 'origami.html#' + d['id'], desc, ', '.join(kws))
 
 # ---------- 저장 ----------
 os.makedirs('assets/data', exist_ok=True)
