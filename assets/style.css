@@ -1536,6 +1536,15 @@ body.sch-open .sch-extra { display: table-row; }
   border: 1px solid var(--line-2); border-radius: 6px; padding: 5px 10px; background: var(--surface);
 }
 .pc-links a:hover { border-color: var(--brand); text-decoration: none; }
+/* 네이버 지도 버튼 (2026-12-21) — 카카오맵 옆 · 모바일 모달에서 한 줄/깔끔한 2열, 넘침 없음 */
+.pc-links a { white-space: nowrap; max-width: 100%; box-sizing: border-box; }
+.pc-links a.pc-naver-map { color: #078A45; border-color: #B7E2C7; background: #F1FAF4; }
+.pc-links a.pc-naver-map:hover { border-color: #03C75A; background: #E6F8EC; }
+@media (max-width: 480px) {
+  #placeModal .pc-links { gap: 6px; }
+  #placeModal .pc-links a { padding: 6px 9px; text-align: center; min-height: 32px; display: inline-flex; align-items: center; justify-content: center; }
+  #placeModal .pc-links a.pc-naver-map { min-width: 92px; }
+}
 .place-empty { padding: 40px 16px; text-align: center; color: var(--muted); font-size: 14.5px; border: 1px dashed var(--line-2); border-radius: var(--radius); }
 @media (max-width: 900px) { .pl-grid { grid-template-columns: 1fr; } }
 
