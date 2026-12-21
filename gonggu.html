@@ -529,32 +529,25 @@
     </div>
 
     <div id="ggCalendarView">
-      <div class="gg-days-wrap no-print" id="ggDaysWrap">
-        <p class="gg-days-label">날짜별 오픈·마감 <span>(12/21 ~ 1/10 · 날짜를 누르면 그날 오픈·마감하는 공구만 골라요)</span></p>
-        <div class="gg-days" id="ggDays" role="group" aria-label="날짜별 오픈·마감">
-          <button class="gg-day is-today" type="button" aria-pressed="false" data-gg-date="2026-12-21"><b>12/21 (월) · 오늘</b><span>오픈 37 · 마감 16</span></button>
-          <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2026-12-22"><b>12/22 (화)</b><span>오픈 10 · 마감 4</span></button>
-          <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2026-12-23"><b>12/23 (수)</b><span>오픈 8 · 마감 5</span></button>
-          <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2026-12-24"><b>12/24 (목)</b><span>오픈 8 · 마감 16</span></button>
-          <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2026-12-25"><b>12/25 (금)</b><span>오픈 7 · 마감 16</span></button>
-          <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2026-12-26"><b>12/26 (토)</b><span>오픈 0 · 마감 5</span></button>
-          <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2026-12-27"><b>12/27 (일)</b><span>오픈 1 · 마감 21</span></button>
-          <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2026-12-28"><b>12/28 (월)</b><span>오픈 14 · 마감 101</span></button>
-          <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2026-12-29"><b>12/29 (화)</b><span>오픈 4 · 마감 1</span></button>
-          <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2026-12-30"><b>12/30 (수)</b><span>오픈 2 · 마감 1</span></button>
-          <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2026-12-31"><b>12/31 (목)</b><span>오픈 5 · 마감 4</span></button>
-          <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2027-01-01"><b>1/1 (금)</b><span>오픈 0 · 마감 3</span></button>
-          <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2027-01-02"><b>1/2 (토)</b><span>오픈 0 · 마감 2</span></button>
-          <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2027-01-03"><b>1/3 (일)</b><span>오픈 0 · 마감 6</span></button>
-          <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2027-01-04"><b>1/4 (월)</b><span>오픈 6 · 마감 0</span></button>
-          <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2027-01-05"><b>1/5 (화)</b><span>오픈 1 · 마감 0</span></button>
-          <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2027-01-06"><b>1/6 (수)</b><span>오픈 1 · 마감 1</span></button>
-          <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2027-01-07"><b>1/7 (목)</b><span>오픈 1 · 마감 0</span></button>
-          <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2027-01-08"><b>1/8 (금)</b><span>오픈 1 · 마감 0</span></button>
-          <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2027-01-09"><b>1/9 (토)</b><span>오픈 0 · 마감 0</span></button>
-          <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2027-01-10"><b>1/10 (일)</b><span>오픈 0 · 마감 2</span></button>
+      <section class="gg-cal-panel no-print" id="ggCalPanel" aria-label="공구 월간 달력">
+        <div class="gg-cal-head">
+          <div class="gg-cal-heading">
+            <h2 class="gg-cal-title" id="ggCalTitle">2026년 12월</h2>
+            <p class="gg-cal-sub">날짜를 누르면 그날 오픈·마감하는 공구만 아래에 모아 보여 드려요.</p>
+          </div>
+          <div class="gg-cal-nav">
+            <button type="button" id="ggCalPrev" aria-label="이전 달">‹</button>
+            <button type="button" id="ggCalNext" aria-label="다음 달">›</button>
+          </div>
         </div>
-      </div>
+        <ul class="gg-cal-legend">
+          <li><span class="dot open" aria-hidden="true"></span>오픈 +N</li>
+          <li><span class="dot close" aria-hidden="true"></span>마감 N</li>
+          <li class="gg-cal-legend-note">오늘은 테두리로 강조 · 카테고리·검색 필터가 달력에도 적용돼요 (진행 중·오픈 예정 일정)</li>
+        </ul>
+        <div class="gg-cal-grid" id="ggCalGrid" role="group" aria-label="월간 달력"></div>
+      </section>
+      <div class="gg-detail-head" id="ggDetailHead" aria-live="polite"></div>
       <div class="gg-grid" id="ggGrid"></div>
       <p class="gg-empty hidden" id="ggEmpty">조건에 맞는 공구가 없어요. 필터를 바꾸거나 검색어를 지워 보세요.</p>
     </div>
@@ -729,7 +722,15 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-21", "title": "인스타 공�
   var STATUS_LABEL = { ongoing: '진행 중', upcoming: '오픈 예정', ended: '지난 일정' };
   var WD = ['일', '월', '화', '수', '목', '금', '토'];
 
-  var state = { view: 'calendar', cat: 'all', status: 'ongoing', q: '', date: null };
+  var MIN_YM = BASE.slice(0, 7);
+  var MAX_YM = MIN_YM;
+  Object.keys(CAL).forEach(function (k) { var ym = String(k).slice(0, 7); if (ym > MAX_YM) MAX_YM = ym; });
+  if (MAX_YM < MIN_YM) MAX_YM = MIN_YM;
+
+  var state = {
+    view: 'calendar', cat: 'all', status: 'ongoing', q: '', date: null,
+    calY: Number(BASE.slice(0, 4)), calM: Number(BASE.slice(5, 7))
+  };
 
   var $ = function (id) { return document.getElementById(id); };
   var grid = $('ggGrid');
@@ -742,7 +743,12 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-21", "title": "인스타 공�
   var calCountEl = $('ggCalCount');
   var searchEl = $('ggSearch');
   var statusRow = $('ggStatusRow');
-  var daysWrap = $('ggDaysWrap');
+  var calPanel = $('ggCalPanel');
+  var calGrid = $('ggCalGrid');
+  var calTitle = $('ggCalTitle');
+  var calPrev = $('ggCalPrev');
+  var calNext = $('ggCalNext');
+  var detailHead = $('ggDetailHead');
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -780,8 +786,12 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-21", "title": "인스타 공�
   /* ---------- 필터 ---------- */
   function matchItem(it) {
     if (state.cat !== 'all' && it.category !== state.cat) return false;
-    if (state.status !== 'all' && it.status !== state.status) return false;
-    if (state.date && it.open !== state.date && it.close !== state.date) return false;
+    if (state.date) {
+      if (it.status === 'ended') return false;
+      if (it.open !== state.date && it.close !== state.date) return false;
+    } else if (state.status !== 'all' && it.status !== state.status) {
+      return false;
+    }
     if (state.q) {
       var q = norm(state.q);
       var hay = norm((it.name || '') + ' ' + (it.handle || '') + ' ' + (it.item || ''));
@@ -789,6 +799,26 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-21", "title": "인스타 공�
     }
     return true;
   }
+  /* 달력은 진행 중·오픈 예정 공구 일정 기준(지난 일정 제외) — 카테고리·검색만 반영 */
+  function matchCalendarBase(it) {
+    if (it.status === 'ended') return false;
+    if (state.cat !== 'all' && it.category !== state.cat) return false;
+    if (state.q) {
+      var q = norm(state.q);
+      var hay = norm((it.name || '') + ' ' + (it.handle || '') + ' ' + (it.item || ''));
+      if (hay.indexOf(q) === -1) return false;
+    }
+    return true;
+  }
+  function dayBuckets(baseList) {
+    var map = {};
+    baseList.forEach(function (it) {
+      if (it.open) { var o = map[it.open] || (map[it.open] = { opens: [], closes: [] }); o.opens.push(it); }
+      if (it.close) { var c = map[it.close] || (map[it.close] = { opens: [], closes: [] }); c.closes.push(it); }
+    });
+    return map;
+  }
+
   function matchInfl(x) {
     if (state.cat !== 'all' && x.category !== state.cat) return false;
     if (state.q) {
@@ -1016,31 +1046,36 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-21", "title": "인스타 공�
   /* ---------- 패싯 카운트 ---------- */
   function updateChips() {
     if (state.view === 'calendar') {
-      var base = ITEMS.filter(function (it) {
-        if (state.status !== 'all' && it.status !== state.status) return false;
-        if (state.date && it.open !== state.date && it.close !== state.date) return false;
-        if (state.q) {
-          var q = norm(state.q);
-          if (norm((it.name || '') + ' ' + (it.handle || '') + ' ' + (it.item || '')).indexOf(q) === -1) return false;
-        }
-        return true;
-      });
+      var qv = state.q ? norm(state.q) : '';
+      var hayOf = function (it) { return norm((it.name || '') + ' ' + (it.handle || '') + ' ' + (it.item || '')); };
+      var base;
+      if (state.date) {
+        base = ITEMS.filter(function (it) {
+          if (it.status === 'ended') return false;
+          if (it.open !== state.date && it.close !== state.date) return false;
+          if (qv && hayOf(it).indexOf(qv) === -1) return false;
+          return true;
+        });
+      } else {
+        base = ITEMS.filter(function (it) {
+          if (state.status !== 'all' && it.status !== state.status) return false;
+          if (qv && hayOf(it).indexOf(qv) === -1) return false;
+          return true;
+        });
+      }
       document.querySelectorAll('[data-cat-n]').forEach(function (el) {
         var c = el.getAttribute('data-cat-n');
         el.textContent = String(c === 'all' ? base.length : base.filter(function (it) { return it.category === c; }).length);
       });
+      /* 상태 칩 카운트는 날짜 선택과 무관하게(상태 칩을 누르면 날짜 선택이 풀림) */
       var catBase = ITEMS.filter(function (it) {
         if (state.cat !== 'all' && it.category !== state.cat) return false;
-        if (state.date && it.open !== state.date && it.close !== state.date) return false;
-        if (state.q) {
-          var q = norm(state.q);
-          if (norm((it.name || '') + ' ' + (it.handle || '') + ' ' + (it.item || '')).indexOf(q) === -1) return false;
-        }
+        if (qv && hayOf(it).indexOf(qv) === -1) return false;
         return true;
       });
       document.querySelectorAll('[data-status-n]').forEach(function (el) {
-        var s = el.getAttribute('data-status-n');
-        el.textContent = String(s === 'all' ? catBase.length : catBase.filter(function (it) { return it.status === s; }).length);
+        var st = el.getAttribute('data-status-n');
+        el.textContent = String(st === 'all' ? catBase.length : catBase.filter(function (it) { return it.status === st; }).length);
       });
     } else {
       var baseI = INFLS.filter(function (x) {
@@ -1063,15 +1098,95 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-21", "title": "인스타 공�
   }
 
   /* ---------- 렌더 ---------- */
+  function renderCalendar() {
+    if (!calGrid) return;
+    var ym = state.calY + '-' + pad2(state.calM);
+    if (calTitle) calTitle.textContent = state.calY + '년 ' + state.calM + '월';
+    if (calPrev) calPrev.disabled = ym <= MIN_YM;
+    if (calNext) calNext.disabled = ym >= MAX_YM;
+
+    var buckets = dayBuckets(ITEMS.filter(matchCalendarBase));
+    var first = new Date(state.calY, state.calM - 1, 1);
+    var startDow = first.getDay();
+    var daysInMonth = new Date(state.calY, state.calM, 0).getDate();
+    var cells = [];
+    for (var w = 0; w < 7; w++) {
+      cells.push('<div class="gg-cal-wd' + (w === 0 ? ' sun' : '') + (w === 6 ? ' sat' : '') + '" aria-hidden="true">' + WD[w] + '</div>');
+    }
+    for (var b = 0; b < startDow; b++) cells.push('<div class="gg-cal-cell is-empty" aria-hidden="true"></div>');
+    for (var d = 1; d <= daysInMonth; d++) {
+      var dayISO = state.calY + '-' + pad2(state.calM) + '-' + pad2(d);
+      var bk = buckets[dayISO] || { opens: [], closes: [] };
+      var nOpen = bk.opens.length, nClose = bk.closes.length;
+      var dow = new Date(state.calY, state.calM - 1, d).getDay();
+      var cls = 'gg-cal-cell';
+      if (dow === 0) cls += ' is-sun';
+      if (dow === 6) cls += ' is-sat';
+      if (dayISO === BASE) cls += ' is-today';
+      if (dayISO === state.date) cls += ' is-selected';
+      if (!nOpen && !nClose) cls += ' is-quiet';
+      var marks = '';
+      if (nOpen) marks += '<span class="gg-cal-mark open"><span class="dot" aria-hidden="true"></span>+' + nOpen + '</span>';
+      if (nClose) marks += '<span class="gg-cal-mark close"><span class="dot" aria-hidden="true"></span>마감 ' + nClose + '</span>';
+      var seen = {}, reps = [];
+      bk.opens.concat(bk.closes).forEach(function (it) {
+        if (reps.length >= 2 || seen[it.idx]) return;
+        seen[it.idx] = true; reps.push(it);
+      });
+      var chips = reps.map(function (it) {
+        return '<span class="gg-cal-chip cat-' + esc(it.category) + '">' + esc(it.item) + '</span>';
+      }).join('');
+      var aria = state.calY + '년 ' + state.calM + '월 ' + d + '일 ' + WD[dow] + '요일' +
+        ((nOpen || nClose) ? ', 오픈 ' + nOpen + '건, 마감 ' + nClose + '건' : ', 일정 없음');
+      cells.push('<button type="button" class="' + cls + '" data-gg-cal-date="' + dayISO + '" aria-pressed="' + (dayISO === state.date ? 'true' : 'false') + '" aria-label="' + esc(aria) + '">' +
+        '<span class="gg-cal-d">' + d + (dayISO === BASE ? '<span class="gg-cal-today-tag">오늘</span>' : '') + '</span>' +
+        (marks ? '<span class="gg-cal-marks">' + marks + '</span>' : '') +
+        (chips ? '<span class="gg-cal-chips">' + chips + '</span>' : '') +
+        '</button>');
+    }
+    calGrid.innerHTML = cells.join('');
+  }
+
+  function renderDetailHead(list) {
+    if (!detailHead) return;
+    var statusLabel = state.status === 'all' ? '전체' : (STATUS_LABEL[state.status] || state.status);
+    if (state.date) {
+      var d = parseISO(state.date);
+      var dayLabel = d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WD[d.getDay()] + ')';
+      var base = ITEMS.filter(matchCalendarBase);
+      var nOpen = 0, nClose = 0;
+      base.forEach(function (it) { if (it.open === state.date) nOpen++; if (it.close === state.date) nClose++; });
+      detailHead.innerHTML = '<div class="gg-detail-row">' +
+        '<div class="gg-detail-copy">' +
+          '<h3 class="gg-detail-title">' + esc(dayLabel) + (state.date === BASE ? ' <span class="gg-detail-today">오늘</span>' : '') + '</h3>' +
+          '<p class="gg-detail-sub">오픈 <b>' + nOpen + '</b> · 마감 <b>' + nClose + '</b> · 공구 <b>' + list.length + '</b>건</p>' +
+        '</div>' +
+        '<button type="button" class="btn btn-sm gg-detail-clear" data-gg-cal-clear="1">날짜 선택 해제</button>' +
+      '</div>';
+    } else {
+      detailHead.innerHTML = '<div class="gg-detail-row">' +
+        '<div class="gg-detail-copy">' +
+          '<h3 class="gg-detail-title">' + esc(statusLabel) + ' 공구 <span class="gg-detail-n">' + list.length + '건</span></h3>' +
+          '<p class="gg-detail-sub">달력에서 날짜 칸을 누르면 그날 오픈·마감하는 공구만 모아서 보여 드려요.</p>' +
+        '</div>' +
+        '<button type="button" class="btn btn-sm gg-detail-today-btn" data-gg-cal-date="' + BASE + '">오늘(' + Number(BASE.slice(5, 7)) + '/' + Number(BASE.slice(8, 10)) + ') 일정 보기</button>' +
+      '</div>';
+    }
+  }
+
   function render() {
     if (state.view === 'calendar') {
       var list = sortItems(ITEMS.filter(matchItem));
       grid.innerHTML = list.map(renderItemCard).join('');
+      emptyEl.textContent = state.date
+        ? '이 날은 조건에 맞는 공구가 없어요. 다른 날짜를 누르거나 필터를 바꿔 보세요.'
+        : '조건에 맞는 공구가 없어요. 필터를 바꾸거나 검색어를 지워 보세요.';
       emptyEl.classList.toggle('hidden', list.length > 0);
-      var label = state.status === 'all' ? '전체' : STATUS_LABEL[state.status];
-      var extra = state.date ? ' · ' + fmtDate(state.date) : '';
-      countEl.innerHTML = label + extra + ' <b>' + list.length + '</b>건' + (state.q ? ' (검색: ' + esc(state.q) + ')' : '');
+      var headTxt = state.date ? fmtDate(state.date) : (state.status === 'all' ? '전체' : STATUS_LABEL[state.status]);
+      countEl.innerHTML = headTxt + ' <b>' + list.length + '</b>건' + (state.q ? ' (검색: ' + esc(state.q) + ')' : '');
       calCountEl.textContent = String(list.length);
+      renderDetailHead(list);
+      renderCalendar();
     } else {
       var inflList = INFLS.filter(matchInfl);
       inflList.sort(function (a, b) {
@@ -1095,7 +1210,7 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-21", "title": "인스타 공�
       calView.classList.toggle('hidden', !isCal);
       inflView.classList.toggle('hidden', isCal);
       statusRow.classList.toggle('hidden', !isCal);
-      daysWrap.classList.toggle('hidden', !isCal);
+      if (calPanel) calPanel.classList.toggle('hidden', !isCal);
       searchEl.placeholder = isCal ? '인플루언서 이름 · 핸들 · 상품명 검색' : '인플루언서 이름 · 핸들 · 대표 품목 검색';
       render();
     });
@@ -1110,6 +1225,7 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-21", "title": "인스타 공�
   document.querySelectorAll('[data-gg-status]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       state.status = btn.getAttribute('data-gg-status');
+      state.date = null;
       render();
     });
   });
@@ -1120,16 +1236,36 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-21", "title": "인스타 공�
     searchTimer = setTimeout(function () { state.q = searchEl.value || ''; render(); }, 120);
   });
 
-  var daysBox = $('ggDays');
-  if (daysBox) {
-    daysBox.addEventListener('click', function (e) {
-      var b = e.target.closest ? e.target.closest('[data-gg-date]') : null;
+  function shiftMonth(delta) {
+    var y = state.calY, m = state.calM + delta;
+    if (m < 1) { m = 12; y--; }
+    if (m > 12) { m = 1; y++; }
+    var ym = y + '-' + pad2(m);
+    if (ym < MIN_YM || ym > MAX_YM) return;
+    state.calY = y; state.calM = m;
+    renderCalendar();
+  }
+  if (calPrev) calPrev.addEventListener('click', function () { shiftMonth(-1); });
+  if (calNext) calNext.addEventListener('click', function () { shiftMonth(1); });
+  if (calGrid) {
+    calGrid.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-gg-cal-date]') : null;
       if (!b) return;
-      var ds = b.getAttribute('data-gg-date');
+      var ds = b.getAttribute('data-gg-cal-date');
       state.date = state.date === ds ? null : ds;
-      document.querySelectorAll('[data-gg-date]').forEach(function (x) {
-        x.setAttribute('aria-pressed', x.getAttribute('data-gg-date') === state.date ? 'true' : 'false');
-      });
+      render();
+    });
+  }
+  if (detailHead) {
+    detailHead.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-gg-cal-date],[data-gg-cal-clear]') : null;
+      if (!b) return;
+      if (b.hasAttribute('data-gg-cal-clear')) {
+        state.date = null;
+      } else {
+        var ds = b.getAttribute('data-gg-cal-date');
+        state.date = state.date === ds ? null : ds;
+      }
       render();
     });
   }

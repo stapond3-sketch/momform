@@ -173,7 +173,7 @@
 <style>
 /* ===== 어린이 생각 신문지 (kids-news.html) 전용 ===== */
 .kn-view[hidden] { display: none !important; }
-.kn-topic-note { margin: -4px 0 12px; padding: 9px 11px; border-radius: 8px; background: var(--brand-soft); color: var(--ink-2); font-size: 12.8px; line-height: 1.55; }
+.kn-topic-note { margin: -4px 0 12px; padding: 10px 12px; border-radius: 12px; background: var(--brand-soft); color: var(--ink-2); font-size: 12.8px; line-height: 1.55; }
 .kn-topic-note[hidden] { display: none !important; }
 .kn-form-h { margin: 16px 0 8px; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 13.5px; font-weight: 800; color: var(--ink); }
 .kn-opt-mark { font-weight: 600; color: var(--muted); font-size: 11.5px; }
@@ -189,7 +189,8 @@
 .kn-quiz-info b { color: var(--brand); font-size: 16px; }
 .kn-quiz-sub { color: var(--muted); font-weight: 600; font-size: 12.5px; }
 .kn-articles { display: grid; gap: 16px; }
-.kn-article { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; scroll-margin-top: 86px; }
+.kn-article { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px 19px; scroll-margin-top: 86px; box-shadow: 0 1px 2px rgba(31, 30, 27, .04); transition: border-color .16s ease, box-shadow .16s ease; }
+.kn-article:hover { border-color: var(--line-2); box-shadow: 0 10px 24px -18px rgba(31, 30, 27, .28); }
 .kn-art-head { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 10px; }
 .kn-art-emoji { flex: 0 0 auto; width: 48px; height: 48px; border-radius: 12px; background: var(--brand-soft); display: grid; place-items: center; font-size: 25px; line-height: 1; }
 .kn-art-badges { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 4px; }
@@ -197,7 +198,7 @@
 .kn-art-age { font-size: 11px; font-weight: 700; color: var(--muted); background: var(--bg-soft); padding: 2px 8px; border-radius: 999px; }
 .kn-art-title { font-size: 18px; font-weight: 800; letter-spacing: -.02em; line-height: 1.36; }
 .kn-art-body { margin: 0 0 8px; font-size: 14.4px; line-height: 1.78; color: var(--ink-2); }
-.kn-art-fact { margin: 0 0 10px; padding: 9px 12px; background: var(--bg-soft); border-radius: 8px; font-size: 13px; line-height: 1.6; color: var(--ink-2); }
+.kn-art-fact { margin: 0 0 10px; padding: 10px 13px; background: var(--bg-soft); border-radius: 10px; font-size: 13px; line-height: 1.6; color: var(--ink-2); }
 .kn-art-fact b { color: var(--brand); margin-right: 4px; }
 .kn-art-actions { margin: 0 0 10px; }
 .kn-quiz { border-top: 1px dashed var(--line); padding-top: 12px; }
@@ -207,12 +208,13 @@
 .kn-q:last-child { margin-bottom: 0; }
 .kn-q-text { margin: 0 0 7px; font-size: 14px; font-weight: 700; line-height: 1.55; }
 .kn-opts { display: flex; flex-wrap: wrap; gap: 6px; }
-.kn-opt { font: inherit; font-size: 13px; font-weight: 700; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); cursor: pointer; line-height: 1.35; text-align: left; }
+.kn-opt { font: inherit; font-size: 13px; font-weight: 700; padding: 8px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); cursor: pointer; line-height: 1.35; text-align: left; transition: transform .12s ease, border-color .15s ease, color .15s ease, background .15s ease; }
+.kn-opt:active:not(:disabled) { transform: scale(.96); }
 .kn-opt:hover:not(:disabled) { border-color: var(--brand); color: var(--brand); }
 .kn-opt:disabled { cursor: default; }
 .kn-opt.is-correct { background: var(--ok); border-color: var(--ok); color: #fff; }
 .kn-opt.is-wrong { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); text-decoration: line-through; }
-.kn-fb { margin: 8px 0 0; padding: 8px 10px; border-radius: 8px; background: var(--bg-soft); font-size: 12.8px; font-weight: 600; line-height: 1.6; color: var(--ink-2); display: none; }
+.kn-fb { margin: 8px 0 0; padding: 8px 11px; border-radius: 10px; background: var(--bg-soft); font-size: 12.8px; font-weight: 600; line-height: 1.6; color: var(--ink-2); display: none; }
 .kn-fb.is-ok { display: block; background: var(--ok-soft); color: var(--ok); }
 .kn-fb.is-bad { display: block; background: var(--accent-soft); color: var(--accent); }
 
@@ -256,7 +258,7 @@
 @media (max-width: 640px) {
   .kn-mid { grid-template-columns: 1fr; gap: 3mm; }
   .kn-mid > .kn-sec + .kn-sec { border-left: 0; padding-left: 0; border-top: 1px solid #d8d8d8; padding-top: 2.6mm; }
-  .kn-article { padding: 15px 14px; }
+  .kn-article { padding: 15px 14px; border-radius: 14px; }
   .kn-art-title { font-size: 16.5px; }
   .kn-art-body { font-size: 13.8px; }
   .kn-opt { font-size: 12.6px; padding: 7px 10px; }
