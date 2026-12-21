@@ -506,7 +506,8 @@
         <ul class="gg-cal-legend">
           <li><span class="dot open" aria-hidden="true"></span>오픈 +N</li>
           <li><span class="dot close" aria-hidden="true"></span>마감 N</li>
-          <li class="gg-cal-legend-note">오늘은 테두리로 강조 · 카테고리·검색 필터가 달력에도 적용돼요 (진행 중·오픈 예정 일정)</li>
+          <li><span class="dot past" aria-hidden="true"></span>지난 날</li>
+          <li class="gg-cal-legend-note">오늘은 테두리로 강조 · 지난 날은 짙은 배경 · 카테고리·검색 필터가 달력에도 적용돼요 (진행 중·오픈 예정 일정)</li>
         </ul>
         <div class="gg-cal-grid" id="ggCalGrid" role="group" aria-label="월간 달력"></div>
       </section>
@@ -595,6 +596,11 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-21", "title": "인스타 공�
   var CAL = D.calendar || {};
   var STATS = D.stats || {};
   var BASE = (D.meta && D.meta.as_of_date) || '2026-12-21';
+  /* 지난 날 표시 기준: 실시간 오늘 날짜(YYYY-MM-DD, 로컬) */
+  var TODAY_ISO = (function () {
+    var n = new Date();
+    return n.getFullYear() + '-' + pad2(n.getMonth() + 1) + '-' + pad2(n.getDate());
+  })();
 
   var CAT_SHORT = {};
   CATS.forEach(function (c) { CAT_SHORT[c.id] = c.chip || c.short || c.label; });
@@ -1019,9 +1025,12 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-21", "title": "인스타 공�
       var nOpen = bk.opens.length, nClose = bk.closes.length;
       var dow = new Date(state.calY, state.calM - 1, d).getDay();
       var cls = 'gg-cal-cell';
+      var isToday = dayISO === BASE;
+      var isPast = !isToday && dayISO < TODAY_ISO;
       if (dow === 0) cls += ' is-sun';
       if (dow === 6) cls += ' is-sat';
-      if (dayISO === BASE) cls += ' is-today';
+      if (isToday) cls += ' is-today';
+      if (isPast) cls += ' is-past';
       if (dayISO === state.date) cls += ' is-selected';
       if (!nOpen && !nClose) cls += ' is-quiet';
       var marks = '';
@@ -1036,6 +1045,7 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-21", "title": "인스타 공�
         return '<span class="gg-cal-chip cat-' + esc(it.category) + '">' + esc(it.item) + '</span>';
       }).join('');
       var aria = state.calY + '년 ' + state.calM + '월 ' + d + '일 ' + WD[dow] + '요일' +
+        (isPast ? ', 지난 날' : '') +
         ((nOpen || nClose) ? ', 오픈 ' + nOpen + '건, 마감 ' + nClose + '건' : ', 일정 없음');
       cells.push('<button type="button" class="' + cls + '" data-gg-cal-date="' + dayISO + '" aria-pressed="' + (dayISO === state.date ? 'true' : 'false') + '" aria-label="' + esc(aria) + '">' +
         '<span class="gg-cal-d">' + d + (dayISO === BASE ? '<span class="gg-cal-today-tag">오늘</span>' : '') + '</span>' +
