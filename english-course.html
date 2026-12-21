@@ -471,7 +471,7 @@
   var curAudio = null;
   var speakSeq = 0;
   /* assets/audio/en/{word}.mp3 로 실제 저장된 단어만 넣는다 (dictionaryapi.dev 원어민 발음) */
-  var AUDIO_WORDS = new Set(['all', 'an', 'and', 'at', 'bat', 'bath', 'big', 'bike', 'bone', 'bun', 'but', 'by', 'cake', 'can', 'cat', 'chair', 'cheese', 'cherry', 'chick', 'come', 'dig', 'do', 'dog', 'each', 'fan', 'fish', 'five', 'fog', 'from', 'fun', 'game', 'go', 'had', 'hat', 'have', 'help', 'home', 'how', 'in', 'it', 'jog', 'lake', 'like', 'log', 'make', 'man', 'mat', 'mouth', 'name', 'nine', 'nose', 'not', 'of', 'on', 'one', 'or', 'pan', 'pig', 'play', 'rose', 'run', 'said', 'see', 'shell', 'ship', 'shoe', 'sun', 'that', 'the', 'there', 'they', 'this', 'three', 'thumb', 'we', 'what', 'when', 'which', 'wig', 'will', 'you']);
+  var AUDIO_WORDS = new Set(['all', 'an', 'and', 'at', 'bat', 'bath', 'big', 'bike', 'bone', 'bun', 'but', 'by', 'cake', 'can', 'cat', 'chair', 'cheese', 'cherry', 'chick', 'come', 'dig', 'do', 'dog', 'each', 'fan', 'fish', 'five', 'fog', 'from', 'fun', 'game', 'go', 'had', 'hat', 'have', 'help', 'home', 'how', 'in', 'it', 'jog', 'lake', 'like', 'log', 'make', 'man', 'mat', 'mouth', 'name', 'nine', 'nose', 'not', 'of', 'on', 'one', 'or', 'pan', 'pig', 'play', 'rose', 'run', 'said', 'see', 'shell', 'ship', 'shoe', 'sun', 'that', 'the', 'there', 'they', 'this', 'three', 'thumb', 'we', 'what', 'when', 'where', 'which', 'wig', 'will', 'you']);
   function loadVoices(){
     if (!synth) return;
     try { voices = synth.getVoices() || []; } catch (e) { voices = []; }
