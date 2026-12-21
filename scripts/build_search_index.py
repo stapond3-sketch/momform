@@ -54,47 +54,47 @@ def add(t, c, u, d='', k='', ch=None, kh=None):
 
 # ---------- 1) 루트 도구 페이지 ----------
 PAGES = [
- ('exp.html', '교외체험학습 신청서·보고서', '서식'),
- ('absent.html', '결석계·결석 신고서', '서식'),
+ ('exp.html', '교외체험학습 신청서·보고서', '서식·계산기'),
+ ('absent.html', '결석계·결석 신고서', '서식·계산기'),
  ('sticker.html', '칭찬스티커판', '육아·건강'),
- ('move.html', '이사 체크리스트', '서식'),
- ('prep.html', '입학·입소 준비물', '서식'),
+ ('move.html', '이사 체크리스트', '서식·계산기'),
+ ('prep.html', '입학·입소 준비물', '서식·계산기'),
  ('school-safety.html', '학교폭력·관계심리 상황별 대처 17 & 피해 기록지', '육아·건강'),
  ('media-safety.html', '미디어·AI 육아 가이드 — 유튜브 쇼츠 줄이는 설정 3·아이 사진 딥페이크 예방·AI 시대 부모 체크리스트 4', '육아·건강'),
  ('discipline.html', '연령·상황별 훈육법 16 — 대체 한마디 & 우리 집 약속표', '육아·건강'),
- ('coloring.html', '테마 색칠 33종', '색칠공부'),
- ('jobs.html', '직업 색칠 15종', '색칠공부'),
- ('heritage.html', '한국 문화유산 12종', '색칠공부'),
- ('heroes.html', '우리나라를 빛낸 100명의 위인들 색칠공부', '색칠공부'),
- ('countries.html', '세계 국기 색칠 196개국', '색칠공부'),
- ('origami.html', '종이접기 12종 — 단계별 접기 도해', '종이접기'),
- ('hangul.html', '한글 따라쓰기', '학습지'),
- ('alphabet.html', '알파벳 쓰기', '학습지'),
- ('math-print.html', '수학 학습지 — 시계·구구단·초등 연산', '학습지'),
- ('concept-board.html', '개념 칠판 — 한 단계씩 그려 배우는 수학·영어 개념', '학습지'),
- ('maze.html', '미로찾기', '학습지'),
- ('thinking.html', '시지각·사고력 퍼즐 — 같은 그림·규칙·색깔 길·그림자 모양 맞추기', '사고력'),
- ('proverbs.html', '속담·사자성어 100선', '학습지'),
- ('kids-news.html', '어린이 생각 신문지 — 내 신문 만들기·문해력 퀴즈', '학습지'),
- ('diary-dictation.html', '받아쓰기·그림일기·독서록', '학습지'),
- ('hanja8.html', '한자 전 급수 · 자격증', '학습지'),
- ('english-videos.html', '연령별 영어 영상', '학습지'),
- ('english-course.html', '영어 2~8단계 풀코스', '학습지'),
- ('english-books.html', '영어 원서 단계별 추천', '학습지'),
- ('alphablocks.html', '알파블록스 파닉스 워크지', '학습지'),
- ('video-worksheets.html', '영어 영상 연계 워크지', '학습지'),
- ('salary-calc.html', '연봉 실수령액 계산기', '계산기'),
- ('unemployment-calc.html', '실업급여 계산기', '계산기'),
- ('severance-calc.html', '퇴직금 계산기', '계산기'),
- ('savings-calc.html', '예금·적금 이자 계산기', '계산기'),
- ('tax-calc.html', '세금 계산기', '계산기'),
- ('loan-calc.html', '대출이자 계산기', '계산기'),
- ('kids-places.html', '나들이·키즈 호텔', '나들이'),
- ('events.html', '커피쿠폰·이벤트', '공구·이벤트'),
- ('gonggu.html', '인스타 공구 캘린더', '공구·이벤트'),
- ('gifts.html', '아이 학습 선물 추천 — 연령·가격대별 39선', '선물추천'),
- ('books.html', '연령별 책 추천 — 한국어 그림책·전집 35 + 영어 원서 27', '학습지'),
- ('christmas.html', '크리스마스 산타 특집 — 산타 이벤트 7 + 저자극 영어 영상 13', '나들이'),
+ ('coloring.html', '테마 색칠 33종', '학습지·색칠'),
+ ('jobs.html', '직업 색칠 15종', '학습지·색칠'),
+ ('heritage.html', '한국 문화유산 12종', '학습지·색칠'),
+ ('heroes.html', '우리나라를 빛낸 100명의 위인들 색칠공부', '학습지·색칠'),
+ ('countries.html', '세계 국기 색칠 196개국', '학습지·색칠'),
+ ('origami.html', '종이접기 12종 — 단계별 접기 도해', '학습지·색칠'),
+ ('hangul.html', '한글 따라쓰기', '학습지·색칠'),
+ ('alphabet.html', '알파벳 쓰기', '학습지·색칠'),
+ ('math-print.html', '수학 학습지 — 시계·구구단·초등 연산', '학습지·색칠'),
+ ('concept-board.html', '개념 칠판 — 한 단계씩 그려 배우는 수학·영어 개념', '학습지·색칠'),
+ ('maze.html', '미로찾기', '학습지·색칠'),
+ ('thinking.html', '시지각·사고력 퍼즐 12종 — 같은 그림·규칙·미로 길·그림자·틀린 그림·대칭·점 잇기', '학습지·색칠'),
+ ('proverbs.html', '속담·사자성어 100선', '학습지·색칠'),
+ ('kids-news.html', '어린이 생각 신문지 — 내 신문 만들기·문해력 퀴즈', '학습지·색칠'),
+ ('diary-dictation.html', '받아쓰기·그림일기·독서록', '학습지·색칠'),
+ ('hanja8.html', '한자 전 급수 · 자격증', '학습지·색칠'),
+ ('english-videos.html', '연령별 영어 영상', '학습지·색칠'),
+ ('english-course.html', '영어 2~8단계 풀코스', '학습지·색칠'),
+ ('english-books.html', '영어 원서 단계별 추천', '학습지·색칠'),
+ ('alphablocks.html', '알파블록스 파닉스 워크지', '학습지·색칠'),
+ ('video-worksheets.html', '영어 영상 연계 워크지', '학습지·색칠'),
+ ('salary-calc.html', '연봉 실수령액 계산기', '서식·계산기'),
+ ('unemployment-calc.html', '실업급여 계산기', '서식·계산기'),
+ ('severance-calc.html', '퇴직금 계산기', '서식·계산기'),
+ ('savings-calc.html', '예금·적금 이자 계산기', '서식·계산기'),
+ ('tax-calc.html', '세금 계산기', '서식·계산기'),
+ ('loan-calc.html', '대출이자 계산기', '서식·계산기'),
+ ('kids-places.html', '나들이·키즈 호텔', '나들이·산타'),
+ ('events.html', '커피쿠폰·이벤트', '공구·이벤트·선물'),
+ ('gonggu.html', '인스타 공구 캘린더', '공구·이벤트·선물'),
+ ('gifts.html', '아이 학습 선물 추천 — 연령·가격대별 39선', '공구·이벤트·선물'),
+ ('books.html', '연령별 책 추천 — 한국어 그림책·전집 35 + 영어 원서 27', '학습지·색칠'),
+ ('christmas.html', '크리스마스 산타 특집 — 산타 이벤트 7 + 저자극 영어 영상 13', '나들이·산타'),
  ('growth.html', '어린이 키 성장·영양제·운동 — 영양제 12종 비교·중복 상한 체크기·영양소 8종·운동 루틴', '육아·건강'),
 ]
 for fn, title, cat in PAGES:
@@ -119,7 +119,7 @@ for u, t, k in [
  ('tax-calc.html?calc=gift', '증여세 계산기', '증여세, 증여재산 공제, 직계존속, 배우자 증여, 10년 합산'),
  ('tax-calc.html?calc=acq', '주택 취득세 계산기', '주택 취득세, 지방교육세, 농어촌특별세, 6억 9억'),
 ]:
-    add(t, '계산기', u, k.split(',')[0] + ' 등', k)
+    add(t, '서식·계산기', u, k.split(',')[0] + ' 등', k)
 
 # ---------- 2) 개별 색칠 도안 60 (c/*.html) ----------
 for fpath in sorted(glob.glob('c/*.html')):
@@ -129,7 +129,7 @@ for fpath in sorted(glob.glob('c/*.html')):
     desc = meta_content(src, 'name', 'description')
     kw = clean_keywords(meta_content(src, 'name', 'keywords'))
     slug = os.path.basename(fpath)
-    add(t, '색칠공부', 'c/' + slug, desc, kw)
+    add(t, '학습지·색칠', 'c/' + slug, desc, kw)
 
 # ---------- 3) 위인 74 (heroes.html?item=key) ----------
 hsrc = open('heroes.html', encoding='utf-8').read()
@@ -142,7 +142,7 @@ for m in re.finditer(r'<article class="paper color-sheet img-sheet hero-sheet[^"
     t = f'{label} 위인 색칠공부 도안'
     k = f'{label}, {era}, 위인 색칠공부, 우리나라를 빛낸 100명의 위인들' + (', ' + lyric_s if lyric_s else '')
     d = f'{era} · {deed_s}'
-    add(t, '위인 색칠공부', 'heroes.html?item=' + key, d, k)
+    add(t, '학습지·색칠', 'heroes.html?item=' + key, d, k)
 
 # ---------- 4) 세계 국기 196 (countries.html?c=id) ----------
 csrc = open('countries.html', encoding='utf-8').read()
@@ -154,11 +154,11 @@ for c in ctry:
     t = f'{ko} 국기 색칠 — 수도 {cap}'
     k = f'{ko}, {en}, {cap}, {cap_en}, {c["contKo"]}, 국기 색칠, 세계 국기'
     d = c.get('tip', '')
-    add(t, '세계 국기 색칠', 'countries.html?c=' + id_, d, k, ch=chosung(ko + ' ' + en + ' ' + cap))
+    add(t, '학습지·색칠', 'countries.html?c=' + id_, d, k, ch=chosung(ko + ' ' + en + ' ' + cap))
 
 # ---------- 5) 나들이·키즈카페 77 (kids-places.html?place=place-N) ----------
 ksrc = open('kids-places.html', encoding='utf-8').read()
-TYPE_CAT = {'spot': '무료 나들이', 'class': '공공 놀이·키즈카페', 'hotel': '키즈 호텔'}
+TYPE_CAT = {'spot': '나들이·산타', 'class': '나들이·산타', 'hotel': '나들이·산타'}
 for m in re.finditer(r'<article class="place-card" id="(place-\d+)" data-region="([^"]+)" data-type="([^"]+)"[^>]*>(.*?)</article>', ksrc, re.S):
     pid, region, typ, body = m.group(1), m.group(2), m.group(3), m.group(4)
     h3 = re.search(r'<h3>(.*?)</h3>', body, re.S)
@@ -168,11 +168,11 @@ for m in re.finditer(r'<article class="place-card" id="(place-\d+)" data-region=
     meta = {strip_tags(k): strip_tags(v) for k, v in re.findall(r'<div><dt>(.*?)</dt><dd>(.*?)</dd></div>', body, re.S)}
     fee = meta.get('요금', ''); age = meta.get('연령', ''); tip = meta.get('팁', ''); chk = meta.get('확인', '')
     d = ' · '.join(x for x in [sub_s, fee[:45], age[:40]] if x)
-    k = ', '.join(x for x in [title, sub_s, fee[:60], age[:50], tip[:50], chk[:40], '키즈카페', '놀이터', '나들이'] if x)
-    add(title, TYPE_CAT.get(typ, '나들이'), 'kids-places.html?place=' + pid, d, k)
+    k = ', '.join(x for x in [title, sub_s, fee[:60], age[:50], tip[:50], chk[:40], '키즈카페', '놀이터', '나들이·산타'] if x)
+    add(title, TYPE_CAT.get(typ, '나들이·산타'), 'kids-places.html?place=' + pid, d, k)
 
 # 전국 공공 키즈카페 안내 섹션 + 수원시민 단독 이용 불가 시설(안내표에만 있음)
-add('전국 공공 키즈카페 (수원시민 이용 가능) 안내', '공공 놀이·키즈카페', 'kids-places.html#national-kids-cafe',
+add('전국 공공 키즈카페 (수원시민 이용 가능) 안내', '나들이·산타', 'kids-places.html#national-kids-cafe',
     '인천 아이사랑꿈터·김포·대구·대전·부산·세종 이용 조건·요금·주의·확인일 2026-12-21',
     '전국 공공 키즈카페, 인천 아이사랑꿈터, 연수 꿈빛나래, 강화행복키즈카페, 김포 아이사랑놀이터, 고양어린이박물관, 대구 드림팡팡, 대구 아이봄, 대구 서변부키랜드, 대구 네버랜드, 대전 놀이체험실, 대덕 놀이체험실, 너나우리놀이터, 나무상상놀이터, 부산 들락날락, 부산형 키즈카페, 세종 공동육아나눔터, 세종형 실내놀이터, 세종 모두의 놀이터')
 for t, k in [
@@ -184,7 +184,7 @@ for t, k in [
  ('광주 키움뜰 실내놀이터 (수원시민 단독 이용 불가)', '광주 키움뜰, 전남광주통합특별시 관내'),
  ('광주 동구 아이꿈터 (수원시민 단독 이용 불가)', '광주 동구 아이꿈터, 동구 거주 재직'),
 ]:
-    add(t, '공공 놀이·키즈카페', 'kids-places.html#national-kids-cafe', '수원시민 단독 이용 불가 — 헛걸음 방지 안내표 참고', k)
+    add(t, '나들이·산타', 'kids-places.html#national-kids-cafe', '수원시민 단독 이용 불가 — 헛걸음 방지 안내표 참고', k)
 
 # ---------- 6) 어린이 생각 신문지 — 배경지식 기사 8편 (kids-news.html#article-id) ----------
 if os.path.exists('kids-news.html'):
@@ -193,7 +193,7 @@ if os.path.exists('kids-news.html'):
     if km:
         for a in json.loads(km.group(1)):
             kw = ', '.join([a['title'], a['cat'], '어린이 기사', '배경지식', '문해력 퀴즈', '어린이 신문'] + [w[0] for w in a.get('words', [])])
-            add(a['title'], '학습지', 'kids-news.html#article-' + a['id'], a['fact'], kw)
+            add(a['title'], '학습지·색칠', 'kids-news.html#article-' + a['id'], a['fact'], kw)
 
 # ---------- 7) 종이접기 12종 (origami.html#id) ----------
 if os.path.exists('origami.html'):
@@ -201,7 +201,7 @@ if os.path.exists('origami.html'):
     om = re.search(r'window\.OG_DATA = (\[.*?\]);', osrc, re.S)
     if om:
         for d in json.loads(om.group(1)):
-            kws = [d['name'], d['emoji'] + ' ' + d['name'], '종이접기', '종이접기 도해', d['levelLabel'], d['papers'], '쉬운 종이접기', '색종이 접기']
+            kws = [d['name'], d['emoji'] + ' ' + d['name'], '학습지·색칠', '종이접기 도해', d['levelLabel'], d['papers'], '쉬운 종이접기', '색종이 접기']
             if d['id'] == 'claw':
                 kws += ['용발톱 접기', '아이스크림 접기', '종이 발톱', '할로윈 발톱']
             if d['id'] == 'ttakji':
@@ -227,7 +227,7 @@ if os.path.exists('origami.html'):
             if d['id'] == 'starbox':
                 kws += ['별상자', '사각 상자 접기', '종이 상자', '상자 접기']
             desc = d['summary'] + ' ' + d['papers'] + ' · ' + str(len(d['steps'])) + '단계 · ' + d['time'] + '. ' + ' '.join(d['tips'][:1])
-            add(d['name'] + ' 종이접기 도해', '종이접기', 'origami.html#' + d['id'], desc, ', '.join(kws))
+            add(d['name'] + ' 종이접기 도해', '학습지·색칠', 'origami.html#' + d['id'], desc, ', '.join(kws))
 
 # ---------- 8) 연령별 책 추천 62권 (books.html#book-N) ----------
 if os.path.exists('books.html'):
@@ -258,32 +258,43 @@ if os.path.exists('christmas.html'):
         brand = strip_tags(br.group(1)) if br else ''
         tg = [strip_tags(x) for x in re.findall(r'<span class="gf-tag[^"]*">(.*?)</span>', body, re.S)]
         cat = '산타 이벤트' if grp == 'santa' else '저자극 영어 영상'
-        k = ', '.join(x for x in [name, brand, cat, '크리스마스', '산타 특집'] + tg if x)
-        add(name + ' — ' + cat, '크리스마스', 'christmas.html#' + cid, brand + ' · ' + ' / '.join(tg[:3]), k)
+        k = ', '.join(x for x in [name, brand, cat, '나들이·산타', '산타 특집'] + tg if x)
+        add(name + ' — ' + cat, '나들이·산타', 'christmas.html#' + cid, brand + ' · ' + ' / '.join(tg[:3]), k)
 
 
 # ---------- 10) 새 콘텐츠 진입점 (2026-12-21d — 알레프키즈·림림월드·시지각 퍼즐) ----------
-for ti, (t, k) in enumerate([
- ('시지각·사고력 퍼즐 — 같은 그림 찾기 (A4 인쇄)', '시지각 퍼즐, 같은 그림 찾기, 관찰력, 변별, 눈 운동, 사고력 퍼즐, 4세, 5세, A4 인쇄, 두 장 2컷'),
- ('시지각·사고력 퍼즐 — 규칙 찾기 (A4 인쇄)', '시지각 퍼즐, 규칙 찾기, 패턴, 반복, 수열, 사고력 퍼즐, 빈칸, 예측'),
- ('시지각·사고력 퍼즐 — 미로·색깔 길 찾기 (A4 인쇄)', '시지각 퍼즐, 색깔 길 찾기, 미로찾기, 순서 기억, 길 따라가기, 사고력 퍼즐'),
- ('시지각·사고력 퍼즐 — 그림자·모양 맞추기 (A4 인쇄)', '시지각 퍼즐, 그림자 맞추기, 모양 맞추기, 형태 항상성, 공간 지각, 사고력 퍼즐'),
-]):
-    add(t, '사고력', 'thinking.html?type=' + ['same', 'rule', 'path', 'shadow'][ti], '누를 때마다 새로 만들어지는 A4 인쇄용 SVG 퍼즐. 난이도 3단계, 한 장에 2개(2컷), 정답·PNG 저장.', k)
+THINK_TYPES = [
+ ('same', '같은 그림 찾기', '같은 그림 찾기, 관찰력, 변별, 눈 운동, 4세, 5세'),
+ ('rule', '규칙 찾기', '규칙 찾기, 패턴, 반복, 수열, 빈칸, 예측'),
+ ('path', '미로·색깔 길 찾기', '색깔 길 찾기, 미로찾기, 순서 기억, 길 따라가기'),
+ ('shadow', '그림자·모양 맞추기', '그림자 맞추기, 모양 맞추기, 형태 항상성, 공간 지각'),
+ ('spot', '틀린 그림 찾기', '틀린 그림 찾기, 다른 곳 찾기, 비교 관찰, 집중력'),
+ ('count', '숨은 그림·개수 세기', '숨은 그림, 개수 세기, 수 세기, 선택적 주의'),
+ ('match', '짝꿍 선 잇기', '짝꿍 잇기, 선 잇기, 짝짓기, 시각 변별'),
+ ('mirror', '거울·좌우 대칭 찾기', '거울 대칭, 좌우 대칭, 대칭 찾기, 공간 회전'),
+ ('piece', '빠진 조각 맞추기', '빠진 조각, 퍼즐 조각, 행렬 추론, 규칙 추론'),
+ ('order', '크기·순서 배열하기', '크기 비교, 순서 배열, 크기 순서, 순서화'),
+ ('combine', '도형 겹치기·조합 찾기', '도형 겹치기, 도형 조합, 모양 합치기, 시각 추론'),
+ ('dots', '점 잇기·대칭 완성하기', '점 잇기, 대칭 완성, 격자 점, 시각 운동'),
+]
+for tid, tname, k in THINK_TYPES:
+    add('시지각·사고력 퍼즐 — ' + tname + ' (A4 인쇄)', '학습지·색칠', 'thinking.html?type=' + tid,
+        '누를 때마다 새로 만들어지는 12종 시지각·사고력 퍼즐. 1~5페이지 페이지 넘김, 페이지당 A4 1장(2문제), 현재 페이지·5페이지 한꺼번에 인쇄, 정답·PNG 저장.',
+        '시지각 퍼즐, 사고력 퍼즐, ' + k + ', 5페이지, A4 인쇄, 2컷')
 
 for t, cat, u, d, k in [
- ('화상영어 대신 무료 영어 말하기 도구 2가지 (GPT 라이브·EBS AI 펭톡)', '학습지', 'english-videos.html#alSpeaking', 'GPT 음성 대화 모드로 영어 친구처럼, EBS AI 펭톡으로 펭수와 영어 회화', '화상영어 대신, 무료 영어 말하기, GPT 라이브, ChatGPT 음성, EBS AI 펭톡, 펭수 영어'),
- ('아이 영어 영상 티어표 (알레프키즈)', '학습지', 'english-videos.html#alTier', 'S 블루이·A 위 베어 베어스·B 포켓몬·D 스폰지밥 + 보여 주는 편·줄이는 편', '영어 영상 티어표, 블루이, 위 베어 베어스, 포켓몬, 스폰지밥, 캐치티니핑, 옥토넛'),
- ('아이 성향별 영어 유튜브 채널 6선 (알레프키즈)', '학습지', 'english-videos.html#alChannels', '가만히 못 있는 아이·왜? 많은 아이·낙서하는 아이·공 던지는 아이·동물 외우는 아이·마크 하는 아이', '알레프키즈, 영어 유튜브 채널, 대니 고, 마크 로버, 아트 포 키즈 허브, 듀드 퍼펙트, 냇지오 키즈, 스탬피, 영어 유튜브 추천'),
- ('학습 게임 앱 9선 (알레프키즈)', '학습지', 'english-videos.html#alApps', '칸아카데미 키즈·듀오링고 ABC·프로디지 매스·드래곤박스 넘버스·스크래치 주니어·라이트봇·티치 유어 몬스터·링고키즈·엔드리스 리더', '학습 게임 앱, 칸아카데미 키즈, 듀오링고 ABC, 프로디지 매스, 드래곤박스, 스크래치 주니어, 라이트봇, 링고키즈, 엔드리스 리더'),
- ('초등 로블록스 추천 게임 4가지', '학습지', 'english-videos.html#alRoblox', '멈춰라 단어 전투·하이퍼 드로우·수학 타워 레이스·아이큐 테스트 + 로블록스 키즈 설정 주의', '로블록스 추천 게임, 멈춰라 단어 전투, 하이퍼 드로우, 수학 타워 레이스, 아이큐 테스트, 로블록스 키즈'),
+ ('화상영어 대신 무료 영어 말하기 도구 2가지 (GPT 라이브·EBS AI 펭톡)', '학습지·색칠', 'english-videos.html#alSpeaking', 'GPT 음성 대화 모드로 영어 친구처럼, EBS AI 펭톡으로 펭수와 영어 회화', '화상영어 대신, 무료 영어 말하기, GPT 라이브, ChatGPT 음성, EBS AI 펭톡, 펭수 영어'),
+ ('아이 영어 영상 티어표 (알레프키즈)', '학습지·색칠', 'english-videos.html#alTier', 'S 블루이·A 위 베어 베어스·B 포켓몬·D 스폰지밥 + 보여 주는 편·줄이는 편', '영어 영상 티어표, 블루이, 위 베어 베어스, 포켓몬, 스폰지밥, 캐치티니핑, 옥토넛'),
+ ('아이 성향별 영어 유튜브 채널 6선 (알레프키즈)', '학습지·색칠', 'english-videos.html#alChannels', '가만히 못 있는 아이·왜? 많은 아이·낙서하는 아이·공 던지는 아이·동물 외우는 아이·마크 하는 아이', '알레프키즈, 영어 유튜브 채널, 대니 고, 마크 로버, 아트 포 키즈 허브, 듀드 퍼펙트, 냇지오 키즈, 스탬피, 영어 유튜브 추천'),
+ ('학습 게임 앱 9선 (알레프키즈)', '학습지·색칠', 'english-videos.html#alApps', '칸아카데미 키즈·듀오링고 ABC·프로디지 매스·드래곤박스 넘버스·스크래치 주니어·라이트봇·티치 유어 몬스터·링고키즈·엔드리스 리더', '학습 게임 앱, 칸아카데미 키즈, 듀오링고 ABC, 프로디지 매스, 드래곤박스, 스크래치 주니어, 라이트봇, 링고키즈, 엔드리스 리더'),
+ ('초등 로블록스 추천 게임 4가지', '학습지·색칠', 'english-videos.html#alRoblox', '멈춰라 단어 전투·하이퍼 드로우·수학 타워 레이스·아이큐 테스트 + 로블록스 키즈 설정 주의', '로블록스 추천 게임, 멈춰라 단어 전투, 하이퍼 드로우, 수학 타워 레이스, 아이큐 테스트, 로블록스 키즈'),
  ('유튜브 쇼츠 줄이는 설정 3가지 · 아이 사진 딥페이크 예방', '육아·건강', 'media-safety.html#msShorts', '시청 기록 일시중지·Shorts 동영상 적게 표시·Shorts 피드 제한 + 아이 사진 올리기 전 체크', '유튜브 쇼츠 설정, 쇼츠 중독, 시청 기록 일시중지, 유튜브 시간 관리, 딥페이크, 아이 사진, SNS 주의'),
  ('아이 사진 딥페이크 예방 — 올리기 전 체크', '육아·건강', 'media-safety.html#msDeepfake', '가족사진 10초면 딥페이크 · 이름과 얼굴이 같이 드러나는 사진 주의 · 공개 범위 친구·위치 태그 끄기', '딥페이크 예방, 아이 사진 SNS, 가족사진 딥페이크, 위치 태그, 카카오톡 프로필, 스마트폰 안전'),
  ('AI 시대 부모 체크리스트 4 — 정답 찾는 힘보다 말로 꺼내는 힘', '육아·건강', 'media-safety.html#msAi', '진짜 놀이·멍때리는 시간·넌 뭐가 좋아 왜·AI를 대화 상대로', 'AI 시대 부모 체크리스트, AI 육아, AI 교육, 말하기 교육, 자기주도, 멍때리는 시간'),
  ('로블록스 키즈 설정·안전 수칙 (미디어·AI 육아 가이드 참고)', '육아·건강', 'media-safety.html#msRoblox', '로블록스 키즈 설정으로 이상한 게임 거르기 · 채팅·결제·외부 링크 막기', '로블록스 키즈 설정, 로블록스 안전, 위험 게임 3가지, 게임 안전, 미디어 안전'),
  ('엄마표 생활 도안·대화 팁 — 아침 루틴 차트·요일표·감정 표현·하원 후 질문', '육아·건강', 'diary-dictation.html#ddAlH', '림림월드 공개 게시물 정리 — 아침 등원 루틴 차트, 요일표, 감정 포스터·감정 큐브·슬라이딩 표정, 집안일 리스트, 하원 후 질문', '아침 루틴 차트, 요일표, 감정 표현, 감정 큐브, 슬라이딩 표정, 집안일 리스트, 하원 후 질문, 림림월드'),
- ('수 감각 놀이·교구 아이디어 — 포도알 세기·연산 보드게임 탑7', '학습지', 'math-print.html#mpAlH', '수와 양의 일치 세기 도안, 4~7세 연산 보드게임 탑7, 수감각 꿀템 3가지', '수 감각, 수와 양의 일치, 포도알 세기, 몬스터 수세기, 숫자 피자, 연산 보드게임, 캔디파티, 더블셔터, 벤도미노'),
- ('체험학습 보고서에 쓸 활동·놀이 아이디어', '서식', 'exp.html#expAlH', '민들레 사자 갈기·색의 혼합·얼음 속 그림·바다 만들기·위치 개념·베이킹소다 거품 놀이', '교외체험학습, 현장체험학습, 체험학습 보고서, 활동 아이디어, 민들레 사자, 색의 혼합, 얼음 놀이'),
+ ('수 감각 놀이·교구 아이디어 — 포도알 세기·연산 보드게임 탑7', '학습지·색칠', 'math-print.html#mpAlH', '수와 양의 일치 세기 도안, 4~7세 연산 보드게임 탑7, 수감각 꿀템 3가지', '수 감각, 수와 양의 일치, 포도알 세기, 몬스터 수세기, 숫자 피자, 연산 보드게임, 캔디파티, 더블셔터, 벤도미노'),
+ ('체험학습 보고서에 쓸 활동·놀이 아이디어', '서식·계산기', 'exp.html#expAlH', '민들레 사자 갈기·색의 혼합·얼음 속 그림·바다 만들기·위치 개념·베이킹소다 거품 놀이', '교외체험학습, 현장체험학습, 체험학습 보고서, 활동 아이디어, 민들레 사자, 색의 혼합, 얼음 놀이'),
 ]:
     add(t, cat, u, d, k)
 

@@ -2090,32 +2090,32 @@ body.verse-soon .only-v1 { display: none !important; }
 }
 
 /* ========== 2026-12-21: 학습지 ▼ 5과목(국어·영어·수학·한자·사고력) 메가 드롭다운 ========== */
-.nav-sub.nav-learn {
+.nav-sub.nav-mega {
   left: 0; transform: none; width: 576px; max-width: calc(100vw - 16px);
   padding: 10px 12px 11px; gap: 2px 14px;
 }
-.nav-group.open .nav-sub.nav-learn {
+.nav-group.open .nav-sub.nav-mega {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start;
 }
-.nav-learn-col { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-.nav-learn-title {
+.nav-mega-col { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.nav-mega-title {
   display: block; font-size: 11px; font-weight: 800; letter-spacing: .06em;
   color: var(--brand); padding: 4px 9px 2px;
 }
-.nav-learn-title::before { content: ""; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--brand); margin-right: 5px; vertical-align: 2px; }
-.nav-sub.nav-learn a { font-size: 13px; line-height: 1.32; padding: 6px 9px; white-space: normal; word-break: keep-all; }
+.nav-mega-title::before { content: ""; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--brand); margin-right: 5px; vertical-align: 2px; }
+.nav-sub.nav-mega a { font-size: 13px; line-height: 1.32; padding: 6px 9px; white-space: normal; word-break: keep-all; }
 @media (max-width: 1040px) and (min-width: 769px) {
-  .nav-sub.nav-learn { width: 400px; }
-  .nav-group.open .nav-sub.nav-learn { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nav-sub.nav-mega { width: 400px; }
+  .nav-group.open .nav-sub.nav-mega { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 768px) {
-  .nav-sub.nav-learn { width: auto; max-width: none; left: auto; transform: none; padding: 2px 0 4px 6px; }
-  .nav-group.open .nav-sub.nav-learn { display: flex; flex-direction: column; gap: 1px; }
-  .nav-learn-col { gap: 0; }
-  .nav-learn-title { font-size: 12px; padding: 8px 8px 2px; }
-  .nav-sub.nav-learn a { font-size: 14px; padding: 7px 10px; }
+  .nav-sub.nav-mega { width: auto; max-width: none; left: auto; transform: none; padding: 2px 0 4px 6px; }
+  .nav-group.open .nav-sub.nav-mega { display: flex; flex-direction: column; gap: 1px; }
+  .nav-mega-col { gap: 0; }
+  .nav-mega-title { font-size: 12px; padding: 8px 8px 2px; }
+  .nav-sub.nav-mega a { font-size: 14px; padding: 7px 10px; }
 }
-.nav-learn-note { display: block; font-size: 10.8px; line-height: 1.4; color: var(--muted); padding: 3px 9px 2px; word-break: keep-all; }
+.nav-mega-note { display: block; font-size: 10.8px; line-height: 1.4; color: var(--muted); padding: 3px 9px 2px; word-break: keep-all; }
 
 /* =========================================================
    2026-12-21 — 인스타 공구 캘린더 (gonggu.html)
@@ -2655,8 +2655,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
 }
 .nav-sub a { border-radius: 9px; padding: 10px 12px; display: block; transition: background .14s ease, color .14s ease; }
 .nav-sub a:hover { background: var(--bg-soft); color: var(--ink); }
-.nav-sub.nav-learn { padding: 10px 12px 11px; }
-.nav-learn-title { padding: 5px 10px 3px; }
+.nav-sub.nav-mega { padding: 10px 12px 11px; }
+.nav-mega-title { padding: 5px 10px 3px; }
 @media (max-width: 768px) {
   .header-inner { min-height: 58px; }
   .nav {
@@ -2671,9 +2671,9 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
   .nav-toggle { justify-content: space-between; }
   .nav-sub { padding: 4px 0 6px 10px; }
   .nav-sub a { min-height: 40px; padding: 9px 12px; font-size: 14px; }
-  .nav-sub.nav-learn { padding: 2px 0 4px 6px; }
-  .nav-sub.nav-learn a { min-height: 40px; padding: 8px 10px; }
-  .nav-learn-title { padding: 8px 10px 2px; }
+  .nav-sub.nav-mega { padding: 2px 0 4px 6px; }
+  .nav-sub.nav-mega a { min-height: 40px; padding: 8px 10px; }
+  .nav-mega-title { padding: 8px 10px 2px; }
   .nav-sub a[aria-current="page"] { border-radius: 8px; }
 }
 
@@ -3146,4 +3146,94 @@ textarea { min-height: 96px; }
   #placeModal .pc-modal-headmain .pc-modal-top { gap: 4px; }
   #placeModal .pc-modal-head .pc-badge { font-size: 10px; padding: 2px 7px; }
   #placeModal .pc-img-credit { font-size: 11px; }
+}
+
+/* =========================================================
+   2026-12-21g — 상단 메뉴 5개 압축 · 가독성 개선
+   🎁 공구·이벤트·선물 / 🌱 육아·건강 / ✏️ 학습지·색칠 / 📄 서식·계산기 / 🚗 나들이·산타
+   ========================================================= */
+.site-header .nav { gap: 4px; }
+.site-header .nav > .nav-group > .nav-toggle {
+  font-weight: 800; font-size: 14.5px; padding: 8px 14px; letter-spacing: -.01em; color: var(--ink);
+}
+.site-header .nav > .nav-group > .nav-toggle .caret { font-size: 9.5px; opacity: .55; }
+.site-header .nav > .nav-group.has-current > .nav-toggle {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 26%, transparent);
+}
+.site-header .nav-sub a { font-weight: 600; color: var(--ink-2); }
+.site-header .nav-sub a:hover { background: var(--bg-soft); color: var(--ink); }
+.site-header .nav-sub a[aria-current="page"] { background: var(--brand-soft); color: var(--brand); font-weight: 800; }
+
+/* 메가 드롭다운 (✏️ 학습지·색칠 / 📄 서식·계산기) */
+.nav-sub.nav-mega { border-radius: 14px; padding: 12px 14px 13px; gap: 4px 16px; }
+.nav-group.open .nav-sub.nav-mega { display: grid; align-items: start; }
+.nav-sub.nav-mega-learn { left: 50%; transform: translateX(-50%); width: 620px; max-width: calc(100vw - 24px); }
+.nav-group.open .nav-sub.nav-mega-learn { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.nav-sub.nav-mega-form { left: 50%; transform: translateX(-50%); width: 440px; max-width: calc(100vw - 24px); }
+.nav-group.open .nav-sub.nav-mega-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.nav-mega-col {
+  gap: 1px; padding: 0 0 6px 9px; min-width: 0;
+  border-left: 2px solid color-mix(in srgb, var(--brand) 15%, transparent);
+}
+.nav-mega-title {
+  font-size: 11.5px; font-weight: 800; letter-spacing: .04em; color: var(--brand);
+  padding: 3px 8px 4px; margin-bottom: 1px;
+  border-bottom: 1px dashed color-mix(in srgb, var(--brand) 24%, transparent);
+}
+.nav-mega-title::before { width: 4px; height: 4px; margin-right: 4px; vertical-align: 1px; }
+.nav-sub.nav-mega a { font-size: 13.2px; line-height: 1.35; padding: 6px 8px; border-radius: 7px; white-space: normal; word-break: keep-all; }
+.nav-sub.nav-mega a[aria-current="page"] { font-weight: 800; }
+
+@media (max-width: 1040px) and (min-width: 769px) {
+  .site-header .nav > .nav-group > .nav-toggle { padding: 8px 9px; font-size: 13.5px; }
+  .nav-sub.nav-mega-learn { width: 560px; }
+  .nav-group.open .nav-sub.nav-mega-learn { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .nav-sub.nav-mega-form { width: 410px; }
+}
+
+@media (max-width: 768px) {
+  .site-header .nav { padding: 8px; gap: 0; border-radius: 16px; flex-wrap: nowrap; overflow-x: hidden; }
+  .site-header .nav > .nav-group { border-bottom: 1px solid var(--line); }
+  .site-header .nav > .nav-group:last-child { border-bottom: 0; }
+  .site-header .nav > .nav-group > .nav-toggle {
+    width: 100%; min-height: 50px; padding: 12px 10px; font-size: 15.5px; font-weight: 800;
+    color: var(--ink); justify-content: space-between; border-radius: 10px; letter-spacing: -.01em;
+  }
+  .site-header .nav > .nav-group > .nav-toggle .caret { font-size: 11px; color: var(--muted); opacity: .8; }
+  .site-header .nav > .nav-group.open > .nav-toggle { background: var(--brand-soft); color: var(--brand); }
+  .site-header .nav > .nav-group > .nav-sub {
+    margin: 0 0 6px; padding: 2px 0 4px 9px; border-radius: 0; gap: 2px;
+    border-left: 2px solid color-mix(in srgb, var(--brand) 22%, transparent);
+  }
+  .site-header .nav .nav-sub a {
+    min-height: 42px; padding: 9px 10px; font-size: 14.5px; font-weight: 600; color: var(--ink-2);
+    display: flex; align-items: center;
+  }
+  .site-header .nav .nav-sub a[aria-current="page"] { font-weight: 800; }
+  .site-header .nav-sub.nav-mega-learn, .site-header .nav-sub.nav-mega-form {
+    width: auto; max-width: none; left: auto; transform: none; padding: 2px 0 4px 9px;
+  }
+  .site-header .nav-group.open .nav-sub.nav-mega-learn,
+  .site-header .nav-group.open .nav-sub.nav-mega-form { display: flex; flex-direction: column; gap: 4px; }
+  .site-header .nav-mega-col { padding: 0 0 4px 7px; border-left: 0; }
+  .site-header .nav-mega-title {
+    font-size: 12px; padding: 6px 9px 4px; margin-bottom: 1px;
+    border-bottom: 0; background: var(--bg-soft); border-radius: 6px;
+  }
+  .site-header .nav .nav-sub.nav-mega a { min-height: 40px; padding: 8px 10px; font-size: 14.2px; }
+}
+
+/* =========================================================
+   2026-12-21h — kids-places 카드·모달 카카오맵/네이버 지도 앱 아이콘
+   ========================================================= */
+.pc-links a { display: inline-flex; align-items: center; gap: 5px; line-height: 1.2; }
+.pc-links a.pc-kakao-map { color: #3A2E00; border-color: #F0DA75; background: #FFFBEA; }
+.pc-links a.pc-kakao-map:hover { border-color: #F5D43C; background: #FFF6C9; }
+.pc-map-ico { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; flex: 0 0 16px; border-radius: 4px; overflow: hidden; }
+.pc-map-ico svg { display: block; width: 16px; height: 16px; }
+.pc-map-label { display: inline-block; }
+.pc-ext { font-size: 10.5px; opacity: .65; margin-left: -2px; }
+@media (max-width: 480px) {
+  #placeModal .pc-links a { gap: 4px; padding: 6px 8px; }
+  #placeModal .pc-links a.pc-naver-map { min-width: 0; }
 }
