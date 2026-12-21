@@ -1,0 +1,17 @@
+{
+  "name": "맘폼 — 생활 서식·아이 학습지·인스타 공구 캘린더",
+  "short_name": "맘폼",
+  "description": "교외체험학습 신청서·칭찬스티커판 등 생활 서식, 아이 학습지, 계산기, 커피쿠폰·이벤트, 인스타 공구 캘린더를 한곳에. 회원가입 없이 0원.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FAF8F4",
+  "theme_color": "#FAF8F4",
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

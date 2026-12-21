@@ -23,6 +23,12 @@
 <meta name="theme-color" content="#FAF8F4">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="맘폼">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -132,8 +138,14 @@
           <a href="loan-calc.html">대출이자 계산기</a>
         </div>
       </div>
-      <a href="kids-places.html">나들이·키즈 호텔</a>
-      <a href="events.html">커피쿠폰·이벤트</a>
+      <div class="nav-group">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navTrip">나들이·이벤트 <span class="caret" aria-hidden="true">▼</span></button>
+        <div class="nav-sub" id="navTrip">
+          <a href="kids-places.html">나들이·키즈 호텔</a>
+          <a href="events.html">커피쿠폰·이벤트</a>
+          <a href="gonggu.html">인스타 공구 캘린더</a>
+        </div>
+      </div>
     </nav>
   </div>
 </header>
