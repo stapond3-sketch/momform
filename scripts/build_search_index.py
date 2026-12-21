@@ -75,6 +75,7 @@ PAGES = [
  ('english-videos.html', '연령별 영어 영상', '학습지'),
  ('english-course.html', '영어 2~8단계 풀코스', '학습지'),
  ('english-books.html', '영어 원서 단계별 추천', '학습지'),
+ ('alphablocks.html', '알파블록스 파닉스 워크지', '학습지'),
  ('salary-calc.html', '연봉 실수령액 계산기', '계산기'),
  ('unemployment-calc.html', '실업급여 계산기', '계산기'),
  ('severance-calc.html', '퇴직금 계산기', '계산기'),

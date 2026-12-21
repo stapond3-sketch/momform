@@ -48,7 +48,8 @@
   gtag('config', 'G-1XYWM0FQEH');
 </script>
 <style>
-/* 2026-12-21 홈: 카테고리 구분 헤더 */
+/* 2026-12-21 홈: 카테고리 구분 헤더 · 인기 칩(링크) */
+.search-chip { text-decoration: none; display: inline-block; }
 .cat-head { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; margin: 6px 0 -4px; font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; color: var(--ink); }
 .cat-head:first-child { margin-top: 0; }
 .cat-head::before { content: ""; width: 4px; height: 15px; border-radius: 2px; background: var(--brand); }
@@ -99,6 +100,7 @@
           <a href="english-videos.html">연령별 영어 영상</a>
           <a href="english-course.html">영어 2~8단계 풀코스</a>
           <a href="english-books.html">영어 원서 단계별 추천</a>
+          <a href="alphablocks.html">알파블록스 파닉스 워크지</a>
           <a href="maze.html">미로찾기</a>
           <a href="math-print.html">수학 학습지 · 시계·구구단·연산</a>
           <a href="proverbs.html">속담·사자성어 100선</a>
@@ -141,25 +143,14 @@
     </div>
   </section>
 
-  <section class="section search-section" id="siteSearch" aria-label="사이트 통합 검색">
+  <section class="section search-section" id="siteSearch" aria-label="인기 도구 바로가기">
     <div class="wrap">
-      <div class="search-box" role="search">
-        <span class="search-ico" aria-hidden="true">🔍</span>
-        <label class="sr-only" for="siteSearchInput">사이트 통합 검색</label>
-        <input type="search" id="siteSearchInput" placeholder="무엇을 찾으세요? 예: 칭찬스티커판, 소방차 색칠, 연봉 계산기 · 초성 ㅅㅂㅊ" autocomplete="off" enterkeyhint="search" aria-controls="searchResults" aria-expanded="false" aria-autocomplete="list" role="combobox">
-        <button type="button" id="siteSearchClear" class="search-clear" aria-label="검색어 지우기" hidden>✕</button>
-      </div>
-      <div class="search-chips" aria-label="인기 검색어">
+      <div class="search-chips" aria-label="인기 도구">
         <span class="search-chip-label">인기</span>
-        <button type="button" class="search-chip" data-q="칭찬스티커판">칭찬스티커판</button>
-        <button type="button" class="search-chip" data-q="소방차 색칠">소방차 색칠</button>
-        <button type="button" class="search-chip" data-q="연봉 계산기">연봉 계산기</button>
-        <button type="button" class="search-chip" data-q="체험학습 신청서">체험학습 신청서</button>
-        <button type="button" class="search-chip" data-q="공공 키즈카페">공공 키즈카페</button>
-        <button type="button" class="search-chip" data-q="ㅅㅂㅊ">ㅅㅂㅊ</button>
+        <a class="search-chip" href="sticker.html">칭찬스티커판</a>
+        <a class="search-chip" href="exp.html">체험학습 신청서</a>
+        <a class="search-chip" href="salary-calc.html">연봉 계산기</a>
       </div>
-      <div class="search-results" id="searchResults" role="listbox" aria-label="검색 결과" hidden></div>
-      <p class="search-hint">한글 초성 검색을 지원해요 — <b>ㅅㅂㅊ</b> → 소방차, <b>ㅇㅅ</b> → 의사 · 제목·키워드로 바로 찾고 누르면 해당 페이지로 이동합니다.</p>
     </div>
   </section>
 
@@ -167,9 +158,9 @@
     <div class="wrap">
       <div class="cat-scroll no-print">
         <div class="tabs cat-tabs pill-tabs" role="tablist" aria-label="도구 카테고리">
-          <button class="tab" type="button" role="tab" aria-selected="true" data-cat-filter="all">전체 <span class="tab-n">29</span></button>
+          <button class="tab" type="button" role="tab" aria-selected="true" data-cat-filter="all">전체 <span class="tab-n">30</span></button>
           <button class="tab" type="button" role="tab" aria-selected="false" data-cat-filter="form">서식 <span class="tab-n">6</span></button>
-          <button class="tab" type="button" role="tab" aria-selected="false" data-cat-filter="learn">학습지 <span class="tab-n">10</span></button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-cat-filter="learn">학습지 <span class="tab-n">11</span></button>
           <button class="tab" type="button" role="tab" aria-selected="false" data-cat-filter="play">색칠공부 <span class="tab-n">5</span></button>
           <button class="tab" type="button" role="tab" aria-selected="false" data-cat-filter="calc">계산기 <span class="tab-n">6</span></button>
           <button class="tab" type="button" role="tab" aria-selected="false" data-cat-filter="trip">나들이·이벤트 <span class="tab-n">2</span></button>
@@ -244,7 +235,7 @@
             <span class="go">만들기</span>
           </span>
         </a>
-      <div class="cat-head" data-cat-head="learn"><span>학습지</span><em>10</em></div>
+      <div class="cat-head" data-cat-head="learn"><span>학습지</span><em>11</em></div>
         <a class="card card-compact" href="hangul.html" data-cat="learn">
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L18 10l-4-4L4 16z"/><path d="m13 7 4 4"/><path d="M4 20h16"/></svg>
@@ -298,6 +289,17 @@
             <h3>영어 원서 단계별 추천</h3>
             <p>유아 입문부터 청소년 원서 입문까지 Step 1~6 로드맵. ORT·AR·Lexile 참고 범위와 A4 원서 독서 체크리스트.</p>
             <span class="go">보러 가기</span>
+          </span>
+        </a>
+        <a class="card card-compact" href="alphablocks.html" data-cat="learn">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="8" height="8" rx="1.5"/><rect x="13" y="4" width="8" height="8" rx="1.5"/><rect x="3" y="14" width="8" height="8" rx="1.5"/><rect x="13" y="14" width="8" height="8" rx="1.5"/></svg>
+          </span>
+          <span class="card-body">
+            <span class="card-cat">학습지</span>
+            <h3>알파블록스 파닉스 워크지</h3>
+            <p>BBC Alphablocks Series 1 Ep.1~26 에피소드 순서대로 파닉스 규칙과 대표 단어 🔊 듣기, 소리 듣고 단어 맞추기 퀴즈, A4 4선지 점선 따라쓰기.</p>
+            <span class="go">만들기</span>
           </span>
         </a>
         <a class="card card-compact" href="maze.html" data-cat="learn">
@@ -534,125 +536,6 @@
   for (var i = 0; i < tabs.length; i++) {
     tabs[i].addEventListener('click', function () { apply(this.getAttribute('data-cat-filter')); });
   }
-})();
-</script>
-<script>
-(function () {
-  'use strict';
-  var input = document.getElementById('siteSearchInput');
-  var clearBtn = document.getElementById('siteSearchClear');
-  var resultsEl = document.getElementById('searchResults');
-  var box = resultsEl ? resultsEl.parentNode.querySelector('.search-box') : null;
-  if (!input || !resultsEl) return;
-  var DATA = null, loading = false, MAX = 10;
-
-  function load(cb) {
-    if (DATA) { cb(); return; }
-    if (loading) return;
-    loading = true;
-    fetch('assets/data/search-index.json').then(function (res) { return res.json(); }).then(function (data) {
-      DATA = Array.isArray(data) ? data : (data.items || []);
-      loading = false; cb();
-    }).catch(function () { loading = false; cb(new Error('load fail')); });
-  }
-  function norm(s) { return String(s == null ? '' : s).toLowerCase().replace(/[\s·.,\-_()\/]+/g, ''); }
-  function isChosung(q) { return /^[\u3131-\u314E]+$/.test(q); }
-  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-
-  function score(it, rawQ) {
-    var q = rawQ.trim();
-    if (!q) return -1;
-    if (isChosung(q)) {
-      var ch = it.ch || '';
-      if (ch.indexOf(q) === 0) return 120 - Math.min(20, ch.length - q.length) * 0.5;
-      if (ch.indexOf(q) > 0) return 90;
-      return -1;
-    }
-    var qn = norm(q), t = norm(it.t), k = norm(it.k), c = norm(it.c);
-    if (t === qn) return 130;
-    if (t.indexOf(qn) === 0) return 115;
-    if (t.indexOf(qn) >= 0) return 95;
-    var toks = q.toLowerCase().split(/\s+/).filter(Boolean);
-    if (toks.length > 1 && toks.every(function (tk) { return it.t.toLowerCase().indexOf(tk) >= 0; })) return 100;
-    if (k.indexOf(qn) >= 0) return 70;
-    if (c.indexOf(qn) >= 0) return 50;
-    if (toks.length > 1) {
-      var hay = (it.t + ' ' + (it.k || '') + ' ' + (it.c || '')).toLowerCase();
-      var all = toks.every(function (tk) { return hay.indexOf(tk) >= 0; });
-      if (all) return 65;
-    }
-    return -1;
-  }
-
-  function search(q) {
-    if (!DATA) return [];
-    var res = [];
-    for (var i = 0; i < DATA.length; i++) {
-      var sc = score(DATA[i], q);
-      if (sc >= 0) res.push({ it: DATA[i], s: sc, i: i });
-    }
-    res.sort(function (a, b) { return (b.s - a.s) || (a.i - b.i); });
-    return res;
-  }
-
-  function render(q) {
-    var query = (q || '').trim();
-    if (!query) { resultsEl.hidden = true; resultsEl.innerHTML = ''; input.setAttribute('aria-expanded', 'false'); clearBtn.hidden = true; return; }
-    clearBtn.hidden = false;
-    load(function (err) {
-      if (err) { resultsEl.innerHTML = '<div class="sr-empty">검색 목록을 불러오지 못했어요. 페이지를 새로고침해 주세요.</div>'; resultsEl.hidden = false; return; }
-      var hits = search(query);
-      var html = '<div class="sr-head">‘' + esc(query) + '’ 검색 결과 ' + hits.length + '개' + (hits.length > MAX ? ' · 상위 ' + MAX + '개' : '') + '</div>';
-      if (!hits.length) {
-        html += '<div class="sr-empty">찾는 항목이 없어요. 다른 낱말이나 초성으로 검색해 보세요. 예: <b>칭찬스티커판</b>, <b>소방차</b>, <b>ㅅㅂㅊ</b>, <b>연봉 계산기</b></div>';
-      } else {
-        hits.slice(0, MAX).forEach(function (h) {
-          var it = h.it;
-          html += '<a class="sr-item" role="option" href="' + esc(it.u) + '">' +
-            '<span class="sr-badge">' + esc(it.c) + '</span>' +
-            '<span class="sr-body"><span class="sr-title">' + esc(it.t) + '</span>' +
-            (it.d ? '<span class="sr-desc">' + esc(it.d) + '</span>' : '') + '</span></a>';
-        });
-      }
-      resultsEl.innerHTML = html;
-      resultsEl.hidden = false;
-      input.setAttribute('aria-expanded', 'true');
-    });
-  }
-
-  var timer = null;
-  input.addEventListener('input', function () {
-    var v = this.value;
-    clearTimeout(timer);
-    timer = setTimeout(function () { render(v); }, 90);
-  });
-  input.addEventListener('focus', function () { if (this.value.trim()) render(this.value); });
-  input.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') {
-      var first = resultsEl.querySelector('a.sr-item');
-      if (first) { e.preventDefault(); window.location.href = first.getAttribute('href'); }
-    } else if (e.key === 'Escape') {
-      resultsEl.hidden = true; input.setAttribute('aria-expanded', 'false');
-    }
-  });
-  clearBtn.addEventListener('click', function () { input.value = ''; render(''); input.focus(); });
-  document.querySelectorAll('.search-chip').forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      input.value = chip.getAttribute('data-q') || chip.textContent;
-      render(input.value); input.focus();
-    });
-  });
-  document.addEventListener('click', function (e) {
-    if (!e.target.closest || !e.target.closest('#siteSearch')) {
-      resultsEl.hidden = true; input.setAttribute('aria-expanded', 'false');
-    }
-  });
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest ? e.target.closest('#searchResults a.sr-item') : null;
-    if (a && typeof window.gtag === 'function') {
-      try { window.gtag('event', 'search_result_click', { search_term: input.value.trim(), target_url: a.href }); } catch (e2) {}
-    }
-  });
 })();
 </script>
 <script src="assets/app.js"></script>
