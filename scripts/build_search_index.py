@@ -87,6 +87,7 @@ PAGES = [
  ('kids-places.html', '나들이·키즈 호텔', '나들이·키즈카페'),
  ('events.html', '커피쿠폰·이벤트', '이벤트'),
  ('gonggu.html', '인스타 공구 캘린더', '나들이·이벤트'),
+ ('gifts.html', '아이 학습 선물 추천 — 연령·가격대별', '나들이·이벤트'),
 ]
 for fn, title, cat in PAGES:
     if not os.path.exists(fn):
