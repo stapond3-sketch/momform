@@ -719,6 +719,8 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-21", "title": "인스타 공�
 
   var CAT_SHORT = {};
   CATS.forEach(function (c) { CAT_SHORT[c.id] = c.chip || c.short || c.label; });
+  var CAT_SHORT_M = Object.assign({}, CAT_SHORT);
+  CAT_SHORT_M.beauty = '💊 뷰티·영양제';
   var STATUS_LABEL = { ongoing: '진행 중', upcoming: '오픈 예정', ended: '지난 일정' };
   var WD = ['일', '월', '화', '수', '목', '금', '토'];
 
@@ -780,6 +782,12 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-21", "title": "인스타 공�
     if (!iso) return '';
     var d = parseISO(iso);
     return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + '(' + WD[d.getDay()] + ')';
+  }
+  function fmtShort(iso) {
+    if (!iso) return '';
+    var d = parseISO(iso);
+    var y = d.getFullYear() === Number(BASE.slice(0, 4)) ? '' : String(d.getFullYear()).slice(2) + '.';
+    return y + (d.getMonth() + 1) + '.' + d.getDate();
   }
   function norm(s) { return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ' ').trim(); }
 
@@ -965,23 +973,34 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-21", "title": "인스타 공�
 
   function renderItemCard(it) {
     var catLabel = CAT_SHORT[it.category] || it.category;
-    var period;
-    if (it.open && it.close) period = fmtFull(it.open) + ' ~ ' + fmtDate(it.close);
-    else if (it.open) period = fmtFull(it.open) + ' 오픈 · 마감일 미확인';
-    else if (it.close) period = '오픈일 미확인 ~ ' + fmtFull(it.close);
-    else period = '일정 미확인';
+    var catLabelShort = CAT_SHORT_M[it.category] || catLabel;
+    var period, periodShort;
+    if (it.open && it.close) {
+      period = fmtFull(it.open) + ' ~ ' + fmtDate(it.close);
+      periodShort = fmtShort(it.open) + '~' + fmtShort(it.close);
+    } else if (it.open) {
+      period = fmtFull(it.open) + ' 오픈 · 마감일 미확인';
+      periodShort = fmtShort(it.open) + ' 오픈~';
+    } else if (it.close) {
+      period = '오픈일 미확인 ~ ' + fmtFull(it.close);
+      periodShort = '~' + fmtShort(it.close);
+    } else {
+      period = '일정 미확인';
+      periodShort = '일정 미확인';
+    }
+    var periodShortMobile = periodShort + (it.source ? ' · ' + it.source : '');
 
     var meta = [];
-    meta.push('<div><dt>기간</dt><dd><time datetime="' + esc(it.open || it.close || '') + '">' + esc(period) + '</time></dd></div>');
-    if (it.price_text) meta.push('<div><dt>가격</dt><dd>' + esc(it.price_text) + '</dd></div>');
-    if (it.note) meta.push('<div><dt>메모</dt><dd>' + esc(it.note) + '</dd></div>');
-    if (it.source) meta.push('<div><dt>출처</dt><dd>' + esc(it.source) + '</dd></div>');
+    meta.push('<div class="gg-m-period"><dt>기간</dt><dd><time datetime="' + esc(it.open || it.close || '') + '" title="' + esc(period) + '"><span class="gg-d-full">' + esc(period) + '</span><span class="gg-d-short">' + esc(periodShortMobile) + '</span></time></dd></div>');
+    if (it.price_text) meta.push('<div class="gg-m-price"><dt>가격</dt><dd>' + esc(it.price_text) + '</dd></div>');
+    if (it.note) meta.push('<div class="gg-m-note"><dt>메모</dt><dd>' + esc(it.note) + '</dd></div>');
+    if (it.source) meta.push('<div class="gg-m-src"><dt>출처</dt><dd>' + esc(it.source) + '</dd></div>');
 
     var actions = '';
     if (it.open || it.close) {
       actions = '<div class="gg-actions">' +
-        '<a class="btn btn-sm btn-gcal gg-gcal" href="' + esc(gcalUrl(it)) + '" target="_blank" rel="noopener noreferrer nofollow" data-gg-gcal="' + it.idx + '">📅 구글 캘린더 알림</a>' +
-        '<button class="btn btn-sm gg-ics" type="button" data-gg-ics="' + it.idx + '">📲 기본 캘린더(.ics)</button>' +
+        '<a class="btn btn-sm btn-gcal gg-gcal" href="' + esc(gcalUrl(it)) + '" target="_blank" rel="noopener noreferrer nofollow" data-gg-gcal="' + it.idx + '" title="구글 캘린더에 공구 일정 알림 추가" aria-label="' + esc(it.item) + ' 구글 캘린더 알림 추가">📅 <span class="gg-btn-full">구글 캘린더 알림</span><span class="gg-btn-short">구글</span></a>' +
+        '<button class="btn btn-sm gg-ics" type="button" data-gg-ics="' + it.idx + '" title="기본 캘린더(.ics) 파일 다운로드" aria-label="' + esc(it.item) + ' 기본 캘린더 .ics 파일 다운로드">📲 <span class="gg-btn-full">기본 캘린더(.ics)</span><span class="gg-btn-short">.ics</span></button>' +
         '</div>';
     } else {
       actions = '<p class="gg-nodate">오픈일·마감일이 공개되지 않아 캘린더 알림을 만들 수 없어요.</p>';
@@ -990,7 +1009,7 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-21", "title": "인스타 공�
     var profile = 'https://www.instagram.com/' + encodeURIComponent(it.handle) + '/';
     return '<article class="card gg-card' + (it.status === 'ended' ? ' is-ended' : '') + '" id="gg-' + it.idx + '" data-cat="' + esc(it.category) + '" data-status="' + esc(it.status) + '">' +
       '<div class="gg-top">' +
-        '<span class="gg-cat cat-' + esc(it.category) + '">' + esc(catLabel) + '</span>' +
+        '<span class="gg-cat cat-' + esc(it.category) + '"><span class="gg-cat-full">' + esc(catLabel) + '</span><span class="gg-cat-short">' + esc(catLabelShort) + '</span></span>' +
         '<span class="gg-status ' + esc(it.status) + '">' + esc(STATUS_LABEL[it.status] || it.status) + '</span>' +
         '<span class="gg-dday">' + esc(ddayText(it)) + '</span>' +
       '</div>' +
@@ -1003,6 +1022,7 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-21", "title": "인스타 공�
 
   function renderInflCard(x) {
     var catLabel = CAT_SHORT[x.category] || x.category_label || x.category;
+    var catLabelShort = CAT_SHORT_M[x.category] || catLabel;
     var cred = x.credential;
     var credBadge = '', credBox = '';
     if (cred) {
@@ -1026,7 +1046,7 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-21", "title": "인스타 공�
     if (x.link_url) links += '<a class="btn btn-sm" href="' + esc(x.link_url) + '" target="_blank" rel="noopener noreferrer nofollow">일정표·링크 <span aria-hidden="true">↗</span></a>';
     return '<article class="card ggi-card" data-cat="' + esc(x.category) + '">' +
       '<div class="ggi-top">' +
-        '<span class="gg-cat cat-' + esc(x.category) + '">' + esc(catLabel) + '</span>' +
+        '<span class="gg-cat cat-' + esc(x.category) + '"><span class="gg-cat-full">' + esc(catLabel) + '</span><span class="gg-cat-short">' + esc(catLabelShort) + '</span></span>' +
         '<span class="ggi-id">' + esc(x.identity_type || '크리에이터') + '</span>' +
         credBadge +
       '</div>' +

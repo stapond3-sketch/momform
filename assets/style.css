@@ -2156,9 +2156,10 @@ body.verse-soon .only-v1 { display: none !important; }
 
 .gg-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 1000px) { .gg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 768px) { .gg-grid { grid-template-columns: 1fr; } .gg-count { margin-left: 0; } }
+@media (max-width: 768px) { .gg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .gg-count { margin-left: 0; } }
 
-.gg-card { padding: 18px; gap: 8px; }
+.gg-card { padding: 18px; gap: 8px; min-width: 0; }
+.gg-btn-short, .gg-d-short, .gg-cat-short { display: none; }
 .gg-card:hover { transform: none; }
 .gg-top { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
 .gg-cat { font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--bg-soft); color: var(--ink-2); letter-spacing: -.01em; }
@@ -2177,7 +2178,7 @@ body.verse-soon .only-v1 { display: none !important; }
 .gg-who a { color: var(--brand); font-weight: 800; }
 .gg-who .handle { font-weight: 600; color: var(--muted); }
 .gg-card h3 { font-size: 16px; font-weight: 800; line-height: 1.4; }
-.gg-meta { display: grid; gap: 5px; margin: 2px 0 0; font-size: 12.8px; color: var(--ink-2); }
+.gg-meta { display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; margin: 2px 0 0; font-size: 12.8px; color: var(--ink-2); }
 .gg-meta > div { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 8px; align-items: start; }
 .gg-meta dt { color: var(--muted); font-weight: 800; font-size: 12px; padding-top: 1px; }
 .gg-meta dd { margin: 0; line-height: 1.5; }
@@ -2189,8 +2190,8 @@ body.verse-soon .only-v1 { display: none !important; }
 .gg-empty { padding: 26px 12px; text-align: center; font-size: 14px; color: var(--muted); font-weight: 600; grid-column: 1 / -1; }
 
 .ggi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-@media (max-width: 900px) { .ggi-grid { grid-template-columns: 1fr; } }
-.ggi-card { padding: 18px; gap: 7px; }
+@media (max-width: 900px) { .ggi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+.ggi-card { padding: 18px; gap: 7px; min-width: 0; }
 .ggi-card:hover { transform: none; }
 .ggi-top { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
 .ggi-id { font-size: 11.5px; font-weight: 700; color: var(--muted); background: var(--bg-soft); border-radius: 999px; padding: 3px 9px; }
@@ -2211,6 +2212,77 @@ body.verse-soon .only-v1 { display: none !important; }
 .ggi-count.up { background: var(--brand-soft); color: var(--brand); }
 .ggi-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 4px; }
 .ggi-actions .btn { flex: 1 1 auto; justify-content: center; }
+
+/* =========================================================
+   2026-12-21 — 공구 카드 모바일 2열 컴팩트 개편 (gonggu.html)
+   ========================================================= */
+@media (max-width: 768px) {
+  /* 공구 카드: 2열 안에서 찌그러지지 않는 컴팩트 레이아웃 */
+  .gg-card { padding: 11px 11px 12px; gap: 5px; }
+  .gg-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 3px 4px; }
+  .gg-cat { grid-column: 1; grid-row: 1; justify-self: start; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .gg-status { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
+  .gg-dday { grid-column: 2; grid-row: 1; justify-self: end; margin-left: 0; }
+  .gg-cat, .gg-status { font-size: 9.8px; padding: 2px 6px; line-height: 1.35; letter-spacing: -.02em; }
+  .gg-dday { font-size: 10px; letter-spacing: -.02em; }
+  .gg-who { margin: 0; font-size: 11.2px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .gg-card h3 {
+    font-size: 13.2px; line-height: 1.34; letter-spacing: -.025em;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    word-break: keep-all; overflow-wrap: anywhere; min-height: calc(1.34em * 2);
+  }
+  .gg-btn-full, .gg-d-full, .gg-cat-full { display: none; }
+  .gg-btn-short, .gg-d-short, .gg-cat-short { display: inline; }
+  .gg-meta { gap: 2px; margin: 1px 0 0; font-size: 10.8px; line-height: 1.4; grid-template-columns: minmax(0, 1fr); }
+  .gg-meta > div { display: block; }
+  .gg-meta dt { display: none; }
+  .gg-meta dd { line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gg-m-period dd { color: var(--ink-2); font-weight: 700; }
+  .gg-m-note dd { color: var(--muted); }
+  .gg-meta > .gg-m-src { display: none; }
+  .gg-actions { gap: 5px; padding-top: 2px; flex-wrap: nowrap; }
+  .gg-actions .btn {
+    flex: 1 1 0; min-width: 0; min-height: 38px; height: 38px; padding: 0 4px; gap: 2px;
+    font-size: 11.2px; line-height: 1; border-radius: 9px; letter-spacing: -.02em; overflow: hidden;
+  }
+  .gg-nodate { margin: 2px 0 0; font-size: 10.5px; line-height: 1.4; }
+
+  /* 인플루언서 리스트: 모바일 2열 + 말줄임 */
+  .ggi-grid { gap: 10px; }
+  .ggi-card { padding: 11px 11px 12px; gap: 5px; }
+  .ggi-top { gap: 3px 4px; }
+  .ggi-top .gg-cat, .ggi-top .ggi-id, .ggi-top .gg-cred-badge { font-size: 9.6px; padding: 2px 6px; line-height: 1.35; letter-spacing: -.02em; }
+  .ggi-card h3 {
+    font-size: 13.2px; line-height: 1.34; letter-spacing: -.025em;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .ggi-handle { font-size: 11px; gap: 4px; flex-wrap: nowrap; white-space: nowrap; overflow: hidden; min-width: 0; align-items: baseline; }
+  .ggi-handle a { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .ggi-handle .followers { font-size: 10px; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .ggi-cred {
+    font-size: 10.4px; line-height: 1.4; padding: 6px 7px; border-radius: 7px;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .ggi-cred small { display: none; }
+  .ggi-bio {
+    font-size: 10.8px; line-height: 1.42;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .ggi-tags { gap: 3px; }
+  .ggi-tags span { font-size: 9.8px; padding: 2px 5px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ggi-tags-label { font-size: 9.8px; }
+  .ggi-what {
+    font-size: 10.8px; line-height: 1.42;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .ggi-counts { gap: 4px; }
+  .ggi-count { font-size: 10px; padding: 2px 6px; }
+  .ggi-actions { gap: 5px; padding-top: 2px; flex-direction: column; }
+  .ggi-actions .btn {
+    flex: 1 1 auto; width: 100%; min-width: 0; min-height: 36px; height: 36px; padding: 0 6px;
+    font-size: 11px; border-radius: 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+}
 
 .gg-disc { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: var(--ink-2); line-height: 1.6; }
 .gg-disc li { margin-bottom: 4px; }
