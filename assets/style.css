@@ -3084,3 +3084,57 @@ textarea { min-height: 96px; }
   .hj-modal { padding: 12px; }
   .hj-modal-card { max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); }
 }
+
+/* =========================================================
+   2026-12-21f — 나들이·키즈 호텔 77곳 실사 사진 적용
+   · 카드 썸네일: 이모지 → 실제 장소 사진(400×400 WEBP, 1:1 정사각)
+   · 데스크톱 카드: 왼쪽 정사각 사진(128px) + 오른쪽 정보
+   · 모달 #placeModal 상단: 정사각 사진 + 하단 사진 출처 안내
+   ========================================================= */
+.pc-thumb { display: block; position: relative; overflow: hidden; background: var(--bg-soft); }
+.pc-thumb .gf-thumb-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+@media (min-width: 769px) {
+  .place-card { position: relative; padding-left: 161px; }
+  .place-card > .pc-thumb {
+    position: absolute; left: 17px; top: 16px;
+    width: 128px; height: 128px; aspect-ratio: 1 / 1;
+    border-radius: 12px; overflow: hidden; display: block;
+  }
+}
+
+@media (max-width: 768px) {
+  .pc-thumb {
+    display: grid; place-items: center;
+    width: 100%; aspect-ratio: 1 / 1; overflow: hidden;
+    border-radius: 0; background: var(--bg-soft);
+  }
+  .pc-thumb .gf-thumb-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+}
+
+/* 모달 상단 사진 + 제목 */
+#placeModal .pc-modal-head { display: flex; gap: 12px; align-items: flex-start; padding-right: 34px; margin: 0 0 4px; }
+#placeModal .pc-modal-photo { flex: 0 0 auto; width: 104px; height: 104px; aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden; background: var(--bg-soft); }
+#placeModal .pc-modal-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#placeModal .pc-modal-headmain { min-width: 0; flex: 1 1 auto; }
+#placeModal .pc-modal-headmain .pc-modal-top { margin: 0 0 5px; }
+#placeModal .pc-modal-head h2 { padding-right: 0; }
+#placeModal .pc-modal-head .pc-modal-sub { margin-top: 3px; }
+
+/* 모달 하단 사진 출처 */
+#placeModal .pc-img-credit { margin: 12px 0 0; font-size: 11.3px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
+#placeModal .pc-img-credit[hidden] { display: none; }
+#placeModal .pc-img-credit.is-official { padding-top: 8px; border-top: 1px dashed var(--line); }
+#placeModal .pc-img-credit.is-fallback { padding: 9px 10px; background: #FBF6EA; border: 1px solid #EFE2C2; border-radius: 10px; }
+#placeModal .pc-img-credit .pc-credit-tag { display: block; font-size: 10.8px; font-weight: 800; color: var(--ink-2); letter-spacing: .01em; }
+#placeModal .pc-img-credit.is-fallback .pc-credit-tag { color: #8A5A12; }
+#placeModal .pc-img-credit .pc-credit-text { display: block; margin-top: 1px; }
+#placeModal .pc-img-credit .pc-credit-extra { display: block; margin-top: 4px; font-size: 10.7px; line-height: 1.5; color: var(--muted); }
+
+@media (max-width: 640px) {
+  #placeModal .pc-modal-head { gap: 10px; padding-right: 30px; }
+  #placeModal .pc-modal-photo { width: 88px; height: 88px; border-radius: 10px; }
+  #placeModal .pc-modal-headmain .pc-modal-top { gap: 4px; }
+  #placeModal .pc-modal-head .pc-badge { font-size: 10px; padding: 2px 7px; }
+  #placeModal .pc-img-credit { font-size: 11px; }
+}
