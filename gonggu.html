@@ -400,6 +400,7 @@
             <a href="hangul.html">한글 낱말·이름 쓰기</a>
             <a href="diary-dictation.html">받아쓰기·그림일기·독서록</a>
             <a href="proverbs.html">속담·사자성어 100선</a>
+            <a href="kids-news.html">어린이 생각 신문지</a>
           </div>
           <div class="nav-learn-col">
             <span class="nav-learn-title">영어</span>
@@ -448,13 +449,13 @@
           <a href="loan-calc.html">대출이자 계산기</a>
         </div>
       </div>
+      <a href="gifts.html">선물추천</a>
       <div class="nav-group has-current">
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navTrip">나들이·이벤트 <span class="caret" aria-hidden="true">▼</span></button>
         <div class="nav-sub" id="navTrip">
           <a href="kids-places.html">나들이·키즈 호텔</a>
           <a href="events.html">커피쿠폰·이벤트</a>
           <a href="gonggu.html" aria-current="page">인스타 공구 캘린더</a>
-          <a href="gifts.html">아이 학습 선물 추천</a>
         </div>
       </div>
     </nav>
@@ -465,9 +466,7 @@
     <nav class="breadcrumb no-print" aria-label="위치"><a href="index.html">홈</a> <span aria-hidden="true">›</span> <span>나들이·이벤트</span> <span aria-hidden="true">›</span> <span>인스타 공구 캘린더</span></nav>
 
     <div class="tool-head">
-      <span class="eyebrow">2026-12-21 기준 · 인스타 공구 36곳 · 0원 정적 알림</span>
       <h1>인스타 공구 캘린더</h1>
-      <p>인스타그램 공동구매(공구)를 진행하는 교육·책·뷰티(의사·약사)·살림·식품 인플루언서 <b>36곳</b>의 진행 중·오픈 예정 일정을 한눈에. 카드마다 <b>구글 캘린더 알림</b>과 <b>.ics 다운로드</b>를 붙여 공구 오픈일을 놓치지 않게 했어요.</p>
     </div>
 
     <div class="gg-summary" aria-label="공구 일정 요약">
@@ -475,6 +474,14 @@
       <div class="gg-stat"><span class="k">진행 중 공구</span><span class="v"><b>169</b>건</span><small>계정 31곳</small></div>
       <div class="gg-stat"><span class="k">오픈 예정</span><span class="v"><b>85</b>건</span><small>계정 18곳</small></div>
       <div class="gg-stat"><span class="k">오늘(12/21 월)</span><span class="v">오픈 <b>37</b> · 마감 <b>16</b></span><small>지난 일정 204건은 ‘전체’에서</small></div>
+    </div>
+
+    <div class="gg-request-bar no-print">
+      <div class="gg-request-copy">
+        <b>📢 인플루언서·브랜드 공구 일정 등록</b>
+        <span>진행 중인 공구 일정을 맘폼 캘린더에 무료로 올려 드려요.</span>
+      </div>
+      <button class="btn btn-primary btn-sm" type="button" data-gg-request-open="top">📢 공구 일정 무료 등록 요청하기</button>
     </div>
 
     <div class="gg-pwa-bar no-print">
@@ -555,6 +562,14 @@
     <div id="ggInfluencersView" class="hidden">
       <div class="ggi-grid" id="ggiGrid"></div>
       <p class="gg-empty hidden" id="ggiEmpty">조건에 맞는 인플루언서가 없어요. 카테고리나 검색어를 바꿔 보세요.</p>
+    </div>
+
+    <div class="gg-request-bar gg-request-bar-bottom no-print">
+      <div class="gg-request-copy">
+        <b>📢 내 공구 일정도 올려 주세요</b>
+        <span>인플루언서·브랜드 공구 일정을 무료로 캘린더에 등록해 드려요. 메일로 보내 주시면 확인 후 반영해요.</span>
+      </div>
+      <button class="btn btn-primary btn-sm" type="button" data-gg-request-open="bottom">📢 공구 일정 무료 등록 요청하기</button>
     </div>
 
     <div class="notice warn" style="margin-top:26px">
@@ -667,6 +682,30 @@
     <div class="gg-modal-steps" id="pwaModalDesktop">PC 크롬·엣지는 주소창 오른쪽의 <b>설치 아이콘</b> 또는 <b>메뉴 → ‘앱 설치’</b>를 누르면 바탕화면·앱 목록에 추가할 수 있어요.</div>
     <p style="font-size:12.5px;color:var(--muted)">한 번 추가하면 주소를 치지 않고 아이콘만 누르면 맘폼이 열려요. 로그인·회원가입은 없습니다.</p>
     <button type="button" class="btn btn-primary gg-modal-close" id="pwaModalClose">확인했어요</button>
+  </div>
+</div>
+
+<div class="gg-modal-backdrop" id="ggRequestModal" hidden>
+  <div class="gg-modal gg-request-modal" role="dialog" aria-modal="true" aria-labelledby="ggRequestTitle">
+    <h2 id="ggRequestTitle">📢 공구 일정 무료 등록 요청</h2>
+    <p>인스타그램·브랜드 공구 일정을 맘폼 캘린더에 <b>무료로</b> 올려 드려요. 아래 양식을 메일로 보내 주시면 확인 후 캘린더에 반영해요.</p>
+    <div class="gg-modal-steps gg-req-template">
+      <b>보내 주실 내용</b>
+      <ul>
+        <li>인스타 아이디 <code>@...</code> (또는 브랜드명)</li>
+        <li>상품명</li>
+        <li>공구 오픈일 · 마감일</li>
+        <li>가격대 (예: 3만 원대)</li>
+        <li>참고 링크 (공구 공지 · 프로필 링크)</li>
+      </ul>
+    </div>
+    <div class="gg-req-actions">
+      <a class="btn btn-primary" id="ggRequestMail" href="mailto:stapond3@gmail.com?subject=%5B%EB%A7%98%ED%8F%BC%20%EA%B3%B5%EA%B5%AC%20%EC%BA%98%EB%A6%B0%EB%8D%94%5D%20%EA%B3%B5%EA%B5%AC%20%EC%9D%BC%EC%A0%95%20%EB%93%B1%EB%A1%9D%20%EC%9A%94%EC%B2%AD&amp;body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%21%20%EB%A7%98%ED%8F%BC%20%EA%B3%B5%EA%B5%AC%20%EC%BA%98%EB%A6%B0%EB%8D%94%EC%97%90%20%EA%B3%B5%EA%B5%AC%20%EC%9D%BC%EC%A0%95%20%EB%93%B1%EB%A1%9D%EC%9D%84%20%EC%9A%94%EC%B2%AD%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A%0A*%20%EC%9D%B8%EC%8A%A4%ED%83%80%20%EC%95%84%EC%9D%B4%EB%94%94%3A%20%40%0A*%20%EB%B8%8C%EB%9E%9C%EB%93%9C%EB%AA%85%3A%20%0A*%20%EC%83%81%ED%92%88%EB%AA%85%3A%20%0A*%20%EA%B3%B5%EA%B5%AC%20%EC%98%A4%ED%94%88%EC%9D%BC%3A%20%0A*%20%EA%B3%B5%EA%B5%AC%20%EB%A7%88%EA%B0%90%EC%9D%BC%3A%20%0A*%20%EA%B0%80%EA%B2%A9%EB%8C%80%3A%20%0A*%20%EC%B0%B8%EA%B3%A0%20%EB%A7%81%ED%81%AC%3A%20">✉️ 메일 앱으로 보내기</a>
+      <button class="btn" type="button" id="ggCopyMail">📋 메일 주소 복사 (stapond3@gmail.com)</button>
+    </div>
+    <p class="gg-req-addr">받는 곳: <b>stapond3@gmail.com</b></p>
+    <p class="gg-req-msg" id="ggCopyMsg" role="status" aria-live="polite"></p>
+    <button type="button" class="btn gg-modal-close" id="ggRequestClose">닫기</button>
   </div>
 </div>
 
@@ -1159,6 +1198,69 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-21", "title": "인스타 공�
   }
 
   render();
+})();
+</script>
+<script>
+/* ===== 📢 공구 일정 무료 등록 요청 모달 (2026-12-21) ===== */
+(function () {
+  var reqModal = document.getElementById('ggRequestModal');
+  if (!reqModal) return;
+  var closeBtn = document.getElementById('ggRequestClose');
+  var copyBtn = document.getElementById('ggCopyMail');
+  var copyMsg = document.getElementById('ggCopyMsg');
+  var mailLink = document.getElementById('ggRequestMail');
+  var ADDR = 'stapond3@gmail.com';
+  var SUBJECT = '[맘폼 공구 캘린더] 공구 일정 등록 요청';
+  var BODY = '안녕하세요! 맘폼 공구 캘린더에 공구 일정 등록을 요청드립니다.\n\n* 인스타 아이디: @\n* 브랜드명: \n* 상품명: \n* 공구 오픈일: \n* 공구 마감일: \n* 가격대: \n* 참고 링크: ';
+  if (mailLink) {
+    mailLink.setAttribute('href', 'mailto:' + ADDR + '?subject=' + encodeURIComponent(SUBJECT) + '&body=' + encodeURIComponent(BODY));
+  }
+  var lastFocus = null;
+  function openReq() {
+    lastFocus = document.activeElement;
+    copyMsg.textContent = '';
+    if (copyBtn) copyBtn.textContent = '📋 메일 주소 복사 (' + ADDR + ')';
+    reqModal.hidden = false;
+    if (closeBtn) closeBtn.focus();
+  }
+  function closeReq() {
+    reqModal.hidden = true;
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+  }
+  document.querySelectorAll('[data-gg-request-open]').forEach(function (b) {
+    b.addEventListener('click', openReq);
+  });
+  if (closeBtn) closeBtn.addEventListener('click', closeReq);
+  reqModal.addEventListener('click', function (e) { if (e.target === reqModal) closeReq(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !reqModal.hidden) closeReq(); });
+
+  function fallbackCopy() {
+    var ta = document.createElement('textarea');
+    ta.value = ADDR;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function markCopied(ok) {
+    if (ok) {
+      if (copyBtn) copyBtn.textContent = '✅ 메일 주소 복사됨 (' + ADDR + ')';
+      copyMsg.textContent = '📋 메일 주소를 복사했어요: ' + ADDR + ' — 메일 앱 주소 칸에 붙여넣어 주세요.';
+    } else {
+      copyMsg.textContent = '복사가 어려우면 메일 주소를 직접 적어 주세요: ' + ADDR;
+    }
+  }
+  if (copyBtn) copyBtn.addEventListener('click', function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(ADDR).then(function () { markCopied(true); }, function () { markCopied(fallbackCopy()); });
+    } else {
+      markCopied(fallbackCopy());
+    }
+  });
 })();
 </script>
 </body>

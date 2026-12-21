@@ -83,7 +83,6 @@
 <style>
 
 /* ===== concept-board.html — 한 단계씩 그려지는 개념 칠판 ===== */
-.cb-lead { font-size: 14px; color: var(--ink-2); line-height: 1.65; margin: 0 0 14px; word-break: keep-all; }
 .cb-picker { display: flex; flex-direction: column; gap: 8px; margin: 0 0 16px; }
 .cb-subj-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .cb-subj-label { flex: 0 0 auto; font-size: 12.5px; font-weight: 800; color: var(--brand); background: var(--brand-soft); border-radius: 99px; padding: 4px 11px; letter-spacing: .02em; }
@@ -159,7 +158,6 @@
   .cb-board { padding: 9px 8px 8px; border-width: 6px; border-radius: 11px; }
   .cb-board-top { gap: 6px; }
   .cb-stepcount { font-size: 11px; }
-  .cb-lead { font-size: 13px; }
   .cb-subj-row { align-items: flex-start; gap: 6px; }
   .cb-chips { gap: 5px; }
   .cb-chip { font-size: 12.2px; padding: 6px 9px; }
@@ -170,7 +168,7 @@
   .cb-opt { padding: 11px 10px; font-size: 14.5px; }
   .cb-quiz { padding: 14px 12px 13px; }
 }
-@media print { .cb-picker, .cb-panel, .cb-quiz, .cb-dots, .cb-lead { display: none !important; } .cb-stage { display: block; } }
+@media print { .cb-picker, .cb-panel, .cb-quiz, .cb-dots { display: none !important; } .cb-stage { display: block; } }
 
 </style>
 </head>
@@ -205,6 +203,7 @@
             <a href="hangul.html">한글 낱말·이름 쓰기</a>
             <a href="diary-dictation.html">받아쓰기·그림일기·독서록</a>
             <a href="proverbs.html">속담·사자성어 100선</a>
+            <a href="kids-news.html">어린이 생각 신문지</a>
           </div>
           <div class="nav-learn-col">
             <span class="nav-learn-title">영어</span>
@@ -253,13 +252,13 @@
           <a href="loan-calc.html">대출이자 계산기</a>
         </div>
       </div>
+      <a href="gifts.html">선물추천</a>
       <div class="nav-group">
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navTrip">나들이·이벤트 <span class="caret" aria-hidden="true">▼</span></button>
         <div class="nav-sub" id="navTrip">
           <a href="kids-places.html">나들이·키즈 호텔</a>
           <a href="events.html">커피쿠폰·이벤트</a>
           <a href="gonggu.html">인스타 공구 캘린더</a>
-          <a href="gifts.html">아이 학습 선물 추천</a>
         </div>
       </div>
     </nav>
@@ -273,7 +272,6 @@
     <div class="tool-head no-print">
       <h1>개념 칠판</h1>
     </div>
-    <p class="cb-lead">주제를 고르면 칠판에 그림과 수식이 <b>한 단계씩 그려지며</b> 설명해요. 마지막엔 확인 퀴즈로 점검!</p>
 
     <section class="cb-picker" id="cbChips" aria-label="개념 주제 고르기"></section>
 

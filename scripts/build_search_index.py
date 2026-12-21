@@ -71,6 +71,7 @@ PAGES = [
  ('concept-board.html', '개념 칠판 — 한 단계씩 그려 배우는 수학·영어 개념', '학습지'),
  ('maze.html', '미로찾기', '학습지'),
  ('proverbs.html', '속담·사자성어 100선', '학습지'),
+ ('kids-news.html', '어린이 생각 신문지 — 내 신문 만들기·문해력 퀴즈', '학습지'),
  ('diary-dictation.html', '받아쓰기·그림일기·독서록', '학습지'),
  ('hanja8.html', '한자 전 급수 · 자격증', '학습지'),
  ('english-videos.html', '연령별 영어 영상', '학습지'),
@@ -177,6 +178,15 @@ for t, k in [
  ('광주 동구 아이꿈터 (수원시민 단독 이용 불가)', '광주 동구 아이꿈터, 동구 거주 재직'),
 ]:
     add(t, '공공 놀이·키즈카페', 'kids-places.html#national-kids-cafe', '수원시민 단독 이용 불가 — 헛걸음 방지 안내표 참고', k)
+
+# ---------- 6) 어린이 생각 신문지 — 배경지식 기사 8편 (kids-news.html#article-id) ----------
+if os.path.exists('kids-news.html'):
+    ksrc = open('kids-news.html', encoding='utf-8').read()
+    km = re.search(r'window\.KN_ARTICLES = (\[.*\]);\n', ksrc)
+    if km:
+        for a in json.loads(km.group(1)):
+            kw = ', '.join([a['title'], a['cat'], '어린이 기사', '배경지식', '문해력 퀴즈', '어린이 신문'] + [w[0] for w in a.get('words', [])])
+            add(a['title'], '학습지', 'kids-news.html#article-' + a['id'], a['fact'], kw)
 
 # ---------- 저장 ----------
 os.makedirs('assets/data', exist_ok=True)
