@@ -90,6 +90,8 @@ PAGES = [
  ('events.html', '커피쿠폰·이벤트', '이벤트'),
  ('gonggu.html', '인스타 공구 캘린더', '나들이·이벤트'),
  ('gifts.html', '아이 학습 선물 추천 — 연령·가격대별', '나들이·이벤트'),
+ ('books.html', '연령별 책 추천 — 한국어 그림책·전집 35 + 영어 원서 27', '학습지'),
+ ('christmas.html', '크리스마스 산타 특집 — 산타 이벤트 7 + 저자극 영어 영상 13', '나들이·이벤트'),
 ]
 for fn, title, cat in PAGES:
     if not os.path.exists(fn):
@@ -222,6 +224,38 @@ if os.path.exists('origami.html'):
                 kws += ['별상자', '사각 상자 접기', '종이 상자', '상자 접기']
             desc = d['summary'] + ' ' + d['papers'] + ' · ' + str(len(d['steps'])) + '단계 · ' + d['time'] + '. ' + ' '.join(d['tips'][:1])
             add(d['name'] + ' 종이접기 도해', '종이접기', 'origami.html#' + d['id'], desc, ', '.join(kws))
+
+# ---------- 8) 연령별 책 추천 62권 (books.html#book-N) ----------
+if os.path.exists('books.html'):
+    bsrc = open('books.html', encoding='utf-8').read()
+    for m in re.finditer(r'<article class="gf-card bk-card" id="(book-\d+)"[^>]*data-bk-age="([^"]+)" data-bk-lang="([^"]+)" data-bk-types="([^"]+)"[^>]*>(.*?)</article>', bsrc, re.S):
+        bid, age, lang, types, body = m.group(1), m.group(2), m.group(3), m.group(4), m.group(5)
+        nm = re.search(r'<h3 class="gf-name">(.*?)</h3>', body, re.S)
+        br = re.search(r'<p class="gf-brand">(.*?)<span', body, re.S)
+        pr = re.search(r'<p class="gf-price"><b>(.*?)</b></p>', body, re.S)
+        name = strip_tags(nm.group(1)) if nm else ''
+        brand = strip_tags(br.group(1)) if br else ''
+        price = strip_tags(pr.group(1)) if pr else ''
+        tg = [strip_tags(x) for x in re.findall(r'<span class="gf-tag[^"]*">(.*?)</span>', body, re.S)]
+        age_l = tg[0] if tg else ''
+        tlist = types.split('|')
+        k = ', '.join(x for x in [name, brand, age_l, '연령별 책 추천', '그림책', '전집', '영어 원서' if lang == 'en' else '한국어 그림책'] + tlist + tg if x)
+        d = ' · '.join(x for x in [brand, price, ' / '.join(tlist)] if x)
+        add(name + ' — ' + age_l + (' 영어 원서' if lang == 'en' else ' 그림책·전집'), '책 추천', 'books.html#' + bid, d, k)
+
+# ---------- 9) 크리스마스 산타 특집 20 (christmas.html#cf-N) ----------
+if os.path.exists('christmas.html'):
+    xsrc = open('christmas.html', encoding='utf-8').read()
+    for m in re.finditer(r'<article class="gf-card cf-card" id="(cf-\d+)"[^>]*data-cf-group="([^"]+)" data-cf-plat="([^"]+)"[^>]*>(.*?)</article>', xsrc, re.S):
+        cid, grp, plat, body = m.group(1), m.group(2), m.group(3), m.group(4)
+        nm = re.search(r'<h3 class="gf-name">(.*?)</h3>', body, re.S)
+        br = re.search(r'<p class="gf-brand">(.*?)<span', body, re.S)
+        name = strip_tags(nm.group(1)) if nm else ''
+        brand = strip_tags(br.group(1)) if br else ''
+        tg = [strip_tags(x) for x in re.findall(r'<span class="gf-tag[^"]*">(.*?)</span>', body, re.S)]
+        cat = '산타 이벤트' if grp == 'santa' else '저자극 영어 영상'
+        k = ', '.join(x for x in [name, brand, cat, '크리스마스', '산타 특집'] + tg if x)
+        add(name + ' — ' + cat, '크리스마스', 'christmas.html#' + cid, brand + ' · ' + ' / '.join(tg[:3]), k)
 
 # ---------- 저장 ----------
 os.makedirs('assets/data', exist_ok=True)
