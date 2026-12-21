@@ -758,13 +758,16 @@
     modalTitle.textContent = card.querySelector('.gf-name').textContent;
     modalPrice.innerHTML = card.querySelector('.gf-price').innerHTML;
     modalTags.innerHTML = card.querySelector('.gf-tags').innerHTML;
-    modalSub.textContent = detail.querySelector('.gf-detail-sub') ? detail.querySelector('.gf-detail-sub').textContent : '';
-    modalNote.textContent = detail.querySelector('.gf-detail-note') ? detail.querySelector('.gf-detail-note').textContent : '';
+    modalSub.innerHTML = MF.brText(detail.querySelector('.gf-detail-sub') ? detail.querySelector('.gf-detail-sub').textContent : '');
+    modalNote.innerHTML = MF.brText(detail.querySelector('.gf-detail-note') ? detail.querySelector('.gf-detail-note').textContent : '');
     modalMeta.innerHTML = detail.querySelector('.gf-meta') ? detail.querySelector('.gf-meta').innerHTML : '';
+    MF.brNodes(modalMeta);
     modalSrc.innerHTML = detail.querySelector('.gf-src') ? detail.querySelector('.gf-src').innerHTML : '';
     modal.hidden = false;
+    var mBox = modal.querySelector('.gg-modal');
+    if (mBox) mBox.scrollTop = 0;
     document.body.classList.add('gf-modal-open');
-    if (closeX) closeX.focus();
+    if (closeX) { try { closeX.focus({ preventScroll: true }); } catch (e) { closeX.focus(); } }
   }
   function closeModal() {
     if (!modal || modal.hidden) return;

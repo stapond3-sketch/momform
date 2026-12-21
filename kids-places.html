@@ -1822,13 +1822,16 @@
     pLastFocus = card;
     pModalTop.innerHTML = (card.querySelector('.pc-top') ? card.querySelector('.pc-top').innerHTML : '');
     pModalTitle.textContent = card.querySelector('h3') ? card.querySelector('h3').textContent : '';
-    pModalSub.textContent = card.querySelector('.pc-sub') ? card.querySelector('.pc-sub').textContent : '';
+    pModalSub.innerHTML = MF.brText(card.querySelector('.pc-sub') ? card.querySelector('.pc-sub').textContent : '');
     pModalMeta.innerHTML = (card.querySelector('.pc-meta') ? card.querySelector('.pc-meta').innerHTML : '');
+    MF.brNodes(pModalMeta);
     pModalLinks.innerHTML = (card.querySelector('.pc-links') ? card.querySelector('.pc-links').innerHTML : '');
     pModal.hidden = false;
+    var pBox = pModal.querySelector('.gg-modal');
+    if (pBox) pBox.scrollTop = 0;
     document.body.classList.add('gf-modal-open');
     var cx = document.getElementById('placeModalClose');
-    if (cx) cx.focus();
+    if (cx) { try { cx.focus({ preventScroll: true }); } catch (e) { cx.focus(); } }
   }
   function closePlaceModal(){
     if (!pModal || pModal.hidden) return;

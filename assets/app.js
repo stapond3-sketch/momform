@@ -645,3 +645,41 @@
     }
   });
 })();
+
+/* ===== 상세 모달 가독성 — 문장 끝 마침표(. )마다 줄바꿈 (2026-12-21) =====
+   · 소수(8.5형·1.5), 날짜(2026.12.21), 도메인(noradsanta.org), 말줄임(...)은 건드리지 않음
+   · brText(str)  : 텍스트 → HTML 문자열(<br> 삽입, 특수문자 이스케이프)
+   · brNodes(root): DOM 안 텍스트 노드에만 <br> 삽입(링크·속성 안전) */
+(function () {
+  'use strict';
+  var RE = /([^.])\.(?!\.)(?!\d)([”’"')」\]]?)\s+/g;
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return c === '&' ? '&amp;' : c === '<' ? '&lt;' : c === '>' ? '&gt;' : '&quot;';
+    });
+  }
+  function brText(text) {
+    return esc(text).replace(RE, '$1.$2<br>');
+  }
+  function brNodes(root) {
+    if (!root) return root;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (node) {
+      var v = node.nodeValue;
+      if (!v || v.indexOf('.') === -1) return;
+      var out = v.replace(RE, '$1.$2\u0001');
+      if (out === v) return;
+      var parts = out.split('\u0001');
+      var frag = document.createDocumentFragment();
+      parts.forEach(function (p, i) {
+        if (i > 0) frag.appendChild(document.createElement('br'));
+        if (p) frag.appendChild(document.createTextNode(p));
+      });
+      if (node.parentNode) node.parentNode.replaceChild(frag, node);
+    });
+    return root;
+  }
+  window.MF = { brText: brText, brNodes: brNodes };
+})();

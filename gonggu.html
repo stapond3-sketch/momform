@@ -1231,6 +1231,9 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-21", "title": "인스타 공�
       andEl.style.outline = isAndroid ? '2px solid var(--brand)' : '';
       deskEl.style.outline = (!isIOS && !isAndroid) ? '2px solid var(--brand)' : '';
     }
+    if (window.MF) window.MF.brNodes(modal);
+    var gBox = modal.querySelector('.gg-modal');
+    if (gBox) gBox.scrollTop = 0;
     modal.hidden = false;
     if (modalClose) modalClose.focus();
   }
@@ -1280,6 +1283,9 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-21", "title": "인스타 공�
     lastFocus = document.activeElement;
     copyMsg.textContent = '';
     if (copyBtn) copyBtn.textContent = '📋 메일 주소 복사 (' + ADDR + ')';
+    if (window.MF) window.MF.brNodes(reqModal);
+    var rBox = reqModal.querySelector('.gg-modal');
+    if (rBox) rBox.scrollTop = 0;
     reqModal.hidden = false;
     if (closeBtn) closeBtn.focus();
   }

@@ -3054,3 +3054,33 @@ textarea { min-height: 96px; }
   .vid-card .vid-actions .vid-out, .vid-card .vid-actions .vid-ws-link { font-size: 10px; }
   .vid-player { border-radius: 0; }
 }
+
+/* =========================================================
+   2026-12-21e — 상세 모달 모바일 상단 잘림 수정 · 본문 가독성
+   · 배경(backdrop)을 위에서부터 정렬 + 카드 margin:auto → 내용이 짧으면 가운데, 길면 위에서부터 스크롤(상단 잘림 없음)
+   · 모바일 동적 뷰포트(dvh) 기준 max-height로 주소창이 떠 있어도 사진·제목이 화면 위로 넘치지 않음
+   ========================================================= */
+.gg-modal-backdrop { align-items: flex-start; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.gg-modal { max-height: calc(100vh - 36px); max-height: calc(100dvh - 36px); margin: auto 0; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.gf-modal-sub { font-size: 13px; }
+.gf-modal-note { font-size: 13.2px; color: var(--ink-2); line-height: 1.66; }
+.gf-modal-meta { margin-top: 14px; padding-top: 12px; }
+.gf-modal-meta dd { font-size: 13.6px; line-height: 1.68; }
+#placeModal h2 { padding-right: 40px; }
+#placeModal .pc-meta dd { font-size: 13.4px; line-height: 1.68; }
+.hj-modal { align-items: flex-start; overflow-y: auto; }
+.hj-modal-card { max-height: calc(100vh - 36px); max-height: calc(100dvh - 36px); margin: auto 0; overscroll-behavior: contain; }
+
+@media (max-width: 640px) {
+  .gg-modal-backdrop { padding: 12px; }
+  .gg-modal { max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); padding: 16px 14px 14px; }
+  .gf-modal-x { top: 10px; right: 10px; }
+  .gf-modal-head { gap: 10px; }
+  .gf-modal-thumb { width: 68px; height: 68px; font-size: 32px; }
+  #cfModal .gf-modal-thumb { width: 84px; height: 84px; }
+  .gf-modal h2 { font-size: 16.5px; }
+  .gf-modal-note { font-size: 13px; }
+  .gf-modal-meta dd { font-size: 13.4px; }
+  .hj-modal { padding: 12px; }
+  .hj-modal-card { max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); }
+}
