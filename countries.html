@@ -3,16 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>세계 국기 색칠 — 전 세계 196개국 국기 색칠·수도 학습지 무료 인쇄 | 한장서식</title>
+<title>세계 국기 색칠 — 전 세계 196개국 국기 색칠·수도 학습지 무료 인쇄 | 맘폼</title>
 <meta name="description" content="전 세계 196개국(유엔 193개국 + 바티칸·팔레스타인·대만) 국기 색칠 도안. 나라 이름·수도 따라쓰기와 수도 맞추기 퀴즈를 A4 한 장으로 무료 인쇄. 대륙 탭·검색으로 원하는 나라를 바로 찾으세요.">
-<meta name="keywords" content="세계 국기 색칠, 국기 색칠공부, 국기 학습지, 태극기 색칠, 수도 학습지, 나라 이름 따라쓰기, 세계 국기 도안, 196개국 국기, 유아 세계지리, 무료 학습지 인쇄">
+<meta name="keywords" content="세계 국기 색칠, 국기 색칠공부, 국기 학습지, 태극기 색칠, 수도 학습지, 나라 이름 따라쓰기, 세계 국기 도안, 196개국 국기, 유아 세계지리, 무료 학습지 인쇄, 맘폼, MOMFORM, 한장서식">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://momform.pages.dev/countries">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="한장서식">
-<meta property="og:title" content="세계 국기 색칠 · 수도 학습지 무료 인쇄 — 전 세계 196개국 | 한장서식">
+<meta property="og:site_name" content="맘폼">
+<meta property="og:title" content="세계 국기 색칠 · 수도 학습지 무료 인쇄 — 전 세계 196개국 | 맘폼">
 <meta property="og:description" content="전 세계 196개국(유엔 193개국 + 바티칸·팔레스타인·대만) 국기 색칠 도안. 나라 이름·수도 따라쓰기와 수도 맞추기 퀴즈를 A4 한 장으로 무료 인쇄. 대륙 탭·검색으로 원하는 나라를 바로 찾으세요.">
 <meta property="og:url" content="https://momform.pages.dev/countries">
+<meta property="og:image" content="https://momform.pages.dev/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="맘폼 MOMFORM — 생활 서식 · 아이 학습지 · 금융 계산기 무료 도구함">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://momform.pages.dev/assets/og-default.png">
 <meta property="og:locale" content="ko_KR">
 <meta name="theme-color" content="#FAF8F4">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -50,9 +56,9 @@
 <header class="site-header no-print">
   <div class="wrap header-inner">
     <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><span aria-hidden="true">☰</span></button>
-    <a class="logo" href="index.html" aria-label="한장서식 홈">
+    <a class="logo" href="index.html" aria-label="맘폼 홈">
       <svg class="logo-sym" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8.5 4.5h10.6L24.5 10v17.5h-16z"/><path d="M19.1 4.5V10h5.4"/><path d="M12.2 15.4h8.2M12.2 19.6h5.4"/></svg>
-      <span class="logo-type"><span class="logo-en">MOMFORM</span><span class="logo-kr">한장서식</span></span>
+      <span class="logo-type"><span class="logo-en">MOMFORM</span><span class="logo-kr">맘폼</span></span>
     </a>
     <span class="header-spacer" aria-hidden="true"></span>
     <nav class="nav" id="nav" aria-label="주요 메뉴">
@@ -260,7 +266,7 @@
       <span aria-hidden="true">·</span>
       <a href="contact.html">문의하기</a>
     </nav>
-    <p class="footer-copy">© 2026 한장서식 (momform.pages.dev). All rights reserved.</p>
+    <p class="footer-copy">© 2026 맘폼 (MOMFORM · momform.pages.dev). All rights reserved.</p>
     <p class="footer-note">가정·학교·원 내 개인 인쇄 무료 · 무단 복제·재배포 및 상업적 판매 금지 · 입력 정보는 서버에 저장되지 않습니다.</p>
   </div>
 </footer>
@@ -329,7 +335,7 @@
     return '<article class="paper color-sheet country-sheet" data-key="' + c.id + '">'
       + '<div class="name-bar"><span>이름 <b class="nb-name">' + esc(name || "○○○") + '</b></span><span>날짜 ____년 __월 __일</span></div>'
       + '<div class="sheet-head" style="margin-top:2.5mm">'
-      + '<div class="sh-title"><small>한장서식 · 세계 국기 색칠 학습지</small>' + esc(title) + '</div>'
+      + '<div class="sh-title"><small>맘폼 · 세계 국기 색칠 학습지</small>' + esc(title) + '</div>'
       + '<div class="sh-meta">' + esc(c.en) + '<br>' + esc(c.contKo) + '</div></div>'
       + '<p class="sheet-note">' + esc(c.tip) + '</p>'
       + '<div class="flag-wrap"><div class="flag-ref"><img src="assets/flags-color/' + c.id + '.svg" alt="' + esc(c.ko) + ' 실제 색 참고 국기"><span>실제 색 참고</span></div><img class="flag-line" src="assets/flags/' + c.id + '.svg" alt="' + esc(alt) + '" width="640" height="480"></div>'
@@ -487,6 +493,11 @@
 
   applyFilter();
   select("kr");
+  /* 딥링크: ?c=kr → 해당 국가 국기 도안을 바로 연다 */
+  try {
+    var qc = new URLSearchParams(location.search).get("c");
+    if (qc && byKey(qc.toLowerCase())) { select(qc.toLowerCase()); }
+  } catch (e) {}
 })();
 </script>
 </body>

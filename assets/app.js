@@ -1,4 +1,4 @@
-/* 한장서식 — 공통 스크립트
+/* 맘폼 — 공통 스크립트
    · 모바일 메뉴
    · 인쇄 버튼
    · localStorage 안전 저장/불러오기 (서버 전송 없음)
@@ -459,7 +459,7 @@
     } catch (e) {}
   }
   function pngFileName(sheet) {
-    var base = '한장서식';
+    var base = '맘폼';
     try {
       var t = document.title.split('|')[0].replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, ' ').trim();
       if (t) base = t.slice(0, 40);
@@ -580,4 +580,68 @@
       else window.addEventListener('load', fire);
     } catch (e) {}
   })();
+
+  /* =========================================================
+     계산기 결과 복사 · 공유 링크 (2026-12-21)
+     ========================================================= */
+  function copyText(text) {
+    return new Promise(function (resolve, reject) {
+      var fallback = function () {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+          document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+          var ok = document.execCommand('copy'); ta.remove();
+          if (ok) resolve(); else reject(new Error('copy failed'));
+        } catch (e2) { reject(e2); }
+      };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { resolve(); }).catch(fallback);
+          return;
+        }
+      } catch (e) {}
+      fallback();
+    });
+  }
+  window.HJ.resultText = function () {
+    var area = document.getElementById('printArea');
+    if (!area) return '';
+    var h1 = document.querySelector('h1');
+    var lines = [];
+    if (h1 && h1.textContent.trim()) lines.push(h1.textContent.trim());
+    var note = area.querySelector('.sheet-note');
+    if (note) { var nt = note.textContent.replace(/\s+/g, ' ').trim(); if (nt) lines.push(nt); }
+    area.querySelectorAll('.res-stat').forEach(function (el) {
+      var labelEl = el.querySelector('span:not(.sub)');
+      var valEl = el.querySelector('b');
+      var subEl = el.querySelector('.sub');
+      if (!valEl) return;
+      var line = (labelEl ? labelEl.textContent.trim() + ': ' : '') + valEl.textContent.trim();
+      if (subEl) line += ' (' + subEl.textContent.trim() + ')';
+      lines.push(line);
+    });
+    lines.push('— 맘폼 계산기 · 공유 링크: ' + location.href);
+    return lines.join('\n');
+  };
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var copyBtn = t.closest('[data-copy-result]');
+    if (copyBtn) {
+      var area = document.getElementById('printArea');
+      var hasEmpty = area && area.querySelector('.res-empty');
+      var txt = hasEmpty ? '' : window.HJ.resultText();
+      if (!txt || txt.indexOf(':') < 0) { toast('먼저 금액을 입력해 계산해 주세요.'); return; }
+      copyText(txt).then(function () { toast('📋 계산 결과를 복사했어요.'); track('copy_result', { page_path: pagePath() }); })
+        .catch(function () { toast('복사가 막혔어요. 결과 영역을 길게 눌러 복사해 주세요.'); });
+      return;
+    }
+    var shareBtn = t.closest('[data-share-link]');
+    if (shareBtn) {
+      copyText(location.href).then(function () { toast('🔗 공유 링크를 복사했어요. 붙여넣으면 같은 계산이 열려요.'); track('copy_share_link', { page_path: pagePath() }); })
+        .catch(function () { toast('링크 복사가 막혔어요. 주소창의 주소를 복사해 주세요.'); });
+      return;
+    }
+  });
 })();

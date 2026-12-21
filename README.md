@@ -1,4 +1,4 @@
-# 한장서식 — 0원 생활 서식 (정적 사이트)
+# 맘폼 — 0원 생활 서식 (정적 사이트)
 
 회원가입 없이 칸을 채워 A4로 인쇄하는 생활 서식·학습지·색칠북·계산기 도구 13종 + 애드센스 심사용 페이지로 구성된 **완전한 정적 웹사이트**입니다.
 서버·데이터베이스·빌드 과정이 필요 없습니다. 폴더를 그대로 올리면 바로 서비스됩니다.
@@ -124,3 +124,17 @@ life-templates-site/
   - 이사 체크리스트: 새로 고침 후에도 체크 상태(3%) 유지
 - 모바일(390px)에서 카드·폼·미리보기 세로 배치 확인
 - 개인정보(실명·전화번호·주소) 하드코딩 없음 — 모든 예시는 가상 값(`김하늘`, `OO초등학교`)
+
+## 10. 2026-12-21 맘폼(MOMFORM) 리브랜딩 · 통합검색 · 개별 SEO 페이지
+
+- **브랜드 통일**: 로고 부제·타이틀·og·푸터·본문의 `한장서식`을 `맘폼`/`MOMFORM`으로 통일. `한장서식`은 검색 유입용으로 각 페이지 `<meta name="keywords">`에만 남김. 기본 공유 이미지 `assets/og-default.png`(1200×630) 추가, 전 페이지 `og:image`·`twitter:card` 반영.
+- **meta description**: 160자 넘던 설명을 150자 이내로 압축(english-books·english-videos·heroes·english-course 외 alphabet·index·kids-places·math-print·maze·school-safety·salary-calc 포함).
+- **홈 통합검색**: `index.html` 히어로 아래 검색창. 정적 인덱스 `assets/data/search-index.json`(441항목 — 도구·서식·학습지 페이지 29, 개별 도안 60, 위인 74, 세계 국기 196, 나들이·키즈카페 77, 계산기 10). 한글 초성 검색(`ㅅㅂㅊ`→소방차, `ㅇㅅ`→의사) 지원, 결과 클릭 시 개별 페이지 또는 딥링크(`heroes.html?item=`, `countries.html?c=`, `kids-places.html?place=`, `tax-calc.html?calc=`)로 이동.
+- **개별 도안 SEO 페이지 60개**: `c/{slug}.html` — 테마 색칠 33(`c/firetruck` 등)·직업 15(`c/job-doctor` 등)·문화유산 12(`c/heritage-geobukseon` 등). 각 페이지에 고유 title·description, `WebPage`+`ImageObject`+`BreadcrumbList` JSON-LD, A4 미리보기·인쇄·PNG 저장, 같은 카테고리 관련 도안 4개. 허브 카드(`coloring`·`jobs`·`heritage`)와 미리보기 바에서 개별 페이지로 연결. `sitemap.xml` 93 URL(루트 33 + c/ 60).
+- **계산기 6종**: 입력값을 URL 쿼리 파라미터로 유지(`salary-calc?sal=…&nt=…&fam=…&child=…&inc=1`, `loan-calc?p=…&r=…&t=…&u=…&g=…&m=…`, `tax-calc?calc=…&wh=…`, `unemployment-calc?wage=…&period=…&age=…&hours=…`, `severance-calc?start=…&end=…&days=…&wage=…&bonus=…`, `savings-calc?mode=…&amount=…&months=…&rate=…&tax=…`)하고 `📋 결과 복사`·`🔗 공유 링크` 버튼 추가.
+- **육아 한 바퀴 내부 링크**: `kids-places` ↔ `exp` ↔ `diary-dictation` ↔ `sticker` 페이지에 다음 행동 링크 모듈(`.care-cycle`) 배치. `색칠공부 36종` 옛 라벨을 `테마 색칠 33종`으로 정리.
+- **전국 공공 키즈카페**: `kids-places.html`에 수원시민 이용 가능 시설 18곳(인천 아이사랑꿈터·연수 꿈빛나래·강화행복키즈카페·김포·고양어린이박물관·대구 4곳·대전 4곳·부산 들락날락·부산형 키즈카페·세종 3종) 카드 추가(전체 77곳) + 확인일 2026-12-21·출처·주의사항·단독 이용 불가 표를 안내 아코디언에 정리.
+- **빌드 스크립트**(저장소 루트에서 실행):
+  - `python3 scripts/build_item_pages.py` → `c/*.html` 60개 생성
+  - `python3 scripts/build_search_index.py` → `assets/data/search-index.json` 생성
+  - `python3 scripts/build_sitemap.py` → `sitemap.xml` 생성

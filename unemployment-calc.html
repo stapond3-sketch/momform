@@ -3,16 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>실업급여 계산기 2026 무료 — 1일 구직급여·지급일수·총 수령액 | 한장서식</title>
+<title>실업급여 계산기 2026 무료 — 1일 구직급여·지급일수·총 수령액 | 맘폼</title>
 <meta name="description" content="나이(만 50세 미만/이상)·고용보험 가입기간·퇴직 전 3개월 평균 월급을 넣으면 2026년 실업급여 1일 구직급여액(상한 68,100원·하한 66,048원), 예상 지급일수(120~270일), 총 예상 수령액을 계산합니다. A4 인쇄·PDF 저장.">
-<meta name="keywords" content="실업급여 계산기, 구직급여 계산기, 실업급여 2026, 실업급여 상한액, 실업급여 하한액, 실업급여 지급일수, 고용보험 가입기간, 평균임금 60%, 실업급여 총액">
+<meta name="keywords" content="실업급여 계산기, 구직급여 계산기, 실업급여 2026, 실업급여 상한액, 실업급여 하한액, 실업급여 지급일수, 고용보험 가입기간, 평균임금 60%, 실업급여 총액, 맘폼, MOMFORM, 한장서식">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://momform.pages.dev/unemployment-calc">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="한장서식">
-<meta property="og:title" content="실업급여 계산기 2026 무료 — 1일 구직급여·지급일수·총 수령액 | 한장서식">
+<meta property="og:site_name" content="맘폼">
+<meta property="og:title" content="실업급여 계산기 2026 무료 — 1일 구직급여·지급일수·총 수령액 | 맘폼">
 <meta property="og:description" content="나이(만 50세 미만/이상)·고용보험 가입기간·퇴직 전 3개월 평균 월급을 넣으면 2026년 실업급여 1일 구직급여액(상한 68,100원·하한 66,048원), 예상 지급일수(120~270일), 총 예상 수령액을 계산합니다. A4 인쇄·PDF 저장.">
 <meta property="og:url" content="https://momform.pages.dev/unemployment-calc">
+<meta property="og:image" content="https://momform.pages.dev/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="맘폼 MOMFORM — 생활 서식 · 아이 학습지 · 금융 계산기 무료 도구함">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://momform.pages.dev/assets/og-default.png">
 <meta property="og:locale" content="ko_KR">
 <meta name="theme-color" content="#FAF8F4">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -83,9 +89,9 @@
 <header class="site-header no-print">
   <div class="wrap header-inner">
     <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><span aria-hidden="true">☰</span></button>
-    <a class="logo" href="index.html" aria-label="한장서식 홈">
+    <a class="logo" href="index.html" aria-label="맘폼 홈">
       <svg class="logo-sym" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8.5 4.5h10.6L24.5 10v17.5h-16z"/><path d="M19.1 4.5V10h5.4"/><path d="M12.2 15.4h8.2M12.2 19.6h5.4"/></svg>
-      <span class="logo-type"><span class="logo-en">MOMFORM</span><span class="logo-kr">한장서식</span></span>
+      <span class="logo-type"><span class="logo-en">MOMFORM</span><span class="logo-kr">맘폼</span></span>
     </a>
     <span class="header-spacer" aria-hidden="true"></span>
     <nav class="nav" id="nav" aria-label="주요 메뉴">
@@ -203,7 +209,10 @@
 
           <div class="btn-row" style="margin-top:10px">
             <button class="btn btn-primary" type="button" data-print>🖨 결과 A4 인쇄</button>
+            <button class="btn" type="button" data-copy-result>📋 결과 복사</button>
+            <button class="btn" type="button" data-share-link>🔗 공유 링크</button>
           </div>
+          <p class="hint" style="margin-top:8px">입력값은 주소(URL)에 담겨요. <b>공유 링크</b>를 복사해 보내면 같은 계산을 그대로 다시 열 수 있습니다.</p>
         </section>
       </div>
 
@@ -292,7 +301,7 @@
       <span aria-hidden="true">·</span>
       <a href="contact.html">문의하기</a>
     </nav>
-    <p class="footer-copy">© 2026 한장서식 (momform.pages.dev). All rights reserved.</p>
+    <p class="footer-copy">© 2026 맘폼 (MOMFORM · momform.pages.dev). All rights reserved.</p>
     <p class="footer-note">가정·학교·원 내 개인 인쇄 무료 · 무단 복제·재배포 및 상업적 판매 금지 · 입력 정보는 서버에 저장되지 않습니다.</p>
   </div>
 </footer>
@@ -316,7 +325,7 @@
   var PERIOD_NAME = { lt1: '1년 미만', y1_3: '1년 이상~3년 미만', y3_5: '3년 이상~5년 미만', y5_10: '5년 이상~10년 미만', ge10: '10년 이상' };
 
   function paperHead(){
-    return '<div class="sheet-head"><div class="sh-title"><small>한장서식 · 실업급여 계산기</small>실업급여(구직급여) 계산 결과</div>' +
+    return '<div class="sheet-head"><div class="sh-title"><small>맘폼 · 실업급여 계산기</small>실업급여(구직급여) 계산 결과</div>' +
       '<div class="sh-meta">2026년 기준<br>계산일 <b>' + TODAY + '</b></div></div>';
   }
   function paperEmpty(){
@@ -382,9 +391,23 @@
     return html;
   }
 
+  function writeQuery(){
+    try {
+      var u = new URL(location.href); var q = u.searchParams;
+      ['age','period','wage','hours'].forEach(function(k){ q.delete(k); });
+      if ($('unAge').value !== 'under50') q.set('age', $('unAge').value);
+      if ($('unPeriod').value !== 'y1_3') q.set('period', $('unPeriod').value);
+      var wage = num($('unWage').value);
+      if (wage) q.set('wage', String(wage));
+      if ($('unHours').value !== '8') q.set('hours', $('unHours').value);
+      var qs = q.toString();
+      history.replaceState(null, '', u.pathname + (qs ? '?' + qs : '') + u.hash);
+    } catch (e) {}
+  }
   function update(){
     $('printArea').innerHTML = render();
     $('currentName').textContent = '실업급여 · 실시간 계산 결과 (A4 인쇄)';
+    writeQuery();
   }
   document.querySelectorAll('.qbtn').forEach(function(btn){
     btn.addEventListener('click', function(){
@@ -401,6 +424,13 @@
     el.addEventListener('input', update);
     el.addEventListener('change', update);
   });
+  try {
+    var qp = new URLSearchParams(location.search);
+    if (qp.get('age') === 'over50') $('unAge').value = 'over50';
+    var pv = qp.get('period'); if (pv && $('unPeriod').querySelector('option[value="' + pv + '"]')) $('unPeriod').value = pv;
+    if (qp.get('wage')) $('unWage').value = qp.get('wage').replace(/[^0-9]/g, '');
+    var hv = qp.get('hours'); if (hv && $('unHours').querySelector('option[value="' + hv + '"]')) $('unHours').value = hv;
+  } catch (e) {}
   update();
 })();
 </script>
