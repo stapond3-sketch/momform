@@ -6,12 +6,17 @@ import os, glob, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 SITE = 'https://momform.pages.dev'
-LASTMOD = '2026-12-21'
+LASTMOD = '2026-12-22'
 SKIP = {'404.html', 'googlefe7c8546568153fb.html', 'naver69e685eac009aa6848444ef883ec5f1d.html'}
 
 PRIORITY = {
     'index.html': ('1.0', 'weekly'),
     'events.html': ('0.9', 'daily'),
+    'forms.html': ('0.9', 'weekly'),
+    'calc.html': ('0.9', 'weekly'),
+    'care.html': ('0.9', 'weekly'),
+    'deals.html': ('0.9', 'weekly'),
+    'trips.html': ('0.9', 'weekly'),
 }
 DEFAULT = ('0.9', 'monthly')
 LOW = {'about.html': ('0.4', 'yearly'), 'privacy.html': ('0.3', 'yearly'), 'contact.html': ('0.3', 'yearly')}

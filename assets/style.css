@@ -3267,3 +3267,97 @@ textarea { min-height: 96px; }
     -webkit-overflow-scrolling: touch;
   }
 }
+
+/* =========================================================
+   2026-12-22 — 홈 1뎁스(카테고리 허브 5장) → 2뎁스(forms·calc·care·deals·trips)
+   · cat-head / sub-head 그룹 헤더 · #toolGrid 6트랙 그리드(3장·2장 행 모두 빈칸 0)
+   · 카드 제목·요약 1줄, 같은 행 카드 높이 균일
+   ========================================================= */
+.cat-head { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; margin: 6px 0 -4px; font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; color: var(--ink); }
+.cat-head:first-child { margin-top: 0; }
+.cat-head::before { content: ""; width: 4px; height: 15px; border-radius: 2px; background: var(--brand); }
+.cat-head em { font-style: normal; font-size: 11.5px; font-weight: 800; color: var(--brand); background: var(--brand-soft); border-radius: 99px; padding: 1px 8px; }
+.sub-head { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; margin: 4px 0 -4px; font-size: 12.5px; font-weight: 800; letter-spacing: .02em; color: var(--brand); }
+.sub-head::before { content: ""; width: 14px; height: 2px; border-radius: 2px; background: var(--brand); }
+.sub-head em { font-style: normal; font-size: 10.5px; font-weight: 800; color: var(--brand); background: var(--brand-soft); border-radius: 99px; padding: 0 7px; }
+#toolGrid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+#toolGrid > .card-compact { grid-column: span 2; min-width: 0; height: 100%; }
+#toolGrid > .card-compact.card-half { grid-column: span 3; }
+#toolGrid .cat-head, #toolGrid .sub-head { grid-column: 1 / -1; }
+#toolGrid .card-compact p { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+#toolGrid .card-compact .go::after { content: "→"; font-weight: 800; }
+#toolGrid .card-compact.card-event .go::after { color: inherit; }
+
+/* 1뎁스 허브 카드 5장: 서식·학습지(와이드) + 나머지 2×2 */
+.hub-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+.hub-card {
+  grid-column: span 3; display: flex; flex-direction: row; align-items: center; gap: 16px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  padding: 20px 20px 18px; box-shadow: var(--shadow-s); color: inherit;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  min-width: 0; height: 100%;
+}
+.hub-card.hub-hero { grid-column: 1 / -1; padding: 24px 24px 22px; }
+.hub-card .card-icon { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand); flex: 0 0 auto; }
+.hub-card.hub-hero .card-icon { width: 60px; height: 60px; border-radius: 16px; }
+.hub-card .card-icon svg { width: 28px; height: 28px; }
+.hub-card.hub-hero .card-icon svg { width: 32px; height: 32px; }
+.hub-card .card-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.hub-card .hub-n { font-size: 11.5px; font-weight: 800; color: var(--brand); letter-spacing: -.01em; }
+.hub-card h3 { font-size: 19px; font-weight: 800; letter-spacing: -.02em; line-height: 1.3; }
+.hub-card.hub-hero h3 { font-size: 23px; }
+.hub-card p { margin: 0; font-size: 13.4px; color: var(--muted); line-height: 1.5; }
+.hub-card .go { font-size: 13.5px; font-weight: 800; color: var(--brand); display: flex; align-items: center; gap: 5px; margin-top: 4px; }
+.hub-card .go::after { content: "→"; transition: transform .18s ease; }
+.hub-card:hover .go::after { transform: translateX(3px); }
+.hub-card:hover { transform: translateY(-2px); border-color: var(--brand-2); box-shadow: 0 14px 30px -18px rgba(31, 30, 27, .3); }
+.hub-card:active { transform: scale(.99); }
+.hub-card.is-event { background: linear-gradient(155deg, var(--accent-soft) 0%, var(--surface) 58%); }
+.hub-card.is-event .card-icon { background: var(--surface); color: var(--accent); }
+.hub-card.is-event .hub-n, .hub-card.is-event .go { color: var(--accent); }
+
+@media (max-width: 1000px) {
+  #toolGrid, #toolGrid.tool-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #toolGrid > .card-compact, #toolGrid > .card-compact.card-half { grid-column: span 1; }
+  #toolGrid > .card-compact.card-sm-full { grid-column: 1 / -1; }
+  .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .hub-card { grid-column: span 1; }
+  .hub-card.hub-hero { grid-column: 1 / -1; }
+}
+@media (max-width: 768px) {
+  #toolGrid.tool-cards { gap: 8px; align-items: stretch; }
+  #toolGrid .card-compact { flex-direction: column; align-items: flex-start; gap: 5px; padding: 10px 10px 11px; min-width: 0; }
+  #toolGrid .card-compact .card-body { width: 100%; gap: 2px; }
+  #toolGrid .card-compact .card-icon { width: 32px; height: 32px; border-radius: 8px; }
+  #toolGrid .card-compact .card-icon svg { width: 17px; height: 17px; }
+  #toolGrid .card-compact .card-cat { font-size: 10px; }
+  #toolGrid .card-compact h3 { font-size: 13.2px; line-height: 1.32; letter-spacing: -.01em; word-break: keep-all; }
+  #toolGrid .card-compact p { font-size: 11.2px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+  #toolGrid .card-compact .go { margin-top: auto; padding-top: 2px; font-size: 10.8px; }
+  .cat-head { font-size: 13.5px; margin-top: 4px; }
+  .sub-head { font-size: 11.5px; margin-top: 2px; }
+  .hub-card { flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 12px 12px; border-radius: 12px; }
+  .hub-card.hub-hero { padding: 14px 14px 13px; }
+  .hub-card .card-icon { width: 36px; height: 36px; border-radius: 9px; }
+  .hub-card .card-icon svg { width: 19px; height: 19px; }
+  .hub-card.hub-hero .card-icon { width: 40px; height: 40px; border-radius: 10px; }
+  .hub-card.hub-hero .card-icon svg { width: 22px; height: 22px; }
+  .hub-card h3 { font-size: 15.5px; }
+  .hub-card.hub-hero h3 { font-size: 17px; }
+  .hub-card p { font-size: 11.4px; line-height: 1.4; }
+  .hub-card .go { font-size: 11px; margin-top: 2px; }
+  .hub-card .card-body { width: 100%; gap: 1px; }
+}
+
+/* 상단 메뉴 각 드롭다운 맨 끝 '전체 보기' → 2뎁스 허브 페이지 */
+.nav-sub a.nav-all,
+.nav-sub.nav-mega a.nav-mega-all {
+  margin-top: 4px; padding: 9px 10px 5px; border-top: 1px solid var(--line);
+  border-radius: 0 0 9px 9px; font-weight: 800; color: var(--brand); font-size: 13.2px;
+}
+.nav-sub a.nav-all:hover,
+.nav-sub.nav-mega a.nav-mega-all:hover { background: var(--brand-soft); color: var(--brand); }
+.nav-sub.nav-mega .nav-mega-all { grid-column: 1 / -1; }
+@media (max-width: 768px) {
+  .nav-sub a.nav-all, .nav-sub.nav-mega a.nav-mega-all { font-size: 14px; padding: 10px 11px 4px; }
+}
