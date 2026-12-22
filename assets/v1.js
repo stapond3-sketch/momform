@@ -110,8 +110,11 @@
   var CALC = ['salary-calc.html', 'unemployment-calc.html', 'severance-calc.html', 'savings-calc.html', 'tax-calc.html', 'loan-calc.html'];
 
   function currentPage() {
-    var p = (location.pathname || '').split('/').pop();
-    return p || 'index.html';
+    var p = (location.pathname || '').split('/').pop() || '';
+    if (!p || p === '/') return 'index.html';
+    /* Cloudflare Pages 클린 URL(/kids-places)과 .html 주소를 같은 키로 */
+    if (!/\.html?$/i.test(p)) p += '.html';
+    return p;
   }
 
   /* ---------------------------------------------------------
