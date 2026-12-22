@@ -234,11 +234,13 @@
             </div>
             <div class="field">
               <label for="whAmount" id="whAmountLabel">금액 (세전, 원)</label>
-              <input type="text" inputmode="numeric" id="whAmount" placeholder="예: 3000000" autocomplete="off">
-              <div class="quick-btns">
-                <button class="qbtn" type="button" data-add="whAmount" data-val="1000000">+100만</button>
-                <button class="qbtn" type="button" data-add="whAmount" data-val="10000000">+1,000만</button>
-                <button class="qbtn" type="button" data-add="whAmount" data-val="100000000">+1억</button>
+              <input type="text" inputmode="numeric" id="whAmount" value="3000000" placeholder="예: 3000000" autocomplete="off">
+              <div class="preset-row">
+                <span class="plabel">금액</span>
+                <button class="qbtn" type="button" data-set="whAmount" data-val="1000000">100만</button>
+                <button class="qbtn" type="button" data-set="whAmount" data-val="3000000">300만</button>
+                <button class="qbtn" type="button" data-set="whAmount" data-val="5000000">500만</button>
+                <button class="qbtn" type="button" data-set="whAmount" data-val="10000000">1,000만</button>
                 <button class="qbtn reset" type="button" data-reset="whAmount">초기화</button>
               </div>
               <span class="hint" id="whHint">수입금액(세전)을 넣으면 소득세 3%와 지방소득세 0.3%를 뗀 실수령액을 계산합니다.</span>
@@ -249,22 +251,24 @@
           <div class="calc-form" data-form="income" hidden>
             <div class="field">
               <label for="inGross">연간 총수입 (원)</label>
-              <input type="text" inputmode="numeric" id="inGross" placeholder="예: 50000000" autocomplete="off">
-              <div class="quick-btns">
-                <button class="qbtn" type="button" data-add="inGross" data-val="1000000">+100만</button>
-                <button class="qbtn" type="button" data-add="inGross" data-val="10000000">+1,000만</button>
-                <button class="qbtn" type="button" data-add="inGross" data-val="100000000">+1억</button>
+              <input type="text" inputmode="numeric" id="inGross" value="50000000" placeholder="예: 50000000" autocomplete="off">
+              <div class="preset-row">
+                <span class="plabel">수입</span>
+                <button class="qbtn" type="button" data-set="inGross" data-val="30000000">3,000만</button>
+                <button class="qbtn" type="button" data-set="inGross" data-val="50000000">5,000만</button>
+                <button class="qbtn" type="button" data-set="inGross" data-val="100000000">1억</button>
+                <button class="qbtn" type="button" data-set="inGross" data-val="200000000">2억</button>
                 <button class="qbtn reset" type="button" data-reset="inGross">초기화</button>
               </div>
             </div>
             <div class="field">
               <label for="inCost">필요경비 (선택)</label>
-              <input type="text" inputmode="numeric" id="inCost" placeholder="예: 10000000" autocomplete="off">
+              <input type="text" inputmode="numeric" id="inCost" value="10000000" placeholder="예: 10000000" autocomplete="off">
               <span class="hint">프리랜서는 업종별 경비율이나 실제 사용한 경비를 넣습니다.</span>
             </div>
             <div class="field">
               <label for="inDed">소득공제 (선택)</label>
-              <input type="text" inputmode="numeric" id="inDed" placeholder="예: 4500000" autocomplete="off">
+              <input type="text" inputmode="numeric" id="inDed" value="4500000" placeholder="예: 4500000" autocomplete="off">
               <span class="hint">본인·배우자·자녀 기본공제(1명당 연 150만 원) 등.</span>
             </div>
             <div class="row2">
@@ -274,7 +278,7 @@
               </div>
               <div class="field">
                 <label for="inPrepaid">기납부세액 (선택)</label>
-                <input type="text" inputmode="numeric" id="inPrepaid" placeholder="예: 1650000" autocomplete="off">
+                <input type="text" inputmode="numeric" id="inPrepaid" value="1650000" placeholder="예: 1650000" autocomplete="off">
               </div>
             </div>
             <p class="calc-note" style="margin-top:-4px">기납부세액에는 3.3% 원천징수로 이미 낸 세금, 중간예납 등을 넣습니다. 5월에 더 낼지 돌려받을지 계산됩니다.</p>
@@ -284,11 +288,13 @@
           <div class="calc-form" data-form="gift" hidden>
             <div class="field">
               <label for="gfAmount">증여재산 가액 (원)</label>
-              <input type="text" inputmode="numeric" id="gfAmount" placeholder="예: 100000000" autocomplete="off">
-              <div class="quick-btns">
-                <button class="qbtn" type="button" data-add="gfAmount" data-val="1000000">+100만</button>
-                <button class="qbtn" type="button" data-add="gfAmount" data-val="10000000">+1,000만</button>
-                <button class="qbtn" type="button" data-add="gfAmount" data-val="100000000">+1억</button>
+              <input type="text" inputmode="numeric" id="gfAmount" value="100000000" placeholder="예: 100000000" autocomplete="off">
+              <div class="preset-row">
+                <span class="plabel">금액</span>
+                <button class="qbtn" type="button" data-set="gfAmount" data-val="50000000">5,000만</button>
+                <button class="qbtn" type="button" data-set="gfAmount" data-val="100000000">1억</button>
+                <button class="qbtn" type="button" data-set="gfAmount" data-val="300000000">3억</button>
+                <button class="qbtn" type="button" data-set="gfAmount" data-val="500000000">5억</button>
                 <button class="qbtn reset" type="button" data-reset="gfAmount">초기화</button>
               </div>
             </div>
@@ -315,11 +321,13 @@
           <div class="calc-form" data-form="acq" hidden>
             <div class="field">
               <label for="acPrice">취득가액 (원)</label>
-              <input type="text" inputmode="numeric" id="acPrice" placeholder="예: 500000000" autocomplete="off">
-              <div class="quick-btns">
-                <button class="qbtn" type="button" data-add="acPrice" data-val="1000000">+100만</button>
-                <button class="qbtn" type="button" data-add="acPrice" data-val="10000000">+1,000만</button>
-                <button class="qbtn" type="button" data-add="acPrice" data-val="100000000">+1억</button>
+              <input type="text" inputmode="numeric" id="acPrice" value="500000000" placeholder="예: 500000000" autocomplete="off">
+              <div class="preset-row">
+                <span class="plabel">금액</span>
+                <button class="qbtn" type="button" data-set="acPrice" data-val="300000000">3억</button>
+                <button class="qbtn" type="button" data-set="acPrice" data-val="500000000">5억</button>
+                <button class="qbtn" type="button" data-set="acPrice" data-val="700000000">7억</button>
+                <button class="qbtn" type="button" data-set="acPrice" data-val="1000000000">10억</button>
                 <button class="qbtn reset" type="button" data-reset="acPrice">초기화</button>
               </div>
               <span class="hint">유상취득(매매·분양)은 실거래가와 시가표준액 중 높은 금액이 과세표준입니다.</span>
@@ -330,7 +338,6 @@
 
           <div class="btn-row" style="margin-top:10px">
             <button class="btn btn-primary" type="button" data-print>🖨 결과 A4 인쇄</button>
-            <button class="btn" type="button" data-copy-result>📋 결과 복사</button>
             <button class="btn" type="button" data-share-link>🔗 공유 링크</button>
           </div>
           <p class="hint" style="margin-top:8px">입력값은 주소(URL)에 담겨요. <b>공유 링크</b>를 복사해 보내면 같은 계산을 그대로 다시 열 수 있습니다.</p>
@@ -340,7 +347,10 @@
       <div class="preview">
         <div class="preview-bar no-print">
           <span id="currentName">프리랜서 3.3% · 실시간 계산 결과</span>
-          <div class="btn-row"><button class="btn btn-sm" type="button" data-print>인쇄 / PDF</button></div>
+          <div class="preview-actions">
+            <button class="btn btn-sm" type="button" data-copy-result>📋 결과 복사</button>
+            <div class="btn-row"><button class="btn btn-sm" type="button" data-print>인쇄 / PDF</button></div>
+          </div>
         </div>
         <div id="printArea"></div>
       </div>
@@ -464,7 +474,7 @@
       ['실수령액', won(net)],
       ['실효 부담률', pct(eff)]
     ]);
-    html += '<p class="res-note">프리랜서·인적용역 사업소득의 원천징수(소득세 3% + 개인지방소득세 0.3%) 기준입니다. 3.3%는 미리 떼어 낸 세금이라 다음 해 5월 종합소득세 신고 때 필요경비와 공제를 반영해 정산합니다. 원 단위 미만은 반올림·절사했습니다.</p>';
+    html += '<p class="res-note">전제: 프리랜서·인적용역 사업소득 원천징수(소득세 3% + 개인지방소득세 0.3%) 기준, 원 단위 미만 절사. 참고: 국세청 소득세법 원천징수 규정. 3.3%는 미리 뗀 세금이라 다음 해 5월 종합소득세 신고 때 필요경비·공제를 반영해 정산합니다.</p>';
     return html + '</div>';
   }
 
@@ -519,7 +529,7 @@
       ['실효세율 (총수입 대비)', pct(effRate)]
     ];
     html += rowsHtml(rows);
-    html += '<p class="res-note">2023년 귀속분부터 2026년 귀속분까지 같은 종합소득세 8단계 누진세율표(6%~45%)를 적용한 간이 추정치입니다. 실제 세액은 소득 종류·경비율·공제·감면에 따라 달라지므로 홈택스 또는 세무사 확인이 필요합니다.</p>';
+    html += '<p class="res-note">전제: 2026년 귀속 종합소득세 8단계 누진세율(6%~45%) 기준, 지방소득세 10% 별도. 참고: 국세청 소득세법 세율표. 실제 세액은 소득 종류·경비율·공제·감면에 따라 달라지므로 홈택스 또는 세무사 확인이 필요합니다.</p>';
     return html + '</div>';
   }
 
@@ -573,7 +583,7 @@
       { label: '납부할 증여세', value: won(payable), cls: 'total' },
       ['세후 수령액', won(net)]
     ]);
-    html += '<p class="res-note">증여세는 받는 사람 기준 10년 합산 공제이며, 직계존속은 성년 5천만 원·미성년 2천만 원, 배우자 6억 원, 기타 친족 1천만 원입니다. 혼인·출산 공제(각 1억 원), 세대생략 할증, 감정평가수수료는 반영하지 않은 간이 추정치입니다.</p>';
+    html += '<p class="res-note">전제: 10년 합산 증여재산 공제(직계존속 성년 5천만 원·미성년 2천만 원, 배우자 6억 원, 기타 친족 1천만 원)와 5단계 세율(10%~50%) 적용, 신고세액공제 3% 반영. 참고: 국세청 상속세 및 증여세법. 혼인·출산 공제, 세대생략 할증은 반영하지 않았습니다.</p>';
     return html + '</div>';
   }
 
@@ -610,7 +620,7 @@
       ['취득가액 대비 총 부담률', pct(totalRate)],
       ['취득가액 포함 총 필요자금', won(price + total)]
     ]);
-    html += '<p class="res-note">1주택·조정대상지역 외 유상취득의 표준세율(6억 이하 1%, 6~9억 1~3%, 9억 초과 3%)로 계산한 간이 추정치입니다. 다주택 중과(8%·12%)·생애최초 감면은 반영하지 않았으며, 실제 세액은 지방자치단체의 과세자료에 따라 달라집니다.</p>';
+    html += '<p class="res-note">전제: 1주택·조정대상지역 외 유상취득 표준세율(6억 이하 1%, 6~9억 1~3%, 9억 초과 3%)에 지방교육세 10%·농어촌특별세 0.2% 반영. 참고: 행정안전부 지방세법. 다주택 중과(8%·12%)·생애최초 감면은 반영하지 않았습니다.</p>';
     return html + '</div>';
   }
 
@@ -677,11 +687,13 @@
 
   document.querySelectorAll('.qbtn').forEach(function(btn){
     btn.addEventListener('click', function(){
+      var setId = btn.getAttribute('data-set');
       var addId = btn.getAttribute('data-add');
       var resetId = btn.getAttribute('data-reset');
-      var input = $(addId || resetId);
+      var input = $(setId || addId || resetId);
       if (!input) return;
-      if (addId) input.value = String(num(input.value) + Number(btn.getAttribute('data-val')));
+      if (setId) input.value = btn.getAttribute('data-val');
+      else if (addId) input.value = String(num(input.value) + Number(btn.getAttribute('data-val')));
       else input.value = '';
       update();
     });

@@ -674,7 +674,21 @@
       var hasEmpty = area && area.querySelector('.res-empty');
       var txt = hasEmpty ? '' : window.HJ.resultText();
       if (!txt || txt.indexOf(':') < 0) { toast('먼저 금액을 입력해 계산해 주세요.'); return; }
-      copyText(txt).then(function () { toast('📋 계산 결과를 복사했어요.'); track('copy_result', { page_path: pagePath() }); })
+      copyText(txt).then(function () {
+        toast('📋 계산 결과를 복사했어요.');
+        track('copy_result', { page_path: pagePath() });
+        if (!copyBtn.hasAttribute('data-copy-busy')) {
+          copyBtn.setAttribute('data-copy-busy', '1');
+          var orig = copyBtn.innerHTML;
+          copyBtn.textContent = '복사됨 ✓';
+          copyBtn.classList.add('is-copied');
+          setTimeout(function () {
+            copyBtn.innerHTML = orig;
+            copyBtn.classList.remove('is-copied');
+            copyBtn.removeAttribute('data-copy-busy');
+          }, 1600);
+        }
+      })
         .catch(function () { toast('복사가 막혔어요. 결과 영역을 길게 눌러 복사해 주세요.'); });
       return;
     }

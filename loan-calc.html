@@ -211,20 +211,20 @@
 
           <div class="field">
             <label for="loanPrincipal">대출 원금 (원)</label>
-            <input type="text" inputmode="numeric" id="loanPrincipal" placeholder="예: 100000000" autocomplete="off">
+            <input type="text" inputmode="numeric" id="loanPrincipal" value="100000000" placeholder="예: 100000000" autocomplete="off">
             <div class="preset-row">
               <span class="plabel">금액</span>
-              <button class="qbtn" type="button" data-set="loanPrincipal" data-val="10000000">1,000만</button>
               <button class="qbtn" type="button" data-set="loanPrincipal" data-val="50000000">5,000만</button>
               <button class="qbtn" type="button" data-set="loanPrincipal" data-val="100000000">1억</button>
               <button class="qbtn" type="button" data-set="loanPrincipal" data-val="300000000">3억</button>
+              <button class="qbtn" type="button" data-set="loanPrincipal" data-val="500000000">5억</button>
               <button class="qbtn reset" type="button" data-reset="loanPrincipal">초기화</button>
             </div>
           </div>
 
           <div class="field">
             <label for="loanRate">연 이자율 (%)</label>
-            <input type="text" inputmode="decimal" id="loanRate" placeholder="예: 4.5" autocomplete="off">
+            <input type="text" inputmode="decimal" id="loanRate" value="4.5" placeholder="예: 4.5" autocomplete="off">
             <div class="preset-row">
               <span class="plabel">금리</span>
               <button class="qbtn" type="button" data-set="loanRate" data-val="3">3%</button>
@@ -236,7 +236,7 @@
           <div class="field">
             <label for="loanTerm">대출 기간</label>
             <div class="field-row">
-              <input type="text" inputmode="numeric" id="loanTerm" placeholder="예: 3" autocomplete="off">
+              <input type="text" inputmode="numeric" id="loanTerm" value="3" placeholder="예: 3" autocomplete="off">
               <select id="loanUnit" class="unit-select" aria-label="기간 단위">
                 <option value="year" selected>년</option>
                 <option value="month">개월</option>
@@ -269,7 +269,6 @@
 
           <div class="btn-row" style="margin-top:10px">
             <button class="btn btn-primary" type="button" data-print>🖨 결과 A4 인쇄</button>
-            <button class="btn" type="button" data-copy-result>📋 결과 복사</button>
             <button class="btn" type="button" data-share-link>🔗 공유 링크</button>
           </div>
           <p class="hint" style="margin-top:8px">입력값은 주소(URL)에 담겨요. <b>공유 링크</b>를 복사해 보내면 같은 계산을 그대로 다시 열 수 있습니다.</p>
@@ -279,9 +278,12 @@
       <div class="preview">
         <div class="preview-bar no-print">
           <span id="currentName">대출이자 · 실시간 계산 결과</span>
-          <div class="btn-row">
-            <button class="btn btn-sm toggle-all" type="button" id="toggleAll" aria-pressed="false">전체 회차 보기</button>
-            <button class="btn btn-sm" type="button" data-print>인쇄 / PDF</button>
+          <div class="preview-actions">
+            <button class="btn btn-sm" type="button" data-copy-result>📋 결과 복사</button>
+            <div class="btn-row">
+              <button class="btn btn-sm toggle-all" type="button" id="toggleAll" aria-pressed="false">전체 회차 보기</button>
+              <button class="btn btn-sm" type="button" data-print>인쇄 / PDF</button>
+            </div>
           </div>
         </div>
         <div id="printArea"></div>
@@ -443,7 +445,7 @@
       html += '<p class="sch-more">처음 ' + PREVIEW_ROWS + '회차까지 표시했습니다. ‘전체 회차 보기’를 누르면 모든 회차가 보이고, 인쇄에는 전체 회차가 들어갑니다.</p>';
     }
     html += '</div>';
-    html += '<p class="res-note">연 이자율을 12로 나눈 월 이자율로 매달 ‘남은 원금 × 월 이자율’을 적용한 간이 추정치입니다. 실제 금융사의 이자 계산일·수수료에 따라 몇 원 차이가 날 수 있습니다.</p>';
+    html += '<p class="res-note">전제: 연 이자율 ÷ 12의 월 이자율로 매달 ‘남은 원금 × 월 이자율’을 적용(원 단위 반올림), 세전 이자 기준. 참고: 한국은행·금융위원회 대출금리 공시 · 은행권 원리금균등·원금균등·만기일시 상환 방식. 실제 금융사의 이자 계산일·수수료에 따라 몇 원 차이가 날 수 있습니다.</p>';
     html += '</div>';
     return { html: html, state: { n: n, more: rows.length > PREVIEW_ROWS } };
   }

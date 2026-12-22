@@ -211,13 +211,12 @@
 
           <div class="field">
             <label for="salAnnual">연봉 (세전, 원)</label>
-            <input type="text" inputmode="numeric" id="salAnnual" placeholder="예: 40000000" autocomplete="off">
+            <input type="text" inputmode="numeric" id="salAnnual" value="35000000" placeholder="예: 40000000" autocomplete="off">
             <div class="preset-row">
               <span class="plabel">금액</span>
-              <button class="qbtn" type="button" data-set="salAnnual" data-val="30000000">3,000만</button>
-              <button class="qbtn" type="button" data-set="salAnnual" data-val="40000000">4,000만</button>
+              <button class="qbtn" type="button" data-set="salAnnual" data-val="35000000">3,500만</button>
               <button class="qbtn" type="button" data-set="salAnnual" data-val="50000000">5,000만</button>
-              <button class="qbtn" type="button" data-set="salAnnual" data-val="60000000">6,000만</button>
+              <button class="qbtn" type="button" data-set="salAnnual" data-val="70000000">7,000만</button>
               <button class="qbtn" type="button" data-set="salAnnual" data-val="100000000">1억</button>
               <button class="qbtn reset" type="button" data-reset="salAnnual">초기화</button>
             </div>
@@ -225,7 +224,7 @@
 
           <div class="field">
             <label for="salNonTax">월 비과세액 (식대 등)</label>
-            <input type="text" inputmode="numeric" id="salNonTax" placeholder="예: 200000" autocomplete="off">
+            <input type="text" inputmode="numeric" id="salNonTax" value="200000" placeholder="예: 200000" autocomplete="off">
             <div class="preset-row">
               <span class="plabel">식대</span>
               <button class="qbtn" type="button" data-set="salNonTax" data-val="0">없음</button>
@@ -263,7 +262,6 @@
 
           <div class="btn-row" style="margin-top:10px">
             <button class="btn btn-primary" type="button" data-print>🖨 결과 A4 인쇄</button>
-            <button class="btn" type="button" data-copy-result>📋 결과 복사</button>
             <button class="btn" type="button" data-share-link>🔗 공유 링크</button>
           </div>
           <p class="hint" style="margin-top:8px">입력값은 주소(URL)에 담겨요. <b>공유 링크</b>를 복사해 보내면 같은 계산을 그대로 다시 열 수 있습니다.</p>
@@ -273,7 +271,10 @@
       <div class="preview">
         <div class="preview-bar no-print">
           <span id="currentName">연봉 실수령액 · 실시간 계산 결과</span>
-          <div class="btn-row"><button class="btn btn-sm" type="button" data-print>인쇄 / PDF</button></div>
+          <div class="preview-actions">
+            <button class="btn btn-sm" type="button" data-copy-result>📋 결과 복사</button>
+            <div class="btn-row"><button class="btn btn-sm" type="button" data-print>인쇄 / PDF</button></div>
+          </div>
         </div>
         <div id="printArea"></div>
       </div>
@@ -498,7 +499,7 @@
         '</td><td>' + won(cr.totalDed) + '</td><td>' + pct(cr.monthly > 0 ? cr.totalDed / cr.monthly * 100 : 0) + '</td></tr>';
     }
     html += '</tbody></table></div>';
-    html += '<p class="res-note">2026년 4대보험 요율(국민연금 4.75% · 건강보험 3.595% · 장기요양 13.14% · 고용보험 0.9%)과 근로소득 간이세액표 산식으로 구한 간이 추정치입니다. 연말정산·비과세 항목·회사 정산 시점에 따라 실제 금액과 차이가 날 수 있습니다.</p>';
+    html += '<p class="res-note">전제: 세전 연봉 기준, 2026년 4대보험 요율(국민연금 4.75% · 건강보험 3.595% · 장기요양 13.14% · 고용보험 0.9%)과 근로소득 간이세액표 산식 적용, 식대 등 월 20만 원까지 비과세 반영. 참고: 국세청 근로소득 간이세액표 · 국민연금공단 · 건강보험공단 · 고용노동부 고시. 연말정산·회사 정산 시점에 따라 실제 금액과 차이가 날 수 있습니다.</p>';
     html += '</div>';
     return html;
   }

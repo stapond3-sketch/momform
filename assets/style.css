@@ -278,6 +278,9 @@ select { appearance: none; background-image:
   font-size: 13px; color: var(--muted); font-weight: 600;
 }
 .preview-bar .btn-row { gap: 8px; }
+.preview-actions { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+.btn.is-copied { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); }
+.footer-updated { margin: 0; font-size: 12px; color: var(--muted); letter-spacing: .01em; }
 
 /* ---------- A4 종이 ---------- */
 .paper {

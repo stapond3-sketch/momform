@@ -212,11 +212,11 @@
           <div class="row2">
             <div class="field">
               <label for="svStart">입사일</label>
-              <input type="date" id="svStart">
+              <input type="date" id="svStart" value="2022-01-01">
             </div>
             <div class="field">
               <label for="svEnd">퇴사일</label>
-              <input type="date" id="svEnd">
+              <input type="date" id="svEnd" value="2025-12-31">
             </div>
           </div>
           <div class="field">
@@ -227,7 +227,7 @@
 
           <div class="field">
             <label for="svWage">세전 월급 (원)</label>
-            <input type="text" inputmode="numeric" id="svWage" placeholder="예: 3000000" autocomplete="off">
+            <input type="text" inputmode="numeric" id="svWage" value="3000000" placeholder="예: 3000000" autocomplete="off">
             <div class="preset-row">
               <span class="plabel">월급</span>
               <button class="qbtn" type="button" data-set="svWage" data-val="2500000">250만</button>
@@ -247,7 +247,6 @@
 
           <div class="btn-row" style="margin-top:10px">
             <button class="btn btn-primary" type="button" data-print>🖨 결과 A4 인쇄</button>
-            <button class="btn" type="button" data-copy-result>📋 결과 복사</button>
             <button class="btn" type="button" data-share-link>🔗 공유 링크</button>
           </div>
           <p class="hint" style="margin-top:8px">입력값은 주소(URL)에 담겨요. <b>공유 링크</b>를 복사해 보내면 같은 계산을 그대로 다시 열 수 있습니다.</p>
@@ -257,7 +256,10 @@
       <div class="preview">
         <div class="preview-bar no-print">
           <span id="currentName">퇴직금 · 실시간 계산 결과</span>
-          <div class="btn-row"><button class="btn btn-sm" type="button" data-print>인쇄 / PDF</button></div>
+          <div class="preview-actions">
+            <button class="btn btn-sm" type="button" data-copy-result>📋 결과 복사</button>
+            <div class="btn-row"><button class="btn btn-sm" type="button" data-print>인쇄 / PDF</button></div>
+          </div>
         </div>
         <div id="printArea"></div>
       </div>
@@ -439,7 +441,7 @@
       ['지방소득세 (10%)', won(localTax)],
       ['세후 예상 수령액', won(afterTax)]
     ]);
-    html += '<p class="res-note">1일 평균임금은 3개월(91일) 기준이고, 퇴직소득세는 근속연수공제·환산급여공제·기본세율만 반영한 간이 추정치입니다. 퇴직소득세액공제·중간정산 이력·실제 근무일수에 따라 달라질 수 있으니 원천징수영수증으로 확인하세요.</p>';
+    html += '<p class="res-note">전제: 세전 월급 기준, 1일 평균임금을 3개월 91일로 나눠 「퇴직금 = 1일 평균임금 × 30일 × 근속연수」로 계산하고 상여금은 3/12 반영. 참고: 고용노동부 근로자퇴직급여 보장법 · 국세청 퇴직소득세(근속연수공제·환산급여공제·기본세율). 퇴직소득세액공제·중간정산 이력·실제 근무일수에 따라 달라질 수 있습니다.</p>';
     html += '</div>';
     return html;
   }

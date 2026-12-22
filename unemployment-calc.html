@@ -230,10 +230,9 @@
 
           <div class="field">
             <label for="unWage">퇴직 전 3개월 평균 월급 (세전, 원)</label>
-            <input type="text" inputmode="numeric" id="unWage" placeholder="예: 3000000" autocomplete="off">
+            <input type="text" inputmode="numeric" id="unWage" value="3000000" placeholder="예: 3000000" autocomplete="off">
             <div class="preset-row">
               <span class="plabel">월급</span>
-              <button class="qbtn" type="button" data-set="unWage" data-val="2000000">200만</button>
               <button class="qbtn" type="button" data-set="unWage" data-val="2500000">250만</button>
               <button class="qbtn" type="button" data-set="unWage" data-val="3000000">300만</button>
               <button class="qbtn" type="button" data-set="unWage" data-val="4000000">400만</button>
@@ -256,7 +255,6 @@
 
           <div class="btn-row" style="margin-top:10px">
             <button class="btn btn-primary" type="button" data-print>🖨 결과 A4 인쇄</button>
-            <button class="btn" type="button" data-copy-result>📋 결과 복사</button>
             <button class="btn" type="button" data-share-link>🔗 공유 링크</button>
           </div>
           <p class="hint" style="margin-top:8px">입력값은 주소(URL)에 담겨요. <b>공유 링크</b>를 복사해 보내면 같은 계산을 그대로 다시 열 수 있습니다.</p>
@@ -266,7 +264,10 @@
       <div class="preview">
         <div class="preview-bar no-print">
           <span id="currentName">실업급여 · 실시간 계산 결과</span>
-          <div class="btn-row"><button class="btn btn-sm" type="button" data-print>인쇄 / PDF</button></div>
+          <div class="preview-actions">
+            <button class="btn btn-sm" type="button" data-copy-result>📋 결과 복사</button>
+            <div class="btn-row"><button class="btn btn-sm" type="button" data-print>인쇄 / PDF</button></div>
+          </div>
         </div>
         <div id="printArea"></div>
       </div>
@@ -389,7 +390,7 @@
       { 0: '총 예상 수령액', 1: won(total), 2: 'total' },
       ['30일 기준 월 환산', won(daily * 30)]
     ]);
-    html += '<p class="res-note">2026년 1월 1일 이후 이직자 기준입니다(상한 68,100원 · 하한 8시간 66,048원). 1일 평균임금은 3개월(91일) 기준으로 계산했으며, 실제 일수·피보험 단위기간·이직 사유에 따라 달라질 수 있습니다.</p>';
+    html += '<p class="res-note">전제: 퇴직 전 3개월 평균 월급(세전) 기준, 3개월 91일 · 대기기간 7일 제외, 2026년 1월 1일 이후 이직자 상한 68,100원 · 하한 8시간 66,048원 적용. 참고: 고용노동부 구직급여 지급 기준(2026) · 2026년 최저임금 10,320원. 실제 일수·피보험 단위기간·이직 사유에 따라 달라질 수 있습니다.</p>';
     html += '</div>';
     return html;
   }
