@@ -198,7 +198,7 @@ textarea { min-height: 74px; }
 .hub-grid, #toolGrid { gap: 6px; }
 
 .v1-tile, .hub-card {
-  display: flex; align-items: center; gap: 8px;
+  display: flex; flex-direction: row; align-items: center; gap: 8px;
   min-height: 58px; height: 100%;
   padding: 7px 9px;
   background: #fff; border: 1px solid var(--v1-line); border-radius: 8px;
@@ -494,3 +494,7 @@ body.v1-on .notice p, body.v1-on .notice ul { font-size: 12.5px; }
   #printArea .res-table tr.total th, #printArea .res-table tr.total td { background: #F6F6F6; }
   #printArea .res-table th, #printArea .res-table td { padding-top: 1.6mm; padding-bottom: 1.6mm; }
 }
+
+/* 모바일에서도 허브 타일은 [아이콘][제목·메타] 한 줄 가로형 (v1 타일) */
+body.v1-on .hub-card { flex-direction: row; align-items: flex-start; gap: 8px; padding: 7px 9px; border-radius: 8px; }
+body.v1-on .hub-card.hub-hero { padding: 8px 10px; }
