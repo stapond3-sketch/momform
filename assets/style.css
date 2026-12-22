@@ -3153,7 +3153,7 @@ textarea { min-height: 96px; }
 
 /* =========================================================
    2026-12-21g — 상단 메뉴 5개 압축 · 가독성 개선
-   🎁 공구·이벤트·선물 / 🌱 육아·건강 / ✏️ 학습지·색칠 / 📄 서식·계산기 / 🚗 나들이·산타
+   서식·학습지 / 계산기 / 육아·건강 / 공구·이벤트 / 나들이·시즌 (2026-12-22 5대 분류 통일)
    ========================================================= */
 .site-header .nav { gap: 4px; }
 .site-header .nav > .nav-group > .nav-toggle {
@@ -3167,13 +3167,18 @@ textarea { min-height: 96px; }
 .site-header .nav-sub a:hover { background: var(--bg-soft); color: var(--ink); }
 .site-header .nav-sub a[aria-current="page"] { background: var(--brand-soft); color: var(--brand); font-weight: 800; }
 
-/* 메가 드롭다운 (✏️ 학습지·색칠 / 📄 서식·계산기) */
+/* 메가 드롭다운 (서식·학습지 / 계산기) — 2026-12-22: 5대 메뉴 통일 */
 .nav-sub.nav-mega { border-radius: 14px; padding: 12px 14px 13px; gap: 4px 16px; }
 .nav-group.open .nav-sub.nav-mega { display: grid; align-items: start; }
-.nav-sub.nav-mega-learn { left: 50%; transform: translateX(-50%); width: 620px; max-width: calc(100vw - 24px); }
-.nav-group.open .nav-sub.nav-mega-learn { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.nav-sub.nav-mega-form { left: 50%; transform: translateX(-50%); width: 440px; max-width: calc(100vw - 24px); }
-.nav-group.open .nav-sub.nav-mega-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 769px) {
+  .site-header .nav { position: relative; }
+  .site-header .nav > .nav-group.has-mega { position: static; }
+  .nav-sub.nav-mega { left: 50%; transform: translateX(-50%); top: calc(100% + 6px); }
+}
+.nav-sub.nav-mega-learn { width: 880px; max-width: calc(100vw - 24px); }
+.nav-group.open .nav-sub.nav-mega-learn { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.nav-sub.nav-mega-calc { width: 260px; max-width: calc(100vw - 24px); }
+.nav-group.open .nav-sub.nav-mega-calc { grid-template-columns: 1fr; }
 .nav-mega-col {
   gap: 1px; padding: 0 0 6px 9px; min-width: 0;
   border-left: 2px solid color-mix(in srgb, var(--brand) 15%, transparent);
@@ -3189,9 +3194,9 @@ textarea { min-height: 96px; }
 
 @media (max-width: 1040px) and (min-width: 769px) {
   .site-header .nav > .nav-group > .nav-toggle { padding: 8px 9px; font-size: 13.5px; }
-  .nav-sub.nav-mega-learn { width: 560px; }
+  .nav-sub.nav-mega-learn { width: 600px; }
   .nav-group.open .nav-sub.nav-mega-learn { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .nav-sub.nav-mega-form { width: 410px; }
+  .nav-sub.nav-mega-calc { width: 260px; }
 }
 
 @media (max-width: 768px) {
@@ -3213,11 +3218,11 @@ textarea { min-height: 96px; }
     display: flex; align-items: center;
   }
   .site-header .nav .nav-sub a[aria-current="page"] { font-weight: 800; }
-  .site-header .nav-sub.nav-mega-learn, .site-header .nav-sub.nav-mega-form {
-    width: auto; max-width: none; left: auto; transform: none; padding: 2px 0 4px 9px;
+  .site-header .nav-sub.nav-mega-learn, .site-header .nav-sub.nav-mega-calc {
+    width: auto; max-width: none; left: auto; transform: none; padding: 2px 0 4px 9px; top: auto;
   }
   .site-header .nav-group.open .nav-sub.nav-mega-learn,
-  .site-header .nav-group.open .nav-sub.nav-mega-form { display: flex; flex-direction: column; gap: 4px; }
+  .site-header .nav-group.open .nav-sub.nav-mega-calc { display: flex; flex-direction: column; gap: 4px; }
   .site-header .nav-mega-col { padding: 0 0 4px 7px; border-left: 0; }
   .site-header .nav-mega-title {
     font-size: 12px; padding: 6px 9px 4px; margin-bottom: 1px;
@@ -3239,4 +3244,26 @@ textarea { min-height: 96px; }
 @media (max-width: 480px) {
   #placeModal .pc-links a { gap: 4px; padding: 6px 8px; }
   #placeModal .pc-links a.pc-naver-map { min-width: 0; }
+}
+
+/* =========================================================
+   2026-12-22 — 모바일 햄버거 드로어 가독성: 어두운 반투명 딤 + 패널 불투명·그림자
+   · 메뉴 열림 시 body.nav-open → #navDim 표시(탭하면 닫힘) · 패널은 불투명 흰색 + 진한 그림자
+   ========================================================= */
+.nav-dim { display: none; }
+@media (max-width: 768px) {
+  .nav-dim {
+    display: block; position: fixed; inset: 0; z-index: 45;
+    background: rgba(18, 16, 12, 0.48);
+    -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+    opacity: 0; pointer-events: none; transition: opacity .18s ease;
+  }
+  body.nav-open .nav-dim { opacity: 1; pointer-events: auto; }
+  body.nav-open { overflow: hidden; }
+  .site-header .nav.open {
+    background: var(--surface); border: 1px solid var(--line-2);
+    box-shadow: 0 22px 60px rgba(18, 16, 12, .34), 0 2px 10px rgba(18, 16, 12, .14);
+    max-height: calc(100dvh - 72px); overflow-y: auto; overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
 }

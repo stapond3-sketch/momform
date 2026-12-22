@@ -10,13 +10,28 @@
   document.addEventListener('DOMContentLoaded', function () {
     var menuBtn = document.getElementById('menuBtn');
     var nav = document.getElementById('nav');
+    var navDim = document.getElementById('navDim');
+    var setNavOpen = function (open) {
+      if (!nav) return;
+      nav.classList.toggle('open', open);
+      document.body.classList.toggle('nav-open', open);
+      if (menuBtn) menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
     if (menuBtn && nav) {
+      /* 2026-12-22: 드로어 뒤 어두운 반투명 딤 — 탭하면 닫힘 */
+      if (!navDim) {
+        navDim = document.createElement('div');
+        navDim.id = 'navDim';
+        navDim.className = 'nav-dim';
+        navDim.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(navDim);
+      }
       menuBtn.addEventListener('click', function () {
-        var open = nav.classList.toggle('open');
-        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        setNavOpen(!nav.classList.contains('open'));
       });
+      navDim.addEventListener('click', function () { setNavOpen(false); });
       nav.addEventListener('click', function (e) {
-        if (e.target.tagName === 'A') nav.classList.remove('open');
+        if (e.target.tagName === 'A') setNavOpen(false);
       });
     }
 
@@ -55,6 +70,7 @@
           var t = g.querySelector('.nav-toggle');
           if (t) t.setAttribute('aria-expanded', 'false');
         });
+        setNavOpen(false);
       }
     });
 

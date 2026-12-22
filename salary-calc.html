@@ -101,28 +101,16 @@
     </a>
     <span class="header-spacer" aria-hidden="true"></span>
     <nav class="nav" id="nav" aria-label="주요 메뉴">
-      <div class="nav-group">
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navDeal">🎁 공구·이벤트·선물 <span class="caret" aria-hidden="true">▼</span></button>
-        <div class="nav-sub" id="navDeal">
-          <a href="gonggu.html">📅 인스타 공구 캘린더</a>
-          <a href="events.html">🎁 커피쿠폰·이벤트</a>
-          <a href="gifts.html">🎀 아이 학습 선물 추천</a>
-        </div>
-      </div>
-      <div class="nav-group">
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navCare">🌱 육아·건강 <span class="caret" aria-hidden="true">▼</span></button>
-        <div class="nav-sub" id="navCare">
-          <a href="discipline.html">💬 연령·상황별 훈육법</a>
-          <a href="growth.html">📏 어린이 키 성장·영양제·운동</a>
-          <a href="school-safety.html">🛡️ 학폭·관계 대처</a>
-          <a href="media-safety.html">📱 미디어·AI 육아 가이드</a>
-          <a href="sticker.html">⭐ 칭찬 스티커판</a>
-          <a href="books.html">📚 연령별 책 추천</a>
-        </div>
-      </div>
-      <div class="nav-group">
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLearn">✏️ 학습지·색칠 <span class="caret" aria-hidden="true">▼</span></button>
-        <div class="nav-sub nav-mega nav-mega-learn" id="navLearn">
+      <div class="nav-group has-mega">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navStudy">서식·학습지 <span class="caret" aria-hidden="true">▼</span></button>
+        <div class="nav-sub nav-mega nav-mega-learn" id="navStudy">
+          <div class="nav-mega-col">
+            <span class="nav-mega-title">생활·학교 서식</span>
+            <a href="exp.html">교외체험학습 신청서</a>
+            <a href="absent.html">결석계</a>
+            <a href="move.html">이사 체크리스트</a>
+            <a href="prep.html">입학 준비물</a>
+          </div>
           <div class="nav-mega-col">
             <span class="nav-mega-title">국어</span>
             <a href="hangul.html">한글 따라쓰기</a>
@@ -151,11 +139,11 @@
           <div class="nav-mega-col">
             <span class="nav-mega-title">사고력</span>
             <a href="maze.html">미로찾기</a>
-            <a href="thinking.html">🧩 시지각·사고력 퍼즐 12종</a>
+            <a href="thinking.html">시지각·사고력 퍼즐 12종</a>
           </div>
           <div class="nav-mega-col">
             <span class="nav-mega-title">색칠·종이접기</span>
-            <a href="origami.html">🦢 종이접기 12종</a>
+            <a href="origami.html">종이접기 12종</a>
             <a href="coloring.html">테마 색칠 33종</a>
             <a href="jobs.html">직업 색칠 15종</a>
             <a href="heroes.html">우리나라를 빛낸 100명의 위인들</a>
@@ -164,16 +152,9 @@
           </div>
         </div>
       </div>
-      <div class="nav-group has-current">
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navForm">📄 서식·계산기 <span class="caret" aria-hidden="true">▼</span></button>
-        <div class="nav-sub nav-mega nav-mega-form" id="navForm">
-          <div class="nav-mega-col">
-            <span class="nav-mega-title">생활·학교 서식</span>
-            <a href="exp.html">교외체험학습 신청서</a>
-            <a href="absent.html">결석계</a>
-            <a href="move.html">이사 체크리스트</a>
-            <a href="prep.html">입학 준비물</a>
-          </div>
+      <div class="nav-group has-mega has-current">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navCalc">계산기 <span class="caret" aria-hidden="true">▼</span></button>
+        <div class="nav-sub nav-mega nav-mega-calc" id="navCalc">
           <div class="nav-mega-col">
             <span class="nav-mega-title">생활 계산기 6종</span>
             <a href="salary-calc.html" aria-current="page">연봉 실수령액 계산기</a>
@@ -186,10 +167,29 @@
         </div>
       </div>
       <div class="nav-group">
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navTrip">🚗 나들이·산타 <span class="caret" aria-hidden="true">▼</span></button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navCare">육아·건강 <span class="caret" aria-hidden="true">▼</span></button>
+        <div class="nav-sub" id="navCare">
+          <a href="discipline.html">연령·상황별 훈육법</a>
+          <a href="growth.html">어린이 키 성장·영양제·운동</a>
+          <a href="school-safety.html">학폭·관계 대처</a>
+          <a href="media-safety.html">미디어·AI 육아 가이드</a>
+          <a href="sticker.html">칭찬 스티커판</a>
+          <a href="books.html">연령별 책 추천</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navDeal">공구·이벤트 <span class="caret" aria-hidden="true">▼</span></button>
+        <div class="nav-sub" id="navDeal">
+          <a href="gonggu.html">인스타 공구 캘린더</a>
+          <a href="events.html">커피쿠폰·이벤트</a>
+          <a href="gifts.html">아이 학습 선물 추천</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navTrip">나들이·시즌 <span class="caret" aria-hidden="true">▼</span></button>
         <div class="nav-sub" id="navTrip">
-          <a href="kids-places.html">🚗 나들이·키즈 호텔</a>
-          <a href="christmas.html">🎅 크리스마스 산타 특집</a>
+          <a href="kids-places.html">나들이·키즈 호텔</a>
+          <a href="christmas.html">크리스마스 산타 특집</a>
         </div>
       </div>
     </nav>
