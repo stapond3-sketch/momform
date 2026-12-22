@@ -482,3 +482,15 @@ body.v1-on .notice p, body.v1-on .notice ul { font-size: 12.5px; }
 @media (min-width: 769px) {
   .site-header .nav-group .nav-sub { left: auto; right: 0; transform: none; max-width: calc(100vw - 24px); }
 }
+
+/* 계산기 결과 — 대표 숫자 카드는 화면에서 블랙 카드 (인쇄는 잉크 절약을 위해 흰 카드 유지) */
+@media screen {
+  #printArea .res-stat.primary { background: #0A0A0A; border-color: #0A0A0A; color: #fff; }
+  #printArea .res-stat.primary span { color: #fff; opacity: .72; }
+  #printArea .res-stat.primary b { color: #fff; font-size: 21pt; letter-spacing: -.02em; }
+  #printArea .res-stat.primary .sub { color: #fff; opacity: .66; }
+  #printArea .res-stat { border-radius: 8px; }
+  #printArea .res-stats.two { gap: 6px; }
+  #printArea .res-table tr.total th, #printArea .res-table tr.total td { background: #F6F6F6; }
+  #printArea .res-table th, #printArea .res-table td { padding-top: 1.6mm; padding-bottom: 1.6mm; }
+}
