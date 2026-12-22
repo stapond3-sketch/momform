@@ -196,7 +196,6 @@
   </div>
 </header>
 
-
 <main id="main" class="tool">
   <div class="wrap">
     <nav class="breadcrumb no-print" aria-label="위치"><a href="index.html">홈</a> <span aria-hidden="true">›</span> <span>퇴직금 계산기</span></nav>
@@ -264,55 +263,7 @@
       </div>
     </div>
 
-    <details class="guide-accordion">
-      <summary>퇴직금 공식 · 공제표 · 자주 묻는 질문 보기 <span class="acc-caret" aria-hidden="true">▾</span></summary>
-      <div class="guide-inner">
-        <h2>퇴직금 계산 공식</h2>
-        <p>퇴직금 = <b>1일 평균임금 × 30일 × (재직일수 ÷ 365)</b>. 1일 평균임금 = 퇴직 전 3개월 임금 총액 ÷ 그 3개월의 일수(이 계산기는 91일 적용). 연간 상여금은 3/12 몫을 더합니다.</p>
-
-        <h2>근속연수공제 (소득세법 제48조)</h2>
-        <div class="table-scroll">
-          <table>
-            <thead><tr><th>근속연수</th><th>공제액</th></tr></thead>
-            <tbody>
-              <tr><td>5년 이하</td><td>근속연수 × 100만 원</td></tr>
-              <tr><td>5년 초과 ~ 10년 이하</td><td>500만 원 + (근속연수 − 5) × 200만 원</td></tr>
-              <tr><td>10년 초과 ~ 20년 이하</td><td>1,500만 원 + (근속연수 − 10) × 250만 원</td></tr>
-              <tr><td>20년 초과</td><td>4,000만 원 + (근속연수 − 20) × 300만 원</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h2>환산급여공제</h2>
-        <div class="table-scroll">
-          <table>
-            <thead><tr><th>환산급여</th><th>공제액</th></tr></thead>
-            <tbody>
-              <tr><td>800만 원 이하</td><td>전액</td></tr>
-              <tr><td>800만 원 초과 ~ 7,000만 원 이하</td><td>800만 원 + (환산급여 − 800만 원) × 60%</td></tr>
-              <tr><td>7,000만 원 초과 ~ 1억 원 이하</td><td>4,520만 원 + (환산급여 − 7,000만 원) × 55%</td></tr>
-              <tr><td>1억 원 초과 ~ 3억 원 이하</td><td>6,170만 원 + (환산급여 − 1억 원) × 45%</td></tr>
-              <tr><td>3억 원 초과</td><td>1억 5,170만 원 + (환산급여 − 3억 원) × 35%</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>환산급여 = (퇴직금 − 근속연수공제) × 12 ÷ 근속연수. 여기서 환산급여공제를 빼면 과세표준이 되고, 기본세율(6~45%)을 적용한 뒤 12로 나누고 근속연수를 곱해(연분연승) 퇴직소득세를 구합니다. 지방소득세는 산출세액의 10%입니다.</p>
-
-        <div class="example">
-          <strong>면책 안내</strong>
-          이 계산기는 퇴직금과 퇴직소득세를 간이로 추정한 참고용 도구입니다. 실제 금액은 회사의 임금 지급 내역, 중간정산 이력, 세액공제 등에 따라 달라지므로 원천징수영수증과 홈택스 모의계산으로 확인하세요.
-        </div>
-
-        <div class="faq">
-          <h2>자주 묻는 질문</h2>
-          <details><summary>퇴직금은 어떻게 계산하나요?</summary><p>1일 평균임금 × 30일 × (재직일수 ÷ 365) 공식으로 계산합니다. 1일 평균임금은 퇴직 전 3개월 동안 받은 임금 총액(급여·상여금 3개월 몫)을 그 3개월의 일수로 나눈 금액입니다.</p></details>
-          <details><summary>퇴직금을 받으려면 얼마나 일해야 하나요?</summary><p>1년 이상 계속 근로했고 4주 평균 주 15시간 이상 일했다면 퇴직금을 받을 수 있습니다. 1년 미만이면 퇴직금이 발생하지 않습니다.</p></details>
-          <details><summary>연간 상여금은 어떻게 반영되나요?</summary><p>퇴직 전 3개월에 해당하는 상여금 몫, 즉 ‘연간 상여금 × 3/12’를 3개월 임금 총액에 더해 평균임금을 계산합니다.</p></details>
-          <details><summary>퇴직소득세는 어떻게 계산되나요?</summary><p>퇴직금 전액을 한 해 소득으로 보지 않고 근속연수로 나눠 연 평균으로 환산한 뒤(연분연승) 세율을 적용합니다. 근속연수공제와 환산급여공제를 차감하고, 환산산출세액을 12로 나눈 뒤 근속연수를 곱해 산출세액을 구하고 지방소득세 10%를 더합니다.</p></details>
-          <details><summary>이 계산기의 퇴직소득세가 실제 원천징수세액과 다른 이유는?</summary><p>이 계산기는 근속연수공제·환산급여공제·기본세율만 반영한 간이 추정치입니다. 실제 원천징수는 퇴직소득세액공제, 중간정산 이력, 비과세 퇴직소득, 입사·퇴사일이 속한 기간의 일수 계산에 따라 달라집니다.</p></details>
-        </div>
-      </div>
-    </details>
+    
 
     <div class="related no-print">
       <h2>함께 쓰면 좋은 도구</h2>
@@ -334,7 +285,6 @@
     </div>
   </div>
 </main>
-
 
 <footer class="site-footer no-print">
   <div class="wrap footer-slim">
