@@ -1,0 +1,410 @@
+/* =========================================================
+   맘폼 — 시안 1안 「컴팩트 앱형」 공통 스크립트 (2026-12-22)
+   · 상단 컨트롤 바: 필터 칩 → 드롭다운(select) + 인쇄·저장 버튼
+   · 목록 12개 단위 페이지네이션 (‹ 1 2 3 ›)
+   · 가이드 페이지 아코디언 (첫 줄 펼침)
+   ※ 기존 페이지 스크립트·기능은 그대로 두고, 화면 부품만 v1 규격으로 바꿉니다.
+   ========================================================= */
+(function () {
+  'use strict';
+
+  var PER = 12;
+
+  var IC_PRINT = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>';
+  var IC_IMG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-9 9"/></svg>';
+  var IC_COPY = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+  var IC_RESET = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 8-8"/><path d="M4 4v5h5"/></svg>';
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function norm(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+  function clean(s) {
+    return norm(s)
+      .replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F\u200D\u2B00-\u2BFF]/gu, '')
+      .replace(/\s+/g, ' ').trim();
+  }
+  /* 현재 선택 상태 읽기 (aria-selected / aria-pressed / .on) */
+  function isOn(btn) {
+    return btn.getAttribute('aria-selected') === 'true' || btn.getAttribute('aria-pressed') === 'true' || btn.classList.contains('on') || btn.classList.contains('active');
+  }
+  function visible(el) {
+    return !el.hidden && !el.classList.contains('hidden') && !el.classList.contains('v1-off');
+  }
+
+  /* ---------------------------------------------------------
+     페이지별 설정 — 필터 그룹 · 목록 컨테이너 · 아코디언
+     --------------------------------------------------------- */
+  var CFG = {
+    'forms.html': {
+      filters: [{ sel: 'button[data-sub-filter]', label: '분류', hideSel: ['.cat-scroll'] }],
+      page: { sel: '#toolGrid', item: '.card-compact', labels: '.sub-head' }
+    },
+    'coloring.html': {
+      filters: [{ sel: 'button[data-book-filter]', label: '테마', hideSel: ['.book-tabs'] }],
+      page: { sel: '#designGrid' }
+    },
+    'jobs.html': { page: { sel: '#jobGrid' } },
+    'heritage.html': { page: { sel: '#heroGrid' } },
+    'heroes.html': {
+      filters: [{ sel: 'button[data-verse-tab]', label: '절', hideSel: ['#verseTabs'] }, { sel: 'button[data-sort-mode]', label: '정렬', hideSel: ['.sort-tabs'] }],
+      page: { sel: '#heroGrid' }
+    },
+    'countries.html': {
+      filters: [{ sel: 'button[data-cont-filter]', label: '대륙', hideSel: ['.ctry-tabs'] }],
+      page: { sel: '#ctryGrid', hideEls: ['#ctryMore'] }
+    },
+    'kids-places.html': {
+      filters: [{ sel: 'button[data-region-filter]', label: '권역', hideUp: '.place-filter-row' }, { sel: 'button[data-type-filter]', label: '유형', hideUp: '.place-filter-row' }],
+      page: { sel: '#placeGrid', item: '.place-card' }
+    },
+    'gifts.html': {
+      filters: [
+        { sel: 'button[data-gf-age]', label: '연령', hideSel: ['#gfAgeRow'] },
+        { sel: 'button[data-gf-area]', label: '분야', hideSel: ['#gfAreaSeg'] },
+        { sel: 'button[data-gf-price]', label: '가격', hideSel: ['#gfPriceChips'] }
+      ],
+      page: { sel: '#gfGrid', item: '.gf-card' }
+    },
+    'christmas.html': {
+      filters: [{ sel: 'button[data-cf-group]', label: '구분', hideSel: ['#cfGroupSeg'] }, { sel: 'button[data-cf-for]', label: '종류', hideSel: ['#cfChips'] }],
+      page: { sel: '#cfGrid', item: '.cf-card' }
+    },
+    'books.html': {
+      filters: [
+        { sel: 'button[data-bk-age]', label: '연령', hideSel: ['#bkAgeRow'] },
+        { sel: 'button[data-bk-lang]', label: '언어', hideSel: ['#bkLangSeg'] },
+        { sel: 'button[data-bk-type]', label: '유형', hideSel: ['#bkTypeChips'] }
+      ],
+      page: { sel: '#bkGrid', item: '.gf-card' }
+    },
+    'events.html': {
+      filters: [{ sel: '.event-toolbar .tab[data-filter]', label: '분류', hideSel: ['#eventToolbar'] }, { sel: 'button[data-view], [data-view].tab', label: '보기' }],
+      page: { sel: '#evGrid', item: '.ev-card' }
+    },
+    'origami.html': {
+      filters: [{ sel: 'button[data-og-level]', label: '난이도', hideSel: ['.og-filters'] }],
+      page: { sel: '#ogGrid' }
+    },
+    'discipline.html': {
+      filters: [{ sel: 'button[data-dc-filter]', label: '연령', hideSel: ['.dc-tabs'] }],
+      accordion: { items: '.dc-card', title: '.dc-head h2' },
+      page: { sel: '#dcGrid', item: '.v1-acc-item' }
+    },
+    'school-safety.html': {
+      accordion: { items: '.safety-scene', title: '.scene-head h2', hideHead: '.scene-head', wrapper: true, className: 'safety-acc' },
+      page: { sel: '.v1-acc.safety-acc', item: '.v1-acc-item' }
+    },
+    'media-safety.html': {
+      accordion: { items: '.ms-scene', title: 'h2', hideHead: 'h2', wrapper: true, firstOpen: 0 }
+    },
+    'english-videos.html': {
+      filters: [{ sel: 'button[data-level-filter]', label: '연령', hideSel: ['.level-tabs'] }],
+      page: { sel: '#vidGrid', item: '.vid-card' }
+    },
+    'alphablocks.html': {
+      page: { sel: '#epGrid' }
+    }
+  };
+
+  /* 계산기 페이지 — 결과 복사 · 초기화 */
+  var CALC = ['salary-calc.html', 'unemployment-calc.html', 'severance-calc.html', 'savings-calc.html', 'tax-calc.html', 'loan-calc.html'];
+
+  function currentPage() {
+    var p = (location.pathname || '').split('/').pop();
+    return p || 'index.html';
+  }
+
+  /* ---------------------------------------------------------
+     1) 컨트롤 바
+     --------------------------------------------------------- */
+  function buildBar(cfg) {
+    var header = $('.site-header');
+    if (!header) return null;
+    var bar = document.createElement('div');
+    bar.className = 'v1bar no-print';
+    bar.id = 'v1bar';
+    bar.innerHTML = '<div class="v1bar-inner"><div class="v1bar-row v1bar-sel" hidden></div><div class="v1bar-row v1bar-act" hidden></div></div>';
+    header.insertAdjacentElement('afterend', bar);
+    document.body.classList.add('v1-on');
+    return bar;
+  }
+
+  /* 필터 버튼 그룹을 <select>로 바꾼다 (버튼은 숨기고, 바꿀 때 클릭) */
+  function makeSelect(group, row, allSels) {
+    var btns = $$(group.sel).filter(function (b) { return !b.closest('.v1bar'); });
+    if (!btns.length) return;
+    /* 같은 data 속성을 가진 버튼 중복(예: 크리스마스 for)이면 첫 번째 세트만 쓴다 */
+    if (group.dedupe) {
+      var seen = {};
+      btns = btns.filter(function (b) {
+        var k = (b.getAttribute('data-cf-group') || '') + '|' + norm(b.textContent) + '|' + b.getAttribute('data-cf-plat');
+        if (seen[k]) return false;
+        seen[k] = 1;
+        return true;
+      });
+    }
+    /* 원래 필터 칩 줄은 숨긴다 (설정: hideSel=요소, hideUp=버튼에서 가장 가까운 조상) */
+    if (group.hideSel) $$(group.hideSel.join(',')).forEach(function (e) { e.classList.add('v1bar-hide-src'); });
+    if (group.hideUp) {
+      var up = btns[0].closest(group.hideUp);
+      if (up) up.classList.add('v1bar-hide-src');
+    }
+    if (!group.hideSel && !group.hideUp) {
+      var wrap = btns[0].parentNode;
+      if (wrap && wrap !== row) wrap.classList.add('v1bar-hide-src');
+    }
+
+    var lab = document.createElement('label');
+    lab.className = 'v1-sel';
+    var k = document.createElement('span');
+    k.className = 'k';
+    k.textContent = group.label || '분류';
+    var sel = document.createElement('select');
+    sel.setAttribute('aria-label', (group.label || '분류') + ' 선택');
+    btns.forEach(function (b, idx) {
+      var o = document.createElement('option');
+      o.value = String(idx);
+      o.textContent = clean(b.textContent) || norm(b.textContent);
+      sel.appendChild(o);
+    });
+    function sync() {
+      for (var j = 0; j < btns.length; j++) { if (isOn(btns[j])) { sel.value = String(j); return; } }
+    }
+    sel.addEventListener('change', function () {
+      var b = btns[+sel.value];
+      if (b) b.click();
+      setTimeout(sync, 0);
+    });
+    btns.forEach(function (b) {
+      var mo = new MutationObserver(function () { if (isOn(b)) sel.value = btns.indexOf(b); });
+      mo.observe(b, { attributes: true, attributeFilter: ['aria-selected', 'aria-pressed', 'class'] });
+    });
+    lab.appendChild(k);
+    lab.appendChild(sel);
+    row.appendChild(lab);
+    row.hidden = false;
+    sync();
+  }
+
+  function makeActions(row, page) {
+    var hasPrint = !!$('#printArea') || !!$('[data-print]');
+    var isCalc = CALC.indexOf(page) >= 0;
+    if (isCalc) {
+      var copyBtn = $('[data-copy-result]');
+      if (copyBtn) {
+        var b1 = document.createElement('button');
+        b1.type = 'button'; b1.className = 'v1b'; b1.innerHTML = IC_COPY + ' 결과 복사';
+        b1.addEventListener('click', function () { copyBtn.click(); });
+        row.appendChild(b1);
+        row.hidden = false;
+      }
+      var r2 = document.createElement('button');
+      r2.type = 'button'; r2.className = 'v1b gh'; r2.innerHTML = IC_RESET + ' 초기화';
+      r2.addEventListener('click', function () {
+        try { history.replaceState(null, '', location.pathname); } catch (e) {}
+        location.href = location.pathname;
+      });
+      row.appendChild(r2);
+      row.hidden = false;
+    } else if (hasPrint) {
+      var pr = document.createElement('button');
+      pr.type = 'button'; pr.className = 'v1b'; pr.innerHTML = IC_PRINT + ' 인쇄·PDF';
+      pr.addEventListener('click', function () {
+        var src = $('[data-print]');
+        if (src) { src.click(); return; }
+        if (window.HJ && window.HJ.openPrint) window.HJ.openPrint(); else window.print();
+      });
+      row.appendChild(pr);
+      var png = document.createElement('button');
+      png.type = 'button'; png.className = 'v1b gh'; png.innerHTML = IC_IMG + ' PNG';
+      png.addEventListener('click', function () {
+        if (window.HJ && window.HJ.savePng) window.HJ.savePng();
+      });
+      row.appendChild(png);
+      row.hidden = false;
+    }
+  }
+
+  /* ---------------------------------------------------------
+     2) 12개 단위 페이지네이션
+     --------------------------------------------------------- */
+  function makePager(cfg) {
+    var box = $(cfg.sel);
+    if (!box) return;
+    if (cfg.hideEls) cfg.hideEls.forEach(function (s) { $$(s).forEach(function (e) { e.style.display = 'none'; }); });
+    var per = cfg.per || PER;
+    var page = 1;
+    var busy = false;
+    var timer = null;
+    var nav = document.createElement('nav');
+    nav.className = 'v1-pg no-print';
+    nav.setAttribute('aria-label', '페이지');
+    nav.hidden = true;
+
+    function kids() {
+      return Array.prototype.slice.call(box.children).filter(function (el) {
+        if (el.nodeType !== 1) return false;
+        if (el.id === 'v1count') return false;
+        if (cfg.item && !el.matches(cfg.item)) return false;
+        if (cfg.labels && el.matches(cfg.labels)) return false;
+        return true;
+      });
+    }
+    function realVisible(el) {
+      return !el.hidden && !el.classList.contains('hidden') && !el.classList.contains('v1-off');
+    }
+    var mo = null;
+    function render() {
+      busy = true;
+      var all = kids();
+      /* 페이지 필터로 숨겨진 항목을 뺀 목록 */
+      var list = all.filter(function (el) { return !el.hidden && !el.classList.contains('hidden'); });
+      var pages = Math.max(1, Math.ceil(list.length / per));
+      if (page > pages) page = pages;
+      var start = (page - 1) * per;
+      var onSlice = {};
+      list.forEach(function (el, i) { onSlice[all.indexOf(el)] = (i >= start && i < start + per); });
+      all.forEach(function (el, i) { el.classList.toggle('v1-off', !onSlice[i]); });
+      /* 하위 그룹 라벨(.sub-head)은 그 그룹 카드가 이쪽에 하나라도 있을 때만 보인다 */
+      if (cfg.labels) {
+        var lab = null, labHas = false;
+        var flush = function () { if (lab) lab.classList.toggle('v1-off', !labHas); };
+        all.forEach(function (el) {
+          if (el.matches(cfg.labels)) { flush(); lab = el; labHas = false; }
+          else if (lab && !el.hidden && !el.classList.contains('hidden') && !el.classList.contains('v1-off')) labHas = true;
+        });
+        flush();
+      }
+      /* 페이지 버튼 */
+      if (pages <= 1) {
+        nav.hidden = true; nav.innerHTML = '';
+      } else {
+        nav.hidden = false;
+        var nums = [];
+        if (pages <= 7) { for (var p = 1; p <= pages; p++) nums.push(p); }
+        else if (page <= 4) { nums = [1, 2, 3, 4, 5, '…', pages]; }
+        else if (page >= pages - 3) { nums = [1, '…', pages - 4, pages - 3, pages - 2, pages - 1, pages]; }
+        else { nums = [1, '…', page - 1, page, page + 1, '…', pages]; }
+        var h = '';
+        h += '<button type="button" class="ar" data-p="' + (page - 1) + '" aria-label="이전 페이지"' + (page <= 1 ? ' disabled' : '') + '>‹</button>';
+        nums.forEach(function (n) {
+          if (n === '…') h += '<span class="dots">…</span>';
+          else h += '<button type="button" data-p="' + n + '"' + (n === page ? ' class="on" aria-current="page"' : '') + '>' + n + '</button>';
+        });
+        h += '<button type="button" class="ar" data-p="' + (page + 1) + '" aria-label="다음 페이지"' + (page >= pages ? ' disabled' : '') + '>›</button>';
+        nav.innerHTML = h;
+        $$('button[data-p]', nav).forEach(function (b) {
+          b.addEventListener('click', function () {
+            var np = +b.getAttribute('data-p');
+            if (!np || np < 1 || np > pages || np === page) return;
+            page = np;
+            busy = false;
+            render();
+            var top = box.getBoundingClientRect().top + window.pageYOffset - 110;
+            if (window.pageYOffset > top) window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+          });
+        });
+      }
+      if (mo) mo.takeRecords(); /* 우리가 바꾼 class 변경은 무시 */
+      busy = false;
+    }
+    function schedule() {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(function () {
+        timer = null;
+        /* 필터 등으로 목록이 바뀌면 1쪽으로 */
+        var sig = kids().map(function (el) { return (el.hidden || el.classList.contains('hidden')) ? '0' : '1'; }).join('');
+        if (sig !== lastSig) { lastSig = sig; page = 1; }
+        render();
+      }, 40);
+    }
+    var lastSig = null;
+    box.parentNode.insertBefore(nav, box.nextSibling);
+    render();
+    mo = new MutationObserver(function (muts) {
+      if (busy) return;
+      for (var i = 0; i < muts.length; i++) {
+        var m = muts[i];
+        var a = m.target;
+        if (!a || a.nodeType !== 1) continue;
+        /* 우리가 붙이는 v1-off 변경은 무시 */
+        if (m.type === 'attributes' && m.attributeName === 'class' && a.classList.contains('v1-off')) continue;
+        if (a.classList && (a.classList.contains('v1-acc-h') || a.classList.contains('v1-acc-b'))) continue;
+        schedule();
+        break;
+      }
+    });
+    mo.observe(box, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
+  }
+
+  /* ---------------------------------------------------------
+     3) 가이드 아코디언
+     --------------------------------------------------------- */
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function makeAccordion(acc) {
+    var items = $$(acc.items);
+    if (!items.length) return;
+    var wrap;
+    if (acc.wrapper) {
+      wrap = document.createElement('div');
+      wrap.className = 'v1-acc' + (acc.items.indexOf('safety') >= 0 ? ' safety-acc' : '');
+      items[0].parentNode.insertBefore(wrap, items[0]);
+    } else {
+      wrap = items[0].parentNode;
+      wrap.classList.add('v1-acc');
+      wrap.classList.remove('dc-grid', 'v1-grid');
+    }
+    if (acc.className) wrap.classList.add(acc.className);
+    var firstOpen = acc.firstOpen == null ? 0 : acc.firstOpen;
+    items.forEach(function (it, i) {
+      var titleEl = acc.title ? $(acc.title, it) : null;
+      var title = titleEl ? norm(titleEl.textContent) : ('항목 ' + (i + 1));
+      if (acc.hideHead) $$(acc.hideHead, it).forEach(function (e) { e.style.display = 'none'; });
+      var body = document.createElement('div');
+      body.className = 'v1-acc-b';
+      while (it.firstChild) body.appendChild(it.firstChild);
+      var h = document.createElement('button');
+      h.type = 'button';
+      h.className = 'v1-acc-h';
+      h.innerHTML = '<span class="no">' + pad2(i + 1) + '</span><span class="ti"></span><i class="cv" aria-hidden="true"></i>';
+      $('.ti', h).textContent = title;
+      h.title = title;
+      it.appendChild(h);
+      it.appendChild(body);
+      it.classList.add('v1-acc-item');
+      if (i === firstOpen) { it.classList.add('open'); h.setAttribute('aria-expanded', 'true'); }
+      else h.setAttribute('aria-expanded', 'false');
+      h.addEventListener('click', function () {
+        var open = it.classList.toggle('open');
+        h.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      if (acc.wrapper) wrap.appendChild(it);
+    });
+    if (acc.wrapper && acc.wrapClass) wrap.classList.add(acc.wrapClass);
+  }
+
+  /* ---------------------------------------------------------
+     초기화
+     --------------------------------------------------------- */
+  function init() {
+    var page = currentPage();
+    var cfg = CFG[page] || {};
+    var bar = buildBar(cfg);
+    if (bar) {
+      var selRow = $('.v1bar-sel', bar);
+      var actRow = $('.v1bar-act', bar);
+      if (cfg.filters && cfg.filters.length) {
+        var sels = cfg.filters.map(function (f) { return f.sel; });
+        cfg.filters.forEach(function (f) { makeSelect(f, selRow, sels); });
+      }
+      makeActions(actRow, page);
+      /* 보여 줄 컨트롤이 없으면 바 자체를 뺀다 (빈 줄 방지) */
+      if (selRow.hidden && actRow.hidden) bar.remove();
+    }
+    if (cfg.accordion) makeAccordion(cfg.accordion);
+    if (cfg.page) makePager(cfg.page);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();

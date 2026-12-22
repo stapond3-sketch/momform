@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://momform.pages.dev/assets/og-default.png">
 <meta property="og:locale" content="ko_KR">
-<meta name="theme-color" content="#FAF8F4">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -118,7 +118,7 @@
 .hj-loading { padding: 40mm 0; text-align: center; color: var(--muted); font-size: 12pt; }
 .data-table { width: 100%; border-collapse: collapse; font-size: 9.6pt; line-height: 1.45; }
 .data-table th, .data-table td { border: 1px solid #aaa; padding: 1.6mm 2mm; text-align: left; vertical-align: top; }
-.data-table th { background: #f4f1ea; font-weight: 800; white-space: nowrap; }
+.data-table th { background: #f6f6f6; font-weight: 800; white-space: nowrap; }
 .data-table td:first-child { text-align: center; font-weight: 800; white-space: nowrap; }
 .hj-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.2mm 4mm; }
 .hj-cell { border: 1.4px solid #999; border-radius: 3mm; padding: 2mm 2.6mm 2.2mm; break-inside: avoid; page-break-inside: avoid; }
@@ -138,12 +138,12 @@
 .rd-h span { display: inline-grid; place-items: center; width: 6mm; height: 6mm; border-radius: 50%; background: #222; color: #fff; font-size: 9pt; font-weight: 800; }
 .rd-table { width: 100%; border-collapse: collapse; font-size: 8.5pt; line-height: 1.42; }
 .rd-table th, .rd-table td { border: 1px solid #999; padding: 1.3mm 1.5mm; text-align: left; vertical-align: top; }
-.rd-table thead th { background: #f4f1ea; font-weight: 800; white-space: nowrap; }
+.rd-table thead th { background: #f6f6f6; font-weight: 800; white-space: nowrap; }
 .rd-table .rd-age { text-align: center; font-weight: 800; white-space: nowrap; }
 .rd-table td:nth-child(2) { min-width: 28mm; }
 .rd-notes { margin: 0; padding-left: 4.6mm; font-size: 8.8pt; line-height: 1.55; color: #222; }
 .rd-notes li { margin-bottom: 1.4mm; }
-.rd-tip { margin: 3mm 0 0; padding: 2.4mm 3mm; border: 1px dashed #888; border-radius: 2.5mm; background: #faf8f3; font-size: 9pt; line-height: 1.5; }
+.rd-tip { margin: 3mm 0 0; padding: 2.4mm 3mm; border: 1px dashed #888; border-radius: 2.5mm; background: #ffffff; font-size: 9pt; line-height: 1.5; }
 @media screen and (min-width: 769px) {
   .hj-levels { max-height: none; overflow: visible; }
 }
@@ -174,6 +174,7 @@
   #printArea .hj-hun small, #printArea .rd-h span { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 </style>
+<link rel="stylesheet" href="assets/v1.css">
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -431,6 +432,7 @@
 </footer>
 
 <script src="assets/app.js"></script>
+<script src="assets/v1.js"></script>
 <script>
 (function(){
   var $ = function(id){ return document.getElementById(id); };

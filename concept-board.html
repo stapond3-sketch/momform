@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://momform.pages.dev/assets/og-default.png">
 <meta property="og:locale" content="ko_KR">
-<meta name="theme-color" content="#FAF8F4">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -93,7 +93,7 @@
 .cb-chip[aria-pressed="true"] { border-color: var(--brand); background: var(--brand); color: #fff; box-shadow: 0 4px 12px -6px rgba(122, 100, 78, .5); }
 .cb-stage { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
 .cb-board {
-  --chalk: #f4efdf; --chalk-y: #ffe27a; --chalk-g: #9be9b8; --chalk-p: #ffa9c2; --chalk-b: #8fd6ff; --chalk-o: #ffbe7d;
+  --chalk: #f6f6f6; --chalk-y: #ffe27a; --chalk-g: #9be9b8; --chalk-p: #ffa9c2; --chalk-b: #8fd6ff; --chalk-o: #ffbe7d;
   position: relative; border-radius: 14px; padding: 12px 14px 10px;
   background:
     radial-gradient(ellipse at 18% 12%, rgba(255,255,255,.07), transparent 55%),
@@ -134,7 +134,7 @@
 .cb-btn:disabled { opacity: .45; cursor: default; }
 .cb-btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
 .cb-btn.primary:hover { filter: brightness(1.06); color: #fff; }
-.cb-btn.speak { background: #1f3d34; border-color: #1f3d34; color: #f4efdf; }
+.cb-btn.speak { background: #1f3d34; border-color: #1f3d34; color: #f6f6f6; }
 .cb-btn.speak:hover { color: #ffe27a; border-color: #1f3d34; }
 .cb-tip { font-size: 12px; color: var(--muted); line-height: 1.55; margin: 8px 0 0; word-break: keep-all; }
 .cb-quiz { margin: 18px 0 0; border: 1.5px solid var(--brand); border-radius: 16px; background: var(--surface); padding: 18px 18px 16px; box-shadow: 0 2px 16px -10px rgba(31, 30, 27, .14); }
@@ -174,6 +174,7 @@
 @media print { .cb-picker, .cb-panel, .cb-quiz, .cb-dots { display: none !important; } .cb-stage { display: block; } }
 
 </style>
+<link rel="stylesheet" href="assets/v1.css">
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -364,6 +365,7 @@
 </footer>
 
 <script src="assets/app.js"></script>
+<script src="assets/v1.js"></script>
 
 <script>
 (function(){

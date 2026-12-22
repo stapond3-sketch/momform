@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="맘폼 MOMFORM — 생활 서식 · 아이 학습지 · 금융 계산기 무료 도구함">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://momform.pages.dev/assets/og-default.png">
-<meta name="theme-color" content="#FAF8F4">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -51,6 +51,7 @@
 
   gtag('config', 'G-1XYWM0FQEH');
 </script>
+<link rel="stylesheet" href="assets/v1.css">
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -179,7 +180,7 @@
           <div class="field">
             <label for="moveDate">이사일</label>
             <input type="date" id="moveDate">
-            <span class="hint" id="dayHint">날짜를 넣으면 오늘 기준 남은 날짜를 알려 드립니다.</span>
+            <span class="hint" id="dayHint"></span>
           </div>
           <div class="field">
             <label for="moveType">계약 형태</label>
@@ -189,7 +190,6 @@
               <option value="buy">매매(내 집)</option>
               <option value="etc">기타(가족·기숙사 등)</option>
             </select>
-            <span class="hint">전월세는 확정일자 항목이 함께 나옵니다.</span>
           </div>
 
           <div class="progress-wrap">
@@ -202,10 +202,8 @@
             <button class="btn btn-primary" type="button" data-print>🖨 요약 인쇄 / PDF</button>
             <button class="btn btn-sm" type="button" id="resetChecks">체크 모두 해제</button>
           </div>
-          <p class="hint" style="margin-top:10px">체크 표시는 서버가 아니라 <b>이 브라우저에만</b> 저장됩니다. 다른 기기와는 공유되지 않습니다.</p>
         </section>
 
-                <p class="tip-line no-print">순서: D-30~16 견적·예약 → D-14~4 이전 신청·포장 → D-3~당일 귀중품·사진 → 이사 후 전입신고 14일 이내.</p>
       <section class="panel no-print" aria-label="이사 준비 체크리스트">
         <h2><span class="dot"></span>이사 준비 체크리스트 <span id="totalBadge" class="muted small" style="font-weight:600;margin-left:auto"></span></h2>
         <div id="taskList">
@@ -279,6 +277,7 @@
 </footer>
 
 <script src="assets/app.js"></script>
+<script src="assets/v1.js"></script>
 <script>
 (function(){
   var $ = function(id){ return document.getElementById(id); };
@@ -371,7 +370,7 @@
       $('bar').style.width = '0%';
       $('countText').textContent = '아직 이사일을 넣지 않았습니다.';
       $('totalBadge').textContent = '';
-      $('dayHint').textContent = '날짜를 넣으면 오늘 기준 남은 날짜를 알려 드립니다.';
+      $('dayHint').textContent = '';
       $('printPreview').classList.add('hidden');
       return;
     }

@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://momform.pages.dev/assets/og-default.png">
 <meta property="og:locale" content="ko_KR">
-<meta name="theme-color" content="#FAF8F4">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -154,9 +154,9 @@
 .dm-weathers span { display: inline-flex; align-items: center; gap: 1mm; border: 1.2px solid #ccc; border-radius: 999px; padding: .5mm 2.2mm .5mm 1.4mm; font-size: 8.8pt; font-weight: 700; color: #555; line-height: 1.3; }
 .dm-weathers span i { font-style: normal; font-size: 11pt; }
 .dm-weathers span em { font-style: normal; }
-.dm-weathers span.is-on { border-color: #333; border-width: 1.8px; color: #111; background: #f1ede4; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.dm-weathers span.is-on { border-color: #333; border-width: 1.8px; color: #111; background: #f6f6f6; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .diary-pic { border: 1.6px solid #555; border-radius: 3mm; height: 104mm; display: grid; place-items: center; margin-bottom: 2.6mm; background: #fff; }
-.diary-pic span { font-size: 9.4pt; font-weight: 600; color: #b0aca3; }
+.diary-pic span { font-size: 9.4pt; font-weight: 600; color: #b0b0b0; }
 .diary-write { border-top: 1.4px solid #333; padding-top: 1.8mm; }
 .diary-write[hidden] { display: none !important; }
 .dwr-label { font-size: 9.4pt; font-weight: 800; color: #333; margin-bottom: 1.4mm; }
@@ -177,7 +177,7 @@
 .bk-block-label { font-size: 10.5pt; font-weight: 800; color: #333; margin-bottom: 1.4mm; display: flex; align-items: center; gap: 1.8mm; }
 .bk-block-label::before { content: ""; width: 2.2mm; height: 2.2mm; border-radius: 50%; background: #555; display: inline-block; }
 .bk-pic { border: 1.6px solid #555; border-radius: 3mm; height: 88mm; display: grid; place-items: center; background: #fff; }
-.bk-pic span { font-size: 9.4pt; font-weight: 600; color: #b0aca3; }
+.bk-pic span { font-size: 9.4pt; font-weight: 600; color: #b0b0b0; }
 .bk-lines i { display: block; height: 10.6mm; border-bottom: 1.2px solid #9a9a9a; }
 .bk-lines i:first-child { border-top: 0; }
 
@@ -220,7 +220,7 @@
   body.print-one #printArea .dt-sheet:not(.print-this) { display: none !important; }
   #printArea .dc-boxes rect { stroke: #8f8f8f !important; }
   #printArea .dm-days span.is-on { background: #333 !important; color: #fff !important; }
-  #printArea .dm-weathers span.is-on { background: #f1ede4 !important; border-color: #333 !important; }
+  #printArea .dm-weathers span.is-on { background: #f6f6f6 !important; border-color: #333 !important; }
   #printArea .diary-pic, #printArea .bk-pic { border-color: #444 !important; }
 }
 
@@ -290,6 +290,7 @@
 }
 </style>
 <style id="thinkPageStyle"></style>
+<link rel="stylesheet" href="assets/v1.css">
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -606,18 +607,7 @@
       </div>
     </div>
 
-    <div class="care-cycle no-print">
-    <div class="cycle-box">
-      <h2><span class="cycle-badge">육아 한 바퀴</span> 다음에 할 일</h2>
-      <p class="cycle-sub">그림일기·독서록을 마쳤으면 칭찬스티커와 다음 나들이다.</p>
-      <p class="cycle-steps"><b>나들이</b> <span aria-hidden="true">→</span> <b>체험학습 신청서·보고서</b> <span aria-hidden="true">→</span> <span class="cur">그림일기·독서록</span> <span aria-hidden="true">→</span> <b>칭찬스티커판</b></p>
-      <div class="cycle-links">
-        <a href="sticker.html"><em>다음 단계</em>칭찬스티커판<span>그림일기·독서록을 마치면 칭찬스티커 한 칸을 붙여요.</span></a>
-        <a href="kids-places.html"><em>다음 나들이</em>나들이·키즈 호텔<span>주말 나들이 다녀와서 그림일기 쓸 곳을 찾아요.</span></a>
-        <a href="exp.html"><em>함께 쓰기</em>교외체험학습 신청서·보고서<span>체험학습 다녀온 날은 신청서와 보고서로 정리해요.</span></a>
-      </div>
-    </div>
-  </div>
+
 
     <div class="related no-print">
       <h2>함께 쓰면 좋은 학습지</h2>
@@ -658,6 +648,7 @@
 </footer>
 
 <script src="assets/app.js"></script>
+<script src="assets/v1.js"></script>
 <script>
 (function(){
   var $ = function(id){ return document.getElementById(id); };

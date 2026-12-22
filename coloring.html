@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="맘폼 MOMFORM — 생활 서식 · 아이 학습지 · 금융 계산기 무료 도구함">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://momform.pages.dev/assets/og-default.png">
-<meta name="theme-color" content="#FAF8F4">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -95,6 +95,7 @@
 
   gtag('config', 'G-1XYWM0FQEH');
 </script>
+<link rel="stylesheet" href="assets/v1.css">
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -221,7 +222,8 @@
         <section class="panel no-print">
           <h2><span class="dot"></span>색칠 도안 고르기</h2>
           <div class="tabs book-tabs" role="tablist" aria-label="색칠 도안 테마">
-            <button class="tab" type="button" role="tab" aria-selected="true" data-book-filter="easy">🐣 유아 도안 <span class="tab-n">6</span></button>
+            <button class="tab" type="button" role="tab" aria-selected="true" data-book-filter="all">전체 <span class="tab-n">33</span></button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-book-filter="easy">🐣 유아 도안 <span class="tab-n">6</span></button>
             <button class="tab" type="button" role="tab" aria-selected="false" data-book-filter="fairy">✨ 요정·공주 <span class="tab-n">6</span></button>
             <button class="tab" type="button" role="tab" aria-selected="false" data-book-filter="robot">🤖 변신로봇 <span class="tab-n">4</span></button>
             <button class="tab" type="button" role="tab" aria-selected="false" data-book-filter="vehicle">🚒 탈것·우주 <span class="tab-n">6</span></button>
@@ -656,13 +658,14 @@
 </footer>
 
 <script src="assets/app.js"></script>
+<script src="assets/v1.js"></script>
 <script>
 (function(){
   var $ = function(id){ return document.getElementById(id); };
   var sheets = Array.prototype.slice.call(document.querySelectorAll('.color-sheet'));
-  var BOOK_NAME = {"easy": "유아 도안", "fairy": "요정·공주", "robot": "변신로봇", "vehicle": "탈것·우주", "animal": "동물·바다", "job": "파티·계절"};
-  var BOOK_COUNT = {"easy": 6, "fairy": 6, "robot": 4, "vehicle": 6, "animal": 7, "job": 4};
-  var currentBook = "easy";
+  var BOOK_NAME = {"all": "전체", "easy": "유아 도안", "fairy": "요정·공주", "robot": "변신로봇", "vehicle": "탈것·우주", "animal": "동물·바다", "job": "파티·계절"};
+  var BOOK_COUNT = {"all": 33, "easy": 6, "fairy": 6, "robot": 4, "vehicle": 6, "animal": 7, "job": 4};
+  var currentBook = "all";
   var currentKey = "easy_princess";
   var grid = $('designGrid');
 
@@ -673,7 +676,7 @@
   function buildGrid(book){
     grid.innerHTML = '';
     sheets.forEach(function(sheet){
-      if (sheet.getAttribute('data-book') !== book) return;
+      if (book !== 'all' && sheet.getAttribute('data-book') !== book) return;
       var key = sheet.getAttribute('data-key');
       var label = sheet.getAttribute('data-label');
       var btn = document.createElement('button');
@@ -724,7 +727,7 @@
     document.querySelectorAll('[data-book-filter]').forEach(function(t){
       t.setAttribute('aria-selected', t.getAttribute('data-book-filter') === book ? 'true' : 'false');
     });
-    var first = sheets.filter(function(s){ return s.getAttribute('data-book') === book; })[0];
+    var first = sheets.filter(function(s){ return book === 'all' || s.getAttribute('data-book') === book; })[0];
     currentKey = first ? first.getAttribute('data-key') : currentKey;
     var n = BOOK_COUNT[book] || 0;
     $('printAll').textContent = n + '장 전체 인쇄';
@@ -744,7 +747,7 @@
   $('printAll').addEventListener('click', function(){
     if (window.HJ && window.HJ.isInApp && window.HJ.isInApp()) { window.HJ.showInAppModal(); return; }
     sheets.forEach(function(sheet){
-      sheet.classList.toggle('print-this', sheet.getAttribute('data-book') === currentBook);
+      sheet.classList.toggle('print-this', currentBook === 'all' || sheet.getAttribute('data-book') === currentBook);
     });
     document.body.classList.add('print-one');
     if (window.HJ && window.HJ.openPrint) window.HJ.openPrint(); else window.print();
@@ -754,7 +757,7 @@
     sheets.forEach(function(sheet){ sheet.classList.remove('print-this'); });
   });
 
-  setBook("easy");
+  setBook("all");
 })();
 </script>
 </body>

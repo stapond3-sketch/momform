@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://momform.pages.dev/assets/og-default.png">
 <meta property="og:locale" content="ko_KR">
-<meta name="theme-color" content="#FAF8F4">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -148,14 +148,14 @@
 .paper.math-sheet { display:flex; flex-direction:column; min-height:250mm; padding:11mm 11mm 9mm; }
 .math-sheet + .math-sheet { margin-top:12px; }
 .math-head { display:flex; justify-content:space-between; align-items:flex-end; gap:5mm; border-bottom:1.6px solid #222; padding-bottom:2.4mm; margin-bottom:3mm; }
-.math-head-kicker { font-size:8.6pt; font-weight:800; letter-spacing:.1em; color:#6b6459; }
+.math-head-kicker { font-size:8.6pt; font-weight:800; letter-spacing:.1em; color:#757575; }
 .math-head h2 { font-size:19pt; font-weight:800; letter-spacing:.03em; margin:.3mm 0 0; line-height:1.15; }
 .math-head-sub { font-size:9.5pt; color:#444; margin:.8mm 0 0; }
 .math-head-meta { font-size:9.3pt; text-align:right; white-space:nowrap; line-height:1.65; }
 .math-head-meta .nb-name { display:inline-block; min-width:20mm; border-bottom:1.2px solid #222; text-align:center; font-weight:800; font-size:10.8pt; }
 .math-body { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; }
-.answer-sheet .math-head { border-bottom-color:#7A644E; }
-.answer-sheet .math-head-sub { color:#7A644E; font-weight:700; }
+.answer-sheet .math-head { border-bottom-color:#0a0a0a; }
+.answer-sheet .math-head-sub { color:#0a0a0a; font-weight:700; }
 
 .math-ctrl .label { display:block; font-size:13px; font-weight:700; color:var(--ink-2); margin-bottom:6px; }
 .math-ctrl .tabs { width:100%; display:flex; }
@@ -176,15 +176,15 @@
 .clock-answer { display:flex; align-items:flex-end; justify-content:center; gap:1.6mm; font-size:12.5pt; font-weight:700; min-height:8.5mm; white-space:nowrap; }
 .clock-answer .qno { font-size:9pt; color:#777; margin-right:1.2mm; align-self:center; }
 .clock-answer .blank { display:inline-block; width:13mm; height:6.5mm; border-bottom:1.4px solid #222; }
-.clock-answer b { color:#8A4B22; font-size:13.5pt; }
+.clock-answer b { color:#0a0a0a; font-size:13.5pt; }
 
 /* 구구단 24문제 */
 .times-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.4mm 3mm; flex:1; align-content:space-around; }
-.times-item { display:flex; align-items:center; gap:1mm; min-width:0; padding:2.2mm .5mm; border-bottom:1px dashed #cfc8bc; font-size:16pt; font-weight:700; font-variant-numeric:tabular-nums; }
+.times-item { display:flex; align-items:center; gap:1mm; min-width:0; padding:2.2mm .5mm; border-bottom:1px dashed #d4d4d4; font-size:16pt; font-weight:700; font-variant-numeric:tabular-nums; }
 .times-no { flex:0 0 6mm; text-align:right; font-size:9.5pt; color:#777; }
 .times-eq { white-space:nowrap; display:inline-flex; align-items:center; gap:1.2mm; }
-.times-blank { display:inline-flex; align-items:center; justify-content:center; width:12mm; height:9mm; border:1.3px solid #555; border-radius:1.5mm; font-size:16pt; font-weight:800; color:#8A4B22; vertical-align:middle; }
-.times-blank.filled { border-color:#8A4B22; background:#FDF5EE; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.times-blank { display:inline-flex; align-items:center; justify-content:center; width:12mm; height:9mm; border:1.3px solid #555; border-radius:1.5mm; font-size:16pt; font-weight:800; color:#0a0a0a; vertical-align:middle; }
+.times-blank.filled { border-color:#0a0a0a; background:#f6f6f6; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 
 /* 1~20 점선 따라쓰기 */
 .trace-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:2.4mm; flex:1; align-content:stretch; }
@@ -197,28 +197,28 @@
 .hundred-grid { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); flex:1; min-height:0; border-top:1.5px solid #333; border-left:1.5px solid #333; }
 .hundred-cell { display:grid; place-items:center; border-right:1px solid #777; border-bottom:1px solid #777; font-size:13.5pt; font-weight:700; font-variant-numeric:tabular-nums; min-height:0; }
 .hundred-cell.blank { color:transparent; }
-.hundred-cell.ans { color:#8A4B22; }
+.hundred-cell.ans { color:#0a0a0a; }
 
 /* 한 자리 덧셈·뺄셈 24문제 */
 .op-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.6mm 3mm; flex:1; align-content:space-around; }
-.op-item { display:flex; align-items:center; gap:1mm; padding:2.4mm .5mm; border-bottom:1px dashed #cfc8bc; font-size:16pt; font-weight:700; font-variant-numeric:tabular-nums; min-width:0; }
+.op-item { display:flex; align-items:center; gap:1mm; padding:2.4mm .5mm; border-bottom:1px dashed #d4d4d4; font-size:16pt; font-weight:700; font-variant-numeric:tabular-nums; min-width:0; }
 .op-no { flex:0 0 6mm; text-align:right; font-size:9.5pt; color:#777; }
 .op-eq { white-space:nowrap; display:inline-flex; align-items:center; gap:1mm; }
-.op-blank { display:inline-flex; align-items:center; justify-content:center; width:12mm; height:9mm; border:1.3px solid #555; border-radius:1.5mm; font-weight:800; color:#8A4B22; }
-.op-blank.filled { border-color:#8A4B22; background:#FDF5EE; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.op-blank { display:inline-flex; align-items:center; justify-content:center; width:12mm; height:9mm; border:1.3px solid #555; border-radius:1.5mm; font-weight:800; color:#0a0a0a; }
+.op-blank.filled { border-color:#0a0a0a; background:#f6f6f6; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 
 /* 받아올림 두 자리 연산 16문제 */
 .vert-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.2mm 8mm; flex:1; align-content:space-around; }
-.vert-item { display:grid; grid-template-columns:7mm minmax(0,1fr); align-items:center; border-bottom:1px dashed #cfc8bc; padding:1.5mm 1mm; min-width:0; }
+.vert-item { display:grid; grid-template-columns:7mm minmax(0,1fr); align-items:center; border-bottom:1px dashed #d4d4d4; padding:1.5mm 1mm; min-width:0; }
 .vert-no { font-size:9.5pt; color:#777; font-weight:700; text-align:right; padding-right:2mm; align-self:start; }
 .vert-calc { width:31mm; margin:0 auto; font-size:18pt; font-weight:700; line-height:1.1; font-variant-numeric:tabular-nums; }
 .vert-num { text-align:right; padding-right:1mm; }
 .vert-line-row { display:flex; align-items:flex-end; justify-content:space-between; }
-.vert-op { display:inline-block; width:5mm; text-align:center; color:#8A4B22; }
+.vert-op { display:inline-block; width:5mm; text-align:center; color:#0a0a0a; }
 .vert-rule { border-top:1.6px solid #222; margin:1mm 0 1.4mm; }
 .vert-ans { min-height:10mm; display:flex; justify-content:flex-end; align-items:center; padding-right:1mm; }
 .vert-blank { display:inline-block; width:18mm; height:9mm; border:1.3px solid #555; border-radius:1.5mm; }
-.vert-ans b { color:#8A4B22; font-size:18pt; }
+.vert-ans b { color:#0a0a0a; font-size:18pt; }
 
 /* ===== 초등 문제집급 확장 (2026-12-21) ===== */
 .math-tabs { flex-wrap: wrap; }
@@ -226,35 +226,35 @@
 .vert-calc.wide { width: 36mm; }
 .vert-blank.wide { width: 21mm; }
 .dv-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.4mm 6mm; flex:1; align-content:space-around; }
-.dv-item { display:flex; align-items:center; gap:1.5mm; padding:2mm 1mm; border-bottom:1px dashed #cfc8bc; font-size:15pt; font-weight:700; min-width:0; flex-wrap:wrap; font-variant-numeric:tabular-nums; }
+.dv-item { display:flex; align-items:center; gap:1.5mm; padding:2mm 1mm; border-bottom:1px dashed #d4d4d4; font-size:15pt; font-weight:700; min-width:0; flex-wrap:wrap; font-variant-numeric:tabular-nums; }
 .dv-eq { white-space:nowrap; }
 .dv-blanks { display:inline-flex; align-items:center; gap:1.2mm; font-size:10.5pt; font-weight:700; color:#444; white-space:nowrap; }
 .dv-blanks .op-blank { width:11mm; height:8mm; }
-.dv-blanks .op-blank.filled { color:#8A4B22; }
-.dv-blanks b { color:#8A4B22; font-size:15pt; }
+.dv-blanks .op-blank.filled { color:#0a0a0a; }
+.dv-blanks b { color:#0a0a0a; font-size:15pt; }
 .dv-item .op-no { flex:0 0 6mm; text-align:right; font-size:9.5pt; color:#777; }
 .fd-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.4mm 6mm; flex:1; align-content:space-around; }
-.fd-item { display:flex; align-items:center; gap:2mm; padding:1.8mm 1mm; border-bottom:1px dashed #cfc8bc; font-size:15pt; font-weight:700; min-width:0; flex-wrap:nowrap; font-variant-numeric:tabular-nums; }
+.fd-item { display:flex; align-items:center; gap:2mm; padding:1.8mm 1mm; border-bottom:1px dashed #d4d4d4; font-size:15pt; font-weight:700; min-width:0; flex-wrap:nowrap; font-variant-numeric:tabular-nums; }
 .fd-item .op-no { flex:0 0 6mm; text-align:right; font-size:9.5pt; color:#777; }
 .fd-expr { display:inline-flex; align-items:center; gap:1.5mm; white-space:nowrap; }
 .frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.08; font-size:14pt; font-weight:800; margin:0 0.4mm; }
 .frac .fn { padding:0 1.4mm; border-bottom:1.4px solid #222; }
 .frac .fd { padding:0 1.4mm; }
-.fd-cmp { display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; width:11mm; height:9mm; border:1.3px solid #555; border-radius:1.5mm; font-weight:800; color:#8A4B22; font-size:15pt; }
-.fd-cmp.filled { border-color:#8A4B22; background:#FDF5EE; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-.fd-ans { display:inline-flex; align-items:center; justify-content:center; min-width:18mm; height:11mm; border:1.3px solid #555; border-radius:1.5mm; font-weight:800; color:#8A4B22; font-size:15pt; padding:0 2mm; }
-.fd-ans.filled { border-color:#8A4B22; background:#FDF5EE; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.fd-cmp { display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; width:11mm; height:9mm; border:1.3px solid #555; border-radius:1.5mm; font-weight:800; color:#0a0a0a; font-size:15pt; }
+.fd-cmp.filled { border-color:#0a0a0a; background:#f6f6f6; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.fd-ans { display:inline-flex; align-items:center; justify-content:center; min-width:18mm; height:11mm; border:1.3px solid #555; border-radius:1.5mm; font-weight:800; color:#0a0a0a; font-size:15pt; padding:0 2mm; }
+.fd-ans.filled { border-color:#0a0a0a; background:#f6f6f6; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 .fd-ans .frac { font-size:11.5pt; margin:0; }
-.fd-ans .frac .fn { border-bottom-color:#8A4B22; }
+.fd-ans .frac .fn { border-bottom-color:#0a0a0a; }
 .fd-ans b { font-size:15pt; }
 .life-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2mm 5mm; flex:1; align-content:space-around; }
-.life-item { display:flex; flex-direction:column; gap:1.2mm; padding:1.6mm 1mm; border-bottom:1px dashed #cfc8bc; min-width:0; }
+.life-item { display:flex; flex-direction:column; gap:1.2mm; padding:1.6mm 1mm; border-bottom:1px dashed #d4d4d4; min-width:0; }
 .life-q { display:flex; gap:1.6mm; font-size:12.2pt; font-weight:700; line-height:1.45; word-break:keep-all; }
 .life-q .op-no { flex:0 0 5mm; text-align:right; font-size:9.5pt; color:#777; padding-top:1mm; }
 .life-a { display:flex; align-items:center; justify-content:flex-end; gap:1.5mm; font-size:11pt; font-weight:700; color:#444; }
 .life-a .op-blank { width:24mm; height:8.5mm; }
 .life-a .op-blank.filled { width:auto; min-width:24mm; padding:0 2mm; white-space:nowrap; display:inline-flex; align-items:center; justify-content:center; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-.life-a b { color:#8A4B22; font-size:12.5pt; }
+.life-a b { color:#0a0a0a; font-size:12.5pt; }
 .bundle-note { font-size:12px; color:var(--muted); margin:-4px 0 10px; line-height:1.55; }
 @media print {
   body.bundle-print #printArea .bundle-extra { display: flex !important; }
@@ -268,7 +268,7 @@
 .rm-lead { font-size: 13.4px; color: var(--ink-2); line-height: 1.65; margin: 0 0 12px; }
 table.rm-table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
 table.rm-table th, table.rm-table td { border: 1px solid var(--line); padding: 8px 9px; text-align: left; vertical-align: top; line-height: 1.55; }
-table.rm-table th { background: var(--bg-soft, #f7f3ea); font-weight: 800; white-space: nowrap; }
+table.rm-table th { background: var(--bg-soft, #f6f6f6); font-weight: 800; white-space: nowrap; }
 table.rm-table td:first-child { white-space: nowrap; }
 table.rm-table td:first-child span { font-weight: 700; color: var(--brand); font-size: 11.5px; }
 .rm-note { font-size: 11.8px; color: var(--muted); line-height: 1.6; margin: 10px 0 0; }
@@ -332,6 +332,7 @@ table.rm-table td:first-child span { font-weight: 700; color: var(--brand); font
   }
 }
 </style>
+<link rel="stylesheet" href="assets/v1.css">
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -647,36 +648,6 @@ table.rm-table td:first-child span { font-weight: 700; color: var(--brand); font
       <p class="rm-note">※ 교재의 단계·대상은 출판사 공식 안내를 기준으로 정리했어요. <b>시매쓰</b>는 공식 홈페이지(cmath.co.kr) 안내 — 1031 키즈 만3~6세 / 1031 초등 1~6 / 1031 Pre 초등 1학년 과정 이수 1~2학년 / 상위권연산960 7세~초등4 / 상위권도형·측정·문제해결960 7세·초등1~4 / 이것이 연산이다·도형이다 초등1~6 / 중등수학 초등 고학년~중학생. <b>기적의 계산법</b>(길벗스쿨)은 공식 도서 안내 기준 학년 표기가 권장 학년이에요(3~4권 세 자리 수 덧셈·뺄셈·구구단, 7권 분수 덧셈뺄셈, 10권 분수·소수 나눗셈, 12권 비와 비율). 구매 전 최신 판본과 아이 수준을 함께 확인해 주세요.</p>
     </section>
 
-    <!-- ================= 수 감각 놀이·교구 ================= -->
-    <section class="al-sec" aria-labelledby="mpAlH">
-      <h2 class="al-h2" id="mpAlH">🧩 수 감각 놀이·교구 아이디어</h2>
-      <div class="al-grid">
-        <article class="al-card">
-          <div class="al-thumb al-thumb-green" aria-hidden="true">🍇</div>
-          <div class="al-body">
-            <p class="al-meta">수와 양의 일치</p>
-            <h4 class="al-title">포도알·몬스터·숫자 피자 세기</h4>
-            <p class="al-desc">숫자만 많이 알아도 수와 양이 일치하지 않으면 진짜 아는 게 아니에요. 숫자만큼 색종이 동그라미를 붙이거나, 몬스터 입에 숫자만큼 먹이를 그리거나, 요리사 놀이로 피자 토핑을 세어 봐요.</p>
-          </div>
-        </article>
-        <article class="al-card">
-          <div class="al-thumb al-thumb-yellow" aria-hidden="true">🎲</div>
-          <div class="al-body">
-            <p class="al-meta">4~7세 연산 보드게임 탑7</p>
-            <h4 class="al-title">문제집 대신 하원 후 보드게임</h4>
-            <p class="al-desc">캔디파티(세기·짝홀) · 카운트 유어 치킨(수와 양) · 타임텔링(시계) · 메이크어파이(분수) · 콘질라(크기 비교) · 더블셔터(덧셈 조합) · 벤도미노(수량·공간·전략).</p>
-          </div>
-        </article>
-        <article class="al-card">
-          <div class="al-thumb al-thumb-blue" aria-hidden="true">🖐️</div>
-          <div class="al-body">
-            <p class="al-meta">수감각 꿀템 3가지</p>
-            <h4 class="al-title">교구·매파빌·보드게임 순서</h4>
-            <p class="al-desc">계산보다 직접 만지고 옮기고 나눠 보는 경험이 먼저예요. 뜯고 접고 붙이며 배우는 사고력 수학(매파빌 STEP 1~3)은 규칙 찾기·도형·측정·확률을 다뤄요. 엄마표 지도서가 함께 있어요.</p>
-          </div>
-        </article>
-      </div>
-    </section>
 
     <div class="ad-slot no-print" aria-hidden="true">
       <div>
@@ -1102,7 +1073,7 @@ table.rm-table td:first-child span { font-weight: 700; color: var(--brand); font
     var ha = (h % 12) * 30 + m * 0.5;
     var ma = m * 6;
     parts.push('<line x1="100" y1="100" x2="100" y2="57" stroke="#1F1E1B" stroke-width="8" stroke-linecap="round" transform="rotate(' + ha + ' 100 100)"/>');
-    parts.push('<line x1="100" y1="100" x2="100" y2="34" stroke="#A85A3A" stroke-width="4.6" stroke-linecap="round" transform="rotate(' + ma + ' 100 100)"/>');
+    parts.push('<line x1="100" y1="100" x2="100" y2="34" stroke="#0a0a0a" stroke-width="4.6" stroke-linecap="round" transform="rotate(' + ma + ' 100 100)"/>');
     parts.push('<circle cx="100" cy="100" r="6.5" fill="#1F1E1B"/><circle cx="100" cy="100" r="2.2" fill="#fff"/>');
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="' + h + '시 ' + m + '분을 나타내는 아날로그 시계">' + parts.join('') + '</svg>';
   }
@@ -1481,5 +1452,6 @@ table.rm-table td:first-child span { font-weight: 700; color: var(--brand); font
 </footer>
 
 <script src="assets/app.js"></script>
+<script src="assets/v1.js"></script>
 </body>
 </html>
