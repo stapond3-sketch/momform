@@ -472,10 +472,52 @@
     } catch (e) {}
     return base + '.png';
   }
-  var PNG_OVERRIDE_CSS = '\n#printArea{margin:0 !important;padding:0 !important;background:#fff !important;}' +
+  var PNG_OVERRIDE_CSS = '\nhtml,body{margin:0 !important;padding:0 !important;background:#fff !important;}' +
+    '\n#printArea{margin:0 !important;padding:0 !important;background:#fff !important;}' +
     '\n#printArea .paper{border:0 !important;border-radius:0 !important;box-shadow:none !important;margin:0 !important;}' +
     '\n#printArea .paper:only-child{width:100% !important;max-width:none !important;}' +
+    '\n#printArea .paper:not(.a5){min-height:297mm !important;}' +
+    '\n#printArea .paper.a5{width:148mm !important;min-height:196mm !important;}' +
     '\n.hidden{display:none !important;}\n';
+  var PNG_A4_WIDTH = 794; /* CSS px — A4 210mm 기준 데스크톱 레이아웃 폭 */
+  var PNG_OUT_WIDTH = 1654; /* 약 200dpi */
+
+  /* 화면 폭(모바일)과 상관없이 A4(794px) 폭에서 레이아웃을 계산한 뒤,
+     그 결과를 고해상도 PNG로 굽는다. (모바일 폭으로 캡처해 잘리던 문제 수정 2026-12-22) */
+  function renderSheetAtA4(clone, css) {
+    return new Promise(function (resolve, reject) {
+      var frame = document.createElement('iframe');
+      frame.setAttribute('aria-hidden', 'true');
+      frame.setAttribute('tabindex', '-1');
+      frame.style.cssText = 'position:fixed;left:-10000px;top:0;width:' + PNG_A4_WIDTH + 'px;height:1200px;border:0;visibility:hidden;pointer-events:none;';
+      document.body.appendChild(frame);
+      var cleanup = function () { try { if (frame.parentNode) frame.parentNode.removeChild(frame); } catch (e) {} };
+      try {
+        var doc = frame.contentDocument || frame.contentWindow.document;
+        var bodyCls = (document.body.className || '').replace(/\b(hj-png-busy|hj-modal-open)\b/g, '').trim();
+        doc.open();
+        doc.write('<!DOCTYPE html><html><head><meta charset="utf-8"><style>' +
+          css.replace(/<\/style/gi, '<\\/style') +
+          '</style></head><body' + (bodyCls ? ' class="' + bodyCls.replace(/"/g, '&quot;') + '"' : '') + '>' +
+          '<div id="printArea" style="width:' + PNG_A4_WIDTH + 'px;margin:0;padding:0;background:#fff;">' +
+          clone.outerHTML + '</div></body></html>');
+        doc.close();
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            try {
+              var pa = doc.getElementById('printArea');
+              pa.setAttribute('xmlns', 'http://www.w3.org/1999/xhtml');
+              var h = Math.ceil(pa.getBoundingClientRect().height || 0);
+              if (!h || h < 200) h = 1123; /* A4 최소 높이 */
+              var xml = new frame.contentWindow.XMLSerializer().serializeToString(pa);
+              cleanup();
+              resolve({ xml: xml, cssW: PNG_A4_WIDTH, cssH: h });
+            } catch (e) { cleanup(); reject(e); }
+          });
+        });
+      } catch (e) { cleanup(); reject(e); }
+    });
+  }
 
   function savePng() {
     if (isInApp()) { showInAppModal(); return; }
@@ -488,23 +530,22 @@
     window.__hjSavingPng = true;
     document.body.classList.add('hj-png-busy');
     toast('🖼 이미지(PNG)로 만드는 중…', 4000);
-    var rect = sheet.getBoundingClientRect();
-    var cssW = Math.max(320, Math.round(rect.width || 794));
-    var cssH = Math.max(320, Math.round(rect.height || 1123));
-    var OUT_W = 1654; // A4 약 200dpi
-    var OUT_H = Math.min(4200, Math.round(OUT_W * cssH / cssW));
-    var clone = sheet.cloneNode(true);
-    copyFormState(sheet, clone);
-    inlineImages(clone).then(function () {
-      var holder = document.createElement('div');
-      holder.id = 'printArea';
-      holder.setAttribute('xmlns', 'http://www.w3.org/1999/xhtml');
-      holder.style.cssText = 'width:' + cssW + 'px;min-height:' + cssH + 'px;background:#fff;margin:0;padding:0;';
-      holder.appendChild(clone);
-      var css = cssTextAll() + PNG_OVERRIDE_CSS;
-      var xml = new XMLSerializer().serializeToString(holder);
+    var cloneForImages = sheet.cloneNode(true);
+    copyFormState(sheet, cloneForImages);
+    var baseCss = cssTextAll();
+    inlineImages(cloneForImages).then(function () {
+      var holderForRender = cloneForImages;
+      return renderSheetAtA4(holderForRender, baseCss + PNG_OVERRIDE_CSS);
+    }).then(function (res) {
+      var cssW = res.cssW, cssH = res.cssH;
+      var OUT_W = PNG_OUT_WIDTH;
+      var OUT_H = Math.round(OUT_W * cssH / cssW);
+      if (OUT_H > 16000) { /* 매우 긴 내용은 비율을 유지한 채 줄여 캔버스 한도를 지킨다 */
+        OUT_W = Math.round(OUT_W * 16000 / OUT_H); OUT_H = 16000;
+      }
+      var css = baseCss + PNG_OVERRIDE_CSS;
       var html = '<div xmlns="http://www.w3.org/1999/xhtml" style="width:' + cssW + 'px;background:#fff;">' +
-        '<style type="text/css"><![CDATA[' + css.replace(/\]\]>/g, ']]]]><![CDATA[>') + ']]></style>' + xml + '</div>';
+        '<style type="text/css"><![CDATA[' + css.replace(/\]\]>/g, ']]]]><![CDATA[>') + ']]></style>' + res.xml + '</div>';
       var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + OUT_W + '" height="' + OUT_H +
         '" viewBox="0 0 ' + cssW + ' ' + cssH + '"><foreignObject x="0" y="0" width="' + cssW + '" height="' + cssH + '">' +
         html + '</foreignObject></svg>';
@@ -516,7 +557,7 @@
         img.onerror = function () { reject(new Error('svg render failed')); };
       });
       img.src = url;
-      loaded.then(function () {
+      return loaded.then(function () {
         var canvas = document.createElement('canvas');
         canvas.width = OUT_W; canvas.height = OUT_H;
         var ctx = canvas.getContext('2d');
@@ -545,12 +586,12 @@
         setTimeout(function () { URL.revokeObjectURL(dl); }, 5000);
         toast('🖼 PNG 이미지로 저장했어요. 사진 앱 · 다운로드 폴더를 확인해 주세요.');
         track('save_png', { page_path: pagePath(), form_title: formTitle() });
-      }).catch(function () {
-        toast('이미지 저장이 어려워요. 인쇄 / PDF를 눌러 저장해 주세요.');
-      }).then(function () {
-        window.__hjSavingPng = false;
-        document.body.classList.remove('hj-png-busy');
       });
+    }).catch(function () {
+      toast('이미지 저장이 어려워요. 인쇄 / PDF를 눌러 저장해 주세요.');
+    }).then(function () {
+      window.__hjSavingPng = false;
+      document.body.classList.remove('hj-png-busy');
     });
   }
 

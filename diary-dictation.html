@@ -55,7 +55,7 @@
       "name": "빈 10칸 받아쓰기 공책도 인쇄할 수 있나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "네. 급수 목록 맨 아래 ‘빈 10칸 공책’을 고르면 10칸 칸이 20줄 있는 빈 공책이 나와요. 부모님이 불러 주는 낱말이나 문장을 받아쓰는 연습에 쓰세요."
+        "text": "네. 급수 목록 맨 아래 ‘빈 10칸 공책’을 고르면 큰 정사각형 10칸 칸이 한 장에 8줄씩, 두 장 모두 16줄이 나와요. 부모님이 불러 주는 낱말이나 문장을 받아쓰는 연습에 쓰세요."
       }
     },
     {
@@ -135,9 +135,12 @@
 .dc-line .dc-guide { stroke: #d4d4d4; stroke-width: 1.1; stroke-dasharray: 3 3.5; }
 .dc-line .dc-dot { fill: none; stroke: #8e97a2; stroke-width: 1.7; stroke-dasharray: 3 2.2; stroke-linejoin: round; stroke-linecap: round; font-weight: 700; letter-spacing: .02em; font-family: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif; }
 .dc-boxes rect { fill: #fff; stroke: #a6a6a6; stroke-width: 1.2; }
-.dc-blank-block .dc-num { margin-top: 1.2mm; }
-.dc-blank-list { gap: 1.6mm; }
-.dc-blank-list .dc-block { grid-template-columns: 7mm minmax(0, 1fr); }
+.dc-blank-sheet { padding: 15mm 12mm; }
+.dc-blank-list { gap: 5mm; }
+.dc-blank-list .dc-block { grid-template-columns: 8mm minmax(0, 1fr); gap: 2mm; align-items: center; }
+.dc-blank-list .dc-num { margin-top: 0; width: 7.4mm; height: 7.4mm; font-size: 10.5pt; }
+.dc-boxes-sq { width: 100%; height: auto; display: block; }
+.dc-boxes-sq rect { fill: #fff; stroke: #2f2f2f; stroke-width: 1.4; }
 
 /* 그림일기장 */
 .diary-meta { border: 1.4px solid #555; border-radius: 3mm; padding: 2.4mm 3.2mm; margin-bottom: 2.6mm; display: flex; flex-direction: column; gap: 1.6mm; }
@@ -188,6 +191,15 @@
   .dc-num { width: 15px; height: 15px; font-size: 10px; margin-top: 1.5mm; }
   .dc-block { grid-template-columns: 5.5mm minmax(0, 1fr); gap: 1mm; }
   .dc-list { gap: 1.4mm; }
+  .dc-blank-sheet { padding: 8mm 6mm; }
+  .dc-blank-sheet .sheet-head { gap: 2mm; }
+  .dc-blank-sheet .sh-title { font-size: 14px; white-space: nowrap; }
+  .dc-blank-sheet .sh-title small { font-size: 8.5px; }
+  .dc-blank-sheet .sh-meta { font-size: 9.5px; line-height: 1.45; }
+  .dc-blank-sheet .sheet-note { font-size: 10px; margin: -0.5mm 0 2.4mm; }
+  .dc-blank-list { gap: 2.8mm; }
+  .dc-blank-list .dc-block { gap: 1.4mm; }
+  .dc-blank-list .dc-num { width: 5.8mm; height: 5.8mm; font-size: 8.5px; }
   .dm-label { flex: 0 0 10mm; font-size: 10.5px; }
   .dm-date { font-size: 13px; }
   .dm-days span { width: 20px; height: 20px; font-size: 11px; }
@@ -700,6 +712,13 @@
     }
     return s + '</svg>';
   }
+  function squareRow(){
+    var s = '<svg class="dc-boxes dc-boxes-sq" viewBox="0 0 360 36" aria-hidden="true">';
+    for (var i = 0; i < 10; i++){
+      s += '<rect x="' + (i * 36 + 0.9) + '" y="0.9" width="34.2" height="34.2" rx="2.4"/>';
+    }
+    return s + '</svg>';
+  }
   function partCount(L){ return L.level <= 2 ? 1 : 2; }
   function partSize(L){ return partCount(L) === 1 ? 10 : 5; }
 
@@ -721,15 +740,17 @@
       '<div class="dc-list">' + blocks + '</div></article>';
   }
 
-  function blankSheet(){
+  var BLANK_PER_PAGE = 8;
+  function blankSheet(page){
+    var start = page * BLANK_PER_PAGE + 1, end = start + BLANK_PER_PAGE - 1;
     var rows = '';
-    for (var i = 1; i <= 20; i++){
-      rows += '<div class="dc-block"><span class="dc-num">' + i + '</span><div class="dc-rows">' + blankRow() + '</div></div>';
+    for (var i = start; i <= end; i++){
+      rows += '<div class="dc-block"><span class="dc-num">' + i + '</span><div class="dc-rows">' + squareRow() + '</div></div>';
     }
-    return '<article class="paper sheet dt-sheet dc-sheet hidden" data-key="dict-blank" data-tab="dict" data-level="blank" data-part="0" data-label="빈 10칸 받아쓰기 공책">' +
+    return '<article class="paper sheet dt-sheet dc-sheet dc-blank-sheet hidden" data-key="dict-blank-' + page + '" data-tab="dict" data-level="blank" data-part="' + page + '" data-label="빈 10칸 받아쓰기 공책 ' + (page + 1) + '쪽">' +
       '<div class="sheet-head"><div class="sh-title"><small>맘폼 · 빈 10칸 받아쓰기 공책</small>빈 10칸 받아쓰기 공책</div>' +
       '<div class="sh-meta">이름 <b class="sh-name">○○○</b><br>날짜 ____년 __월 __일</div></div>' +
-      '<p class="sheet-note">부모님이 불러 주는 낱말이나 문장을 10칸에 받아 써 보세요. 모두 20줄이에요.</p>' +
+      '<p class="sheet-note">부모님이 불러 주는 낱말이나 문장을 10칸에 받아 써 보세요. ' + (page + 1) + '쪽 · ' + start + '~' + end + '번</p>' +
       '<div class="dc-list dc-blank-list">' + rows + '</div></article>';
   }
 
@@ -738,7 +759,7 @@
     DICT.forEach(function(L){
       for (var p = 0; p < partCount(L); p++) html += dictSheet(L, p);
     });
-    html += blankSheet();
+    html += blankSheet(0) + blankSheet(1);
     host.innerHTML = html;
   }
 
@@ -746,7 +767,7 @@
     var html = DICT.map(function(L){
       return '<button class="dt-level" type="button" data-level-filter="' + L.level + '" data-level="' + L.level + '" aria-pressed="' + (L.level === state.level ? 'true' : 'false') + '"><b>' + L.level + '급</b><small>' + esc(L.desc) + '</small></button>';
     }).join('');
-    html += '<button class="dt-level" type="button" data-filter="dt-blank" data-level="blank" aria-pressed="false"><b>빈 10칸 공책</b><small>내가 고른 문장 받아쓰기 · 20줄</small></button>';
+    html += '<button class="dt-level" type="button" data-filter="dt-blank" data-level="blank" aria-pressed="false"><b>빈 10칸 공책</b><small>8줄씩 2장 · 큰 정사각형 칸</small></button>';
     $('dtLevels').innerHTML = html;
     $('dtLevels').querySelectorAll('[data-level]').forEach(function(b){
       b.addEventListener('click', function(){
@@ -771,9 +792,12 @@
   function updateDictTexts(){
     var L = currentDictLevel();
     if (!L){
-      $('currentName').textContent = '빈 10칸 받아쓰기 공책 · A4 미리보기';
-      $('dtNote').textContent = '빈 10칸 공책 — 10칸 칸이 20줄 있어요. 부모님이 불러 주는 낱말·문장을 받아쓰는 연습에 좋아요.';
-      $('printAll').hidden = true;
+      var bp = state.level === 'blank' ? (state.part || 0) : 0;
+      var bs = bp * BLANK_PER_PAGE + 1;
+      $('currentName').textContent = '빈 10칸 받아쓰기 공책 ' + (bp + 1) + '쪽(' + bs + '~' + (bs + BLANK_PER_PAGE - 1) + '번) · A4 미리보기';
+      $('dtNote').textContent = '빈 10칸 공책 — 한 장에 8줄씩 두 장, 모두 16줄이에요. 큰 정사각형 칸이라 연필로 쓰기 좋아요.';
+      $('printAll').hidden = state.level !== 'blank';
+      $('printAll').textContent = '빈 공책 전체 2장 인쇄';
       return;
     }
     var size = partSize(L), start = state.part * size, end = Math.min(L.sents.length, start + size);
@@ -800,17 +824,21 @@
       });
       var L = currentDictLevel();
       var parts = $('dtParts');
-      if (L && partCount(L) === 2){
+      var isBlank = !L && state.level === 'blank';
+      if ((L && partCount(L) === 2) || isBlank){
         parts.hidden = false;
+        if (isBlank && state.part > 1) state.part = 0;
         parts.querySelectorAll('[data-dt-part]').forEach(function(b){
-          var on = +b.getAttribute('data-dt-part') === state.part;
+          var p = +b.getAttribute('data-dt-part');
+          var on = p === state.part;
+          b.textContent = isBlank ? (p === 0 ? '1~8번' : '9~16번') : (p === 0 ? '1~5번' : '6~10번');
           b.classList.toggle('btn-primary', on);
           b.classList.toggle('btn-sm', !on);
         });
       } else {
         parts.hidden = true;
       }
-      var key = L ? ('dict-' + L.level + '-' + state.part) : 'dict-blank';
+      var key = L ? ('dict-' + L.level + '-' + state.part) : ('dict-blank-' + (state.part || 0));
       showOnly(key);
       updateDictTexts();
     } else if (tab === 'diary'){
@@ -1036,9 +1064,10 @@
   $('printAll').addEventListener('click', function(){
     if (window.HJ && window.HJ.isInApp && window.HJ.isInApp()) { window.HJ.showInAppModal(); return; }
     var L = currentDictLevel();
-    if (!L) return;
+    var lv = L ? String(L.level) : (state.level === 'blank' ? 'blank' : null);
+    if (!lv) return;
     allSheets.forEach(function(s){
-      var on = s.getAttribute('data-level') === String(L.level) && s.getAttribute('data-tab') === 'dict';
+      var on = s.getAttribute('data-level') === lv && s.getAttribute('data-tab') === 'dict';
       s.classList.toggle('print-this', on);
       if (on) s.classList.remove('hidden');
     });
