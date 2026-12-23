@@ -2175,6 +2175,35 @@ body.verse-soon .only-v1 { display: none !important; }
 .gg-day[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); }
 .gg-day[aria-pressed="true"] b, .gg-day[aria-pressed="true"] span { color: #fff; }
 
+/* 월간 달력 (일~토 7열) */
+.gg-cal-wrap { margin: 0 0 16px; }
+.gg-cal-head { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+.gg-cal-title { font-size: 16px; font-weight: 800; letter-spacing: -.03em; color: var(--ink); text-align: center; min-width: 104px; }
+.gg-cal-nav { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 17px; font-weight: 800; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+.gg-cal-nav:hover:not(:disabled) { border-color: var(--ink); }
+.gg-cal-nav:disabled { opacity: .3; cursor: default; }
+.gg-cal-tools { margin-left: auto; display: flex; gap: 5px; }
+.gg-cal-btn { height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.gg-cal-btn:hover { border-color: var(--ink); }
+.gg-cal-btn.is-on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.gg-cal-weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; margin-bottom: 3px; }
+.gg-cal-weekdays span { text-align: center; font-size: 11px; font-weight: 700; color: var(--muted); padding: 2px 0; }
+.gg-cal-weekdays span:first-child { color: var(--ink-2); }
+.gg-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.gg-cal-blank { visibility: hidden; }
+.gg-cal-day { min-width: 0; min-height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 1px; padding: 4px 1px 5px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; line-height: 1.15; cursor: pointer; text-align: center; }
+.gg-cal-day:hover { border-color: var(--ink); }
+.gg-cal-day .d { font-size: 12.5px; font-weight: 800; letter-spacing: -.03em; }
+.gg-cal-day .o, .gg-cal-day .c { font-size: 8.6px; font-weight: 700; letter-spacing: -.05em; white-space: nowrap; }
+.gg-cal-day .o { color: var(--ink); }
+.gg-cal-day .c { color: var(--muted); }
+.gg-cal-day.is-empty .d { color: var(--muted); font-weight: 600; }
+.gg-cal-day.is-today { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.gg-cal-day.is-today .d { background: var(--ink); color: #fff; border-radius: 999px; padding: 0 5px; min-width: 19px; }
+.gg-cal-day[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); }
+.gg-cal-day[aria-pressed="true"] .d, .gg-cal-day[aria-pressed="true"] .o, .gg-cal-day[aria-pressed="true"] .c { color: #fff; }
+.gg-cal-day[aria-pressed="true"].is-today .d { background: #fff; color: var(--ink); }
+
 .gg-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 1000px) { .gg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 768px) { .gg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .gg-count { margin-left: 0; } }
@@ -2241,6 +2270,17 @@ body.verse-soon .only-v1 { display: none !important; }
 .ggi-count.up { background: var(--brand-soft); color: var(--brand); }
 .ggi-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 4px; }
 .ggi-actions .btn { flex: 1 1 auto; justify-content: center; }
+
+/* 인플루언서 리스트 — 1열 1줄 행 (이름 @아이디 · 카테고리 태그 · 인스타 버튼) */
+.ggi-list { display: flex; flex-direction: column; gap: 6px; }
+.ggi-row { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); text-decoration: none; transition: border-color .12s ease; }
+.ggi-row:hover { border-color: var(--ink); text-decoration: none; }
+.ggi-row .gg-cat { flex: 0 0 auto; font-size: 10.5px; padding: 3px 7px; white-space: nowrap; letter-spacing: -.02em; }
+.ggi-name { flex: 1 1 auto; min-width: 0; display: flex; align-items: baseline; gap: 4px; font-size: 14px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; }
+.ggi-nm { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ggi-name .ggi-handle { display: inline; flex: 0 0 auto; font-weight: 600; color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+.ggi-go { flex: 0 0 auto; font-size: 11.5px; font-weight: 800; padding: 5px 8px; border-radius: 7px; border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink-2); white-space: nowrap; }
+.ggi-row:hover .ggi-go { border-color: var(--ink); color: var(--ink); }
 
 /* =========================================================
    2026-12-21 — 공구 카드 모바일 2열 컴팩트 개편 (gonggu.html)
@@ -2335,6 +2375,20 @@ body.verse-soon .only-v1 { display: none !important; }
   }
   .gg-nodate { font-size: 12px; }
   .gg-pwa-btn { padding: 6px 10px; font-size: 12px; }
+  .gg-cal-wrap { margin-bottom: 12px; }
+  .gg-cal-head { gap: 4px; margin-bottom: 6px; }
+  .gg-cal-title { font-size: 15px; min-width: 86px; }
+  .gg-cal-nav { width: 30px; height: 30px; }
+  .gg-cal-btn { height: 30px; padding: 0 8px; font-size: 11.5px; }
+  .gg-cal-day { min-height: 46px; padding: 3px 0 4px; border-radius: 7px; }
+  .gg-cal-day .d { font-size: 11.5px; }
+  .gg-cal-day .o, .gg-cal-day .c { font-size: 8px; }
+  .ggi-list { gap: 5px; }
+  .ggi-row { padding: 9px 10px; gap: 6px; border-radius: 9px; }
+  .ggi-row .gg-cat { font-size: 9.6px; padding: 2px 6px; }
+  .ggi-name { font-size: 13px; }
+  .ggi-name .ggi-handle { font-size: 11.5px; }
+  .ggi-go { font-size: 11px; padding: 4px 7px; }
 }
 
 .gg-disc { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: var(--ink-2); line-height: 1.6; }

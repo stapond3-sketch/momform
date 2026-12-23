@@ -532,124 +532,27 @@
     </div>
 
     <div id="ggCalendarView">
-      <div class="gg-days-wrap no-print" id="ggDaysWrap">
-        <p class="gg-days-label">날짜별 오픈·마감</p>
-        <div class="gg-days" id="ggDays" role="group" aria-label="날짜별 오픈·마감">
-          <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2026-12-21"><b>12/21 (월)</b><span>오픈 40 · 마감 19</span></button>
-          <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2026-12-22"><b>12/22 (화)</b><span>오픈 12 · 마감 4</span></button>
-          <button class="gg-day is-today" type="button" aria-pressed="false" data-gg-date="2026-12-23"><b>12/23 (수) · 오늘</b><span>오픈 11 · 마감 8</span></button>
-          <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2026-12-24"><b>12/24 (목)</b><span>오픈 8 · 마감 14</span></button>
-          <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2026-12-25"><b>12/25 (금)</b><span>오픈 7 · 마감 16</span></button>
-          <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2026-12-26"><b>12/26 (토)</b><span>오픈 0 · 마감 7</span></button>
-          <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2026-12-27"><b>12/27 (일)</b><span>오픈 1 · 마감 21</span></button>
-          <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2026-12-28"><b>12/28 (월)</b><span>오픈 15 · 마감 102</span></button>
-          <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2026-12-29"><b>12/29 (화)</b><span>오픈 4 · 마감 1</span></button>
-          <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2026-12-30"><b>12/30 (수)</b><span>오픈 2 · 마감 2</span></button>
-          <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2026-12-31"><b>12/31 (목)</b><span>오픈 5 · 마감 6</span></button>
-          <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2027-01-01"><b>1/1 (금)</b><span>오픈 0 · 마감 3</span></button>
-          <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2027-01-02"><b>1/2 (토)</b><span>오픈 0 · 마감 1</span></button>
-          <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2027-01-03"><b>1/3 (일)</b><span>오픈 0 · 마감 6</span></button>
-          <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2027-01-04"><b>1/4 (월)</b><span>오픈 6 · 마감 1</span></button>
-          <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2027-01-05"><b>1/5 (화)</b><span>오픈 1 · 마감 0</span></button>
-          <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2027-01-06"><b>1/6 (수)</b><span>오픈 1 · 마감 2</span></button>
-          <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2027-01-07"><b>1/7 (목)</b><span>오픈 1 · 마감 0</span></button>
-          <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2027-01-08"><b>1/8 (금)</b><span>오픈 1 · 마감 0</span></button>
-          <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2027-01-09"><b>1/9 (토)</b><span>오픈 0 · 마감 0</span></button>
-          <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2027-01-10"><b>1/10 (일)</b><span>오픈 0 · 마감 2</span></button>
+      <div class="gg-cal-wrap no-print" id="ggDaysWrap">
+        <div class="gg-cal-head">
+          <button class="gg-cal-nav" type="button" id="ggCalPrev" aria-label="이전 달">‹</button>
+          <div class="gg-cal-title" id="ggCalTitle" aria-live="polite">월간 달력</div>
+          <button class="gg-cal-nav" type="button" id="ggCalNext" aria-label="다음 달">›</button>
+          <div class="gg-cal-tools">
+            <button class="gg-cal-btn" type="button" id="ggCalToday">오늘</button>
+            <button class="gg-cal-btn is-on" type="button" id="ggCalAll">전체 보기</button>
+          </div>
         </div>
+        <div class="gg-cal-weekdays" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+        <div class="gg-cal-grid" id="ggCalGrid" role="group" aria-label="월간 공구 달력"></div>
       </div>
       <div class="gg-grid" id="ggGrid"></div>
       <p class="gg-empty hidden" id="ggEmpty">조건에 맞는 공구가 없어요. 필터를 바꾸거나 검색어를 지워 보세요.</p>
     </div>
 
     <div id="ggInfluencersView" class="hidden">
-      <div class="ggi-grid" id="ggiGrid"></div>
+      <div class="ggi-list" id="ggiGrid"></div>
       <p class="gg-empty hidden" id="ggiEmpty">조건에 맞는 인플루언서가 없어요. 카테고리나 검색어를 바꿔 보세요.</p>
     </div>
-
-    <div class="notice warn" style="margin-top:26px">
-      <h3>⚠️ 알림 전 꼭 확인하세요</h3>
-      <p>아래 일정과 가격은 <b>2026-12-23(KST) 확인 기준</b>이며, 인플루언서 공지에 따라 수시로 바뀔 수 있습니다. 결제 전에 카드의 인스타그램 계정이나 출처를 눌러 원문에서 최종 확인하세요. 공개 페이지에서 확인되지 않은 날짜는 비워 두거나 ‘일정 미확인’으로 표기했습니다.</p>
-    </div>
-
-    <details class="guide-accordion" open>
-      <summary>출처가 엇갈리는 일정 · 안내 · 조사 방법 <span class="acc-caret" aria-hidden="true">▾</span></summary>
-      <div class="guide-inner">
-        <h2>출처가 엇갈리는 일정 (15건)</h2>
-        <p>같은 공구인데 조사한 사이트마다 날짜가 다르게 적힌 건입니다. 임의로 고르지 않고 그대로 적어 두었으니, 해당 공구는 인스타그램 원문을 꼭 확인하세요.</p>
-        <ul class="gg-disc">
-          <li><b>@foodie_yuni_</b> · 알파블록스 풀세트(60종 풀패키지) — 오픈일 12/21은 일치. 마감일이 공구잇 12/28, 공구팡팡 12/23(수)으로 다름.</li>
-          <li><b>@gabihome90</b> · 디티버드 영어 사운드북/전권세트 — 오픈일 12/21은 일치. 마감일이 공구잇 12/28, 공구팡팡 12/24(목)로 다름.</li>
-          <li><b>@simkungdong</b> · 제트피규어 5차 — 오픈일 12/21은 일치. 마감일이 공구잇 12/25, 공구팡팡 12/24(목)로 하루 차이.</li>
-          <li><b>@__ririmom</b> · 그레이트북스 소전집 6종 기획전 — 공구모아는 12/21~12/24 &#x27;진행 중&#x27;으로, 공구잇은 12/21 기준 &#x27;진행 중 0건·12/23 예고(지식퀴즈백과)&#x27;로 표기. 인포크링크·맘캘린더는 12/21~12/27 — 2026-12-23 갱신 시 12/27 기준으로 반영.</li>
-          <li><b>@jasin_yaksa</b> · 샤르르 리포좀 비타민C&amp;D(키즈) — 맘캘린더 12/22~12/25, 공구모아 &#x27;샤르르 키즈 리포좀 비타민C 12/21~12/24&#x27;로 표기.</li>
-          <li><b>@yak_secret</b> · 피크노제놀 — 공구모아 12/23~12/29, 공구팡팡 &#x27;퓨어젠 피크노제놀 12/23~1/1&#x27;로 표기.</li>
-          <li><b>@beautiful_yaksa</b> · 닥터퀼리 오메가3 — 맘캘린더 12/14~12/17, 인포크 링크 &#x27;12/17-23&#x27;으로 표기(회차 또는 표기 차이).</li>
-          <li><b>@sana_yaksa</b> · 래디웰 유산균 3종 — 맘캘린더는 12/15~12/18 종료로 기록, 스냅업 프로필(12/21 갱신)은 &#x27;🔛래디웰 유산균 3종 OPEN&#x27;으로 표시.</li>
-          <li><b>@jinybly</b> · 변비탐정 실룩 — 모아드 2026-12-11, 공구팡팡 12/17(목) 오픈으로 표기.</li>
-          <li><b>@seonju0815</b> · 주니 텀블러 모음전 — 공구픽은 12.23(수) 00:00 오픈, 맘캘린더 FAQ는 12/22 오픈으로 표기.</li>
-          <li><b>@dudung_love</b> · 육아템 모음 — 공구팡팡은 12/20(일) 오픈으로 표기, 공구잇에는 미반영(진행 중은 PAPAHUG 마스크 2건).</li>
-          <li><b>@whodadakmon</b> · 알파블록스 홈스쿨 러닝세트 — 맘캘린더 12/11~12/16, 공구팡팡 게시물 12/13~12/16 — 마감일 12/16 일치, 오픈일 표기 차이.</li>
-          <li><b>@whodadakmon</b> · 주니토니 도서 크리스마스 모음전 — 맘캘린더는 12/21~12/24로 표기, 인스타그램 공지(@whodadakmon 2026-12-21 OPEN)는 &#x27;지금 오픈 ~ 12/23(수) 마감&#x27; — 2026-12-22 갱신 시 인스타 공지 기준 마감 12/23으로 반영.</li>
-          <li><b>@whodadakmon</b> · 스콜라스틱 픽처북 가든 (Collection 1·2·3) — 오픈일 12/24는 일치. 마감일이 맘캘린더 12/27, 인스타 공지 12/31(목)으로 다름.</li>
-          <li><b>@__ririmom</b> · 또래백과 지식퀴즈백과 26종 골라담기 — 오픈 시각이 스냅업 12/23 11:00, 인포크링크 12/23 14:00, 인스타그램 릴스(2026-12-23) 21:00으로 다름 — 인스타그램 릴스 기준 21:00으로 반영. 마감일은 12/28로 일치(인포크링크·맘캘린더 14:59).</li>
-        </ul>
-
-        <h2>확인 시점 · 안내</h2>
-        <ul>
-          <li><b>확인 시점:</b> 2026-12-23 (KST). 이 날짜 이후의 일정 변경·품절·종료는 반영되지 않았습니다.</li>
-          <li>공구 일정은 인플루언서 공지에 따라 수시로 바뀔 수 있음. 결제 전 인스타 원문에서 최종 확인 필요.</li>
-          <li>수집 사이트 일부는 &#x27;AI가 정리한 정보&#x27;라고 자체 안내하므로, 영양제·화장품은 원문 공지 확인 권장.</li>
-          <li>공구 가격은 대부분 오픈일에 공개되어 2026-12-21 시점에 확인 가능한 것만 기록.</li>
-          <li>💊 뷰티·화장품·영양제 카테고리는 의사·약사 자격이 공개 자료로 확인된 계정만 넣음. &#x27;피부과 9년차&#x27; 등 자격 표기가 확인되지 않는 계정(예: @hayoonson_)과 직업 무관 뷰티 셀러는 제외.</li>
-          <li>지난 공구(recent)는 참고용이며 이미 종료된 일정.</li>
-          <li>2026-12-22(KST) 갱신: 지난 일정 종료 처리(ongoing 16건→ended)·오늘(12/22) 오픈분 진행 중 전환(upcoming 10건→ongoing), @whodadakmon 주니토니 전집 마감일을 인스타 공지 기준 12/23으로 정정.</li>
-          <li>2026-12-22(KST) 인스타그램 공개 게시물에서 확인한 @woobro_play0_0(윤우네 엄마표)·@limlimworld_(림림월드)의 공구 일정을 새로 추가(등록 인플루언서 36→38곳). 게시물에 마감일이 없는 건은 비워 둠.</li>
-          <li>2026-12-22(KST) 인스타그램 공개 게시물·인포크링크에서 확인한 @rael_mom(라엘맘)의 2~6세 유아 워크북(애플비) 공구를 추가(등록 인플루언서 38→39곳). 12/22(화) 21:00 오픈, 마감일은 게시물에 미표기.</li>
-          <li>2026-12-23(KST) 갱신: 12/22 마감분 종료 처리(ongoing 4건→ended)·12/23 오픈분 진행 중 전환(upcoming 9건→ongoing). 인스타그램 확인: @whodadakmon 스콜라스틱 픽처북 가든 마감일을 12/31(목)·12/24 11:00 오픈·한 상자 4만원대로 정정, @woobro_play0_0 사파 복합기 마감일 12/23(수) 밤 12시로 반영. 맘캘린더 오늘 오픈·마감 목록에서 @foryou_home87(무아스 푸어라인 디스펜서)·@home.n.home(렌가드)·@a.el_papa(미니두두 두두스카프 v4) 추가.</li>
-          <li>2026-12-23(KST) @__ririmom(책육아 리리맘) 인스타그램 게시물 12월 일정·릴스(DhQC5GKyMbV·DhK6jAtSYyM)·인포크링크·맘캘린더 확인: 그레이트북스 소전집 6종 마감 12/24→12/27, 지식퀴즈백과(또래백과) 26종 골라담기 12/23 21:00 오픈~12/28 14:59, 망고라이언 신간 &lt;사회성올림동화&gt; 12/25~12/30, 타이머 투두리스트 12/28~12/31, 아람/그레이트 중고전집 12/30~1/4, 올비건오메가3 1/4~1/6, 넘버블록스 1/6~1/12로 갱신. 팔로워 13.3만(인스타 프로필 2026-12-23).</li>
-        </ul>
-
-        <h2>조사 방법</h2>
-        <p>2026-12-21(KST)에 맘캘린더·공구잇·공구픽·꿀공구·공구모아·모아공구·모아드·스냅업·공구팡팡·인포크링크·Threads·Instastatistics·Adit Lens 및 각 계정의 공식 프로필/병원 소개 페이지를 직접 열어 확인.</p>
-        <p class="gg-gg">대상: 인스타그램에서 활발하게 공동구매(공구)를 진행하는 한국 육아·교육·책·살림·식품·뷰티(의사·약사) 인플루언서. &#x27;엄마&#x27;로 한정하지 않고 아빠 계정(아엘파파)·살림러·교육 크리에이터·약사·의사까지 포함.</p>
-
-        <h2>참고 출처</h2>
-        <ul>
-          <li><a href="https://momcalendar.com/" target="_blank" rel="noopener noreferrer nofollow">맘캘린더</a> — 셀러별·브랜드별 공구 일정(2026-12-21 기준 갱신 페이지 다수)</li>
-          <li><a href="https://www.gongguit.com/" target="_blank" rel="noopener noreferrer nofollow">공구잇</a> — 인플루언서별 진행 중·오픈 예고·지난 일정</li>
-          <li><a href="https://www.09pick.com/sellers" target="_blank" rel="noopener noreferrer nofollow">공구픽</a> — 셀러별 진행 중·오픈 예정 건수와 마감 시각</li>
-          <li><a href="https://kkulshop.kr/influencers" target="_blank" rel="noopener noreferrer nofollow">꿀공구</a> — 인플루언서별 진행 중·지난 공구 및 가격</li>
-          <li><a href="https://gonggumoa.com/" target="_blank" rel="noopener noreferrer nofollow">공구모아</a> — 카테고리·브랜드별 진행 중·예정 공구 일정</li>
-          <li><a href="https://xn--ob0bwim46aokk.shop/" target="_blank" rel="noopener noreferrer nofollow">모아공구</a> — 인플루언서별 현재 진행 중 공구 목록</li>
-          <li><a href="https://moade.app/" target="_blank" rel="noopener noreferrer nofollow">모아드</a> — 인플루언서별 최근 공구 게시물 날짜</li>
-          <li><a href="https://snapup.co.kr/" target="_blank" rel="noopener noreferrer nofollow">스냅업</a> — 인플루언서 공구 링크 모음·프로필</li>
-          <li><a href="https://09pangpang.com/" target="_blank" rel="noopener noreferrer nofollow">공구팡팡</a> — 오늘 오픈·마감 공구 검색 및 계정 정보</li>
-          <li><a href="https://link.inpock.co.kr/" target="_blank" rel="noopener noreferrer nofollow">인포크링크</a> — 인플루언서 공식 일정표(꽃비니·은하약사·뷰약사)</li>
-          <li><a href="https://instastatistics.com/" target="_blank" rel="noopener noreferrer nofollow">Instastatistics / Adit Lens</a> — 팔로워 수·프로필 문구·인증 여부</li>
-        </ul>
-
-        <div class="faq">
-          <h2>자주 묻는 질문</h2>
-        <details open>
-          <summary>인스타 공구 일정은 어떻게 확인한 건가요?</summary>
-          <p>2026-12-21(KST)에 맘캘린더·공구잇·공구픽·꿀공구·공구모아·모아공구·모아드·스냅업·공구팡팡·인포크링크와 각 인스타그램 공개 프로필에서 확인된 공구 일정만 모았고, 2026-12-23(KST)에 진행 상태와 마감일을 다시 갱신했습니다. 날짜가 공개되지 않은 건은 일정 미확인으로 두었고, 출처마다 날짜가 다른 건은 페이지 아래 출처가 엇갈리는 일정 목록에 그대로 적었습니다.</p>
-        </details>
-        <details>
-          <summary>구글 캘린더 알림 버튼은 어떻게 쓰나요?</summary>
-          <p>카드의 구글 캘린더 알림 버튼을 누르면 제목·기간·인스타 링크가 채워진 구글 캘린더 일정 등록 화면이 열립니다. 저장을 누르면 오픈일과 마감일을 캘린더에서 알림 받을 수 있어요.</p>
-        </details>
-        <details>
-          <summary>공구 일정이 바뀌면 어떻게 하나요?</summary>
-          <p>공구 일정과 가격은 인플루언서 공지에 따라 수시로 바뀔 수 있습니다. 결제 전에 카드의 인스타그램 계정이나 출처를 눌러 원문에서 최종 확인하세요.</p>
-        </details>
-        <details>
-          <summary>의사·약사 계정은 어떻게 선별했나요?</summary>
-          <p>뷰티·영양제 카테고리는 의사·약사 자격이 공개 자료로 확인된 계정만 넣었습니다. 의사 1명(@dr.jungsodam)과 약사 8명이며, 각 인플루언서 카드에 자격 배지와 확인 근거를 표시했습니다.</p>
-        </details>
-        </div>
-      </div>
-    </details>
 
     <div class="related no-print">
       <h2>맘폼의 다른 도구</h2>
@@ -978,46 +881,15 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-23", "title": "인스타 공�
     '</article>';
   }
 
-  function renderInflCard(x) {
-    var catLabel = CAT_SHORT[x.category] || x.category_label || x.category;
-    var cred = x.credential;
-    var credBadge = '', credBox = '';
-    if (cred) {
-      var ctype = cred.type || '자격 확인';
-      var icon = /의사/.test(ctype) ? '🩺' : '💊';
-      credBadge = '<span class="gg-cred-badge">' + icon + ' ' + esc(ctype) + ' 자격 확인</span>';
-      if (cred.detail || cred.evidence) {
-        credBox = '<p class="ggi-cred"><b>' + icon + ' ' + esc(ctype) + '</b> ' + esc(cred.detail || '') +
-          (cred.evidence ? '<small>근거: ' + esc(cred.evidence) + '</small>' : '') + '</p>';
-      }
-    }
-    var on = x.ongoing || [], up = x.upcoming || [];
-    var curNames = [];
-    on.slice(0, 2).forEach(function (o) { if (o.item) curNames.push(o.item); });
-    if (!curNames.length) up.slice(0, 2).forEach(function (o) { if (o.item) curNames.push(o.item); });
-    var what = curNames.length ? '<p class="ggi-what"><b>지금·예정 공구</b> — ' + esc(curNames.join(', ')) +
-      (on.length + up.length > 2 ? ' 외 ' + (on.length + up.length - 2) + '건' : '') + '</p>' : '';
-    var tags = '<span class="ggi-tags-label">대표 품목</span>' +
-      ((x.tags || []).length ? (x.tags || []).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') : '<span>미표기</span>');
-    var links = '<a class="btn btn-primary btn-sm" href="' + esc(x.profile_url) + '" target="_blank" rel="noopener noreferrer nofollow">인스타 바로가기 <span aria-hidden="true">↗</span></a>';
-    if (x.link_url) links += '<a class="btn btn-sm" href="' + esc(x.link_url) + '" target="_blank" rel="noopener noreferrer nofollow">일정표·링크 <span aria-hidden="true">↗</span></a>';
-    return '<article class="card ggi-card" data-cat="' + esc(x.category) + '">' +
-      '<div class="ggi-top">' +
-        '<span class="gg-cat cat-' + esc(x.category) + '">' + esc(catLabel) + '</span>' +
-        '<span class="ggi-id">' + esc(x.identity_type || '크리에이터') + '</span>' +
-        credBadge +
-      '</div>' +
-      '<h3>' + esc(x.name) + '</h3>' +
-      '<p class="ggi-handle"><a href="' + esc(x.profile_url) + '" target="_blank" rel="noopener noreferrer nofollow">@' + esc(x.handle) + ' ↗</a>' +
-        (x.followers_text ? '<span class="followers">팔로워 ' + esc(x.followers_text) + '</span>' : '') + '</p>' +
-      credBox +
-      (x.bio ? '<p class="ggi-bio">' + esc(x.bio) + '</p>' : '') +
-      '<div class="ggi-tags">' + tags + '</div>' +
-      what +
-      '<div class="ggi-counts"><span class="ggi-count">진행 중 ' + on.length + '건</span><span class="ggi-count up">오픈 예정 ' + up.length + '건</span></div>' +
-      (x.note ? '<p class="ggi-bio">' + esc(x.note) + '</p>' : '') +
-      '<div class="ggi-actions">' + links + '</div>' +
-    '</article>';
+  /* 인플루언서 리스트 — 이름 @아이디 + 카테고리 태그 + 인스타 버튼, 1줄 행 */
+  var CAT_TAG = { edu: '교육·교구', books: '책·전집', beauty: '뷰티·영양제', living: '살림·가전', food: '식품·육아템' };
+  function renderInflRow(x) {
+    var tag = CAT_TAG[x.category] || CAT_SHORT[x.category] || x.category_label || x.category;
+    return '<a class="ggi-row" href="' + esc(x.profile_url) + '" target="_blank" rel="noopener noreferrer nofollow" data-cat="' + esc(x.category) + '">' +
+      '<span class="gg-cat cat-' + esc(x.category) + '">' + esc(tag) + '</span>' +
+      '<span class="ggi-name"><span class="ggi-nm">' + esc(x.name) + '</span> <span class="ggi-handle">@' + esc(x.handle) + '</span></span>' +
+      '<span class="ggi-go">인스타 <span aria-hidden="true">↗</span></span>' +
+    '</a>';
   }
 
   /* ---------- 패싯 카운트 ---------- */
@@ -1084,11 +956,12 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-23", "title": "인스타 공�
       inflList.sort(function (a, b) {
         return (b.ongoing || []).length - (a.ongoing || []).length || (b.upcoming || []).length - (a.upcoming || []).length;
       });
-      inflGrid.innerHTML = inflList.map(renderInflCard).join('');
+      inflGrid.innerHTML = inflList.map(renderInflRow).join('');
       inflEmptyEl.classList.toggle('hidden', inflList.length > 0);
       countEl.innerHTML = '인플루언서 <b>' + inflList.length + '</b>곳' + (state.q ? ' (검색: ' + esc(state.q) + ')' : '');
     }
     updateChips();
+    paintCalState();
   }
 
   /* ---------- 이벤트 ---------- */
@@ -1127,19 +1000,94 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-23", "title": "인스타 공�
     searchTimer = setTimeout(function () { state.q = searchEl.value || ''; render(); }, 120);
   });
 
-  var daysBox = $('ggDays');
-  if (daysBox) {
-    daysBox.addEventListener('click', function (e) {
+  /* ---------- 월간 달력 (일~토 7열) ---------- */
+  var calGridEl = $('ggCalGrid');
+  var calTitleEl = $('ggCalTitle');
+  var calPrevEl = $('ggCalPrev');
+  var calNextEl = $('ggCalNext');
+  var calAllEl = $('ggCalAll');
+  var DAYCOUNT = {};
+  ITEMS.forEach(function (it) {
+    if (it.open) { (DAYCOUNT[it.open] = DAYCOUNT[it.open] || { o: 0, c: 0 }).o++; }
+    if (it.close) { (DAYCOUNT[it.close] = DAYCOUNT[it.close] || { o: 0, c: 0 }).c++; }
+  });
+  var ALL_DATES = Object.keys(DAYCOUNT).sort();
+  var MIN_MONTH = ALL_DATES.length ? ALL_DATES[0].slice(0, 7) : BASE.slice(0, 7);
+  var MAX_MONTH = ALL_DATES.length ? ALL_DATES[ALL_DATES.length - 1].slice(0, 7) : BASE.slice(0, 7);
+  var calYM = (function () {
+    var t = TODAY.slice(0, 7);
+    if (t < MIN_MONTH) t = MIN_MONTH;
+    if (t > MAX_MONTH) t = MAX_MONTH;
+    return t;
+  })();
+
+  function monthAdd(ym, delta) {
+    var y = Number(ym.slice(0, 4)), m = Number(ym.slice(5, 7)) - 1 + delta;
+    y += Math.floor(m / 12); m = ((m % 12) + 12) % 12;
+    return y + '-' + pad2(m + 1);
+  }
+  function paintCalState() {
+    if (!calGridEl) return;
+    Array.prototype.forEach.call(calGridEl.querySelectorAll('[data-gg-date]'), function (x) {
+      x.setAttribute('aria-pressed', x.getAttribute('data-gg-date') === state.date ? 'true' : 'false');
+    });
+    if (calAllEl) calAllEl.classList.toggle('is-on', !state.date);
+    var calTodayBtn = $('ggCalToday');
+    if (calTodayBtn) calTodayBtn.classList.toggle('is-on', state.date === TODAY);
+  }
+  function renderCal() {
+    if (!calGridEl) return;
+    var y = Number(calYM.slice(0, 4)), m = Number(calYM.slice(5, 7));
+    calTitleEl.textContent = y + '년 ' + m + '월';
+    if (calPrevEl) calPrevEl.disabled = calYM <= MIN_MONTH;
+    if (calNextEl) calNextEl.disabled = calYM >= MAX_MONTH;
+    var startDow = new Date(y, m - 1, 1).getDay();
+    var daysInMonth = new Date(y, m, 0).getDate();
+    var cells = [];
+    for (var i = 0; i < startDow; i++) cells.push('<span class="gg-cal-blank" aria-hidden="true"></span>');
+    for (var d = 1; d <= daysInMonth; d++) {
+      var ds = y + '-' + pad2(m) + '-' + pad2(d);
+      var cnt = DAYCOUNT[ds] || { o: 0, c: 0 };
+      var cls = 'gg-cal-day' + (ds === TODAY ? ' is-today' : '') + (cnt.o + cnt.c ? '' : ' is-empty');
+      var aria = m + '월 ' + d + '일' + (ds === TODAY ? ' (오늘)' : '') + (cnt.o ? ', 오픈 ' + cnt.o + '건' : '') + (cnt.c ? ', 마감 ' + cnt.c + '건' : '');
+      cells.push('<button class="' + cls + '" type="button" data-gg-date="' + ds + '" aria-pressed="' + (state.date === ds ? 'true' : 'false') + '" aria-label="' + aria + '">' +
+        '<b class="d">' + d + '</b>' +
+        '<span class="o">' + (cnt.o ? '오픈 ' + cnt.o : '&nbsp;') + '</span>' +
+        '<span class="c">' + (cnt.c ? '마감 ' + cnt.c : '&nbsp;') + '</span>' +
+        '</button>');
+    }
+    calGridEl.innerHTML = cells.join('');
+    paintCalState();
+  }
+  function selectDate(ds) {
+    state.date = state.date === ds ? null : ds;
+    if (state.date && state.status !== 'all') state.status = 'all';
+    paintCalState();
+    render();
+  }
+  if (calGridEl) {
+    calGridEl.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('[data-gg-date]') : null;
-      if (!b) return;
-      var ds = b.getAttribute('data-gg-date');
-      state.date = state.date === ds ? null : ds;
-      document.querySelectorAll('[data-gg-date]').forEach(function (x) {
-        x.setAttribute('aria-pressed', x.getAttribute('data-gg-date') === state.date ? 'true' : 'false');
-      });
-      render();
+      if (b) selectDate(b.getAttribute('data-gg-date'));
     });
   }
+  if (calPrevEl) calPrevEl.addEventListener('click', function () { calYM = monthAdd(calYM, -1); renderCal(); });
+  if (calNextEl) calNextEl.addEventListener('click', function () { calYM = monthAdd(calYM, 1); renderCal(); });
+  var calTodayEl = $('ggCalToday');
+  if (calTodayEl) calTodayEl.addEventListener('click', function () {
+    calYM = TODAY.slice(0, 7);
+    if (calYM < MIN_MONTH) calYM = MIN_MONTH;
+    if (calYM > MAX_MONTH) calYM = MAX_MONTH;
+    state.date = TODAY;
+    if (state.status !== 'all') state.status = 'all';
+    renderCal();
+    render();
+  });
+  if (calAllEl) calAllEl.addEventListener('click', function () {
+    state.date = null;
+    paintCalState();
+    render();
+  });
 
   grid.addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('[data-gg-ics]') : null;
@@ -1204,10 +1152,8 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-23", "title": "인스타 공�
     try { navigator.serviceWorker.register('/sw.js').catch(function () {}); } catch (e) {}
   }
 
-  /* 오늘(접속 날짜) 표시 — 날짜 스트립의 '오늘' 강조를 방문 날짜에 맞춘다 */
-  document.querySelectorAll('[data-gg-date]').forEach(function (el) {
-    el.classList.toggle('is-today', el.getAttribute('data-gg-date') === TODAY);
-  });
+  /* 월간 달력 첫 렌더 (오늘 강조 포함) */
+  renderCal();
   render();
 })();
 </script>
