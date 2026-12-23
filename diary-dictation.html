@@ -261,8 +261,6 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
 .think-topic { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 6px 7px; font: inherit; font-size: 11.6px; font-weight: 700; color: var(--ink-2); text-align: left; cursor: pointer; line-height: 1.32; }
 .think-topic:hover { border-color: var(--brand-2); color: var(--brand); }
 .think-topic[aria-pressed="true"] { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); }
-.think-check { display: flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 12.5px; font-weight: 700; color: var(--ink-2); cursor: pointer; }
-.think-check input { width: 16px; height: 16px; accent-color: var(--brand); }
 
 /* 3칸 일기 시트 */
 .think-sheet .sheet-head { margin-bottom: 2.6mm; padding-bottom: 2mm; }
@@ -284,7 +282,6 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
 .think-mood-bank h4 { margin: 0 0 1.1mm; font-size: 9.2pt; font-weight: 800; color: #444; }
 .think-mood-bank ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1mm 1.5mm; }
 .think-mood-bank li { font-size: 9pt; font-weight: 700; color: #333; border: 1px solid #bbb; border-radius: 999px; padding: .3mm 2mm; line-height: 1.45; }
-.think-sheet.no-bank .think-mood-bank { display: none !important; }
 .think-sheet.a5 { width: 148mm; min-height: 196mm; }
 .think-sheet.a5 .sheet-head { margin-bottom: 1.8mm; padding-bottom: 1.4mm; }
 .think-sheet.a5 .think-date-row { font-size: 9.6pt; margin-bottom: 1.8mm; }
@@ -516,15 +513,6 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
               <div class="think-topics" id="thinkTopics" role="group" aria-label="쓸 거리 주제 고르기"></div>
               <p class="think-hintline" id="thinkTopicHint" hidden></p>
             </div>
-            <div class="think-fld">
-              <label for="think2">② 생각과 느낌 <small>어떤 마음 · 왜</small></label>
-              <textarea id="think2" rows="3" placeholder="예: 탑이 무너질까 봐 조마조마했는데, 끝까지 쌓아서 뿌듯했어요."></textarea>
-            </div>
-            <div class="think-fld">
-              <label for="think3">③ 알게 된 점·다짐 <small>다음엔 어떻게</small></label>
-              <textarea id="think3" rows="2" placeholder="예: 친구와 힘을 합치면 더 높이 쌓을 수 있다는 걸 알았어요."></textarea>
-            </div>
-            <label class="think-check"><input type="checkbox" id="thinkBankChk" checked> 마음 낱말 표를 인쇄 시트에 함께 넣기</label>
           </div>
 
           <div id="dtToday" hidden>
@@ -1034,8 +1022,6 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
   function syncThink(){
     $('thinkDateText').textContent = fmtDateKo($('thinkDate').value);
     setSheetText($('thinkSheet1'), $('think1').value, '오늘 있었던 일을 써 보세요. (언제·어디서·누구와·무엇을)');
-    setSheetText($('thinkSheet2'), $('think2').value, '어떤 마음이 들었나요? 왜 그랬을까요?');
-    setSheetText($('thinkSheet3'), $('think3').value, '알게 된 점과 다음에 어떻게 할지 써 보세요.');
     var t = state.thinkTopic;
     $('thinkTopicLine').hidden = !t;
     $('thinkHintSheet').hidden = !t;
@@ -1043,18 +1029,15 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
       $('thinkTopicText').textContent = t.t;
       $('thinkHintSheet').textContent = '힌트: ' + t.h;
     }
-    var sheet = document.querySelector('.think-sheet');
-    if (sheet) sheet.classList.toggle('no-bank', !$('thinkBankChk').checked);
     document.querySelectorAll('[data-think-size]').forEach(function(b){
       b.setAttribute('aria-selected', b.getAttribute('data-think-size') === state.thinkSize ? 'true' : 'false');
     });
   }
 
-  ['think1', 'think2', 'think3'].forEach(function(id){
+  ['think1'].forEach(function(id){
     $(id).addEventListener('input', syncThink);
   });
   $('thinkDate').addEventListener('change', syncThink);
-  $('thinkBankChk').addEventListener('change', syncThink);
   document.querySelectorAll('[data-think-size]').forEach(function(b){
     b.addEventListener('click', function(){
       state.thinkSize = b.getAttribute('data-think-size');
