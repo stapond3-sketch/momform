@@ -173,8 +173,6 @@
 <style>
 /* ===== 어린이 생각 신문지 (kids-news.html) 전용 ===== */
 .kn-view[hidden] { display: none !important; }
-/* 기사·퀴즈 탭에서는 상단 공통 바(인쇄·PDF / PNG)를 숨긴다 — 내 신문 만들기 탭에서만 보인다 */
-body.kn-read .v1bar { display: none !important; }
 .kn-topic-note { margin: 0 0 10px; padding: 10px 12px; border-radius: 12px; background: var(--brand-soft); color: var(--ink-2); font-size: 12.8px; line-height: 1.55; }
 .kn-topic-note[hidden] { display: none !important; }
 .kn-btn2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -252,6 +250,43 @@ body.kn-read .v1bar { display: none !important; }
 .kn-parent-box.kn-ruled { background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 6.2mm, #c6c6c6 6.2mm, #c6c6c6 6.5mm); background-size: 100% 6.5mm; }
 .kn-sheet-foot { display: flex; justify-content: space-between; gap: 3mm; margin-top: .2mm; padding-top: 1.2mm; border-top: 1px solid #c9c9c9; font-size: 7.4pt; color: #666; }
 
+/* ---- A4 배경지식 기사·문해력 퀴즈 학습지 (빈 문제지) ---- */
+.knr-sheet { display: block; color: #16181b; }
+.knr-head { text-align: center; border-top: 3px solid #16181b; border-bottom: 1.5px double #16181b; padding: 1.6mm 0 2.2mm; margin-bottom: 3.2mm; }
+.knr-kicker { margin: 0 0 .5mm; font-size: 7.8pt; font-weight: 700; color: #555; letter-spacing: .08em; }
+.knr-title { margin: 0; font-size: 20pt; font-weight: 900; letter-spacing: -.02em; line-height: 1.2; }
+.knr-meta { display: flex; justify-content: center; gap: 4mm; flex-wrap: wrap; font-size: 9.4pt; font-weight: 700; color: #222; margin-top: 1.8mm; }
+.knr-meta span { white-space: nowrap; }
+.knr-blank { display: inline-block; min-width: 28mm; border-bottom: 1px solid #555; height: 4.2mm; vertical-align: bottom; }
+.knr-blank.knr-short { min-width: 15mm; }
+.knr-guide { margin: 1.6mm 0 0; font-size: 8.8pt; font-weight: 600; color: #444; }
+.knr-art { border: 1px solid #cfcfcf; border-radius: 2.4mm; padding: 3mm 3.6mm 3mm; margin-bottom: 3.2mm; break-inside: avoid; page-break-inside: avoid; }
+.knr-art-head { display: flex; align-items: center; gap: 1.8mm; margin-bottom: 1.6mm; }
+.knr-art-no { flex: 0 0 auto; width: 6.4mm; height: 6.4mm; border-radius: 50%; background: #16181b; color: #fff; display: grid; place-items: center; font-size: 8.6pt; font-weight: 800; }
+.knr-art-emoji { flex: 0 0 auto; font-size: 13pt; line-height: 1; }
+.knr-art-title { margin: 0; font-size: 12.4pt; font-weight: 800; letter-spacing: -.02em; line-height: 1.34; word-break: keep-all; }
+.knr-art-cat { flex: 0 0 auto; margin-left: auto; font-size: 7.4pt; font-weight: 700; color: #555; border: 1px solid #bbb; border-radius: 999px; padding: .2mm 1.8mm; white-space: nowrap; }
+.knr-art-body { margin: 0 0 1.8mm; font-size: 9.6pt; line-height: 1.64; color: #222; word-break: keep-all; }
+.knr-art-fact { margin: 0 0 1.6mm; padding: 1.3mm 2.2mm; background: #f2f2f0; border-radius: 1.4mm; font-size: 8.8pt; line-height: 1.52; color: #222; word-break: keep-all; }
+.knr-art-fact b { margin-right: 1.4mm; }
+.knr-art-words { margin: 0 0 2mm; font-size: 8.8pt; line-height: 1.58; color: #333; word-break: keep-all; }
+.knr-art-words > b { margin-right: 1.4mm; }
+.knr-word b { font-weight: 800; color: #111; }
+.knr-quiz { border-top: 1px dashed #9a9a9a; padding-top: 1.8mm; }
+.knr-q + .knr-q { margin-top: 2mm; }
+.knr-q-text { margin: 0 0 1.2mm; font-size: 9.8pt; font-weight: 700; line-height: 1.5; word-break: keep-all; }
+.knr-q-text b { margin-right: .6mm; }
+.knr-opts { display: flex; flex-wrap: wrap; gap: 1.4mm; }
+.knr-opt { display: inline-flex; align-items: baseline; gap: 1.2mm; padding: 1.1mm 2.8mm 1.1mm 1.9mm; border: 1.2px solid #7a7a7a; border-radius: 999px; font-size: 9.2pt; font-weight: 700; line-height: 1.4; color: #16181b; background: #fff; word-break: keep-all; }
+.knr-mark { font-style: normal; font-weight: 800; }
+.knr-key { margin-bottom: 2.4mm; padding: 1.8mm 2.4mm; border: 1px dashed #a8a8a8; border-radius: 1.6mm; font-size: 8pt; color: #333; break-inside: avoid; page-break-inside: avoid; }
+.knr-key-label { margin-bottom: .8mm; font-size: 8pt; font-weight: 800; color: #16181b; }
+.knr-key-label span { margin-left: 1.6mm; font-weight: 600; color: #666; }
+.knr-key-list { display: flex; flex-wrap: wrap; gap: .6mm 3.4mm; }
+.knr-key-item { white-space: nowrap; }
+.knr-key-item b { margin-right: .4mm; }
+.knr-foot { display: flex; justify-content: space-between; gap: 3mm; padding-top: 1.2mm; border-top: 1px solid #c9c9c9; font-size: 7.4pt; color: #666; }
+
 @media (max-width: 640px) {
   .kn-mid { grid-template-columns: 1fr; gap: 3mm; }
   .kn-mid > .kn-sec + .kn-sec { border-left: 0; padding-left: 0; border-top: 1px solid #d8d8d8; padding-top: 2.6mm; }
@@ -265,6 +300,14 @@ body.kn-read .v1bar { display: none !important; }
   #printArea .kn-sheet * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   #printArea .kn-word-no, #printArea .kn-comic-no { background: #222 !important; color: #fff !important; }
   #printArea .kn-comic-cell, #printArea .kn-parent-box { border-color: #444 !important; }
+  /* 기사·퀴즈 탭에서 인쇄할 때도 #printArea(안쪽 학습지 시트)가 보이도록, 인쇄 중에만 숨긴 만들기 뷰를 되살린다 */
+  #knMakeView[hidden] { display: block !important; }
+  #knReadView { display: none !important; }
+  #printArea .knr-sheet { display: block; }
+  #printArea .knr-sheet * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #printArea .knr-art { border-color: #999 !important; }
+  #printArea .knr-art-no { background: #16181b !important; color: #fff !important; }
+  #printArea .knr-art-fact { background: #f2f2f0 !important; }
 }
 </style>
 <link rel="stylesheet" href="assets/v1.css">
@@ -414,7 +457,10 @@ body.kn-read .v1bar { display: none !important; }
             <span id="knPreviewNote">A4 1장 신문 미리보기</span>
             <div class="btn-row"><button class="btn btn-sm" type="button" data-print>인쇄 / PDF</button></div>
           </div>
-          <div id="printArea"></div>
+          <div id="printArea">
+            <article class="paper kn-sheet" id="knNewsSheet" data-label="생각신문"></article>
+            <article class="paper knr-sheet hidden" id="knReadSheet" data-label="배경지식기사·문해력퀴즈"></article>
+          </div>
         </div>
       </div>
 
@@ -483,6 +529,10 @@ window.KN_ARTICLES = [{"id": "hibernation", "emoji": "🐻", "cat": "과학·자
     if (make) make.hidden = (v !== 'make');
     if (read) read.hidden = (v !== 'read');
     document.body.classList.toggle('kn-read', v === 'read');
+    /* 인쇄·PNG는 지금 탭의 시트를 쓴다 — 만들기 탭: 신문지 시트 / 기사·퀴즈 탭: 기사·퀴즈 학습지 */
+    var newsSheet = $('knNewsSheet'), readSheet = $('knReadSheet');
+    if (newsSheet) newsSheet.classList.toggle('hidden', v !== 'make');
+    if (readSheet) readSheet.classList.toggle('hidden', v !== 'read');
     Array.prototype.forEach.call(viewTabs, function (t) {
       t.setAttribute('aria-selected', t.getAttribute('data-kn-view') === v ? 'true' : 'false');
     });
@@ -536,7 +586,7 @@ window.KN_ARTICLES = [{"id": "hibernation", "emoji": "🐻", "cat": "과학·자
   function sv(k) { return String(state[k] == null ? '' : state[k]).trim(); }
 
   function render() {
-    var area = $('printArea');
+    var area = $('knNewsSheet');
     if (!area) return;
     var name = sv('knName') || '우리집 생각 신문';
     var dateTxt = fmtDate(sv('knDate'));
@@ -553,7 +603,7 @@ window.KN_ARTICLES = [{"id": "hibernation", "emoji": "🐻", "cat": "과학·자
     var cuts = [sv('knCut1'), sv('knCut2'), sv('knCut3'), sv('knCut4')];
     var parent = sv('knParent');
 
-    var h = '<div class="paper kn-sheet" data-label="생각신문">';
+    var h = '';
     h += '<header class="kn-masthead">';
     h += '<p class="kn-kicker">맘폼 어린이 생각 신문 · 하루 한 장</p>';
     h += '<div class="kn-title">' + esc(name) + '</div>';
@@ -593,7 +643,6 @@ window.KN_ARTICLES = [{"id": "hibernation", "emoji": "🐻", "cat": "과학·자
       (parent ? '<div class="kn-parent-box">' + esc(parent) + '</div>' : '<div class="kn-parent-box kn-ruled"></div>') + '</section>';
 
     h += '<div class="kn-sheet-foot"><span>맘폼 어린이 생각 신문지 · momform.pages.dev</span><span>' + esc(fmtDate(sv('knDate')) || '') + '</span></div>';
-    h += '</div>';
     area.innerHTML = h;
   }
 
@@ -640,6 +689,49 @@ window.KN_ARTICLES = [{"id": "hibernation", "emoji": "🐻", "cat": "과학·자
       html += '</div></article>';
     });
     articlesEl.innerHTML = html;
+  }
+
+  /* ---------- 기사·퀴즈 탭용 A4 학습지 시트 ---------- */
+  var MARKS = ['①', '②', '③', '④'];
+  function buildReadSheet() {
+    var el = $('knReadSheet');
+    if (!el || !ARTICLES.length) return;
+    var h = '';
+    h += '<header class="knr-head">';
+    h += '<p class="knr-kicker">맘폼 어린이 생각 신문 · 배경지식 학습지</p>';
+    h += '<h1 class="knr-title">배경지식 기사 · 문해력 퀴즈</h1>';
+    h += '<div class="knr-meta"><span>이름 <span class="knr-blank"></span></span><span>날짜 <span class="knr-blank knr-short"></span></span><span>맞힌 문항 <span class="knr-blank knr-short"></span> / ' + TOTAL_Q + '</span></div>';
+    h += '<p class="knr-guide">기사를 읽고, 맞다고 생각하는 답에 연필로 ○표 하세요.</p>';
+    h += '</header>';
+    ARTICLES.forEach(function (a, ai) {
+      h += '<section class="knr-art">';
+      h += '<div class="knr-art-head"><span class="knr-art-no">' + (ai + 1) + '</span><span class="knr-art-emoji" aria-hidden="true">' + esc(a.emoji) + '</span><h2 class="knr-art-title">' + esc(a.title) + '</h2>' + (a.cat ? '<span class="knr-art-cat">' + esc(a.cat) + '</span>' : '') + '</div>';
+      h += '<p class="knr-art-body">' + esc(a.body) + '</p>';
+      h += '<p class="knr-art-fact"><b>배경지식 한 줄</b>' + esc(a.fact) + '</p>';
+      if (a.words && a.words.length) {
+        h += '<p class="knr-art-words"><b>새 낱말</b>' + a.words.map(function (w) {
+          return '<span class="knr-word"><b>' + esc(w[0]) + '</b>: ' + esc(w[1]) + '</span>';
+        }).join(' · ') + '</p>';
+      }
+      h += '<div class="knr-quiz">';
+      a.quiz.forEach(function (q, qi) {
+        h += '<div class="knr-q">';
+        h += '<p class="knr-q-text"><b>Q' + (qi + 1) + '.</b> ' + esc(q.q) + '</p>';
+        h += '<div class="knr-opts">';
+        q.opts.forEach(function (o, oi) {
+          h += '<span class="knr-opt"><i class="knr-mark" aria-hidden="true">' + (MARKS[oi] || '·') + '</i>' + esc(o) + '</span>';
+        });
+        h += '</div></div>';
+      });
+      h += '</div></section>';
+    });
+    h += '<section class="knr-key"><div class="knr-key-label">정답 요약 <span>다 푼 뒤 엄마·아빠와 함께 확인해요</span></div><div class="knr-key-list">';
+    ARTICLES.forEach(function (a, ai) {
+      h += '<span class="knr-key-item"><b>' + (ai + 1) + '.</b> ' + a.quiz.map(function (q) { return MARKS[q.answer] || ''; }).join(' ') + '</span>';
+    });
+    h += '</div></section>';
+    h += '<div class="knr-foot"><span>맘폼 어린이 생각 신문지 · momform.pages.dev</span><span>배경지식 기사 ' + ARTICLES.length + '편 · 문해력 퀴즈 ' + TOTAL_Q + '문항</span></div>';
+    el.innerHTML = h;
   }
 
   var score = 0;
@@ -715,6 +807,7 @@ window.KN_ARTICLES = [{"id": "hibernation", "emoji": "🐻", "cat": "과학·자
   }
 
   buildArticles();
+  buildReadSheet();
   updateScore();
 
   /* 해시(#article-id)로 들어오면 기사 탭으로 */
