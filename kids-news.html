@@ -173,6 +173,8 @@
 <style>
 /* ===== 어린이 생각 신문지 (kids-news.html) 전용 ===== */
 .kn-view[hidden] { display: none !important; }
+/* 기사·퀴즈 탭에서는 상단 공통 바(인쇄·PDF / PNG)를 숨긴다 — 내 신문 만들기 탭에서만 보인다 */
+body.kn-read .v1bar { display: none !important; }
 .kn-topic-note { margin: 0 0 10px; padding: 10px 12px; border-radius: 12px; background: var(--brand-soft); color: var(--ink-2); font-size: 12.8px; line-height: 1.55; }
 .kn-topic-note[hidden] { display: none !important; }
 .kn-btn2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -480,6 +482,7 @@ window.KN_ARTICLES = [{"id": "hibernation", "emoji": "🐻", "cat": "과학·자
     var make = $('knMakeView'), read = $('knReadView');
     if (make) make.hidden = (v !== 'make');
     if (read) read.hidden = (v !== 'read');
+    document.body.classList.toggle('kn-read', v === 'read');
     Array.prototype.forEach.call(viewTabs, function (t) {
       t.setAttribute('aria-selected', t.getAttribute('data-kn-view') === v ? 'true' : 'false');
     });
