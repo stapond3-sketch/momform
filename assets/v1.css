@@ -498,3 +498,79 @@ body.v1-on .notice p, body.v1-on .notice ul { font-size: 12.5px; }
 /* 모바일에서도 허브 타일은 [아이콘][제목·메타] 한 줄 가로형 (v1 타일) */
 body.v1-on .hub-card { flex-direction: row; align-items: flex-start; gap: 8px; padding: 7px 9px; border-radius: 8px; }
 body.v1-on .hub-card.hub-hero { padding: 8px 10px; }
+
+/* =========================================================
+   2026-12-23 홈 5대 허브 카드 복원 · 푸터 바닥 고정 · 기한 지난 카드 숨김
+   ========================================================= */
+/* 홈(index.html) 5대 허브 카드: 아이콘·개수·제목·설명·보러 가기 →
+   화이트·블랙 1안 톤은 유지하고, 큰 세로형 카드로 복원 (다른 목록 페이지의 56px 타일은 그대로) */
+body.v1-on .hub-grid { gap: 10px; }
+body.v1-on .hub-grid > .hub-card {
+  grid-column: span 1;
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start;
+  gap: 10px; min-height: 164px; height: 100%; padding: 16px 15px 14px;
+  background: #fff; border: 1px solid var(--v1-line); border-radius: 12px;
+  box-shadow: none; color: #0A0A0A; text-align: left;
+}
+body.v1-on .hub-grid > .hub-card:hover { border-color: #0A0A0A; background: #fff; box-shadow: none; transform: none; }
+body.v1-on .hub-grid > .hub-card .card-icon {
+  flex: none; align-self: flex-start; margin: 0; width: 48px; height: 48px; border-radius: 12px;
+  background: #FAFAFA; border: 1px solid var(--v1-line); color: #0A0A0A;
+  display: grid; place-items: center;
+}
+body.v1-on .hub-grid > .hub-card .card-icon svg { width: 25px; height: 25px; }
+body.v1-on .hub-grid > .hub-card .card-body {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+  width: 100%; min-width: 0; flex: 1;
+}
+body.v1-on .hub-grid > .hub-card .hub-n {
+  display: inline-block; grid-area: auto; order: 0; margin: 0;
+  color: #0A0A0A; background: #F4F4F4; border-radius: 99px; padding: 2px 8px;
+  font-size: 10.5px; font-weight: 800; line-height: 1.45; letter-spacing: 0;
+}
+body.v1-on .hub-grid > .hub-card h3 {
+  grid-area: auto; order: 1; margin: 0; display: block; overflow: visible;
+  font-size: 18.5px; font-weight: 800; line-height: 1.28; letter-spacing: -.03em; overflow-wrap: anywhere;
+}
+body.v1-on .hub-grid > .hub-card p {
+  grid-area: auto; order: 2; margin: 0; display: block;
+  font-size: 12.5px; font-weight: 600; color: var(--v1-muted); line-height: 1.5;
+  white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere;
+}
+body.v1-on .hub-grid > .hub-card .go {
+  grid-area: auto; order: 3; margin: auto 0 0; padding-top: 6px;
+  display: inline-flex; align-items: center; font-size: 12px; font-weight: 800; color: #0A0A0A;
+}
+body.v1-on .hub-grid > .hub-card .go::after { content: " →"; }
+body.v1-on .hub-grid > .hub-card.is-event { background: #fff; }
+body.v1-on .hub-grid > .hub-card.is-event .card-icon { background: #FAFAFA; color: #0A0A0A; }
+body.v1-on .hub-grid > .hub-card.is-event .hub-n,
+body.v1-on .hub-grid > .hub-card.is-event .go { color: #0A0A0A; }
+body.v1-on .hub-grid > .hub-card.hub-hero { grid-column: 1 / -1; padding: 18px 16px 16px; min-height: 154px; }
+body.v1-on .hub-grid > .hub-card.hub-hero .card-icon { width: 56px; height: 56px; border-radius: 14px; }
+body.v1-on .hub-grid > .hub-card.hub-hero .card-icon svg { width: 29px; height: 29px; }
+body.v1-on .hub-grid > .hub-card.hub-hero h3 { font-size: 22px; }
+body.v1-on .hub-grid > .hub-card.hub-hero p { font-size: 13px; }
+@media (max-width: 768px) {
+  body.v1-on .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  body.v1-on .hub-grid > .hub-card { min-height: 164px; }
+  body.v1-on .hub-grid > .hub-card.hub-hero { grid-column: 1 / -1; }
+}
+@media (min-width: 769px) {
+  body.v1-on .hub-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  body.v1-on .hub-grid > .hub-card { grid-column: span 1; }
+  body.v1-on .hub-grid > .hub-card.hub-hero { grid-column: span 2; grid-row: span 2; min-height: 338px; justify-content: center; gap: 16px; padding: 24px 24px 22px; }
+  body.v1-on .hub-grid > .hub-card.hub-hero .card-body { flex: 0 0 auto; }
+  body.v1-on .hub-grid > .hub-card.hub-hero .go { margin-top: 6px; padding-top: 0; }
+  body.v1-on .hub-grid > .hub-card.hub-hero h3 { font-size: 26px; }
+  body.v1-on .hub-grid > .hub-card.hub-hero p { font-size: 14px; }
+}
+
+/* 푸터를 화면 맨 아래에 고정 — 본문이 짧은 페이지에서도 푸터가 중간에 뜨지 않게 */
+html { min-height: 100%; }
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+body > main { flex: 1 0 auto; width: 100%; }
+body > .site-footer { flex: none; }
+
+/* 기한이 지난 한시 행사·팝업 카드 자동 숨김 (v1.js) */
+[data-until].v1-expired { display: none !important; }

@@ -17,6 +17,26 @@
 
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+  /* 오늘 날짜 YYYY-MM-DD (방문자 기기 로컬 기준) */
+  function todayISO() {
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function isExpired(el) {
+    var u = el.getAttribute && el.getAttribute('data-until');
+    return !!u && u < todayISO();
+  }
+  /* data-until="YYYY-MM-DD" 속성이 달린 한시 행사·팝업 카드: 종료일이 지나면 숨김 */
+  function expireOld() {
+    $$('[data-until]').forEach(function (el) {
+      if (isExpired(el)) {
+        el.classList.add('v1-expired', 'hidden');
+        el.setAttribute('aria-hidden', 'true');
+      }
+    });
+  }
+  window.MFv1 = { todayISO: todayISO, isExpired: isExpired };
   function norm(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
   function clean(s) {
     return norm(s)
@@ -390,6 +410,7 @@
      초기화
      --------------------------------------------------------- */
   function init() {
+    expireOld();
     var page = currentPage();
     var cfg = CFG[page] || {};
     var bar = buildBar(cfg);
