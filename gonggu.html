@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>인스타 공구 캘린더 — 인스타 공구 일정·인플루언서 39곳 | 맘폼</title>
-<meta name="description" content="2026년 12월 23일 기준 인스타그램 공동구매(공구)를 진행하는 교육·책·뷰티(의사·약사)·살림·식품 인플루언서 39곳의 공구 일정 471건. 진행 중 175건·오픈 예정 68건을 카테고리·상태별로 보고 구글 캘린더 알림과 .ics 다운로드로 오픈일을 놓치지 마세요.">
-<meta name="keywords" content="인스타 공구, 인스타 공구 캘린더, 공구 일정, 인스타 공구 인플루언서, 육아 인플루언서, 책육아, 약사 공구, 영양제 공구, 공구 오픈 일정, 공구 마감, 구글 캘린더 알림, ics 다운로드, 홈 화면에 추가, PWA, 맘폼, MOMFORM">
+<meta name="description" content="2026년 12월 23일 기준 인스타그램 공동구매(공구)를 진행하는 교육·책·뷰티(의사·약사)·살림·식품 인플루언서 39곳의 공구 일정 471건. 진행 중 175건·오픈 예정 68건을 카테고리·상태별로 보고 구글 캘린더 알림으로 오픈일을 놓치지 마세요.">
+<meta name="keywords" content="인스타 공구, 인스타 공구 캘린더, 공구 일정, 인스타 공구 인플루언서, 육아 인플루언서, 책육아, 약사 공구, 영양제 공구, 공구 오픈 일정, 공구 마감, 구글 캘린더 알림, 홈 화면에 추가, PWA, 맘폼, MOMFORM">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://momform.pages.dev/gonggu">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="맘폼">
 <meta property="og:title" content="인스타 공구 캘린더 — 인스타 공구 일정·인플루언서 39곳 | 맘폼">
-<meta property="og:description" content="인스타 공구 39곳의 진행 중 175건·오픈 예정 68건을 한눈에. 카드마다 구글 캘린더 알림과 .ics 다운로드로 오픈일을 놓치지 않게.">
+<meta property="og:description" content="인스타 공구 39곳의 진행 중 175건·오픈 예정 68건을 한눈에. 카드마다 구글 캘린더 알림으로 오픈일을 놓치지 않게.">
 <meta property="og:url" content="https://momform.pages.dev/gonggu">
 <meta property="og:image" content="https://momform.pages.dev/assets/og-default.png?v=2">
 <meta property="og:image:width" content="1200">
@@ -38,7 +38,7 @@
       "@id": "https://momform.pages.dev/gonggu#webpage",
       "url": "https://momform.pages.dev/gonggu",
       "name": "인스타 공구 캘린더 — 인스타 공구 일정·인플루언서 39곳 | 맘폼",
-      "description": "2026년 12월 23일 기준 인스타그램 공동구매(공구) 인플루언서 39곳의 진행 중·오픈 예정 공구 일정. 카테고리·상태별 필터와 구글 캘린더 알림, .ics 다운로드.",
+      "description": "2026년 12월 23일 기준 인스타그램 공동구매(공구) 인플루언서 39곳의 진행 중·오픈 예정 공구 일정. 카테고리·상태별 필터와 구글 캘린더 알림.",
       "inLanguage": "ko-KR",
       "dateModified": "2026-12-23",
       "isPartOf": {
@@ -330,10 +330,10 @@
         },
         {
           "@type": "Question",
-          "name": "구글 캘린더 알림과 기본 캘린더(.ics) 중 어떤 걸 쓰면 되나요?",
+          "name": "구글 캘린더 알림 버튼은 어떻게 쓰나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "구글 캘린더 알림 버튼은 제목·기간·인스타 링크가 채워진 구글 캘린더 일정 등록 화면을 엽니다. 기본 캘린더(.ics)는 아이폰·안드로이드 기본 캘린더 앱에 넣는 파일로, 오픈일과 마감일 아침 9시 알림이 들어 있습니다."
+            "text": "카드의 구글 캘린더 알림 버튼을 누르면 제목·기간·인스타 링크가 채워진 구글 캘린더 일정 등록 화면이 열립니다. 저장을 누르면 오픈일과 마감일을 캘린더에서 알림 받을 수 있어요."
           }
         },
         {
@@ -480,8 +480,9 @@
   <div class="wrap">
     <nav class="breadcrumb no-print" aria-label="위치"><a href="index.html">홈</a> <span aria-hidden="true">›</span> <span>나들이·이벤트</span> <span aria-hidden="true">›</span> <span>인스타 공구 캘린더</span></nav>
 
-    <div class="tool-head">
+    <div class="tool-head gg-toolhead">
       <h1>인스타 공구 캘린더</h1>
+      <button class="btn btn-primary btn-sm gg-pwa-btn" type="button" id="pwaInstallBtn">📲 홈 화면에 추가</button>
     </div>
 
     <div class="gg-summary" aria-label="공구 일정 요약">
@@ -532,7 +533,7 @@
 
     <div id="ggCalendarView">
       <div class="gg-days-wrap no-print" id="ggDaysWrap">
-        <p class="gg-days-label">날짜별 오픈·마감 <span>(12/21 ~ 1/10 · 날짜를 누르면 그날 오픈·마감하는 공구만 골라요)</span></p>
+        <p class="gg-days-label">날짜별 오픈·마감</p>
         <div class="gg-days" id="ggDays" role="group" aria-label="날짜별 오픈·마감">
           <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2026-12-21"><b>12/21 (월)</b><span>오픈 40 · 마감 19</span></button>
           <button class="gg-day" type="button" aria-pressed="false" data-gg-date="2026-12-22"><b>12/22 (화)</b><span>오픈 12 · 마감 4</span></button>
@@ -635,8 +636,8 @@
           <p>2026-12-21(KST)에 맘캘린더·공구잇·공구픽·꿀공구·공구모아·모아공구·모아드·스냅업·공구팡팡·인포크링크와 각 인스타그램 공개 프로필에서 확인된 공구 일정만 모았고, 2026-12-23(KST)에 진행 상태와 마감일을 다시 갱신했습니다. 날짜가 공개되지 않은 건은 일정 미확인으로 두었고, 출처마다 날짜가 다른 건은 페이지 아래 출처가 엇갈리는 일정 목록에 그대로 적었습니다.</p>
         </details>
         <details>
-          <summary>구글 캘린더 알림과 기본 캘린더(.ics) 중 어떤 걸 쓰면 되나요?</summary>
-          <p>구글 캘린더 알림 버튼은 제목·기간·인스타 링크가 채워진 구글 캘린더 일정 등록 화면을 엽니다. 기본 캘린더(.ics)는 아이폰·안드로이드 기본 캘린더 앱에 넣는 파일로, 오픈일과 마감일 아침 9시 알림이 들어 있습니다.</p>
+          <summary>구글 캘린더 알림 버튼은 어떻게 쓰나요?</summary>
+          <p>카드의 구글 캘린더 알림 버튼을 누르면 제목·기간·인스타 링크가 채워진 구글 캘린더 일정 등록 화면이 열립니다. 저장을 누르면 오픈일과 마감일을 캘린더에서 알림 받을 수 있어요.</p>
         </details>
         <details>
           <summary>공구 일정이 바뀌면 어떻게 하나요?</summary>
@@ -949,16 +950,15 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-23", "title": "인스타 공�
     else period = '일정 미확인';
 
     var meta = [];
-    meta.push('<div><dt>기간</dt><dd><time datetime="' + esc(it.open || it.close || '') + '">' + esc(period) + '</time></dd></div>');
-    if (it.price_text) meta.push('<div><dt>가격</dt><dd>' + esc(it.price_text) + '</dd></div>');
-    if (it.note) meta.push('<div><dt>메모</dt><dd>' + esc(it.note) + '</dd></div>');
-    if (it.source) meta.push('<div><dt>출처</dt><dd>' + esc(it.source) + '</dd></div>');
+    meta.push('<div class="gg-m-period"><dt>기간</dt><dd><time datetime="' + esc(it.open || it.close || '') + '">' + esc(period) + '</time></dd></div>');
+    if (it.price_text) meta.push('<div class="gg-m-price"><dt>가격</dt><dd>' + esc(it.price_text) + '</dd></div>');
+    if (it.note) meta.push('<div class="gg-m-note"><dt>메모</dt><dd>' + esc(it.note) + '</dd></div>');
+    if (it.source) meta.push('<div class="gg-m-src"><dt>출처</dt><dd>' + esc(it.source) + '</dd></div>');
 
     var actions = '';
     if (it.open || it.close) {
       actions = '<div class="gg-actions">' +
         '<a class="btn btn-sm btn-gcal gg-gcal" href="' + esc(gcalUrl(it)) + '" target="_blank" rel="noopener noreferrer nofollow" data-gg-gcal="' + it.idx + '">📅 구글 캘린더 알림</a>' +
-        '<button class="btn btn-sm gg-ics" type="button" data-gg-ics="' + it.idx + '">📲 기본 캘린더(.ics)</button>' +
         '</div>';
     } else {
       actions = '<p class="gg-nodate">오픈일·마감일이 공개되지 않아 캘린더 알림을 만들 수 없어요.</p>';
