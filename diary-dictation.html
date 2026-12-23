@@ -60,10 +60,10 @@
     },
     {
       "@type": "Question",
-      "name": "그림일기의 날짜·요일·날씨는 어떻게 바꾸나요?",
+      "name": "그림일기의 요일·날씨는 어떻게 바꾸나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "그림일기장 탭에서 날짜를 고르면 요일이 자동으로 맞춰지고, 요일·날씨 아이콘을 눌러 바꿀 수 있어요. 고른 요일은 진한 동그라미로, 날씨는 테두리로 표시되어 인쇄에도 그대로 나와요. 글쓰기 칸은 큰 정사각형 10칸 원고지 5줄(50칸)과 큰 줄글 중에서 고를 수 있고, 그림 칸은 A4 한 장의 남는 높이를 넓게 써요."
+        "text": "그림일기장 탭에서 요일·날씨 아이콘을 눌러 바꿀 수 있어요. 고른 요일은 진한 동그라미로, 날씨는 테두리로 표시되어 인쇄에도 그대로 나와요. 날짜는 인쇄지에 ____년 __월 __일 빈칸으로 나와 아이가 직접 씁니다. 글쓰기 칸은 큰 정사각형 10칸 원고지 5줄(50칸)과 큰 줄글 중에서 고를 수 있고, 그림 칸은 A4 한 장의 남는 높이를 넓게 써요."
       }
     },
     {
@@ -455,11 +455,7 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
 
           <div id="dtDiary" hidden>
             <div class="dt-fld">
-              <label for="diaryDate">날짜</label>
-              <div class="dt-date-row"><input type="date" id="diaryDate"></div>
-            </div>
-            <div class="dt-fld">
-              <span class="flabel">요일 (날짜를 고르면 자동으로 맞춰져요)</span>
+              <span class="flabel">요일</span>
               <div class="dt-chips" id="dayPick"><button class="pick-chip" type="button" data-filter="diary-day" data-day="0" aria-pressed="false">일</button><button class="pick-chip" type="button" data-filter="diary-day" data-day="1" aria-pressed="false">월</button><button class="pick-chip" type="button" data-filter="diary-day" data-day="2" aria-pressed="false">화</button><button class="pick-chip" type="button" data-filter="diary-day" data-day="3" aria-pressed="false">수</button><button class="pick-chip" type="button" data-filter="diary-day" data-day="4" aria-pressed="false">목</button><button class="pick-chip" type="button" data-filter="diary-day" data-day="5" aria-pressed="false">금</button><button class="pick-chip" type="button" data-filter="diary-day" data-day="6" aria-pressed="false">토</button></div>
             </div>
             <div class="dt-fld">
@@ -475,18 +471,9 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
             </div>
           </div>
 
-          <div id="dtBook" hidden>
-            <div class="dt-fld">
-              <label for="bookDate">읽은 날짜 (선택)</label>
-              <div class="dt-date-row"><input type="date" id="bookDate"></div>
-            </div>
-          </div>
+          <div id="dtBook" hidden></div>
 
           <div id="dtThink" hidden>
-            <div class="dt-fld">
-              <label for="thinkDate">날짜</label>
-              <div class="dt-date-row"><input type="date" id="thinkDate"></div>
-            </div>
             <div class="dt-fld">
               <span class="flabel">종이 크기</span>
               <div class="dt-style-tabs tabs" role="group" aria-label="3칸 일기 종이 크기">
@@ -505,10 +492,6 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
           </div>
 
           <div id="dtToday" hidden>
-            <div class="dt-fld">
-              <label for="todayDate">날짜</label>
-              <div class="dt-date-row"><input type="date" id="todayDate"></div>
-            </div>
             <div class="think-fld">
               <label for="todayBody">① 오늘의 이야기 <small>대화·오감·비교·질문 중 하나를 골라 길게 써 보세요</small></label>
               <textarea id="todayBody" rows="8" placeholder="예: 오늘 아침, 나는 &quot;엄마, 나 오늘 발표했어!&quot;라고 말했다. 가슴이 콩닥콩닥 뛰었지만..."></textarea>
@@ -882,7 +865,7 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
     return isNaN(d.getTime()) ? null : d.getDay();
   }
   function applyDiary(){
-    $('diaryDateText').textContent = fmtDateKo($('diaryDate').value);
+    $('diaryDateText').textContent = '____년 __월 __일';
     document.querySelectorAll('#dayPick [data-day]').forEach(function(b){
       b.setAttribute('aria-pressed', String(+b.getAttribute('data-day') === state.day) ? 'true' : 'false');
     });
@@ -915,11 +898,6 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
       render();
     });
   });
-  $('diaryDate').addEventListener('change', function(){
-    var w = weekdayOf(this.value);
-    if (w !== null) state.day = w;
-    applyDiary();
-  });
   document.querySelectorAll('#dayPick [data-day]').forEach(function(b){
     b.addEventListener('click', function(){
       state.day = +b.getAttribute('data-day');
@@ -941,10 +919,9 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
 
   /* ---------- 독서기록장 ---------- */
   function applyBook(){
-    $('bookDateText').textContent = fmtDateKo($('bookDate').value);
+    $('bookDateText').textContent = '____년 __월 __일';
     $('bookStars').textContent = '☆☆☆☆☆';
   }
-  $('bookDate').addEventListener('change', applyBook);
 
   /* ---------- ✏️ 3칸 생각 정리 일기 ---------- */
   function buildThinkControls(){
@@ -995,7 +972,7 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
   }
 
   function syncThink(){
-    $('thinkDateText').textContent = fmtDateKo($('thinkDate').value);
+    $('thinkDateText').textContent = '____년 __월 __일';
     setSheetText($('thinkSheet1'), $('think1').value, '오늘 있었던 일을 써 보세요. (언제·어디서·누구와·무엇을)');
     var t = state.thinkTopic;
     $('thinkTopicLine').hidden = !t;
@@ -1012,7 +989,6 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
   ['think1'].forEach(function(id){
     $(id).addEventListener('input', syncThink);
   });
-  $('thinkDate').addEventListener('change', syncThink);
   document.querySelectorAll('[data-think-size]').forEach(function(b){
     b.addEventListener('click', function(){
       state.thinkSize = b.getAttribute('data-think-size');
@@ -1064,7 +1040,7 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
     syncToday();
   }
   function syncToday(){
-    $('todayDateText').textContent = fmtDateKo($('todayDate').value);
+    $('todayDateText').textContent = '____년 __월 __일';
     setSheetText($('todaySheetBody'), $('todayBody').value, '오늘 있었던 일을 길게 써 보세요. 대화·오감·비교·질문 중 하나를 골라 넣으면 이야기가 풍성해져요.');
     setSheetText($('todaySheetLine'), $('todayLine').value, '오늘 하루를 한 문장으로 남겨 보세요.');
     var t = state.todayTopic;
@@ -1076,7 +1052,6 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
     }
   }
   ['todayBody', 'todayLine'].forEach(function(id){ $(id).addEventListener('input', syncToday); });
-  $('todayDate').addEventListener('change', syncToday);
   buildTodayControls();
 
   $('childName').addEventListener('input', applyName);
@@ -1101,10 +1076,6 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
   buildDictSheets();
   buildLevelButtons();
   allSheets = Array.prototype.slice.call(document.querySelectorAll('.dt-sheet'));
-  $('diaryDate').value = todayISO();
-  $('thinkDate').value = todayISO();
-  $('todayDate').value = todayISO();
-  state.day = weekdayOf($('diaryDate').value);
   applyDeepLink();
   render();
 })();
