@@ -47,7 +47,7 @@
       "name": "한 장에 몇 문장이 인쇄되나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "1~10급 모두 5문장씩 A4 2장(1~5번 / 6~10번)으로 나뉘어요. 급수를 고르면 ‘1~5번 / 6~10번’ 쪽을 골라 인쇄하거나 ‘전체 2장 인쇄’를 누르면 돼요. 문장마다 점선 따라쓰기 한 줄과 아래 큰 빈 10칸 받아쓰기 칸이 있어요."
+        "text": "1~10급 모두 5문장씩 A4 2장(1~5번 / 6~10번)으로 나뉘고, 급수를 고르면 두 장이 미리보기에 한꺼번에 보이며 인쇄하면 두 장 모두 인쇄돼요. 문장마다 점선 따라쓰기 한 줄과 아래 큰 빈 10칸 받아쓰기 칸이 있어요."
       }
     },
     {
@@ -100,17 +100,14 @@
 /* 받아쓰기·그림일기·독서록 (diary-dictation.html) 전용 */
 .dt-tabs { margin-bottom: 12px; }
 body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; }
-#printAll[hidden] { display: none !important; }
 .dt-tabs .tab { display: inline-flex; align-items: center; gap: 5px; }
-.dt-levels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; max-height: 214px; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 2px 4px 2px 2px; }
+.dt-levels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 2px; }
 .dt-level { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 6px 9px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--surface); font: inherit; text-align: left; cursor: pointer; color: var(--ink); transition: .12s ease; }
 .dt-level b { font-size: 13.5px; font-weight: 800; }
 .dt-level small { font-size: 10.8px; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .dt-level:hover { border-color: var(--line-2); }
 .dt-level[aria-pressed="true"] { border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand-soft); }
 .dt-level[aria-pressed="true"] b { color: var(--brand); }
-.dt-parts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.dt-parts[hidden] { display: none !important; }
 .dt-chips { display: flex; flex-wrap: wrap; gap: 5px; }
 .dt-chips .pick-chip { padding: 5px 9px; font-size: 12.8px; }
 .dt-chips .pick-chip[aria-pressed="true"]::before { content: none; }
@@ -219,9 +216,6 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
   .bk-stars { font-size: 22px; letter-spacing: 4px; }
   .bk-pic { height: 70mm; }
   .bk-lines i { height: 9.6mm; }
-}
-@media screen and (min-width: 769px) {
-  .dt-levels { max-height: none; overflow: visible; }
 }
 @media print {
   body:not(.print-one) #printArea .paper.dc-sheet.dc-dict-sheet:not(.hidden),
@@ -448,10 +442,6 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
 
           <div id="dtDict">
             <div class="dt-levels" id="dtLevels" role="group" aria-label="받아쓰기 급수 고르기"></div>
-            <div class="dt-parts" id="dtParts" role="group" aria-label="받아쓰기 쪽 고르기">
-              <button class="btn btn-sm" type="button" data-dt-part="0" data-filter="dt-part">1~5번</button>
-              <button class="btn btn-sm" type="button" data-dt-part="1" data-filter="dt-part">6~10번</button>
-            </div>
           </div>
 
           <div id="dtDiary" hidden>
@@ -551,14 +541,13 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
           </div>
           <div class="btn-row" style="margin-top:6px">
             <button class="btn btn-primary" type="button" data-print>🖨 인쇄</button>
-            <button class="btn btn-sm" type="button" id="printAll">1급 전체 2장 인쇄</button>
           </div>
         </section>
       </div>
 
       <div class="preview">
         <div class="preview-bar no-print">
-          <span id="currentName">1급 받아쓰기 1~5번 · A4 2장 미리보기</span>
+          <span id="currentName">1급 받아쓰기 1~10번 · A4 2장 미리보기</span>
           <div class="btn-row"><button class="btn btn-sm" type="button" data-print>인쇄 / PDF</button></div>
         </div>
         <div id="printArea">
@@ -708,7 +697,7 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
 (function(){
   var $ = function(id){ return document.getElementById(id); };
   var DICT = [{"level":1,"desc":"아주 짧은 문장 · 받침이 적은 낱말","sents":["비가 와요.","나비가 와요.","아기가 자요.","사과가 커요.","구름이 떠요.","오리가 걸어요.","나무가 자라요.","꽃이 피어요.","토끼가 뛰어요.","바다가 보여요."]},{"level":2,"desc":"짧은 문장 · 받침 있는 낱말","sents":["고양이가 웃어요.","강아지가 뛰어요.","꽃이 활짝 폈어요.","하늘이 맑아요.","물고기가 놀아요.","참새가 노래해요.","사탕이 달아요.","종이비행기가 날아요.","엄마가 웃으세요.","아빠가 안아 줘요."]},{"level":3,"desc":"두 줄 문장 · 받침과 겹받침","sents":["동생이 그림을 그려요.","시냇물이 흘러요.","방 안이 깨끗해요.","종이배가 떠다녀요.","친구와 손을 잡아요.","예쁜 꽃이 피었어요.","우유를 맛있게 마셔요.","토끼가 당근을 먹어요.","새벽에 비가 내려요.","책을 소리 내어 읽어요."]},{"level":4,"desc":"생활 문장 · 띄어쓰기 기본","sents":["아침에 일찍 일어나요.","가방에 책을 넣어요.","정원에 꽃이 피었어요.","동생이 블록을 쌓아요.","비가 와서 우산을 써요.","옷을 단정하게 입어요.","밥을 골고루 먹어요.","방을 깨끗이 정리해요.","할머니께 편지를 써요.","공원에서 친구를 만나요."]},{"level":5,"desc":"생활 문장 · 받침과 된소리","sents":["햇빛이 따뜻하게 비쳐요.","겨울에는 눈이 내려요.","작은 새가 나무에 앉아요.","엄마와 시장에 갔어요.","숙제를 다 하고 나서 놀아요.","물을 아껴서 사용해요.","친구에게 인사를 잘해요.","바람이 시원하게 불어요.","동생이 재미있게 웃어요.","내일은 소풍을 가요."]},{"level":6,"desc":"계절·생활 문장 · 헷갈리는 받침","sents":["봄에는 꽃들이 많이 피어요.","여름에는 바다에서 수영해요.","가을에는 나뭇잎이 떨어져요.","겨울에는 따뜻하게 입어요.","두 손을 깨끗이 씻으세요.","길을 건널 때는 좌우를 살펴요.","도서관에서는 조용히 해야 해요.","받침이 있는 낱말을 공부해요.","오늘은 하늘이 아주 높아요.","약속한 시간은 꼭 지켜요."]},{"level":7,"desc":"긴 문장 · 맞춤법 기본","sents":["아침 일찍 일어나서 운동을 해요.","정리 정돈을 잘하면 마음이 편해요.","친구가 넘어져서 일으켜 주었어요.","할머니 댁에 가는 길이 참 멀어요.","국어 공부를 열심히 해 보았어요.","바르고 고운 말을 사용해요.","음식을 남기지 않고 다 먹었어요.","집안일을 도와서 칭찬을 받았어요.","궁금한 것은 선생님께 여쭤 봐요.","내일의 날씨가 어떨지 궁금해요."]},{"level":8,"desc":"긴 문장 · 띄어쓰기와 맞춤법","sents":["받아쓰기를 하면 맞춤법이 늘어요.","띄어쓰기를 바르게 하면 뜻이 통해요.","소풍 가는 아침부터 가슴이 설렜어요.","운동장에서 친구들과 즐겁게 놀았어요.","비가 그치자 무지개가 예쁘게 떴어요.","읽은 책 내용을 간단하게 정리했어요.","아껴 쓰고 다시 쓰는 습관이 중요해요.","어려운 일도 하나씩 차근차근 해결해요.","감사하는 마음을 글로 적어 보았어요.","내가 할 일은 스스로 끝까지 해내요."]},{"level":9,"desc":"긴 문장 · 이어 주는 말","sents":["아침에 일어나자마자 창문을 열었어요.","오늘 할 일을 쪽지에 적어 두었어요.","버스에서 자리를 양보하니 기뻤어요.","맛있는 냄새가 부엌에서 풍겨 왔어요.","동생이 넘어질 뻔해 재빨리 잡았어요.","틈틈이 책을 읽으면 생각이 깊어져요.","계획을 세워 실천하면 이룰 수 있어요.","나뭇가지에 앉은 새가 노래를 해요.","웃는 얼굴로 시작하면 즐거워져요.","어제보다 나은 오늘을 만들어 가요."]},{"level":10,"desc":"긴 문장 · 초등 받아쓰기 완성","sents":["아침 일찍 일어나 동생과 등교했어요.","국어 사전에서 낱말 뜻을 찾았어요.","비가 와서 물웅덩이를 피해 걸었어요.","꾸준히 연습해서 받아쓰기가 늘었어요.","할머니가 해 주신 된장찌개가 구수해요.","친구와 사이좋게 지내려고 노력했어요.","봄바람이 불어오니 꽃향기가 좋아요.","기억에 남는 장면을 기록해 두었어요.","힘든 일도 포기하지 않고 해냈어요.","내 마음을 바르게 적어 전해 보았어요."]}];
-  var state = { tab: 'dict', level: 1, part: 0, diaryStyle: 'grid', day: null, weather: 'sunny', star: 0, thinkSize: 'a4', thinkTopic: null, lastStarter: '', todayTopic: null };
+  var state = { tab: 'dict', level: 1, diaryStyle: 'grid', day: null, weather: 'sunny', star: 0, thinkSize: 'a4', thinkTopic: null, lastStarter: '', todayTopic: null };
   var THINK_MOODS = ['기쁨','뿌듯함','아쉬움','속상함','놀람','용기','행복','슬픔','화남','걱정','안심','설렘','고마움','미안함','부끄러움','외로움','즐거움','두려움','자신감','궁금함','답답함','편안함','신남','감동','지침','짜증','기대','사랑','심심함','후련함'];
   var THINK_TOPICS = [
     {t:'오늘 재미있었던 일', s:'오늘 나는 ___을 했어요.', h:'누구와 무엇을 하며 가장 재미있었나요?'},
@@ -825,7 +814,6 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
         var v = b.getAttribute('data-level');
         state.tab = 'dict';
         state.level = v === 'blank' ? 'blank' : +v;
-        state.part = 0;
         render();
       });
     });
@@ -837,23 +825,17 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
   }
 
   function showOnly(key){
-    allSheets.forEach(function(s){ s.classList.toggle('hidden', s.getAttribute('data-key') !== key); });
+    var keys = Array.isArray(key) ? key : [key];
+    allSheets.forEach(function(s){ s.classList.toggle('hidden', keys.indexOf(s.getAttribute('data-key')) < 0); });
   }
 
   function updateDictTexts(){
     var L = currentDictLevel();
     if (!L){
-      var bp = state.level === 'blank' ? (state.part || 0) : 0;
-      var bs = bp * BLANK_PER_PAGE + 1;
-      $('currentName').textContent = '빈 10칸 받아쓰기 공책 ' + (bp + 1) + '쪽(' + bs + '~' + (bs + BLANK_PER_PAGE - 1) + '번) · A4 미리보기';
-      $('printAll').hidden = state.level !== 'blank';
-      $('printAll').textContent = '빈 공책 전체 2장 인쇄';
+      $('currentName').textContent = '빈 10칸 받아쓰기 공책 1~' + (BLANK_PER_PAGE * 2) + '번 · A4 2장 미리보기';
       return;
     }
-    var size = partSize(L), start = state.part * size, end = Math.min(L.sents.length, start + size);
-    $('currentName').textContent = L.level + '급 받아쓰기 ' + (start + 1) + '~' + end + '번 · A4 ' + partCount(L) + '장 미리보기';
-    $('printAll').hidden = false;
-    $('printAll').textContent = L.level + '급 전체 ' + partCount(L) + '장 인쇄';
+    $('currentName').textContent = L.level + '급 받아쓰기 1~' + L.sents.length + '번 · A4 ' + partCount(L) + '장 미리보기';
   }
 
   function render(){
@@ -873,40 +855,21 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
         b.setAttribute('aria-pressed', String(v) === String(state.level) ? 'true' : 'false');
       });
       var L = currentDictLevel();
-      var parts = $('dtParts');
-      var isBlank = !L && state.level === 'blank';
-      if ((L && partCount(L) === 2) || isBlank){
-        parts.hidden = false;
-        if (isBlank && state.part > 1) state.part = 0;
-        parts.querySelectorAll('[data-dt-part]').forEach(function(b){
-          var p = +b.getAttribute('data-dt-part');
-          var on = p === state.part;
-          b.textContent = isBlank ? (p === 0 ? '1~8번' : '9~16번') : (p === 0 ? '1~5번' : '6~10번');
-          b.classList.toggle('btn-primary', on);
-          b.classList.toggle('btn-sm', !on);
-        });
-      } else {
-        parts.hidden = true;
-      }
-      var key = L ? ('dict-' + L.level + '-' + state.part) : ('dict-blank-' + (state.part || 0));
-      showOnly(key);
+      var keys = L ? ['dict-' + L.level + '-0', 'dict-' + L.level + '-1'] : ['dict-blank-0', 'dict-blank-1'];
+      showOnly(keys);
       updateDictTexts();
     } else if (tab === 'diary'){
-      $('printAll').hidden = true;
       showOnly('diary');
       $('currentName').textContent = '그림일기장 · A4 미리보기';
       applyDiary();
     } else if (tab === 'book') {
-      $('printAll').hidden = true;
       showOnly('book');
       $('currentName').textContent = '독서기록장 · A4 미리보기';
       applyBook();
     } else if (tab === 'think') {
-      $('printAll').hidden = true;
       showOnly('think');
       applyThink();
     } else {
-      $('printAll').hidden = true;
       showOnly('today');
       applyToday();
     }
@@ -963,12 +926,6 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
   document.querySelectorAll('[data-dt-tab]').forEach(function(t){
     t.addEventListener('click', function(){
       state.tab = t.getAttribute('data-dt-tab');
-      render();
-    });
-  });
-  $('dtParts').querySelectorAll('[data-dt-part]').forEach(function(b){
-    b.addEventListener('click', function(){
-      state.part = +b.getAttribute('data-dt-part');
       render();
     });
   });
@@ -1058,7 +1015,6 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
   function applyThink(){
     var sheet = document.querySelector('.think-sheet');
     if (!sheet) return;
-    $('printAll').hidden = true;
     $('currentName').textContent = '3칸 생각 정리 일기 · ' + thinkSizeLabel();
     sheet.classList.toggle('a5', state.thinkSize === 'a5');
     var pageStyle = $('thinkPageStyle');
@@ -1135,7 +1091,6 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
     });
   }
   function applyToday(){
-    $('printAll').hidden = true;
     $('currentName').textContent = '오늘의 일기 (초등 고학년) · A4 미리보기';
     var pageStyle = $('thinkPageStyle');
     if (pageStyle) pageStyle.textContent = '';
@@ -1175,27 +1130,6 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
     if ($('crumbNow')) $('crumbNow').textContent = name;
     document.title = name + ' 무료 인쇄 | 맘폼';
   }
-
-  $('printAll').addEventListener('click', function(){
-    if (window.HJ && window.HJ.isInApp && window.HJ.isInApp()) { window.HJ.showInAppModal(); return; }
-    var L = currentDictLevel();
-    var lv = L ? String(L.level) : (state.level === 'blank' ? 'blank' : null);
-    if (!lv) return;
-    allSheets.forEach(function(s){
-      var on = s.getAttribute('data-level') === lv && s.getAttribute('data-tab') === 'dict';
-      s.classList.toggle('print-this', on);
-      if (on) s.classList.remove('hidden');
-    });
-    document.body.classList.add('print-one');
-    setTimeout(function(){
-      if (window.HJ && window.HJ.openPrint) window.HJ.openPrint(); else window.print();
-    }, 80);
-  });
-  window.addEventListener('afterprint', function(){
-    document.body.classList.remove('print-one');
-    allSheets.forEach(function(s){ s.classList.remove('print-this'); });
-    render();
-  });
 
   buildDictSheets();
   buildLevelButtons();

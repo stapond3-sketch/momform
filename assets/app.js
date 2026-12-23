@@ -482,7 +482,7 @@
       var lab = sheet.getAttribute && sheet.getAttribute('data-label');
       if (lab) base += '-' + lab.replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, '');
       else if (sheet.id === 'printArea' || !lab) {
-        var first = sheet.querySelector ? sheet.querySelector('[data-label]') : null;
+        var first = sheet.querySelector ? Array.prototype.slice.call(sheet.querySelectorAll('[data-label]')).filter(function (el) { return !el.classList.contains('hidden'); })[0] : null;
         if (first) base += '-' + first.getAttribute('data-label').replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, '');
       }
     } catch (e) {}
