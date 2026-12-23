@@ -336,11 +336,11 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
             <a href="hangul.html">한글 따라쓰기</a>
             <a href="diary-dictation.html?tab=dict">초등 10칸 받아쓰기</a>
             <a href="diary-dictation.html?tab=diary">그림일기장</a>
-            <a href="diary-dictation.html?tab=book">독서기록장</a>
             <a href="diary-dictation.html?tab=think">3칸 생각 정리 일기</a>
             <a href="diary-dictation.html?tab=today">오늘의 일기 (초등 고학년)</a>
             <a href="proverbs.html">속담·사자성어 100선</a>
             <a href="kids-news.html">어린이 생각 신문지</a>
+            <a href="diary-dictation.html?tab=book">독서기록장</a>
           </div>
           <div class="nav-mega-col">
             <span class="nav-mega-title">영어</span>
@@ -440,9 +440,9 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
           <div class="tabs book-tabs dt-tabs" role="tablist" aria-label="받아쓰기 / 그림일기 / 독서록">
             <button class="tab" type="button" role="tab" aria-selected="true" data-dt-tab="dict" data-filter="dt-tab">📝 초등 10칸 받아쓰기</button>
             <button class="tab" type="button" role="tab" aria-selected="false" data-dt-tab="diary" data-filter="dt-tab">🎨 그림일기장</button>
-            <button class="tab" type="button" role="tab" aria-selected="false" data-dt-tab="book" data-filter="dt-tab">📚 독서기록장</button>
             <button class="tab" type="button" role="tab" aria-selected="false" data-dt-tab="think" data-filter="dt-tab">✏️ 3칸 생각 정리 일기</button>
             <button class="tab" type="button" role="tab" aria-selected="false" data-dt-tab="today" data-filter="dt-tab">📔 오늘의 일기 (초등 고학년)</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-dt-tab="book" data-filter="dt-tab">📚 독서기록장</button>
           </div>
 
           <div id="dtDict">
@@ -1024,7 +1024,7 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
   $('childName').addEventListener('input', applyName);
 
   /* ---------- ?tab= 딥링크: 해당 학습지만 단독 페이지처럼 ---------- */
-  var TAB_NAMES = { dict: '초등 10칸 받아쓰기', diary: '그림일기장', book: '독서기록장', think: '3칸 생각 정리 일기', today: '오늘의 일기 (초등 고학년)' };
+  var TAB_NAMES = { dict: '초등 10칸 받아쓰기', diary: '그림일기장', think: '3칸 생각 정리 일기', today: '오늘의 일기 (초등 고학년)', book: '독서기록장' };
   function applyDeepLink(){
     var key = '';
     try { key = String(new URLSearchParams(location.search).get('tab') || '').toLowerCase(); } catch (e) {}

@@ -68,14 +68,11 @@ PAGES = [
  ('heroes.html', '우리나라를 빛낸 100명의 위인들 색칠공부', '학습지·색칠'),
  ('countries.html', '세계 국기 색칠 196개국', '학습지·색칠'),
  ('origami.html', '종이접기·종이놀이 69종 — 단계별 접기 도해', '학습지·색칠'),
- ('hangul.html', '한글 따라쓰기', '학습지·색칠'),
  ('alphabet.html', '알파벳 쓰기', '학습지·색칠'),
  ('math-print.html', '수학 학습지 — 시계·구구단·초등 연산', '학습지·색칠'),
  ('concept-board.html', '개념 칠판 — 한 단계씩 그려 배우는 수학·영어 개념', '학습지·색칠'),
  ('maze.html', '미로찾기', '학습지·색칠'),
  ('thinking.html', '시지각·사고력 퍼즐 12종 — 같은 그림·규칙·미로 길·그림자·틀린 그림·대칭·점 잇기', '학습지·색칠'),
- ('proverbs.html', '속담·사자성어 100선', '학습지·색칠'),
- ('kids-news.html', '어린이 생각 신문지 — 내 신문 만들기·문해력 퀴즈', '학습지·색칠'),
  ('hanja8.html', '한자 전 급수 · 자격증', '학습지·색칠'),
  ('english-videos.html', '연령별 영어 영상', '학습지·색칠'),
  ('english-course.html', '영어 2~8단계 풀코스', '학습지·색칠'),
@@ -96,9 +93,9 @@ PAGES = [
  ('christmas.html', '크리스마스 산타 특집 — 산타 이벤트 7 + 저자극 영어 영상 13', '나들이·산타'),
  ('growth.html', '어린이 키 성장·영양제·운동 — 영양제 12종 비교·중복 상한 체크기·영양소 8종·운동 루틴', '육아·건강'),
 ]
-for fn, title, cat in PAGES:
+def add_page(fn, title, cat):
     if not os.path.exists(fn):
-        continue
+        return
     src = open(fn, encoding='utf-8').read()
     h1m = re.search(r'<h1[^>]*>(.*?)</h1>', src, re.S)
     h1 = strip_tags(h1m.group(1)) if h1m else ''
@@ -111,6 +108,9 @@ for fn, title, cat in PAGES:
         items[-1]['k'] = (items[-1]['k'] + ', ' + h1).strip(', ')
         items[-1]['kh'] = chosung(items[-1]['k'])
 
+for fn, title, cat in PAGES:
+    add_page(fn, title, cat)
+
 # 계산기 하위 모드(세금 계산기 4탭) — URL 쿼리 파라미터 딥링크
 for u, t, k in [
  ('tax-calc.html?calc=withhold', '프리랜서 3.3% 원천징수 계산기', '프리랜서 3.3%, 원천징수, 세전 실수령, 실수령액 세전 역산, 사업소득세'),
@@ -120,20 +120,43 @@ for u, t, k in [
 ]:
     add(t, '서식·계산기', u, k.split(',')[0] + ' 등', k)
 
+# ---------- 1-b) 국어 8종 — 2026-12-23 확정 순서(전 페이지 내비·forms.html 국어 카드·diary-dictation 탭과 동일) ----------
+#   ① 한글 따라쓰기 ② 초등 10칸 받아쓰기 ③ 그림일기장 ④ 3칸 생각 정리 일기
+#   ⑤ 오늘의 일기 (초등 고학년) ⑥ 속담·사자성어 100선 ⑦ 어린이 생각 신문지 ⑧ 독서기록장(신문지 바로 밑)
+KO_PAGES = {
+    'hangul.html': '한글 따라쓰기',
+    'proverbs.html': '속담·사자성어 100선',
+    'kids-news.html': '어린이 생각 신문지 — 내 신문 만들기·문해력 퀴즈',
+}
 # 받아쓰기·일기 5종 — URL 쿼리 ?tab= 딥링크(단독 화면)
-for u, t, d, k in [
- ('diary-dictation.html?tab=dict', '초등 10칸 받아쓰기', '1~10급 · 5줄 2장 · 빈 10칸 공책',
-  '초등 받아쓰기, 10칸 받아쓰기, 받아쓰기 공책, 받아쓰기 문장, 받아쓰기 1~10급, 빈 10칸 공책, 점선 따라쓰기'),
- ('diary-dictation.html?tab=diary', '그림일기장', '날짜·날씨·그림·글쓰기 칸',
-  '그림일기장, 그림일기 양식, 초등 그림일기, 유치원 그림일기, 10칸 원고지, 큰 줄글'),
- ('diary-dictation.html?tab=book', '독서기록장', '읽은 날짜·별점·감상 쓰기',
-  '독서록, 독서기록장, 독서록 양식, 초등 독서록, 별점, 감상 쓰기'),
- ('diary-dictation.html?tab=think', '3칸 생각 정리 일기', '주제 20선 · 마음 낱말 표',
-  '3칸 일기, 생각 정리 일기, 3칸 생각 일기, 마음 낱말 표, 감정 어휘, 감정 낱말, 쓸 거리 주제, 일기 주제'),
- ('diary-dictation.html?tab=today', '오늘의 일기 (초등 고학년)', '주제 12선 · 긴 글쓰기',
-  '오늘의 일기, 초등 고학년 일기, 긴 글쓰기, 길게 쓰는 비법, 일기 주제, 초등 일기 쓰기'),
-]:
-    add(t, '학습지·색칠', u, d, k)
+KO_TABS = {
+    'diary-dictation.html?tab=dict': ('초등 10칸 받아쓰기', '1~10급 · 5줄 2장 · 빈 10칸 공책',
+     '초등 받아쓰기, 10칸 받아쓰기, 받아쓰기 공책, 받아쓰기 문장, 받아쓰기 1~10급, 빈 10칸 공책, 점선 따라쓰기'),
+    'diary-dictation.html?tab=diary': ('그림일기장', '날짜·날씨·그림·글쓰기 칸',
+     '그림일기장, 그림일기 양식, 초등 그림일기, 유치원 그림일기, 10칸 원고지, 큰 줄글'),
+    'diary-dictation.html?tab=think': ('3칸 생각 정리 일기', '주제 20선 · 마음 낱말 표',
+     '3칸 일기, 생각 정리 일기, 3칸 생각 일기, 마음 낱말 표, 감정 어휘, 감정 낱말, 쓸 거리 주제, 일기 주제'),
+    'diary-dictation.html?tab=today': ('오늘의 일기 (초등 고학년)', '주제 12선 · 긴 글쓰기',
+     '오늘의 일기, 초등 고학년 일기, 긴 글쓰기, 길게 쓰는 비법, 일기 주제, 초등 일기 쓰기'),
+    'diary-dictation.html?tab=book': ('독서기록장', '읽은 날짜·별점·감상 쓰기',
+     '독서록, 독서기록장, 독서록 양식, 초등 독서록, 별점, 감상 쓰기'),
+}
+KO_ORDER = [
+    'hangul.html',
+    'diary-dictation.html?tab=dict',
+    'diary-dictation.html?tab=diary',
+    'diary-dictation.html?tab=think',
+    'diary-dictation.html?tab=today',
+    'proverbs.html',
+    'kids-news.html',
+    'diary-dictation.html?tab=book',
+]
+for u in KO_ORDER:
+    if u in KO_PAGES:
+        add_page(u, KO_PAGES[u], '학습지·색칠')
+    else:
+        t, d, k = KO_TABS[u]
+        add(t, '학습지·색칠', u, d, k)
 
 # ---------- 2) 개별 색칠 도안 60 (c/*.html) ----------
 for fpath in sorted(glob.glob('c/*.html')):
