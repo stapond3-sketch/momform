@@ -407,9 +407,31 @@
   }
 
   /* ---------------------------------------------------------
+     헤더 로고: 선 아이콘(.logo-sym) → 3D 파란 책갈피(icon-192.png)
+     v1.js 위치 기준 경로라 루트·서브폴더(/c/) 페이지 모두 동일하게 동작
+     --------------------------------------------------------- */
+  function swapLogo() {
+    var sym = $('.logo .logo-sym');
+    if (!sym) return;
+    var sc = document.currentScript || $('script[src$="v1.js"]');
+    var base = sc ? sc.getAttribute('src').replace(/[^\/]*$/, '') : 'assets/';
+    var img = document.createElement('img');
+    img.className = 'logo-3d';
+    img.src = base + 'icon-192.png';
+    img.width = 24;
+    img.height = 24;
+    img.alt = '';
+    img.setAttribute('aria-hidden', 'true');
+    img.decoding = 'async';
+    sym.parentNode.replaceChild(img, sym);
+  }
+  swapLogo();
+
+  /* ---------------------------------------------------------
      초기화
      --------------------------------------------------------- */
   function init() {
+    swapLogo();
     expireOld();
     var page = currentPage();
     var cfg = CFG[page] || {};
