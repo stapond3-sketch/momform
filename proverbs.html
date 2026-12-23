@@ -91,16 +91,11 @@
 <style>
 /* 속담·사자성어 100선 (proverbs.html) 전용 */
 .pv-tabs { margin-bottom: 8px; }
-.pv-groups[hidden], #pvItems[hidden] { display: none !important; }
+.pv-mode-tabs { margin-bottom: 10px; }
+#pvItems[hidden], .preview[hidden] { display: none !important; }
+.pv-name { margin-top: 12px; }
 .pv-sheet .sheet-head { margin-bottom: 3mm; padding-bottom: 2mm; }
 .pv-sheet .sheet-note { margin: -2mm 0 2.2mm; font-size: 8.6pt; }
-.pv-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-.pv-group { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 7px 10px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--surface); font: inherit; text-align: left; cursor: pointer; color: var(--ink); transition: .12s ease; }
-.pv-group b { font-size: 13.5px; font-weight: 800; }
-.pv-group small { font-size: 11px; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-.pv-group:hover { border-color: var(--line-2); }
-.pv-group[aria-pressed="true"] { border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand-soft); }
-.pv-group[aria-pressed="true"] b { color: var(--brand); }
 #pvItems { max-height: 220px; }
 .pv-item { break-inside: avoid; page-break-inside: avoid; border: 1.4px solid #999; border-radius: 3.2mm; padding: 1.9mm 3.2mm 2mm; margin-bottom: 2.2mm; }
 .pv-item:last-child { margin-bottom: 0; }
@@ -118,6 +113,12 @@
 .pv-trace .pv-dot { fill: none; stroke: #9aa1aa; stroke-width: 1.5; stroke-dasharray: 4 3; stroke-linejoin: round; stroke-linecap: round; font-weight: 800; font-family: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif; }
 .pv-trace .pv-dot-hanja { font-family: "Noto Serif CJK KR", "Nanum Myeongjo", "Batang", "바탕", serif; font-weight: 700; stroke-width: 1.4; stroke-dasharray: 5 3.6; }
 .pv-empty-note { font-size: 11pt; color: #777; text-align: center; padding: 26mm 0; }
+.pv-sheet { position: relative; }
+@media screen {
+  .pv-sheet { margin-top: 24px; }
+  .pv-sheet + .pv-sheet { margin-top: 30px; }
+  .pv-sheet[data-cap]::before { content: attr(data-cap); position: absolute; left: 3px; top: -20px; font-size: 11px; font-weight: 700; color: #757575; letter-spacing: .01em; white-space: nowrap; }
+}
 @media screen and (max-width: 640px) {
   .pv-term b { font-size: 15px; }
   .pv-term .pv-hanja { font-size: 17px; }
@@ -127,6 +128,8 @@
 }
 @media print {
   #printArea .pv-sheet + .pv-sheet { break-before: page; page-break-before: always; }
+  #printArea .pv-sheet { margin-top: 0 !important; }
+  .pv-sheet::before { content: none !important; }
   #printArea .pv-item { border-color: #888 !important; }
   #printArea .pv-no { background: #333 !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   #printArea .pv-dot { stroke: #8a8f98 !important; }
@@ -266,27 +269,21 @@
             <button class="tab" type="button" role="tab" aria-selected="true" data-pv-tab="proverb">어린이 속담 50</button>
             <button class="tab" type="button" role="tab" aria-selected="false" data-pv-tab="idiom">사자성어 50</button>
           </div>
-          <div class="tabs sort-tabs" role="group" aria-label="고르기 방식">
-            <button class="tab" type="button" data-pv-mode="group" aria-pressed="true">5개씩 묶음 (10장)</button>
+          <div class="tabs sort-tabs pv-mode-tabs" role="group" aria-label="고르기 방식">
+            <button class="tab" type="button" data-pv-mode="all" aria-pressed="true">전체 50개 (10장)</button>
             <button class="tab" type="button" data-pv-mode="pick" aria-pressed="false">개별 선택</button>
           </div>
-          <p class="book-note" id="pvNote"></p>
-          <div class="pv-groups" id="pvGroups" role="group" aria-label="5개씩 묶음 10장"></div>
           <div class="pick-grid" id="pvItems" role="group" aria-label="항목 개별 선택" hidden></div>
-          <div class="field" style="margin-top:14px">
+          <div class="field pv-name">
             <label for="childName">아이 이름</label>
             <input type="text" id="childName" placeholder="예: 하준" autocomplete="off" maxlength="12">
-          </div>
-          <div class="btn-row" style="margin-top:6px">
-            <button class="btn btn-primary" type="button" data-print>🖨 인쇄</button>
-            <button class="btn btn-sm" type="button" id="printTab">이 탭 10장 전체 인쇄</button>
           </div>
         </section>
       </div>
 
       <div class="preview">
         <div class="preview-bar no-print">
-          <span id="currentName">어린이 속담 50 · 1~5 · A4 미리보기</span>
+          <span id="currentName">어린이 속담 50 · 1~50 · A4 10장 미리보기</span>
           <div class="btn-row"><button class="btn btn-sm" type="button" data-print>인쇄 / PDF</button></div>
         </div>
         <div id="printArea"></div>
@@ -339,8 +336,9 @@
   };
   var TAB_NAME = { proverb: '어린이 속담 50', idiom: '사자성어 50' };
   var PER_PAGE = 5;
-  var state = { tab: 'proverb', mode: 'group', group: 0, picked: { proverb: [], idiom: [] } };
+  var state = { tab: 'proverb', mode: 'all', picked: { proverb: [], idiom: [] } };
   var printArea = $('printArea');
+  var previewEl = document.querySelector('.preview');
 
   function esc(s){
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -391,9 +389,9 @@
     return html;
   }
 
-  function sheetHtml(kind, idxs, label, sub){
+  function sheetHtml(kind, idxs, sub, cap, label){
     var name = TAB_NAME[kind];
-    var html = '<article class="paper sheet pv-sheet" data-label="' + esc(label) + '">';
+    var html = '<article class="paper sheet pv-sheet" data-label="' + esc(label || sub) + '"' + (cap ? ' data-cap="' + esc(cap) + '"' : '') + '>';
     html += '<div class="sheet-head"><div class="sh-title"><small>맘폼 · ' + name + ' 학습지</small>' + name + ' — ' + esc(sub) + '</div>';
     html += '<div class="sh-meta">이름 <b class="sh-name">○○○</b><br>날짜 ____년 __월 __일</div></div>';
     html += '<p class="sheet-note">뜻과 예문을 소리 내어 읽고, 점선 글씨를 따라 쓴 뒤 말해 보세요.</p>';
@@ -406,68 +404,59 @@
     return html;
   }
 
-  function groupSheets(kind){
+  function allSheets(kind){
     var out = [];
     var total = DATA[kind].length;
     for (var s = 0; s < total; s += PER_PAGE){
       var ids = [];
       for (var i = s; i < Math.min(s + PER_PAGE, total); i++) ids.push(i);
-      out.push({ start: s, end: ids[ids.length - 1], ids: ids, label: (s + 1) + '~' + (ids[ids.length - 1] + 1) });
+      out.push({ ids: ids, label: (ids[0] + 1) + '~' + (ids[ids.length - 1] + 1) });
     }
     return out;
   }
 
-  function render(){
+  function renderAll(){
     var kind = state.tab;
+    var sheets = allSheets(kind);
+    var total = DATA[kind].length;
     var html = '';
-    var note = '';
-    if (state.mode === 'group'){
-      var gs = groupSheets(kind);
-      var g = gs[state.group];
-      html = sheetHtml(kind, g.ids, TAB_NAME[kind].slice(0, 2) === '어린' ? ('속담 ' + g.label) : ('사자성어 ' + g.label), g.label);
-      $('currentName').textContent = TAB_NAME[kind] + ' · ' + g.label + ' · A4 미리보기';
-      note = TAB_NAME[kind] + ' — 5개씩 묶어 ' + gs.length + '장이에요. 묶음을 누르면 오른쪽(모바일은 아래) A4 학습지가 바뀝니다.';
-    } else {
-      var picked = state.picked[kind].slice().sort(function(a, b){ return a - b; });
-      if (!picked.length){
-        html = sheetHtml(kind, [], '', '개별 선택');
-        $('currentName').textContent = TAB_NAME[kind] + ' · 선택 없음 · A4 미리보기';
-      } else {
-        for (var s = 0; s < picked.length; s += PER_PAGE){
-          var chunk = picked.slice(s, s + PER_PAGE);
-          var nums = chunk.map(function(x){ return x + 1; });
-          var contiguous = nums.every(function(n, k){ return k === 0 || n === nums[k - 1] + 1; });
-          var sub = nums.join('·') + '번';
-          if (contiguous && nums.length > 1) sub = nums[0] + '~' + nums[nums.length - 1] + '번';
-          html += sheetHtml(kind, chunk, TAB_NAME[kind] + ' ' + sub, sub + ' (선택 ' + picked.length + '개)');
-        }
-        $('currentName').textContent = TAB_NAME[kind] + ' · 선택 ' + picked.length + '개 · A4 미리보기';
-      }
-      note = '항목을 눌러 고르세요. 고른 항목이 5개를 넘으면 한 장에 5개씩 다음 장으로 이어집니다.';
-    }
+    sheets.forEach(function(g, i){
+      html += sheetHtml(kind, g.ids, g.label, g.label + ' · ' + (i + 1) + ' / ' + sheets.length, TAB_NAME[kind] + ' ' + g.label);
+    });
     printArea.innerHTML = html;
-    $('pvNote').textContent = note;
-    applyName();
-    syncUi();
+    $('currentName').textContent = TAB_NAME[kind] + ' · 1~' + total + ' · A4 ' + sheets.length + '장 미리보기';
+    previewEl.hidden = false;
   }
 
-  function buildGroups(){
-    var bar = $('pvGroups');
+  function renderPick(){
     var kind = state.tab;
-    var gs = groupSheets(kind);
+    var picked = state.picked[kind].slice().sort(function(a, b){ return a - b; });
+    if (!picked.length){
+      printArea.innerHTML = '';
+      previewEl.hidden = true;
+      $('currentName').textContent = TAB_NAME[kind] + ' · 선택 없음 · A4 미리보기';
+      return;
+    }
+    var chunks = [];
+    for (var s = 0; s < picked.length; s += PER_PAGE) chunks.push(picked.slice(s, s + PER_PAGE));
     var html = '';
-    gs.forEach(function(g, i){
-      var first = kind === 'proverb' ? DATA.proverb[g.ids[0]][0] : DATA.idiom[g.ids[0]][0] + ' ' + DATA.idiom[g.ids[0]][1];
-      html += '<button class="pv-group" type="button" data-group="' + i + '" aria-pressed="' + (i === state.group ? 'true' : 'false') + '"><b>' + (g.start + 1) + '~' + (g.end + 1) + '</b><small>' + esc(first) + '</small></button>';
+    chunks.forEach(function(chunk, ci){
+      var nums = chunk.map(function(x){ return x + 1; });
+      var contiguous = nums.every(function(n, k){ return k === 0 || n === nums[k - 1] + 1; });
+      var sub = nums.join('·') + '번';
+      if (contiguous && nums.length > 1) sub = nums[0] + '~' + nums[nums.length - 1] + '번';
+      var cap = chunks.length > 1 ? sub + ' · ' + (ci + 1) + ' / ' + chunks.length : '';
+      html += sheetHtml(kind, chunk, sub, cap, TAB_NAME[kind] + ' ' + sub);
     });
-    bar.innerHTML = html;
-    bar.querySelectorAll('[data-group]').forEach(function(b){
-      b.addEventListener('click', function(){
-        state.mode = 'group';
-        state.group = +b.getAttribute('data-group');
-        render();
-      });
-    });
+    printArea.innerHTML = html;
+    $('currentName').textContent = TAB_NAME[kind] + ' · 선택 ' + picked.length + '개 · A4 미리보기';
+    previewEl.hidden = false;
+  }
+
+  function render(){
+    if (state.mode === 'all') renderAll(); else renderPick();
+    applyName();
+    syncUi();
   }
 
   function buildItems(){
@@ -493,18 +482,12 @@
   }
 
   function syncUi(){
-    var groupsOn = state.mode === 'group';
-    $('pvGroups').hidden = !groupsOn;
-    $('pvItems').hidden = groupsOn;
-    $('printTab').textContent = '이 탭 10장 전체 인쇄';
+    $('pvItems').hidden = state.mode !== 'pick';
     document.querySelectorAll('[data-pv-mode]').forEach(function(b){
       b.setAttribute('aria-pressed', b.getAttribute('data-pv-mode') === state.mode ? 'true' : 'false');
     });
     document.querySelectorAll('[data-pv-tab]').forEach(function(b){
       b.setAttribute('aria-selected', b.getAttribute('data-pv-tab') === state.tab ? 'true' : 'false');
-    });
-    $('pvGroups').querySelectorAll('[data-group]').forEach(function(b){
-      b.setAttribute('aria-pressed', (+b.getAttribute('data-group') === state.group) ? 'true' : 'false');
     });
   }
 
@@ -516,8 +499,6 @@
   document.querySelectorAll('[data-pv-tab]').forEach(function(t){
     t.addEventListener('click', function(){
       state.tab = t.getAttribute('data-pv-tab');
-      state.group = 0;
-      buildGroups();
       buildItems();
       render();
     });
@@ -530,31 +511,6 @@
   });
   $('childName').addEventListener('input', applyName);
 
-  $('printTab').addEventListener('click', function(){
-    if (window.HJ && window.HJ.isInApp && window.HJ.isInApp()) { window.HJ.showInAppModal(); return; }
-    var kind = state.tab;
-    var gs = groupSheets(kind);
-    var oldHtml = printArea.innerHTML;
-    var html = '';
-    gs.forEach(function(g){
-      var sub = g.label;
-      html += sheetHtml(kind, g.ids, TAB_NAME[kind] + ' ' + sub, sub);
-    });
-    printArea.innerHTML = html;
-    applyName();
-    document.body.classList.add('pv-printing-all');
-    setTimeout(function(){
-      if (window.HJ && window.HJ.openPrint) window.HJ.openPrint(); else window.print();
-    }, 80);
-  });
-  window.addEventListener('afterprint', function(){
-    if (document.body.classList.contains('pv-printing-all')) {
-      document.body.classList.remove('pv-printing-all');
-      render();
-    }
-  });
-
-  buildGroups();
   buildItems();
   render();
 })();
