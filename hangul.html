@@ -347,18 +347,15 @@
             <button class="btn btn-sm" type="button" id="pickNone">선택 해제</button>
           </div>
           <div class="pick-grid" id="itemGrid"></div>
-          <div class="field" style="margin-top:16px">
+          <div class="field" id="childNameField" style="margin-top:16px">
             <label for="childName">아이 이름</label>
             <input type="text" id="childName" placeholder="예: 하늘" autocomplete="off" maxlength="12">
-            <span class="hint">학습지 위쪽 ‘이름’ 칸에 들어갑니다. 비워 두면 ○○○로 나옵니다.</span>
           </div>
           <div class="btn-row" style="margin-top:6px">
             <button class="btn btn-primary" type="button" data-print>🖨 이 학습지 인쇄</button>
           </div>
-          <p class="hint" style="margin-top:10px">고른 항목이 모두 한 장에 이어지고, 한 장을 넘으면 다음 장으로 자동으로 나뉩니다. 기초 낱말 86개는 가나다(ㄱㄴㄷ) 순으로 정렬했고, 테마 탭으로 골라 볼 수 있어요. 한 장에 8개씩(2단) 배치되어 테마 하나는 2장, 86개 전체는 11장으로 나뉩니다.</p>
         </section>
 
-                <p class="tip-line no-print">처음에는 ㄱ·ㄴ·ㄷ·ㅁ, ㅏ·ㅓ·ㅗ·ㅜ처럼 쉬운 글자부터 — A4·배율 100%·여백 최소로 인쇄하세요.</p>
       </div>
       <div class="preview">
         <div class="preview-bar no-print">
@@ -1437,7 +1434,7 @@
   var wordThemes = document.getElementById('wordThemes');
   var wordFilter = document.getElementById('wordFilter');
   var kindTabs = document.querySelectorAll('[data-hg-kind]');
-  var childName = document.getElementById('childName');
+  var childNameField = document.getElementById('childNameField');
   if (!area || !nameTab || !traceInput) return;
   var nameMode = false;
 
@@ -1462,7 +1459,8 @@
   }
   function renderName() {
     var chars = cleanName();
-    var child = ((childName && childName.value) || '').trim() || '○○○';
+    // 내 이름 따라쓰기 탭에서는 여기 입력한 이름이 인쇄지 위쪽 ‘이름’ 칸에 자동으로 들어간다.
+    var child = chars.length ? chars.join('') : '○○○';
     var html = '<div class="paper sheet hg-name-sheet">';
     html += '<div class="sheet-head"><div class="sh-title"><small>맘폼 · 한글 학습지</small>내 이름 따라쓰기' + (chars.length ? ' — ' + esc(chars.join('')) : '') + '</div>';
     html += '<div class="sh-meta">이름 <b class="sh-name">' + esc(child) + '</b><br>날짜 ____년 __월 __일</div></div>';
@@ -1501,6 +1499,7 @@
 
   function applyMode() {
     if (field) field.hidden = !nameMode;
+    if (childNameField) childNameField.hidden = nameMode;
     if (itemGrid) itemGrid.hidden = nameMode;
     if (pickRow) pickRow.style.display = nameMode ? 'none' : '';
     if (nameMode) {
@@ -1525,7 +1524,6 @@
     });
   });
   traceInput.addEventListener('input', function () { if (nameMode) renderName(); });
-  if (childName) childName.addEventListener('input', function () { if (nameMode) renderName(); });
 })();
 </script>
 </body>
