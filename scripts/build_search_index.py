@@ -120,21 +120,26 @@ for u, t, k in [
 ]:
     add(t, '서식·계산기', u, k.split(',')[0] + ' 등', k)
 
-# ---------- 1-b) 국어 8종 — 2026-12-23 확정 순서(전 페이지 내비·forms.html 국어 카드·diary-dictation 탭과 동일) ----------
-#   ① 한글 따라쓰기 ② 초등 10칸 받아쓰기 ③ 그림일기장 ④ 3칸 생각 정리 일기
-#   ⑤ 오늘의 일기 (초등 고학년) ⑥ 속담·사자성어 100선 ⑦ 어린이 생각 신문지 ⑧ 독서기록장(신문지 바로 밑)
-KO_PAGES = {
-    'hangul.html': '한글 따라쓰기',
-    'proverbs.html': '속담·사자성어 100선',
-    'kids-news.html': '어린이 생각 신문지 — 내 신문 만들기·문해력 퀴즈',
-}
-# 받아쓰기·일기 5종 — URL 쿼리 ?tab= 딥링크(단독 화면)
+# ---------- 1-b) 국어 12종 — 2026-12-23 확정 이름·순서(전 페이지 내비·forms.html 국어 카드·hangul/diary 탭과 동일) ----------
+#   ① 한글 자음 따라쓰기 (ㄱ~ㅎ) ② 한글 모음 따라쓰기 (ㅏ~ㅣ) ③ 한글 기초 낱말 86개 ④ 내 이름 따라쓰기
+#   ⑤ 한글 놀이 활동지 24종 (자음·모음) ⑥ 초등 10칸 받아쓰기 (1~10급) ⑦ 그림일기장 (유치·초등 저학년)
+#   ⑧ 3칸 생각 정리 일기 (초등 저학년) ⑨ 오늘의 일기 (초등 고학년) ⑩ 속담·사자성어 100선 ⑪ 어린이 생각 신문지 ⑫ 독서기록장
 KO_TABS = {
-    'diary-dictation.html?tab=dict': ('초등 10칸 받아쓰기', '1~10급 · 5줄 2장 · 빈 10칸 공책',
+    'hangul.html?tab=cons': ('한글 자음 따라쓰기 (ㄱ~ㅎ)', 'ㄱ~ㅎ 14자 · 획순·따라쓰기',
+     '한글 자음 따라쓰기, 자음 ㄱ~ㅎ, ㄱㄴㄷ 따라쓰기, 자음 획순, 획순 따라쓰기, 자음 활동지 14종'),
+    'hangul.html?tab=vowel': ('한글 모음 따라쓰기 (ㅏ~ㅣ)', 'ㅏ~ㅣ 10자 · 획순·따라쓰기',
+     '한글 모음 따라쓰기, 모음 ㅏ~ㅣ, ㅏㅑㅓㅕ, 모음 획순, 모음 활동지 10종'),
+    'hangul.html?tab=words': ('한글 기초 낱말 86개', '6개 테마 · 그림 낱말 따라쓰기',
+     '한글 기초 낱말, 낱말 따라쓰기, 그림 낱말 카드, 받침 있는 낱말, 낱말 86개'),
+    'hangul.html?tab=name': ('내 이름 따라쓰기', '이름 4분할 큰 칸 · 점선',
+     '내 이름 따라쓰기, 이름 점선 따라쓰기, 이름 쓰기, 4분할 칸'),
+    'hangul.html?tab=act': ('한글 놀이 활동지 24종 (자음·모음)', '자음 14·모음 10 · 한 장에 5가지 활동',
+     '한글 놀이 활동지, 한글 활동지 24종, 자음 활동지 14종, 모음 활동지 10종, 같은 글자 찾기, 그림 낱말 선 잇기'),
+    'diary-dictation.html?tab=dict': ('초등 10칸 받아쓰기 (1~10급)', '1~10급 · 5줄 2장 · 빈 10칸 공책',
      '초등 받아쓰기, 10칸 받아쓰기, 받아쓰기 공책, 받아쓰기 문장, 받아쓰기 1~10급, 빈 10칸 공책, 점선 따라쓰기'),
-    'diary-dictation.html?tab=diary': ('그림일기장', '날짜·날씨·그림·글쓰기 칸',
+    'diary-dictation.html?tab=diary': ('그림일기장 (유치·초등 저학년)', '날짜·날씨·그림·글쓰기 칸',
      '그림일기장, 그림일기 양식, 초등 그림일기, 유치원 그림일기, 10칸 원고지, 큰 줄글'),
-    'diary-dictation.html?tab=think': ('3칸 생각 정리 일기', '주제 20선 · 마음 낱말 표',
+    'diary-dictation.html?tab=think': ('3칸 생각 정리 일기 (초등 저학년)', '주제 20선 · 마음 낱말 표',
      '3칸 일기, 생각 정리 일기, 3칸 생각 일기, 마음 낱말 표, 감정 어휘, 감정 낱말, 쓸 거리 주제, 일기 주제'),
     'diary-dictation.html?tab=today': ('오늘의 일기 (초등 고학년)', '주제 12선 · 긴 글쓰기',
      '오늘의 일기, 초등 고학년 일기, 긴 글쓰기, 길게 쓰는 비법, 일기 주제, 초등 일기 쓰기'),
@@ -142,7 +147,11 @@ KO_TABS = {
      '독서록, 독서기록장, 독서록 양식, 초등 독서록, 별점, 감상 쓰기'),
 }
 KO_ORDER = [
-    'hangul.html',
+    'hangul.html?tab=cons',
+    'hangul.html?tab=vowel',
+    'hangul.html?tab=words',
+    'hangul.html?tab=name',
+    'hangul.html?tab=act',
     'diary-dictation.html?tab=dict',
     'diary-dictation.html?tab=diary',
     'diary-dictation.html?tab=think',
@@ -152,8 +161,10 @@ KO_ORDER = [
     'diary-dictation.html?tab=book',
 ]
 for u in KO_ORDER:
-    if u in KO_PAGES:
-        add_page(u, KO_PAGES[u], '학습지·색칠')
+    if u == 'proverbs.html':
+        add_page(u, '속담·사자성어 100선', '학습지·색칠')
+    elif u == 'kids-news.html':
+        add_page(u, '어린이 생각 신문지', '학습지·색칠')
     else:
         t, d, k = KO_TABS[u]
         add(t, '학습지·색칠', u, d, k)
