@@ -47,7 +47,7 @@
       "name": "한 장에 몇 문장이 인쇄되나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "1~2급은 한 장에 10문장이 들어가고, 3~10급은 5문장씩 A4 2장으로 나뉘어요. 급수를 고르면 ‘1~5번 / 6~10번’ 쪽을 골라 인쇄하거나 ‘전체 2장 인쇄’를 누르면 돼요. 문장마다 점선 따라쓰기 한 줄과 아래 빈 10칸 받아쓰기 칸이 있어요."
+        "text": "1~10급 모두 5문장씩 A4 2장(1~5번 / 6~10번)으로 나뉘어요. 급수를 고르면 ‘1~5번 / 6~10번’ 쪽을 골라 인쇄하거나 ‘전체 2장 인쇄’를 누르면 돼요. 문장마다 점선 따라쓰기 한 줄과 아래 큰 빈 10칸 받아쓰기 칸이 있어요."
       }
     },
     {
@@ -124,16 +124,22 @@
 .dt-date-row { display: flex; gap: 8px; }
 .dt-date-row > * { min-width: 0; flex: 1 1 auto; }
 
-/* 받아쓰기 A4 시트 */
-.dc-sheet .sheet-head { margin-bottom: 3.5mm; padding-bottom: 2.2mm; }
-.dc-sheet .sheet-note { margin: -1.5mm 0 3mm; }
-.dc-list { display: flex; flex-direction: column; gap: 2mm; }
-.dc-block { display: grid; grid-template-columns: 7mm minmax(0, 1fr); align-items: start; gap: 1.5mm; break-inside: avoid; page-break-inside: avoid; }
-.dc-num { display: inline-grid; place-items: center; width: 6.4mm; height: 6.4mm; border-radius: 50%; background: #333; color: #fff; font-size: 9pt; font-weight: 800; margin-top: 2.4mm; }
-.dc-rows { min-width: 0; display: flex; flex-direction: column; gap: 1mm; }
+/* 받아쓰기 A4 시트 — 한 장에 5문장, 큰 정사각형에 가까운 10칸 */
+.dc-sheet .sheet-head { margin-bottom: 2.2mm; padding-bottom: 1.6mm; }
+.dc-sheet .sheet-note { margin: -1.6mm 0 2mm; }
+.dc-list { display: flex; flex-direction: column; gap: 2.6mm; }
+.dc-block { display: grid; grid-template-columns: 7.6mm minmax(0, 1fr); align-items: start; gap: 1.6mm; break-inside: avoid; page-break-inside: avoid; }
+.dc-num { display: inline-grid; place-items: center; width: 7.2mm; height: 7.2mm; border-radius: 50%; background: #333; color: #fff; font-size: 10.5pt; font-weight: 800; margin-top: 2.2mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.dc-rows { min-width: 0; display: flex; flex-direction: column; gap: 1.1mm; }
 .dc-line, .dc-boxes { width: 100%; height: auto; display: block; }
+.dc-boxes-big rect { fill: #fff; stroke: #444; stroke-width: 1.4; }
+/* 5문장짜리 받아쓰기 시트는 A4 한 장을 세로로 꽉 채우게 문항 사이 여백을 고르게 나눈다
+   (인쇄·PNG 저장처럼 297mm 높이가 잡힐 때만 남는 공간을 나눠 쓰고, 화면 미리보기는 내용 높이 그대로) */
+@media screen and (min-width: 700px) {
+  .dc-dict-sheet .dc-list { flex: 1 1 auto; justify-content: space-between; }
+}
 .dc-line .dc-guide { stroke: #d4d4d4; stroke-width: 1.1; stroke-dasharray: 3 3.5; }
-.dc-line .dc-dot { fill: none; stroke: #8e97a2; stroke-width: 1.7; stroke-dasharray: 3 2.2; stroke-linejoin: round; stroke-linecap: round; font-weight: 700; letter-spacing: .02em; font-family: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif; }
+.dc-line .dc-dot { fill: none; stroke: #8e97a2; stroke-width: 2; stroke-dasharray: 3 2.2; stroke-linejoin: round; stroke-linecap: round; font-weight: 700; letter-spacing: .02em; font-family: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif; }
 .dc-boxes rect { fill: #fff; stroke: #a6a6a6; stroke-width: 1.2; }
 .dc-blank-sheet { padding: 15mm 12mm; }
 .dc-blank-list { gap: 5mm; }
@@ -188,9 +194,11 @@
   .dt-sheet .sh-meta { font-size: 10.5px; line-height: 1.5; }
   .dt-sheet .sheet-note { font-size: 10.5px; margin: -1mm 0 2.4mm; }
   .dc-sheet .sheet-head { margin-bottom: 2.4mm; padding-bottom: 1.8mm; }
+  .dc-sheet .sheet-note { margin: -.6mm 0 2mm; }
   .dc-num { width: 15px; height: 15px; font-size: 10px; margin-top: 1.5mm; }
   .dc-block { grid-template-columns: 5.5mm minmax(0, 1fr); gap: 1mm; }
-  .dc-list { gap: 1.4mm; }
+  .dc-list { gap: 3.4mm; }
+  .dc-rows { gap: 1.2mm; }
   .dc-blank-sheet { padding: 8mm 6mm; }
   .dc-blank-sheet .sheet-head { gap: 2mm; }
   .dc-blank-sheet .sh-title { font-size: 14px; white-space: nowrap; }
@@ -215,6 +223,10 @@
   .dt-levels { max-height: none; overflow: visible; }
 }
 @media print {
+  body:not(.print-one) #printArea .paper.dc-sheet.dc-dict-sheet:not(.hidden),
+  body.print-one #printArea .paper.dc-sheet.dc-dict-sheet.print-this:not(.hidden) { display: flex !important; flex-direction: column; height: 271mm; min-height: 0 !important; }
+  #printArea .paper.dc-sheet.dc-dict-sheet .dc-list { flex: 1 1 auto; justify-content: space-between; }
+  #printArea .dc-boxes-big rect { stroke: #333 !important; }
   #printArea .dt-sheet:not(.hidden) + .dt-sheet:not(.hidden), #printArea .dt-sheet.print-this + .dt-sheet.print-this { break-before: page; page-break-before: always; }
   body.print-one #printArea .dt-sheet.print-this { display: block !important; }
   body.print-one #printArea .dt-sheet:not(.print-this) { display: none !important; }
@@ -258,7 +270,7 @@
 .think-box-body { position: relative; min-height: 42mm; font-size: 12.2pt; line-height: 10.4mm; color: #222; white-space: pre-wrap; word-break: break-word; background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(10.4mm - 1px), #cfcfcf calc(10.4mm - 1px), #cfcfcf 10.4mm); background-position: 0 0; }
 .think-box-body .ph { color: #b3aea4; font-weight: 600; font-size: 9.6pt; line-height: 1.5; display: inline-block; padding-top: 1mm; }
 .think-box.b3 .think-box-body { min-height: 34mm; }
-.think-mood-bank { border: 1.4px dashed #888; border-radius: 2.6mm; padding: 1.7mm 2.6mm 2mm; }
+.think-mood-bank { border: 1.4px dashed #888; border-radius: 2.6mm; padding: 1.7mm 2.6mm 2mm; margin-bottom: 2.6mm; }
 .think-mood-bank h4 { margin: 0 0 1.1mm; font-size: 9.2pt; font-weight: 800; color: #444; }
 .think-mood-bank ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1mm 1.5mm; }
 .think-mood-bank li { font-size: 9pt; font-weight: 700; color: #333; border: 1px solid #bbb; border-radius: 999px; padding: .3mm 2mm; line-height: 1.45; }
@@ -272,7 +284,7 @@
 .think-sheet.a5 .think-box-sub { font-size: 8pt; }
 .think-sheet.a5 .think-box-body { min-height: 24mm; font-size: 10.4pt; line-height: 8.4mm; background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(8.4mm - 1px), #cfcfcf calc(8.4mm - 1px), #cfcfcf 8.4mm); }
 .think-sheet.a5 .think-box.b3 .think-box-body { min-height: 22mm; }
-.think-sheet.a5 .think-mood-bank { padding: 1.2mm 2mm 1.4mm; }
+.think-sheet.a5 .think-mood-bank { padding: 1.2mm 2mm 1.4mm; margin-bottom: 2mm; }
 .think-sheet.a5 .think-mood-bank h4 { font-size: 8.2pt; margin-bottom: .8mm; }
 .think-sheet.a5 .think-mood-bank li { font-size: 8pt; padding: .1mm 1.6mm; }
 /* 오늘의 일기 (초등 고학년) — 긴 글용 줄 노트 */
@@ -491,19 +503,16 @@
               </div>
             </div>
             <div class="think-fld">
-              <div class="think-topics" id="thinkTopics" role="group" aria-label="쓸 거리 주제 고르기"></div>
-              <p class="think-hintline" id="thinkTopicHint" hidden></p>
-            </div>
-            <div class="think-fld">
               <label for="think1">① 있었던 일 <small>언제 · 어디서 · 누구와 · 무엇을</small></label>
               <textarea id="think1" rows="3" placeholder="예: 오늘 아침 유치원에서 친구와 블록으로 높은 탑을 쌓았어요."></textarea>
             </div>
             <div class="think-fld">
-              <label for="think2">② 생각과 느낌 <small>어떤 마음 · 왜</small></label>
-              <textarea id="think2" rows="3" placeholder="예: 탑이 무너질까 봐 조마조마했는데, 끝까지 쌓아서 뿌듯했어요."></textarea>
+              <div class="think-topics" id="thinkTopics" role="group" aria-label="쓸 거리 주제 고르기"></div>
+              <p class="think-hintline" id="thinkTopicHint" hidden></p>
             </div>
             <div class="think-fld">
-              <div class="think-moods" id="thinkMoods" role="group" aria-label="마음 낱말 고르기"></div>
+              <label for="think2">② 생각과 느낌 <small>어떤 마음 · 왜</small></label>
+              <textarea id="think2" rows="3" placeholder="예: 탑이 무너질까 봐 조마조마했는데, 끝까지 쌓아서 뿌듯했어요."></textarea>
             </div>
             <div class="think-fld">
               <label for="think3">③ 알게 된 점·다짐 <small>다음엔 어떻게</small></label>
@@ -518,21 +527,21 @@
               <div class="dt-date-row"><input type="date" id="todayDate"></div>
             </div>
             <div class="think-fld">
-              <span class="flabel">① 쓸 거리 — 주제 고르기 <small>누르면 주제와 시작 문장이 들어가요</small></span>
+              <label for="todayBody">① 오늘의 이야기 <small>대화·오감·비교·질문 중 하나를 골라 길게 써 보세요</small></label>
+              <textarea id="todayBody" rows="8" placeholder="예: 오늘 아침, 나는 &quot;엄마, 나 오늘 발표했어!&quot;라고 말했다. 가슴이 콩닥콩닥 뛰었지만..."></textarea>
+            </div>
+            <div class="think-fld">
+              <span class="flabel">쓸 거리 — 주제 고르기 <small>누르면 주제와 시작 문장이 들어가요</small></span>
               <div class="think-topics" id="todayTopics" role="group" aria-label="오늘의 일기 주제 고르기"></div>
               <p class="think-hintline" id="todayTopicHint" hidden></p>
             </div>
             <div class="think-fld">
-              <span class="flabel">② 길게 쓰는 비법 4가지 <small>누르면 시작 문장이 들어가요</small></span>
+              <span class="flabel">길게 쓰는 비법 4가지 <small>누르면 시작 문장이 들어가요</small></span>
               <div class="think-moods" id="todayTips" role="group" aria-label="길게 쓰는 비법 고르기"></div>
               <p class="think-hintline" id="todayTipHint" hidden></p>
             </div>
             <div class="think-fld">
-              <label for="todayBody">오늘의 이야기 <small>대화·오감·비교·질문 중 하나를 골라 길게 써 보세요</small></label>
-              <textarea id="todayBody" rows="8" placeholder="예: 오늘 아침, 나는 &quot;엄마, 나 오늘 발표했어!&quot;라고 말했다. 가슴이 콩닥콩닥 뛰었지만..."></textarea>
-            </div>
-            <div class="think-fld">
-              <label for="todayLine">③ 오늘의 한 줄 <small>오늘을 한 문장으로 마무리해요</small></label>
+              <label for="todayLine">② 오늘의 한 줄 <small>오늘을 한 문장으로 마무리해요</small></label>
               <textarea id="todayLine" rows="2" placeholder="예: 작은 목소리였지만 끝까지 말해서 뿌듯한 하루였다."></textarea>
             </div>
           </div>
@@ -543,14 +552,14 @@
           </div>
           <div class="btn-row" style="margin-top:6px">
             <button class="btn btn-primary" type="button" data-print>🖨 인쇄</button>
-            <button class="btn btn-sm" type="button" id="printAll">3급 전체 2장 인쇄</button>
+            <button class="btn btn-sm" type="button" id="printAll">1급 전체 2장 인쇄</button>
           </div>
         </section>
       </div>
 
       <div class="preview">
         <div class="preview-bar no-print">
-          <span id="currentName">1급 받아쓰기 1~10번 · A4 미리보기</span>
+          <span id="currentName">1급 받아쓰기 1~5번 · A4 2장 미리보기</span>
           <div class="btn-row"><button class="btn btn-sm" type="button" data-print>인쇄 / PDF</button></div>
         </div>
         <div id="printArea">
@@ -622,13 +631,13 @@
               <div class="think-box-head"><span class="think-box-num">2</span><span class="think-box-title">생각과 느낌</span><span class="think-box-sub">어떤 마음 · 왜</span></div>
               <div class="think-box-body" id="thinkSheet2"><span class="ph">어떤 마음이 들었나요? 왜 그랬을까요?</span></div>
             </div>
-            <div class="think-box b3">
-              <div class="think-box-head"><span class="think-box-num">3</span><span class="think-box-title">알게 된 점·다짐</span><span class="think-box-sub">다음엔 어떻게</span></div>
-              <div class="think-box-body" id="thinkSheet3"><span class="ph">알게 된 점과 다음에 어떻게 할지 써 보세요.</span></div>
-            </div>
             <div class="think-mood-bank" id="thinkMoodBank">
               <h4>✏️ 마음 낱말 표 — 오늘 내 마음과 비슷한 낱말에 동그라미해 보세요</h4>
               <ul id="thinkMoodBankList"></ul>
+            </div>
+            <div class="think-box b3">
+              <div class="think-box-head"><span class="think-box-num">3</span><span class="think-box-title">알게 된 점·다짐</span><span class="think-box-sub">다음엔 어떻게</span></div>
+              <div class="think-box-body" id="thinkSheet3"><span class="ph">알게 된 점과 다음에 어떻게 할지 써 보세요.</span></div>
             </div>
           </article>
 
@@ -744,14 +753,14 @@
       else syll++;
     }
     var est = syll + sp * 0.4 + per * 0.35;
-    var fs = Math.min(32, Math.max(18, Math.floor(582 / Math.max(est, 1))));
-    return '<svg class="dc-line" viewBox="0 0 600 38" aria-hidden="true"><line class="dc-guide" x1="0" y1="35" x2="600" y2="35"/>' +
-      '<text class="dc-dot" x="2" y="30" font-size="' + fs + '">' + esc(s) + '</text></svg>';
+    var fs = Math.min(40, Math.max(20, Math.floor(582 / Math.max(est, 1))));
+    return '<svg class="dc-line" viewBox="0 0 600 42" aria-hidden="true"><line class="dc-guide" x1="0" y1="39" x2="600" y2="39"/>' +
+      '<text class="dc-dot" x="2" y="35" font-size="' + fs + '">' + esc(s) + '</text></svg>';
   }
   function blankRow(){
-    var s = '<svg class="dc-boxes" viewBox="0 0 360 19" aria-hidden="true">';
+    var s = '<svg class="dc-boxes dc-boxes-big" viewBox="0 0 360 32" aria-hidden="true">';
     for (var i = 0; i < 10; i++){
-      s += '<rect x="' + (i * 36 + 0.7) + '" y="0.7" width="34.6" height="17.6" rx="2"/>';
+      s += '<rect x="' + (i * 36 + 0.9) + '" y="0.9" width="34.2" height="30.2" rx="2.4"/>';
     }
     return s + '</svg>';
   }
@@ -762,8 +771,8 @@
     }
     return s + '</svg>';
   }
-  function partCount(L){ return L.level <= 2 ? 1 : 2; }
-  function partSize(L){ return partCount(L) === 1 ? 10 : 5; }
+  function partCount(L){ return 2; }
+  function partSize(L){ return 5; }
 
   function dictSheet(L, part){
     var size = partSize(L), start = part * size, end = Math.min(L.sents.length, start + size);
@@ -776,7 +785,7 @@
       for (var r = 0; r < rows; r++) blocks += blankRow();
       blocks += '</div></div>';
     }
-    return '<article class="paper sheet dt-sheet dc-sheet hidden" data-key="dict-' + L.level + '-' + part + '" data-tab="dict" data-level="' + L.level + '" data-part="' + part + '" data-label="' + label + '">' +
+    return '<article class="paper sheet dt-sheet dc-sheet dc-dict-sheet hidden" data-key="dict-' + L.level + '-' + part + '" data-tab="dict" data-level="' + L.level + '" data-part="' + part + '" data-label="' + label + '">' +
       '<div class="sheet-head"><div class="sh-title"><small>맘폼 · 초등 10칸 받아쓰기</small>' + L.level + '급 받아쓰기 (' + (start + 1) + '~' + end + '번)</div>' +
       '<div class="sh-meta">이름 <b class="sh-name">○○○</b><br>날짜 ____년 __월 __일</div></div>' +
       '<p class="sheet-note">점선 문장을 소리 내어 읽으며 먼저 따라 쓰고, 아래 빈 10칸에 다시 받아써 보세요.</p>' +
@@ -843,8 +852,8 @@
       return;
     }
     var size = partSize(L), start = state.part * size, end = Math.min(L.sents.length, start + size);
-    $('currentName').textContent = L.level + '급 받아쓰기 ' + (start + 1) + '~' + end + '번 · A4 미리보기';
-    $('printAll').hidden = partCount(L) === 1;
+    $('currentName').textContent = L.level + '급 받아쓰기 ' + (start + 1) + '~' + end + '번 · A4 ' + partCount(L) + '장 미리보기';
+    $('printAll').hidden = false;
     $('printAll').textContent = L.level + '급 전체 ' + partCount(L) + '장 인쇄';
   }
 
@@ -1011,21 +1020,6 @@
 
   /* ---------- ✏️ 3칸 생각 정리 일기 ---------- */
   function buildThinkControls(){
-    var moods = $('thinkMoods');
-    moods.innerHTML = THINK_MOODS.map(function(w){
-      return '<button class="think-mood" type="button" data-think-mood="' + esc(w) + '">' + esc(w) + '</button>';
-    }).join('');
-    moods.querySelectorAll('[data-think-mood]').forEach(function(b){
-      b.addEventListener('click', function(){
-        var w = b.getAttribute('data-think-mood');
-        var el = $('think2');
-        var v = el.value;
-        if (v && !/[\s]$/.test(v)) v += ' ';
-        el.value = v + w;
-        syncThink();
-        el.focus();
-      });
-    });
     var topics = $('thinkTopics');
     topics.innerHTML = THINK_TOPICS.map(function(t, i){
       return '<button class="think-topic" type="button" data-think-topic="' + i + '" aria-pressed="false">' + (i + 1) + '. ' + esc(t.t) + '</button>';
@@ -1168,6 +1162,8 @@
   function applyToday(){
     $('printAll').hidden = true;
     $('currentName').textContent = '오늘의 일기 (초등 고학년) · A4 미리보기';
+    var pageStyle = $('thinkPageStyle');
+    if (pageStyle) pageStyle.textContent = '';
     syncToday();
   }
   function syncToday(){
