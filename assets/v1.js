@@ -140,6 +140,14 @@
   /* ---------------------------------------------------------
      1) 컨트롤 바
      --------------------------------------------------------- */
+  /* 헤더 실제 높이를 재어 sticky 필터 바가 붙을 y값(--v1-bar-top)을 맞춘다 */
+  function syncBarTop() {
+    var header = $('.site-header');
+    if (!header) return;
+    var hh = Math.round(header.getBoundingClientRect().height);
+    if (hh > 0) document.documentElement.style.setProperty('--v1-bar-top', hh + 'px');
+  }
+
   function buildBar(cfg) {
     var header = $('.site-header');
     if (!header) return null;
@@ -147,8 +155,13 @@
     bar.className = 'v1bar no-print';
     bar.id = 'v1bar';
     bar.innerHTML = '<div class="v1bar-inner"><div class="v1bar-row v1bar-sel" hidden></div><div class="v1bar-row v1bar-act" hidden></div></div>';
-    header.insertAdjacentElement('afterend', bar);
+    /* 페이지 제목(.tool-head) 아래에 둔다 — 페이지 최상단에서 필터 바가 제목을 가리지 않고,
+       스크롤하면 헤더 바로 아래에 sticky로 붙는다. 제목이 없는 페이지는 헤더 뒤에 둔다. */
+    var head = $('.tool-head');
+    if (head && head.parentNode && !head.closest('.v1bar')) head.insertAdjacentElement('afterend', bar);
+    else header.insertAdjacentElement('afterend', bar);
     document.body.classList.add('v1-on');
+    syncBarTop();
     return bar;
   }
 
@@ -288,13 +301,17 @@
       var onSlice = {};
       list.forEach(function (el, i) { onSlice[all.indexOf(el)] = (i >= start && i < start + per); });
       all.forEach(function (el, i) { el.classList.toggle('v1-off', !onSlice[i]); });
-      /* 하위 그룹 라벨(.sub-head)은 그 그룹 카드가 이쪽에 하나라도 있을 때만 보인다 */
+      /* 하위 그룹 라벨(.sub-head)은 그 그룹 카드가 '현재 페이지'에 하나라도 보일 때만 보인다.
+         all에는 라벨이 빠져 있으므로 박스의 자식 전체(라벨 포함)를 순서대로 훑어 판단한다. */
       if (cfg.labels) {
+        var seq = Array.prototype.slice.call(box.children).filter(function (el) { return el.nodeType === 1 && el.id !== 'v1count'; });
         var lab = null, labHas = false;
         var flush = function () { if (lab) lab.classList.toggle('v1-off', !labHas); };
-        all.forEach(function (el) {
+        seq.forEach(function (el) {
           if (el.matches(cfg.labels)) { flush(); lab = el; labHas = false; }
-          else if (lab && !el.hidden && !el.classList.contains('hidden') && !el.classList.contains('v1-off')) labHas = true;
+          else if (lab && (!cfg.item || el.matches(cfg.item)) && !el.hidden && !el.classList.contains('hidden') && !el.classList.contains('v1-off')) {
+            labHas = true;
+          }
         });
         flush();
       }
@@ -323,7 +340,9 @@
             page = np;
             busy = false;
             render();
-            var top = box.getBoundingClientRect().top + window.pageYOffset - 110;
+            var hdr = $('.site-header'), barEl = $('#v1bar');
+            var off = (hdr ? hdr.getBoundingClientRect().height : 0) + (barEl ? barEl.getBoundingClientRect().height : 0) + 8;
+            var top = box.getBoundingClientRect().top + window.pageYOffset - off;
             if (window.pageYOffset > top) window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
           });
         });
@@ -350,8 +369,7 @@
         var m = muts[i];
         var a = m.target;
         if (!a || a.nodeType !== 1) continue;
-        /* 우리가 붙이는 v1-off 변경은 무시 */
-        if (m.type === 'attributes' && m.attributeName === 'class' && a.classList.contains('v1-off')) continue;
+        /* 아코디언 내부 변경은 페이지 계산과 무관 */
         if (a.classList && (a.classList.contains('v1-acc-h') || a.classList.contains('v1-acc-b'))) continue;
         schedule();
         break;
@@ -433,6 +451,8 @@
   function init() {
     swapLogo();
     expireOld();
+    syncBarTop();
+    window.addEventListener('resize', syncBarTop);
     var page = currentPage();
     var cfg = CFG[page] || {};
     var bar = buildBar(cfg);
@@ -449,6 +469,7 @@
     }
     if (cfg.accordion) makeAccordion(cfg.accordion);
     if (cfg.page) makePager(cfg.page);
+    syncBarTop();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
