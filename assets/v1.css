@@ -473,7 +473,8 @@ body.v1-on .guide h2 { font-size: 17px; margin: 22px 0 8px; }
 body.v1-on .guide h3 { font-size: 14px; margin: 16px 0 6px; }
 body.v1-on .guide p, body.v1-on .guide li { font-size: 13.5px; }
 body.v1-on .guide .example { border-radius: 0 6px 6px 0; border-left: 3px solid #0A0A0A; padding: 10px 12px; font-size: 13px; background: var(--v1-soft); }
-body.v1-on .tool .related { margin-top: 18px; }
+body.v1-on .tool .related { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--v1-line); }
+@media (max-width: 768px) { body.v1-on .tool .related { margin-top: 42px; padding-top: 20px; } }
 body.v1-on .ad-slot { border-style: solid; border-color: var(--v1-line); background: #FAFAFA; }
 body.v1-on .notice { border-radius: 8px; padding: 12px; }
 body.v1-on .notice h3 { font-size: 13.5px; }

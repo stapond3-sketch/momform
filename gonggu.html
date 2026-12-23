@@ -547,6 +547,12 @@
       </div>
       <div class="gg-grid" id="ggGrid"></div>
       <p class="gg-empty hidden" id="ggEmpty">조건에 맞는 공구가 없어요. 필터를 바꾸거나 검색어를 지워 보세요.</p>
+      <nav class="gg-pager no-print" id="ggPager" aria-label="공구 목록 페이지 넘김" hidden>
+        <button class="btn btn-sm gg-pg-btn" type="button" id="ggPrev" aria-label="이전 페이지">◀ 이전</button>
+        <div class="gg-pg-nums" id="ggPagerNums"></div>
+        <span class="gg-pg-pos" id="ggPagerPos" aria-live="polite"></span>
+        <button class="btn btn-sm gg-pg-btn" type="button" id="ggNext" aria-label="다음 페이지">다음 ▶</button>
+      </nav>
     </div>
 
     <div id="ggInfluencersView" class="hidden">
@@ -626,7 +632,8 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-23", "title": "인스타 공�
   var STATUS_LABEL = { ongoing: '진행 중', upcoming: '오픈 예정', ended: '지난 일정' };
   var WD = ['일', '월', '화', '수', '목', '금', '토'];
 
-  var state = { view: 'calendar', cat: 'all', status: 'ongoing', q: '', date: null };
+  var PAGE_SIZE = 8;
+  var state = { view: 'calendar', cat: 'all', status: 'ongoing', q: '', date: null, page: 1 };
 
   var $ = function (id) { return document.getElementById(id); };
   var grid = $('ggGrid');
@@ -640,6 +647,11 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-23", "title": "인스타 공�
   var searchEl = $('ggSearch');
   var statusRow = $('ggStatusRow');
   var daysWrap = $('ggDaysWrap');
+  var pagerEl = $('ggPager');
+  var pagerNumsEl = $('ggPagerNums');
+  var pagerPosEl = $('ggPagerPos');
+  var prevBtn = $('ggPrev');
+  var nextBtn = $('ggNext');
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -843,14 +855,52 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-23", "title": "인스타 공�
     return 'D-' + dopen + ' 오픈';
   }
 
+  /* 모바일 카드 2열용 짧은 표기 — MM.DD ~ MM.DD · 상태, 확인된 가격만 1줄 */
+  var CAT_TAG_SM = { edu: '교육·교구', books: '책·전집', beauty: '뷰티·영양제', living: '살림·가전', food: '식품·육아' };
+  function fmtMD(iso) {
+    if (!iso) return '';
+    var d = parseISO(iso);
+    return pad2(d.getMonth() + 1) + '.' + pad2(d.getDate());
+  }
+  function shortPeriod(it) {
+    if (it.open && it.close) return fmtMD(it.open) + ' ~ ' + fmtMD(it.close);
+    if (it.open) return fmtMD(it.open) + ' 오픈';
+    if (it.close) return '~ ' + fmtMD(it.close);
+    return '일정 미확인';
+  }
+  function wonShort(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원'; }
+  function priceShort(t) {
+    if (!t) return '';
+    var s = String(t).trim();
+    var m = /^([\d,]+원)\s*\(정가\s*[\d,]+원\s*[·\s]\s*(\d+%↓)\)$/.exec(s);
+    if (m) return m[1] + ' · ' + m[2];
+    m = /정가\s*([\d,]+원)\s*→\s*([\d,]+원)/.exec(s);
+    if (m) return m[1] + ' → ' + m[2];
+    if (/골라담기|~/.test(s)) {
+      var amts = s.match(/[\d,]+원/g) || [];
+      var nums = amts.map(function (x) { return Number(x.replace(/[^\d]/g, '')); }).filter(function (n) { return n > 0; });
+      if (nums.length >= 2) {
+        var mn = Math.min.apply(null, nums), mx = Math.max.apply(null, nums);
+        if (mn !== mx) return wonShort(mn) + ' ~ ' + wonShort(mx);
+      }
+    }
+    return s;
+  }
+
   function renderItemCard(it) {
     var st = effStatus(it);
     var catLabel = CAT_SHORT[it.category] || it.category;
+    var catSm = CAT_TAG_SM[it.category] || CAT_TAG[it.category] || catLabel;
     var period;
     if (it.open && it.close) period = fmtFull(it.open) + ' ~ ' + fmtDate(it.close);
     else if (it.open) period = fmtFull(it.open) + ' 오픈 · 마감일 미확인';
     else if (it.close) period = '오픈일 미확인 ~ ' + fmtFull(it.close);
     else period = '일정 미확인';
+
+    var sp = shortPeriod(it);
+    var sd = ddayText(it);
+    var mobileLine = sp === '일정 미확인' ? sd : sp + ' · ' + sd;
+    var mobilePrice = it.price_text ? priceShort(it.price_text) : '';
 
     var meta = [];
     meta.push('<div class="gg-m-period"><dt>기간</dt><dd><time datetime="' + esc(it.open || it.close || '') + '">' + esc(period) + '</time></dd></div>');
@@ -870,12 +920,14 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-23", "title": "인스타 공�
     var profile = 'https://www.instagram.com/' + encodeURIComponent(it.handle) + '/';
     return '<article class="card gg-card' + (st === 'ended' ? ' is-ended' : '') + '" id="gg-' + it.idx + '" data-cat="' + esc(it.category) + '" data-status="' + esc(st) + '">' +
       '<div class="gg-top">' +
-        '<span class="gg-cat cat-' + esc(it.category) + '">' + esc(catLabel) + '</span>' +
+        '<span class="gg-cat cat-' + esc(it.category) + '"><span class="gg-cat-lg">' + esc(catLabel) + '</span><span class="gg-cat-sm">' + esc(catSm) + '</span></span>' +
         '<span class="gg-status ' + esc(st) + '">' + esc(STATUS_LABEL[st] || st) + '</span>' +
-        '<span class="gg-dday">' + esc(ddayText(it)) + '</span>' +
+        '<span class="gg-dday">' + esc(sd) + '</span>' +
       '</div>' +
       '<p class="gg-who"><a href="' + esc(profile) + '" target="_blank" rel="noopener noreferrer nofollow">' + esc(it.name) + '</a> <span class="handle">@' + esc(it.handle) + '</span></p>' +
       '<h3>' + esc(it.item) + '</h3>' +
+      '<p class="gg-mline">' + esc(mobileLine) + '</p>' +
+      (mobilePrice ? '<p class="gg-mprice">' + esc(mobilePrice) + '</p>' : '') +
       '<dl class="gg-meta">' + meta.join('') + '</dl>' +
       actions +
     '</article>';
@@ -941,16 +993,60 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-23", "title": "인스타 공�
     });
   }
 
+  /* ---------- 페이지 넘김 (한 페이지 8개) ---------- */
+  function pageCount(total) { return Math.max(1, Math.ceil(total / PAGE_SIZE)); }
+  function pageWindow(cur, total) {
+    var out = [], i;
+    if (total <= 5) { for (i = 1; i <= total; i++) out.push(i); return out; }
+    out.push(1);
+    var lo = Math.max(2, cur - 1), hi = Math.min(total - 1, cur + 1);
+    if (lo > 2) out.push('…');
+    for (i = lo; i <= hi; i++) out.push(i);
+    if (hi < total - 1) out.push('…');
+    out.push(total);
+    return out;
+  }
+  function renderPager(total) {
+    if (!pagerEl) return;
+    var pages = pageCount(total);
+    var show = total > PAGE_SIZE;
+    pagerEl.hidden = !show;
+    if (!show) return;
+    if (state.page > pages) state.page = pages;
+    if (state.page < 1) state.page = 1;
+    if (pagerNumsEl) {
+      pagerNumsEl.innerHTML = pageWindow(state.page, pages).map(function (n) {
+        if (n === '…') return '<span class="gg-pg-gap" aria-hidden="true">…</span>';
+        return '<button class="gg-pg-num' + (n === state.page ? ' is-active' : '') + '" type="button" data-gg-page="' + n + '"' + (n === state.page ? ' aria-current="page"' : '') + '>' + n + '</button>';
+      }).join('');
+    }
+    if (pagerPosEl) pagerPosEl.textContent = state.page + ' / ' + pages;
+    if (prevBtn) prevBtn.disabled = state.page <= 1;
+    if (nextBtn) nextBtn.disabled = state.page >= pages;
+  }
+
   /* ---------- 렌더 ---------- */
   function render() {
     if (state.view === 'calendar') {
       var list = sortItems(ITEMS.filter(matchItem));
-      grid.innerHTML = list.map(renderItemCard).join('');
-      emptyEl.classList.toggle('hidden', list.length > 0);
+      var total = list.length;
+      if (state.date) {
+        /* 날짜를 찍은 상태: 페이지 나누지 않고 그날 공구를 한 번에 */
+        grid.innerHTML = list.map(renderItemCard).join('');
+        if (pagerEl) pagerEl.hidden = true;
+      } else {
+        var pages = pageCount(total);
+        if (state.page > pages) state.page = pages;
+        if (state.page < 1) state.page = 1;
+        var from = (state.page - 1) * PAGE_SIZE;
+        grid.innerHTML = list.slice(from, from + PAGE_SIZE).map(renderItemCard).join('');
+        renderPager(total);
+      }
+      emptyEl.classList.toggle('hidden', total > 0);
       var label = state.status === 'all' ? '전체' : STATUS_LABEL[state.status];
       var extra = state.date ? ' · ' + fmtDate(state.date) : '';
-      countEl.innerHTML = label + extra + ' <b>' + list.length + '</b>건' + (state.q ? ' (검색: ' + esc(state.q) + ')' : '');
-      calCountEl.textContent = String(list.length);
+      countEl.innerHTML = label + extra + ' <b>' + total + '</b>건' + (state.q ? ' (검색: ' + esc(state.q) + ')' : '');
+      calCountEl.textContent = String(total);
     } else {
       var inflList = INFLS.filter(matchInfl);
       inflList.sort(function (a, b) {
@@ -959,6 +1055,7 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-23", "title": "인스타 공�
       inflGrid.innerHTML = inflList.map(renderInflRow).join('');
       inflEmptyEl.classList.toggle('hidden', inflList.length > 0);
       countEl.innerHTML = '인플루언서 <b>' + inflList.length + '</b>곳' + (state.q ? ' (검색: ' + esc(state.q) + ')' : '');
+      if (pagerEl) pagerEl.hidden = true;
     }
     updateChips();
     paintCalState();
@@ -968,6 +1065,7 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-23", "title": "인스타 공�
   document.querySelectorAll('[data-gg-view]').forEach(function (tab) {
     tab.addEventListener('click', function () {
       state.view = tab.getAttribute('data-gg-view');
+      state.page = 1;
       document.querySelectorAll('[data-gg-view]').forEach(function (t) {
         t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
       });
@@ -984,12 +1082,14 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-23", "title": "인스타 공�
   document.querySelectorAll('[data-gg-cat]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       state.cat = btn.getAttribute('data-gg-cat');
+      state.page = 1;
       render();
     });
   });
   document.querySelectorAll('[data-gg-status]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       state.status = btn.getAttribute('data-gg-status');
+      state.page = 1;
       render();
     });
   });
@@ -997,8 +1097,24 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-23", "title": "인스타 공�
   var searchTimer = null;
   searchEl.addEventListener('input', function () {
     clearTimeout(searchTimer);
-    searchTimer = setTimeout(function () { state.q = searchEl.value || ''; render(); }, 120);
+    searchTimer = setTimeout(function () { state.q = searchEl.value || ''; state.page = 1; render(); }, 120);
   });
+
+  /* 페이지 넘김 */
+  function goPage(p) {
+    var pages = pageCount(sortItems(ITEMS.filter(matchItem)).length);
+    var n = Math.min(Math.max(1, p), pages);
+    if (n === state.page) return;
+    state.page = n;
+    render();
+    if (grid && grid.scrollIntoView) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  if (pagerNumsEl) pagerNumsEl.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-gg-page]') : null;
+    if (b) goPage(Number(b.getAttribute('data-gg-page')));
+  });
+  if (prevBtn) prevBtn.addEventListener('click', function () { goPage(state.page - 1); });
+  if (nextBtn) nextBtn.addEventListener('click', function () { goPage(state.page + 1); });
 
   /* ---------- 월간 달력 (일~토 7열) ---------- */
   var calGridEl = $('ggCalGrid');
@@ -1062,6 +1178,7 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-23", "title": "인스타 공�
   function selectDate(ds) {
     state.date = state.date === ds ? null : ds;
     if (state.date && state.status !== 'all') state.status = 'all';
+    state.page = 1;
     paintCalState();
     render();
   }
@@ -1080,11 +1197,13 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-23", "title": "인스타 공�
     if (calYM > MAX_MONTH) calYM = MAX_MONTH;
     state.date = TODAY;
     if (state.status !== 'all') state.status = 'all';
+    state.page = 1;
     renderCal();
     render();
   });
   if (calAllEl) calAllEl.addEventListener('click', function () {
     state.date = null;
+    state.page = 1;
     paintCalState();
     render();
   });
@@ -1152,7 +1271,16 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-23", "title": "인스타 공�
     try { navigator.serviceWorker.register('/sw.js').catch(function () {}); } catch (e) {}
   }
 
-  /* 월간 달력 첫 렌더 (오늘 강조 포함) */
+  /* 월간 달력 첫 렌더 (오늘 강조 포함) — #gg-N 링크로 들어오면 해당 카드 페이지로 이동 */
+  (function jumpToHash() {
+    var m = /^#gg-(\d+)$/.exec(location.hash || '');
+    if (!m) return;
+    var idx = Number(m[1]);
+    var list = sortItems(ITEMS.filter(matchItem));
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].idx === idx) { state.page = Math.floor(i / PAGE_SIZE) + 1; break; }
+    }
+  })();
   renderCal();
   render();
 })();
