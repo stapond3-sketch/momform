@@ -58,7 +58,7 @@ life-templates-site/
    grep -rl "https://momform.pages.dev" . | xargs sed -i 's|https://momform.pages.dev|https://내주소|g'      # 리눅스
    ```
 
-2. **문의 이메일** — `contact.html`, `privacy.html`의 `hello@example.com`을 실제 주소로 바꾸세요. 주소가 없으면 애드센스 승인에 불리합니다.
+2. **문의 이메일** — `contact.html`, `privacy.html`에 실제 문의 이메일(`stapond3@gmail.com`)이 들어가 있습니다. 주소를 바꿀 때는 두 파일을 함께 고치세요.
 
 3. **애드센스 게시자 ID** — 승인 후 각 HTML `<head>`의 주석 처리된 스크립트를 풀고 `ca-pub-0000000000000000`을 본인 ID로 바꾸세요.
    ```html
