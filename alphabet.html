@@ -57,6 +57,28 @@
 .ab-word .ab-ex2 { color:#555; }
 .ab-word .ab-ex2 small { font-weight:600; font-size:9pt; color:#666; }
 @media screen and (max-width: 640px) { .ab-stage { font-size:11px; padding:2px 9px; } }
+@media screen { #printArea .ab-grid, #printArea .ab-grid.words { grid-template-columns: 1fr; } }
+@media print {
+  /* A4 인쇄: 폰·PC 어떤 레이아웃 폭에서도 같은 mm 결과가 나오도록 vw(인쇄 영역 폭 100% = 190mm) 기준 */
+  #printArea .ab-grid { grid-template-columns: 1fr !important; gap: 2.1vw !important; }
+  #printArea .ab-grid.words { gap: 2.1vw !important; margin-top: 0 !important; }
+  #printArea .ab-cell { padding: 2.4vw 1.79vw 2.6vw; }
+  #printArea .ab-top { margin-bottom: .3vw; gap: 1.6vw; }
+  #printArea .ab-model { font-size: 3.7vw; line-height: 1.05; }
+  #printArea .ab-top .ab-word { font-size: 1.85vw; }
+  #printArea .ab-top .ab-word small { font-size: 1.55vw; }
+  #printArea .ab-staff { margin-top: .16vw; }
+  #printArea .ab-grid.words .ab-cell { padding: 3.5vw 1.79vw 3.65vw; }
+  #printArea .ab-wordhead { margin-bottom: .74vw; gap: 2.4vw; }
+  #printArea .ab-wordhead .aw-icon { width: 11.1vw; height: 11.1vw; padding: .8vw; border-width: .25vw; border-radius: .6vw; }
+  #printArea .ab-wordhead .aw-model { font-size: 3.9vw; line-height: 1.05; }
+  #printArea .ab-wordhead .aw-sub { font-size: 1.76vw; }
+  #printArea .sheet-head { padding-bottom: .95vw; margin-bottom: 1.16vw; border-bottom-width: .25vw; }
+  #printArea .sheet-head .sh-title { font-size: 2.7vw; }
+  #printArea .sheet-head .sh-title small { font-size: 1.5vw; margin-bottom: .26vw; }
+  #printArea .sheet-head .sh-meta { font-size: 1.67vw; line-height: 1.55; }
+  #printArea .sheet-note { font-size: 1.56vw; margin: -.42vw 0 .95vw; line-height: 1.5; }
+}
 </style>
 <link rel="stylesheet" href="assets/v1.css">
 </head>
@@ -182,36 +204,41 @@
 
 <main id="main" class="tool">
   <div class="wrap">
-    <nav class="breadcrumb no-print" aria-label="위치"><a href="index.html">홈</a> <span aria-hidden="true">›</span> <a href="forms.html">서식·학습지</a> <span aria-hidden="true">›</span> <span>알파벳 쓰기</span></nav>
+    <nav class="breadcrumb no-print" aria-label="위치"><a href="index.html">홈</a> <span aria-hidden="true">›</span> <a href="forms.html">서식·학습지</a> <span aria-hidden="true">›</span> <span id="abCrumb">알파벳 쓰기</span></nav>
 
     <div class="tool-head no-print">
-      <h1>알파벳 쓰기 <span class="ab-stage">[1단계 · 4~6세]</span></h1>
+      <h1><span id="abH1">알파벳 쓰기</span> <span class="ab-stage">[1단계 · 4~6세]</span></h1>
     </div>
 
     <div class="workspace">
       <div>
         <section class="panel no-print">
-          <h2><span class="dot"></span>알파벳 고르기</h2>
-          <div class="tabs" role="tablist" aria-label="알파벳 종류">
-            <button class="tab" type="button" role="tab" aria-selected="true" data-ab-kind="upper">대문자 A~Z</button>
-            <button class="tab" type="button" role="tab" aria-selected="false" data-ab-kind="lower">소문자 a~z</button>
-            <button class="tab" type="button" role="tab" aria-selected="false" data-ab-kind="both">대·소문자 Aa</button>
+          <div class="tabs ab-main-tabs" role="tablist" aria-label="학습지 종류" style="margin-bottom:14px">
+            <button class="tab" type="button" role="tab" aria-selected="true" data-ab-tab="alpha">알파벳 쓰기</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-ab-tab="words">기초 영단어 52개</button>
           </div>
-          <div class="btn-row" style="margin-bottom:10px">
-            <button class="btn btn-sm" type="button" data-ab-range="A-M">A–M</button>
-            <button class="btn btn-sm" type="button" data-ab-range="N-Z">N–Z</button>
-            <button class="btn btn-sm" type="button" data-ab-range="A-Z">A–Z 전체</button>
-            <button class="btn btn-sm" type="button" data-ab-range="none">선택 해제</button>
-          </div>
-          <div class="pick-grid" id="letterGrid"></div>
 
-          <h2 style="margin-top:20px"><span class="dot"></span>기초 영단어 52개 <small style="font-size:12px;font-weight:700;color:var(--muted)">A~Z 알파벳마다 2개씩</small></h2>
-          <div class="pick-grid" id="wordGrid"></div>
-          <div class="btn-row" style="margin-top:8px">
-            <button class="btn btn-sm" type="button" data-ab-wordrange="A-M">A–M 영단어</button>
-            <button class="btn btn-sm" type="button" data-ab-wordrange="N-Z">N–Z 영단어</button>
-            <button class="btn btn-sm" type="button" data-ab-wordrange="all">영단어 52개 전체</button>
-            <button class="btn btn-sm" type="button" data-ab-wordrange="none">영단어 해제</button>
+          <div id="abAlphaPane">
+            <h2><span class="dot"></span>알파벳 고르기</h2>
+            <div class="tabs" role="tablist" aria-label="알파벳 종류">
+              <button class="tab" type="button" role="tab" aria-selected="true" data-ab-kind="upper">대문자 A~Z</button>
+              <button class="tab" type="button" role="tab" aria-selected="false" data-ab-kind="lower">소문자 a~z</button>
+              <button class="tab" type="button" role="tab" aria-selected="false" data-ab-kind="both">대·소문자 Aa</button>
+            </div>
+            <div class="btn-row" style="margin-bottom:10px">
+              <button class="btn btn-sm" type="button" data-ab-sel="all">전체 선택</button>
+              <button class="btn btn-sm" type="button" data-ab-sel="none">전체 해제</button>
+            </div>
+            <div class="pick-grid" id="letterGrid"></div>
+          </div>
+
+          <div id="abWordPane" hidden>
+            <h2><span class="dot"></span>기초 영단어 52개 <small style="font-size:12px;font-weight:700;color:var(--muted)">A~Z 알파벳마다 2개씩</small></h2>
+            <div class="btn-row" style="margin-bottom:10px">
+              <button class="btn btn-sm" type="button" data-ab-wordsel="all">전체 선택</button>
+              <button class="btn btn-sm" type="button" data-ab-wordsel="none">전체 해제</button>
+            </div>
+            <div class="pick-grid" id="wordGrid"></div>
           </div>
 
           <div class="field" style="margin-top:16px">
@@ -221,7 +248,7 @@
           <div class="btn-row" style="margin-top:6px">
             <button class="btn btn-primary" type="button" data-print>🖨 이 학습지 인쇄</button>
           </div>
-          <p class="hint" style="margin-top:10px">고른 알파벳과 영단어가 차례로 이어지고, 한 장을 넘으면 다음 장으로 나뉩니다. 영단어 52개는 A~Z 알파벳마다 2개씩 짝지어져 있어요.</p>
+          <p class="hint" id="abHint" style="margin-top:10px">고른 알파벳이 순서대로 이어지고, A4 한 장에 3개씩 들어가요.</p>
         </section>
 
                 <p class="tip-line no-print">영어 4선지는 첫째~셋째 줄이 대문자, 둘째 점선~셋째 줄이 소문자 높이예요.</p>
@@ -601,7 +628,17 @@
   var $ = function(id){ return document.getElementById(id); };
   var DATA = {"letters": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"], "words": [["Apple", "사과"], ["Ant", "개미"], ["Ball", "공"], ["Bear", "곰"], ["Cat", "고양이"], ["Car", "자동차"], ["Dog", "강아지"], ["Duck", "오리"], ["Egg", "달걀"], ["Elephant", "코끼리"], ["Fish", "물고기"], ["Frog", "개구리"], ["Grape", "포도"], ["Goat", "염소"], ["Hat", "모자"], ["Horse", "말"], ["Igloo", "이글루"], ["Ice cream", "아이스크림"], ["Juice", "주스"], ["Jelly", "젤리"], ["Kite", "연"], ["King", "왕"], ["Lion", "사자"], ["Leaf", "잎"], ["Moon", "달"], ["Monkey", "원숭이"], ["Nest", "둥지"], ["Nose", "코"], ["Orange", "오렌지"], ["Owl", "부엉이"], ["Pig", "돼지"], ["Pear", "배"], ["Queen", "여왕"], ["Quilt", "이불"], ["Rabbit", "토끼"], ["Rainbow", "무지개"], ["Sun", "해"], ["Star", "별"], ["Train", "기차"], ["Tiger", "호랑이"], ["Umbrella", "우산"], ["Unicorn", "유니콘"], ["Violin", "바이올린"], ["Van", "승합차"], ["Whale", "고래"], ["Water", "물"], ["Xylophone", "실로폰"], ["X-ray", "엑스레이"], ["Yo-yo", "요요"], ["Yogurt", "요거트"], ["Zebra", "얼룩말"], ["Zoo", "동물원"]], "ex": {"A": [["Apple", "사과"], ["Ant", "개미"]], "B": [["Ball", "공"], ["Bear", "곰"]], "C": [["Cat", "고양이"], ["Car", "자동차"]], "D": [["Dog", "강아지"], ["Duck", "오리"]], "E": [["Egg", "달걀"], ["Elephant", "코끼리"]], "F": [["Fish", "물고기"], ["Frog", "개구리"]], "G": [["Grape", "포도"], ["Goat", "염소"]], "H": [["Hat", "모자"], ["Horse", "말"]], "I": [["Igloo", "이글루"], ["Ice cream", "아이스크림"]], "J": [["Juice", "주스"], ["Jelly", "젤리"]], "K": [["Kite", "연"], ["King", "왕"]], "L": [["Lion", "사자"], ["Leaf", "잎"]], "M": [["Moon", "달"], ["Monkey", "원숭이"]], "N": [["Nest", "둥지"], ["Nose", "코"]], "O": [["Orange", "오렌지"], ["Owl", "부엉이"]], "P": [["Pig", "돼지"], ["Pear", "배"]], "Q": [["Queen", "여왕"], ["Quilt", "이불"]], "R": [["Rabbit", "토끼"], ["Rainbow", "무지개"]], "S": [["Sun", "해"], ["Star", "별"]], "T": [["Train", "기차"], ["Tiger", "호랑이"]], "U": [["Umbrella", "우산"], ["Unicorn", "유니콘"]], "V": [["Violin", "바이올린"], ["Van", "승합차"]], "W": [["Whale", "고래"], ["Water", "물"]], "X": [["Xylophone", "실로폰"], ["X-ray", "엑스레이"]], "Y": [["Yo-yo", "요요"], ["Yogurt", "요거트"]], "Z": [["Zebra", "얼룩말"], ["Zoo", "동물원"]]}};
   var KIND_NAME = { upper: '대문자 A~Z', lower: '소문자 a~z', both: '대·소문자 Aa' };
+  var BASE_TITLE = document.title;
+  var TAB_META = {
+    alpha: { h1: '알파벳 쓰기', crumb: '알파벳 쓰기', title: BASE_TITLE },
+    words: { h1: '기초 영단어 52개', crumb: '기초 영단어 52개', title: '기초 영단어 52개 [1단계 · 4~6세] — A~Z 낱말 4선지 점선 따라쓰기 무료 인쇄 | 맘폼' }
+  };
+  function initialTab(){
+    var m = /[?&]tab=(alpha|words)(?:&|$)/.exec(location.search);
+    return m ? m[1] : 'alpha';
+  }
   var state = {
+    tab: initialTab(),
     kind: 'upper',
     letters: ['A','B','C','D','E','F'],
     words: ['Apple','Ball','Cat','Dog']
@@ -614,21 +651,21 @@
   }
 
   function staffLines(oy){
-    return '<line class="s-line" x1="0" y1="' + (oy + 10) + '" x2="420" y2="' + (oy + 10) + '"/>' +
-      '<line class="s-mid" x1="0" y1="' + (oy + 26) + '" x2="420" y2="' + (oy + 26) + '"/>' +
-      '<line class="s-base" x1="0" y1="' + (oy + 62) + '" x2="420" y2="' + (oy + 62) + '"/>' +
-      '<line class="s-line" x1="0" y1="' + (oy + 82) + '" x2="420" y2="' + (oy + 82) + '"/>';
+    return '<line class="s-line" x1="0" y1="' + (oy + 8) + '" x2="420" y2="' + (oy + 8) + '"/>' +
+      '<line class="s-mid" x1="0" y1="' + (oy + 22) + '" x2="420" y2="' + (oy + 22) + '"/>' +
+      '<line class="s-base" x1="0" y1="' + (oy + 52) + '" x2="420" y2="' + (oy + 52) + '"/>' +
+      '<line class="s-line" x1="0" y1="' + (oy + 70) + '" x2="420" y2="' + (oy + 70) + '"/>';
   }
 
   function letterSvg(t){
-    var s = '<svg class="ab-staff" viewBox="0 0 420 168" aria-hidden="true">';
+    var s = '<svg class="ab-staff" viewBox="0 0 420 142" aria-hidden="true">';
     for (var r = 0; r < 2; r++){
-      var oy = r * 84;
+      var oy = r * 70;
       s += staffLines(oy);
       var xs = [70, 210, 350];
       for (var i = 0; i < 3; i++){
         var dotted = !(r === 0 && i === 0);
-        s += '<text class="' + (dotted ? 's-trace' : 's-solid') + '" x="' + xs[i] + '" y="' + (oy + 62) + '" text-anchor="middle" font-size="60">' + t + '</text>';
+        s += '<text class="' + (dotted ? 's-trace' : 's-solid') + '" x="' + xs[i] + '" y="' + (oy + 52) + '" text-anchor="middle" font-size="50">' + t + '</text>';
       }
     }
     s += '</svg>';
@@ -636,17 +673,17 @@
   }
 
   function wordSvg(w){
-    var fs = w.length >= 8 ? 44 : (w.length >= 7 ? 50 : 58);
-    var s = '<svg class="ab-staff" viewBox="0 0 600 168" aria-hidden="true">';
+    var fs = w.length >= 8 ? 37 : (w.length >= 7 ? 42 : 49);
+    var s = '<svg class="ab-staff" viewBox="0 0 600 142" aria-hidden="true">';
     for (var r = 0; r < 2; r++){
-      var oy = r * 84;
-      s += '<line class="s-line" x1="0" y1="' + (oy + 10) + '" x2="600" y2="' + (oy + 10) + '"/>';
-      s += '<line class="s-mid" x1="0" y1="' + (oy + 26) + '" x2="600" y2="' + (oy + 26) + '"/>';
-      s += '<line class="s-base" x1="0" y1="' + (oy + 62) + '" x2="600" y2="' + (oy + 62) + '"/>';
-      s += '<line class="s-line" x1="0" y1="' + (oy + 82) + '" x2="600" y2="' + (oy + 82) + '"/>';
+      var oy = r * 70;
+      s += '<line class="s-line" x1="0" y1="' + (oy + 8) + '" x2="600" y2="' + (oy + 8) + '"/>';
+      s += '<line class="s-mid" x1="0" y1="' + (oy + 22) + '" x2="600" y2="' + (oy + 22) + '"/>';
+      s += '<line class="s-base" x1="0" y1="' + (oy + 52) + '" x2="600" y2="' + (oy + 52) + '"/>';
+      s += '<line class="s-line" x1="0" y1="' + (oy + 70) + '" x2="600" y2="' + (oy + 70) + '"/>';
       var dotted1 = !(r === 0);
-      s += '<text class="' + (dotted1 ? 's-trace' : 's-solid') + '" x="16" y="' + (oy + 62) + '" font-size="' + fs + '">' + w + '</text>';
-      s += '<text class="s-trace" x="312" y="' + (oy + 62) + '" font-size="' + fs + '">' + w + '</text>';
+      s += '<text class="' + (dotted1 ? 's-trace' : 's-solid') + '" x="16" y="' + (oy + 52) + '" font-size="' + fs + '">' + w + '</text>';
+      s += '<text class="s-trace" x="312" y="' + (oy + 52) + '" font-size="' + fs + '">' + w + '</text>';
     }
     s += '</svg>';
     return s;
@@ -707,15 +744,16 @@
   }
 
   function render(){
-    var letters = DATA.letters.filter(function(L){ return state.letters.indexOf(L) >= 0; });
-    var words = DATA.words.filter(function(p){ return state.words.indexOf(p[0]) >= 0; });
+    var isWords = state.tab === 'words';
+    var letters = isWords ? [] : DATA.letters.filter(function(L){ return state.letters.indexOf(L) >= 0; });
+    var words = isWords ? DATA.words.filter(function(p){ return state.words.indexOf(p[0]) >= 0; }) : [];
     var nothing = !letters.length && !words.length;
     var html = '<div class="paper sheet">';
-    html += '<div class="sheet-head"><div class="sh-title"><small>맘폼 · 알파벳 학습지</small>알파벳 쓰기 — ' + KIND_NAME[state.kind] + '</div>';
+    html += '<div class="sheet-head"><div class="sh-title"><small>맘폼 · ' + (isWords ? '기초 영단어 학습지' : '알파벳 학습지') + '</small>' + (isWords ? '기초 영단어 52개' : '알파벳 쓰기 — ' + KIND_NAME[state.kind]) + '</div>';
     html += '<div class="sh-meta">이름 <b class="sh-name">○○○</b><br>날짜 ____년 __월 __일</div></div>';
-    html += '<p class="sheet-note">점선 글씨를 따라 쓰고, 빈칸에는 혼자서 써 보세요. 글씨는 셋째 줄(진한 선) 위에 앉힙니다.</p>';
+    html += '<p class="sheet-note">' + (isWords ? '점선 낱말을 따라 쓰고, 빈칸에는 혼자서 써 보세요.' : '점선 글씨를 따라 쓰고, 빈칸에는 혼자서 써 보세요.') + ' 글씨는 셋째 줄(진한 선) 위에 앉힙니다.</p>';
     if (nothing){
-      html += '<div class="sheet-empty">쓸 알파벳이나 영단어를 왼쪽에서 하나 이상 골라 주세요.</div>';
+      html += '<div class="sheet-empty">' + (isWords ? '쓸 영단어를 왼쪽에서 하나 이상 골라 주세요.' : '쓸 알파벳을 왼쪽에서 하나 이상 골라 주세요.') + '</div>';
     } else {
       if (letters.length){
         html += '<div class="ab-grid">';
@@ -743,11 +781,28 @@
     }
     html += '</div>';
     $('printArea').innerHTML = html;
-    var parts = [];
-    if (letters.length) parts.push(DATA.letters[0] && letters.length === 26 ? 'A~Z 전체' : letters.length + '개 글자');
-    if (words.length) parts.push('영단어 ' + words.length + '개');
-    $('currentName').textContent = KIND_NAME[state.kind] + ' · ' + parts.join(' + ') + ' · A4 미리보기';
+    if (isWords){
+      $('currentName').textContent = '기초 영단어 52개 · ' + words.length + '개 · A4 미리보기';
+    } else {
+      $('currentName').textContent = KIND_NAME[state.kind] + ' · ' + (letters.length === 26 ? 'A~Z 전체' : letters.length + '개 글자') + ' · A4 미리보기';
+    }
     applyName();
+  }
+
+  function applyTab(){
+    var meta = TAB_META[state.tab];
+    document.querySelectorAll('[data-ab-tab]').forEach(function(t){
+      t.setAttribute('aria-selected', t.getAttribute('data-ab-tab') === state.tab ? 'true' : 'false');
+    });
+    $('abAlphaPane').hidden = state.tab !== 'alpha';
+    $('abWordPane').hidden = state.tab !== 'words';
+    $('abH1').textContent = meta.h1;
+    $('abCrumb').textContent = meta.crumb;
+    document.title = meta.title;
+    $('abHint').textContent = state.tab === 'words'
+      ? '고른 영단어가 순서대로 이어지고, A4 한 장에 3개씩 들어가요.'
+      : '고른 알파벳이 순서대로 이어지고, A4 한 장에 3개씩 들어가요.';
+    render();
   }
 
   function applyName(){
@@ -764,31 +819,31 @@
       render();
     });
   });
-  document.querySelectorAll('[data-ab-range]').forEach(function(b){
+  document.querySelectorAll('[data-ab-sel]').forEach(function(b){
     b.addEventListener('click', function(){
-      var r = this.getAttribute('data-ab-range');
-      if (r === 'A-M') state.letters = DATA.letters.slice(0, 13);
-      else if (r === 'N-Z') state.letters = DATA.letters.slice(13);
-      else if (r === 'A-Z') state.letters = DATA.letters.slice();
-      else state.letters = [];
+      state.letters = this.getAttribute('data-ab-sel') === 'all' ? DATA.letters.slice() : [];
       syncChips(); render();
     });
   });
-  document.querySelectorAll('[data-ab-wordrange]').forEach(function(b){
+  document.querySelectorAll('[data-ab-wordsel]').forEach(function(b){
     b.addEventListener('click', function(){
-      var r = this.getAttribute('data-ab-wordrange');
-      if (r === 'A-M') state.words = DATA.words.slice(0, 26).map(function(p){ return p[0]; });
-      else if (r === 'N-Z') state.words = DATA.words.slice(26).map(function(p){ return p[0]; });
-      else if (r === 'all') state.words = DATA.words.map(function(p){ return p[0]; });
-      else state.words = [];
+      state.words = this.getAttribute('data-ab-wordsel') === 'all' ? DATA.words.map(function(p){ return p[0]; }) : [];
       syncChips(); render();
+    });
+  });
+  document.querySelectorAll('[data-ab-tab]').forEach(function(t){
+    t.addEventListener('click', function(){
+      state.tab = this.getAttribute('data-ab-tab');
+      try { history.replaceState(null, '', location.pathname + '?tab=' + state.tab + location.hash); } catch (e) {}
+      applyTab();
     });
   });
   $('childName').addEventListener('input', applyName);
 
   buildLetters();
   buildWords();
-  render();
+  syncChips();
+  applyTab();
 })();
 </script>
 </body>
