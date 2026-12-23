@@ -333,7 +333,7 @@
           "name": "구글 캘린더 알림 버튼은 어떻게 쓰나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "카드의 구글 캘린더 알림 버튼을 누르면 제목·기간·인스타 링크가 채워진 구글 캘린더 일정 등록 화면이 열립니다. 저장을 누르면 오픈일과 마감일을 캘린더에서 알림 받을 수 있어요."
+            "text": "카드의 📅 캘린더 버튼을 누르면 제목·기간·인스타 링크가 채워진 구글 캘린더 일정 등록 화면이 열립니다. 저장을 누르면 오픈일과 마감일을 캘린더에서 알림 받을 수 있어요."
           }
         },
         {
@@ -908,16 +908,19 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-23", "title": "인스타 공�
     if (it.note) meta.push('<div class="gg-m-note"><dt>메모</dt><dd>' + esc(it.note) + '</dd></div>');
     if (it.source) meta.push('<div class="gg-m-src"><dt>출처</dt><dd>' + esc(it.source) + '</dd></div>');
 
+    /* 카드 하단 2버튼(2026-12-23): 왼쪽 📸 인스타(검정) + 오른쪽 📅 캘린더(연한 테두리) */
+    var profile = 'https://www.instagram.com/' + encodeURIComponent(it.handle) + '/';
+    var igBtn = '<a class="btn btn-sm btn-ig gg-ig" href="' + esc(profile) + '" target="_blank" rel="noopener" data-gg-ig="' + it.idx + '">📸 인스타</a>';
     var actions = '';
     if (it.open || it.close) {
-      actions = '<div class="gg-actions">' +
-        '<a class="btn btn-sm btn-gcal gg-gcal" href="' + esc(gcalUrl(it)) + '" target="_blank" rel="noopener noreferrer nofollow" data-gg-gcal="' + it.idx + '">📅 구글 캘린더 알림</a>' +
+      actions = '<div class="gg-actions">' + igBtn +
+        '<a class="btn btn-sm btn-gcal gg-gcal" href="' + esc(gcalUrl(it)) + '" target="_blank" rel="noopener noreferrer nofollow" data-gg-gcal="' + it.idx + '">📅 캘린더</a>' +
         '</div>';
     } else {
-      actions = '<p class="gg-nodate">오픈일·마감일이 공개되지 않아 캘린더 알림을 만들 수 없어요.</p>';
+      actions = '<div class="gg-actions">' + igBtn + '</div>' +
+        '<p class="gg-nodate">오픈일·마감일이 공개되지 않아 캘린더 알림을 만들 수 없어요.</p>';
     }
 
-    var profile = 'https://www.instagram.com/' + encodeURIComponent(it.handle) + '/';
     return '<article class="card gg-card' + (st === 'ended' ? ' is-ended' : '') + '" id="gg-' + it.idx + '" data-cat="' + esc(it.category) + '" data-status="' + esc(st) + '">' +
       '<div class="gg-top">' +
         '<span class="gg-cat cat-' + esc(it.category) + '"><span class="gg-cat-lg">' + esc(catLabel) + '</span><span class="gg-cat-sm">' + esc(catSm) + '</span></span>' +
