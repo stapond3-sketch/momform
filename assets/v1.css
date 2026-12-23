@@ -43,7 +43,7 @@ a { color: #0A0A0A; }
     grid-template-columns: 32px minmax(0, 1fr) 32px;
     grid-template-areas: "left logo right";
     min-height: var(--v1-head-h);
-    padding: 0;
+    padding: 0 14px;
   }
   .menu-btn { display: grid; width: 32px; height: 32px; font-size: 15px; border-radius: 6px; border-color: var(--v1-line); }
   .header-spacer { display: block; width: 32px; height: 32px; }
@@ -193,7 +193,7 @@ textarea { min-height: 74px; }
 .ad-slot { border-radius: 8px; border-color: var(--v1-line); background: #FAFAFA; min-height: 84px; margin-top: 22px; }
 
 /* ---------- 홈 · 허브 타일 (v1 타일 2열) ---------- */
-.tools-section { padding-top: 4px; }
+.tools-section { padding-top: 22px; }
 .cards { gap: 6px; }
 .hub-grid, #toolGrid { gap: 6px; }
 
@@ -310,7 +310,7 @@ textarea { min-height: 74px; }
 .v1-acc-item.open > .v1-acc-b { display: block; }
 
 /* ---------- 인쇄 · 푸터 ---------- */
-.site-footer { border-top: 1px solid var(--v1-line); margin-top: 26px; padding: 16px 0 20px; }
+.site-footer { border-top: 1px solid var(--v1-line); margin-top: 26px; padding: 16px 0 calc(28px + env(safe-area-inset-bottom)); }
 .footer-links { font-size: 12px; }
 .footer-copy, .footer-note, .footer-updated { font-size: 11px; }
 .footer-slim { gap: 4px; }
