@@ -159,12 +159,16 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
 .dm-weathers span i { font-style: normal; font-size: 11pt; }
 .dm-weathers span em { font-style: normal; }
 .dm-weathers span.is-on { border-color: #333; border-width: 1.8px; color: #111; background: #f6f6f6; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.diary-pic { border: 1.6px solid #555; border-radius: 3mm; height: 104mm; display: grid; place-items: center; margin-bottom: 2.6mm; background: #fff; }
+/* 그림 칸은 A4에서 가로:세로 = 16:5 비율(내용 폭 180mm 기준 56mm)로 줄여
+   글씨 10칸(정사각형 8줄, 80칸)에 자리를 더 준다. 비율이라 모바일 미리보기에서도 같은 모양. */
+.diary-pic { border: 1.6px solid #555; border-radius: 3mm; aspect-ratio: 16 / 5; display: grid; place-items: center; margin-bottom: 2.6mm; background: #fff; }
 .diary-pic span { font-size: 9.4pt; font-weight: 600; color: #b0b0b0; }
 .diary-write { border-top: 1.4px solid #333; padding-top: 1.8mm; }
 .diary-write[hidden] { display: none !important; }
 .dwr-label { font-size: 9.4pt; font-weight: 800; color: #333; margin-bottom: 1.4mm; }
 .diary-write .dc-boxes { margin-bottom: 1.1mm; }
+.diary-grid { margin-bottom: 0; }
+.diary-grid rect { stroke: #8f8f8f; stroke-width: 1.3; }
 .dwl-line { height: 11mm; border-bottom: 1.3px solid #8f8f8f; }
 .diary-write .dwl-line:first-of-type { margin-top: 1mm; }
 
@@ -211,7 +215,7 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
   .dm-days span { width: 20px; height: 20px; font-size: 11px; }
   .dm-weathers span { font-size: 10px; padding: .4mm 1.8mm .4mm 1.2mm; }
   .dm-weathers span i { font-size: 13px; }
-  .diary-pic { height: 80mm; }
+  .diary-sheet { padding: 6mm 4mm; }
   .bk-label { font-size: 11px; }
   .bk-stars { font-size: 22px; letter-spacing: 4px; }
   .bk-pic { height: 70mm; }
@@ -229,6 +233,14 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
   #printArea .dm-days span.is-on { background: #333 !important; color: #fff !important; }
   #printArea .dm-weathers span.is-on { background: #f6f6f6 !important; border-color: #333 !important; }
   #printArea .diary-pic, #printArea .bk-pic { border-color: #444 !important; }
+  /* 그림일기장: A4 한 장(271mm)을 헤더·그림·글씨 칸으로 꽉 채운다. 그림 칸이 남는 높이를 모두 차지 */
+  #printArea .paper.diary-sheet:not(.hidden),
+  body.print-one #printArea .paper.diary-sheet.print-this:not(.hidden) { display: flex !important; flex-direction: column; height: 271mm; min-height: 0 !important; }
+  #printArea .diary-sheet .diary-pic { flex: 1 1 auto; aspect-ratio: auto; min-height: 40mm; }
+  #printArea .diary-sheet .diary-write { flex: 0 0 auto; }
+  #printArea .diary-sheet #diaryWriteLines:not([hidden]) { flex: 1 1 auto; display: flex; flex-direction: column; }
+  #printArea .diary-sheet #diaryWriteLines:not([hidden]) .dwl-line { flex: 1 1 0; height: auto; }
+  #printArea .diary-grid rect { stroke: #666 !important; }
 }
 
 /* ✏️ 3칸 생각 정리 일기 (2026-12-21b) */
@@ -566,17 +578,14 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
             </div>
             <div class="diary-pic"><span>오늘 있었던 일을 그림으로 그려요</span></div>
             <div class="diary-write" id="diaryWriteGrid">
-              <div class="dwr-label">오늘 있었던 일을 10칸에 써 보세요</div>
-<svg class="dc-boxes" viewBox="0 0 360 19" aria-hidden="true"><rect x="0.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="36.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="72.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="108.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="144.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="180.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="216.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="252.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="288.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="324.7" y="0.7" width="34.6" height="17.6" rx="2"/></svg>
-<svg class="dc-boxes" viewBox="0 0 360 19" aria-hidden="true"><rect x="0.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="36.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="72.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="108.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="144.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="180.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="216.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="252.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="288.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="324.7" y="0.7" width="34.6" height="17.6" rx="2"/></svg>
-<svg class="dc-boxes" viewBox="0 0 360 19" aria-hidden="true"><rect x="0.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="36.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="72.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="108.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="144.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="180.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="216.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="252.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="288.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="324.7" y="0.7" width="34.6" height="17.6" rx="2"/></svg>
-<svg class="dc-boxes" viewBox="0 0 360 19" aria-hidden="true"><rect x="0.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="36.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="72.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="108.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="144.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="180.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="216.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="252.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="288.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="324.7" y="0.7" width="34.6" height="17.6" rx="2"/></svg>
-<svg class="dc-boxes" viewBox="0 0 360 19" aria-hidden="true"><rect x="0.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="36.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="72.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="108.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="144.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="180.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="216.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="252.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="288.7" y="0.7" width="34.6" height="17.6" rx="2"/><rect x="324.7" y="0.7" width="34.6" height="17.6" rx="2"/></svg>
+              <div class="dwr-label">오늘 있었던 일을 써 보세요</div>
+<svg class="dc-boxes diary-grid" viewBox="0 0 360 288" aria-hidden="true"><rect x="0.9" y="0.9" width="34.2" height="34.2" rx="2.4"/><rect x="36.9" y="0.9" width="34.2" height="34.2" rx="2.4"/><rect x="72.9" y="0.9" width="34.2" height="34.2" rx="2.4"/><rect x="108.9" y="0.9" width="34.2" height="34.2" rx="2.4"/><rect x="144.9" y="0.9" width="34.2" height="34.2" rx="2.4"/><rect x="180.9" y="0.9" width="34.2" height="34.2" rx="2.4"/><rect x="216.9" y="0.9" width="34.2" height="34.2" rx="2.4"/><rect x="252.9" y="0.9" width="34.2" height="34.2" rx="2.4"/><rect x="288.9" y="0.9" width="34.2" height="34.2" rx="2.4"/><rect x="324.9" y="0.9" width="34.2" height="34.2" rx="2.4"/><rect x="0.9" y="36.9" width="34.2" height="34.2" rx="2.4"/><rect x="36.9" y="36.9" width="34.2" height="34.2" rx="2.4"/><rect x="72.9" y="36.9" width="34.2" height="34.2" rx="2.4"/><rect x="108.9" y="36.9" width="34.2" height="34.2" rx="2.4"/><rect x="144.9" y="36.9" width="34.2" height="34.2" rx="2.4"/><rect x="180.9" y="36.9" width="34.2" height="34.2" rx="2.4"/><rect x="216.9" y="36.9" width="34.2" height="34.2" rx="2.4"/><rect x="252.9" y="36.9" width="34.2" height="34.2" rx="2.4"/><rect x="288.9" y="36.9" width="34.2" height="34.2" rx="2.4"/><rect x="324.9" y="36.9" width="34.2" height="34.2" rx="2.4"/><rect x="0.9" y="72.9" width="34.2" height="34.2" rx="2.4"/><rect x="36.9" y="72.9" width="34.2" height="34.2" rx="2.4"/><rect x="72.9" y="72.9" width="34.2" height="34.2" rx="2.4"/><rect x="108.9" y="72.9" width="34.2" height="34.2" rx="2.4"/><rect x="144.9" y="72.9" width="34.2" height="34.2" rx="2.4"/><rect x="180.9" y="72.9" width="34.2" height="34.2" rx="2.4"/><rect x="216.9" y="72.9" width="34.2" height="34.2" rx="2.4"/><rect x="252.9" y="72.9" width="34.2" height="34.2" rx="2.4"/><rect x="288.9" y="72.9" width="34.2" height="34.2" rx="2.4"/><rect x="324.9" y="72.9" width="34.2" height="34.2" rx="2.4"/><rect x="0.9" y="108.9" width="34.2" height="34.2" rx="2.4"/><rect x="36.9" y="108.9" width="34.2" height="34.2" rx="2.4"/><rect x="72.9" y="108.9" width="34.2" height="34.2" rx="2.4"/><rect x="108.9" y="108.9" width="34.2" height="34.2" rx="2.4"/><rect x="144.9" y="108.9" width="34.2" height="34.2" rx="2.4"/><rect x="180.9" y="108.9" width="34.2" height="34.2" rx="2.4"/><rect x="216.9" y="108.9" width="34.2" height="34.2" rx="2.4"/><rect x="252.9" y="108.9" width="34.2" height="34.2" rx="2.4"/><rect x="288.9" y="108.9" width="34.2" height="34.2" rx="2.4"/><rect x="324.9" y="108.9" width="34.2" height="34.2" rx="2.4"/><rect x="0.9" y="144.9" width="34.2" height="34.2" rx="2.4"/><rect x="36.9" y="144.9" width="34.2" height="34.2" rx="2.4"/><rect x="72.9" y="144.9" width="34.2" height="34.2" rx="2.4"/><rect x="108.9" y="144.9" width="34.2" height="34.2" rx="2.4"/><rect x="144.9" y="144.9" width="34.2" height="34.2" rx="2.4"/><rect x="180.9" y="144.9" width="34.2" height="34.2" rx="2.4"/><rect x="216.9" y="144.9" width="34.2" height="34.2" rx="2.4"/><rect x="252.9" y="144.9" width="34.2" height="34.2" rx="2.4"/><rect x="288.9" y="144.9" width="34.2" height="34.2" rx="2.4"/><rect x="324.9" y="144.9" width="34.2" height="34.2" rx="2.4"/><rect x="0.9" y="180.9" width="34.2" height="34.2" rx="2.4"/><rect x="36.9" y="180.9" width="34.2" height="34.2" rx="2.4"/><rect x="72.9" y="180.9" width="34.2" height="34.2" rx="2.4"/><rect x="108.9" y="180.9" width="34.2" height="34.2" rx="2.4"/><rect x="144.9" y="180.9" width="34.2" height="34.2" rx="2.4"/><rect x="180.9" y="180.9" width="34.2" height="34.2" rx="2.4"/><rect x="216.9" y="180.9" width="34.2" height="34.2" rx="2.4"/><rect x="252.9" y="180.9" width="34.2" height="34.2" rx="2.4"/><rect x="288.9" y="180.9" width="34.2" height="34.2" rx="2.4"/><rect x="324.9" y="180.9" width="34.2" height="34.2" rx="2.4"/><rect x="0.9" y="216.9" width="34.2" height="34.2" rx="2.4"/><rect x="36.9" y="216.9" width="34.2" height="34.2" rx="2.4"/><rect x="72.9" y="216.9" width="34.2" height="34.2" rx="2.4"/><rect x="108.9" y="216.9" width="34.2" height="34.2" rx="2.4"/><rect x="144.9" y="216.9" width="34.2" height="34.2" rx="2.4"/><rect x="180.9" y="216.9" width="34.2" height="34.2" rx="2.4"/><rect x="216.9" y="216.9" width="34.2" height="34.2" rx="2.4"/><rect x="252.9" y="216.9" width="34.2" height="34.2" rx="2.4"/><rect x="288.9" y="216.9" width="34.2" height="34.2" rx="2.4"/><rect x="324.9" y="216.9" width="34.2" height="34.2" rx="2.4"/><rect x="0.9" y="252.9" width="34.2" height="34.2" rx="2.4"/><rect x="36.9" y="252.9" width="34.2" height="34.2" rx="2.4"/><rect x="72.9" y="252.9" width="34.2" height="34.2" rx="2.4"/><rect x="108.9" y="252.9" width="34.2" height="34.2" rx="2.4"/><rect x="144.9" y="252.9" width="34.2" height="34.2" rx="2.4"/><rect x="180.9" y="252.9" width="34.2" height="34.2" rx="2.4"/><rect x="216.9" y="252.9" width="34.2" height="34.2" rx="2.4"/><rect x="252.9" y="252.9" width="34.2" height="34.2" rx="2.4"/><rect x="288.9" y="252.9" width="34.2" height="34.2" rx="2.4"/><rect x="324.9" y="252.9" width="34.2" height="34.2" rx="2.4"/></svg>
             </div>
             <div class="diary-write" id="diaryWriteLines" hidden>
               <div class="dwr-label">오늘 있었던 일을 큰 줄에 써 보세요</div>
               <div class="dwl-line"></div><div class="dwl-line"></div><div class="dwl-line"></div>
               <div class="dwl-line"></div><div class="dwl-line"></div><div class="dwl-line"></div>
+              <div class="dwl-line"></div><div class="dwl-line"></div>
             </div>
           </article>
 
