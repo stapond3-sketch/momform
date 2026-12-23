@@ -431,7 +431,6 @@
           </div>
 
           <div id="dtDict">
-            <p class="book-note" id="dtNote">1~10급 추천 문장 — 급수마다 10문장, 모두 100문장이에요.</p>
             <div class="dt-levels" id="dtLevels" role="group" aria-label="받아쓰기 급수 고르기"></div>
             <div class="dt-parts" id="dtParts" role="group" aria-label="받아쓰기 쪽 고르기">
               <button class="btn btn-sm" type="button" data-dt-part="0" data-filter="dt-part">1~5번</button>
@@ -841,14 +840,12 @@
       var bp = state.level === 'blank' ? (state.part || 0) : 0;
       var bs = bp * BLANK_PER_PAGE + 1;
       $('currentName').textContent = '빈 10칸 받아쓰기 공책 ' + (bp + 1) + '쪽(' + bs + '~' + (bs + BLANK_PER_PAGE - 1) + '번) · A4 미리보기';
-      $('dtNote').textContent = '빈 10칸 공책 — 한 장에 8줄씩 두 장, 모두 16줄이에요. 큰 정사각형 칸이라 연필로 쓰기 좋아요.';
       $('printAll').hidden = state.level !== 'blank';
       $('printAll').textContent = '빈 공책 전체 2장 인쇄';
       return;
     }
     var size = partSize(L), start = state.part * size, end = Math.min(L.sents.length, start + size);
     $('currentName').textContent = L.level + '급 받아쓰기 ' + (start + 1) + '~' + end + '번 · A4 미리보기';
-    $('dtNote').textContent = L.level + '급 · ' + L.desc + ' — 10문장이에요. ' + (partCount(L) === 1 ? 'A4 한 장에 10문장이 들어가요.' : '5문장씩 A4 2장으로 나뉘어요.');
     $('printAll').hidden = partCount(L) === 1;
     $('printAll').textContent = L.level + '급 전체 ' + partCount(L) + '장 인쇄';
   }
