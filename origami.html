@@ -1906,6 +1906,7 @@ window.OG_DATA = [{"id":"claw","name":"용발톱","emoji":"🐉","level":"easy",
   function openModal(id) {
     var m = byId[id];
     if (!m) return;
+    var wasHidden = modal.hidden;
     state.modelId = id; state.step = 0; state.view = 'step';
     state.lastFocus = document.activeElement;
     modalLevel.className = 'og-mlevel ' + m.level;
@@ -1922,20 +1923,32 @@ window.OG_DATA = [{"id":"claw","name":"용발톱","emoji":"🐉","level":"easy",
     modal.hidden = false;
     modal.scrollTop = 0;
     document.body.classList.add('og-modal-open');
-    try { history.replaceState(null, '', '#' + m.id); } catch (e) {}
+    if (wasHidden) {
+      try { history.pushState({ momformModal: true }, '', '#' + m.id); } catch (e) {}
+    } else {
+      try { history.replaceState(Object.assign({}, history.state || {}, { momformModal: true }), '', '#' + m.id); } catch (e) {}
+    }
     if (closeX) closeX.focus();
   }
 
-  function closeModal() {
+  function closeModal(fromPop) {
     if (modal.hidden) return;
     modal.hidden = true;
     document.body.classList.remove('og-modal-open');
     document.title = origTitle;
     if (printArea) printArea.innerHTML = '';
-    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
     if (state.lastFocus && state.lastFocus.focus) { try { state.lastFocus.focus(); } catch (e) {} }
     state.modelId = null;
+    if (fromPop !== true && history.state && history.state.momformModal) {
+      try { history.back(); } catch (e) {}
+    }
   }
+  window.addEventListener('popstate', function () {
+    if (!modal.hidden) closeModal(true);
+    else if (history.state && history.state.momformModal) {
+      try { history.replaceState(null, '', location.href); } catch (e) {}
+    }
+  });
   var origTitle = document.title;
 
   cards.forEach(function (c) {
@@ -2125,7 +2138,7 @@ window.OG_DATA = [{"id":"claw","name":"용발톱","emoji":"🐉","level":"easy",
   window.addEventListener('hashchange', function () {
     var id = (location.hash || '').replace(/^#/, '');
     if (id && byId[id]) openModal(id);
-    else if (!id && !modal.hidden) closeModal();
+    else if (!id && !modal.hidden) closeModal(true);
   });
   openFromHash();
 })();

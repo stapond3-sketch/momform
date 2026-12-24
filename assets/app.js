@@ -337,24 +337,33 @@
     }
     return m;
   }
-  function closeModal() {
+  function closeModal(fromPop) {
     var m = document.getElementById('hjInAppModal');
-    if (!m) return;
+    if (!m || m.hidden) return;
     m.hidden = true;
     m.setAttribute('aria-hidden', 'true');
     m.innerHTML = '';
     document.body.classList.remove('hj-modal-open');
     if (hjLastFocus && hjLastFocus.focus) { try { hjLastFocus.focus(); } catch (e) {} }
+    if (fromPop !== true && history.state && history.state.momformModal) {
+      try { history.back(); } catch (e) {}
+    }
   }
+  window.addEventListener('popstate', function () {
+    var m = document.getElementById('hjInAppModal');
+    if (m && !m.hidden) closeModal(true);
+  });
   function showInAppModal() {
     var m = ensureModal();
+    var wasHidden = m.hidden;
     m.innerHTML = modalHtml();
     m.hidden = false;
+    if (wasHidden) { try { history.pushState({ momformModal: true }, '', location.href); } catch (e) {} }
     m.setAttribute('aria-hidden', 'false');
     document.body.classList.add('hj-modal-open');
     hjLastFocus = document.activeElement;
     m.querySelectorAll('[data-hj-close]').forEach(function (el) {
-      el.addEventListener('click', closeModal);
+      el.addEventListener('click', function () { closeModal(); });
     });
     m.querySelectorAll('[data-hj-open]').forEach(function (el) {
       el.addEventListener('click', function () {

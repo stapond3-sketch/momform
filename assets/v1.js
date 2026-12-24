@@ -272,7 +272,7 @@
     var PKEY = 'v1_page:' + location.pathname + location.search;
     function savePage() {
       try { sessionStorage.setItem(PKEY, String(page)); } catch (e) {}
-      try { history.replaceState({ v1page: page }, '', location.href); } catch (e) {}
+      try { var st = history.state || {}; st.v1page = page; history.replaceState(st, '', location.href); } catch (e) {}
     }
     function loadPage() {
       try { if (history.state && history.state.v1page >= 1) return +history.state.v1page; } catch (e) {}

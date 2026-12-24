@@ -731,6 +731,7 @@
 
   function openModal(card) {
     if (!modal) return;
+    var wasHidden = modal.hidden;
     lastFocus = card;
     var detail = card.querySelector('.gf-detail');
     var brandEl = card.querySelector('.gf-brand');
@@ -757,18 +758,28 @@
     MF.brNodes(modalMeta);
     modalSrc.innerHTML = detail.querySelector('.gf-src') ? detail.querySelector('.gf-src').innerHTML : '';
     modal.hidden = false;
+    if (wasHidden) { try { history.pushState({ momformModal: true }, '', location.href); } catch (e) {} }
     var mBox = modal.querySelector('.gg-modal');
     if (mBox) mBox.scrollTop = 0;
     document.body.classList.add('gf-modal-open');
     if (closeX) { try { closeX.focus({ preventScroll: true }); } catch (e) { closeX.focus(); } }
   }
-  function closeModal() {
+  function closeModal(fromPop) {
     if (!modal || modal.hidden) return;
     modal.hidden = true;
     document.body.classList.remove('gf-modal-open');
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
     lastFocus = null;
+    if (fromPop !== true && history.state && history.state.momformModal) {
+      try { history.back(); } catch (e) {}
+    }
   }
+  window.addEventListener('popstate', function () {
+    if (modal && !modal.hidden) closeModal(true);
+    else if (history.state && history.state.momformModal) {
+      try { history.replaceState(null, '', location.href); } catch (e) {}
+    }
+  });
   cards.forEach(function (card) {
     card.addEventListener('click', function () { openModal(card); });
     card.addEventListener('keydown', function (e) {
