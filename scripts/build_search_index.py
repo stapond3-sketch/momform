@@ -59,7 +59,7 @@ PAGES = [
  ('sticker.html', '칭찬스티커판', '육아·건강'),
  ('move.html', '이사 체크리스트', '서식·계산기'),
  ('prep.html', '입학·입소 준비물', '서식·계산기'),
- ('school-safety.html', '학교폭력·관계심리 상황별 대처 17 & 피해 기록지', '육아·건강'),
+ ('school-safety.html', '학교폭력·관계심리 상황별 대처 19 & 피해 기록지', '육아·건강'),
  ('media-safety.html', '미디어·AI 육아 가이드 — 유튜브 쇼츠 줄이는 설정 3·아이 사진 딥페이크 예방·AI 시대 부모 체크리스트 4', '육아·건강'),
  ('discipline.html', '연령·상황별 훈육법 16 — 대체 한마디 & 우리 집 약속표', '육아·건강'),
  ('coloring.html', '테마 색칠 33종', '학습지·색칠'),
@@ -67,7 +67,7 @@ PAGES = [
  ('heritage.html', '한국 문화유산 12종', '학습지·색칠'),
  ('heroes.html', '우리나라를 빛낸 100명의 위인들 색칠공부', '학습지·색칠'),
  ('countries.html', '세계 국기 색칠 196개국', '학습지·색칠'),
- ('origami.html', '종이접기·종이놀이 69종 — 단계별 접기 도해', '학습지·색칠'),
+ ('origami.html', '종이접기·종이놀이 71종 — 단계별 접기 도해', '학습지·색칠'),
  ('alphabet.html', '알파벳 쓰기', '학습지·색칠'),
  ('math-print.html', '수학 학습지 — 시계·구구단·초등 연산', '학습지·색칠'),
  ('concept-board.html', '개념 칠판 — 한 단계씩 그려 배우는 수학·영어 개념', '학습지·색칠'),
@@ -249,7 +249,7 @@ if os.path.exists('kids-news.html'):
             kw = ', '.join([a['title'], a['cat'], '어린이 기사', '배경지식', '문해력 퀴즈', '어린이 신문'] + [w[0] for w in a.get('words', [])])
             add(a['title'], '학습지·색칠', 'kids-news.html#article-' + a['id'], a['fact'], kw)
 
-# ---------- 7) 종이접기·종이놀이 69종 (origami.html#id) ----------
+# ---------- 7) 종이접기·종이놀이 71종 (origami.html#id) ----------
 if os.path.exists('origami.html'):
     osrc = open('origami.html', encoding='utf-8').read()
     om = re.search(r'window\.OG_DATA = (\[.*?\]);', osrc, re.S)

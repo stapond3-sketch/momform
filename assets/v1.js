@@ -348,6 +348,8 @@
         });
       }
       if (mo) mo.takeRecords(); /* 우리가 바꾼 class 변경은 무시 */
+      /* 아코디언 열기 등 목록 구성이 그대로인 변경으로 1쪽으로 되돌아가지 않게 현재 상태를 기억 */
+      lastSig = kids().map(function (el) { return (el.hidden || el.classList.contains('hidden')) ? '0' : '1'; }).join('');
       busy = false;
     }
     function schedule() {
