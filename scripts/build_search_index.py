@@ -68,17 +68,11 @@ PAGES = [
  ('heroes.html', '우리나라를 빛낸 100명의 위인들 색칠공부', '학습지·색칠'),
  ('countries.html', '세계 국기 색칠 196개국', '학습지·색칠'),
  ('origami.html', '종이접기·종이놀이 71종 — 단계별 접기 도해', '학습지·색칠'),
- ('alphabet.html', '알파벳 쓰기', '학습지·색칠'),
  ('math-print.html', '수학 학습지 — 시계·구구단·초등 연산', '학습지·색칠'),
  ('concept-board.html', '개념 칠판 — 한 단계씩 그려 배우는 수학·영어 개념', '학습지·색칠'),
  ('maze.html', '미로찾기', '학습지·색칠'),
  ('thinking.html', '시지각·사고력 퍼즐 12종 — 같은 그림·규칙·미로 길·그림자·틀린 그림·대칭·점 잇기', '학습지·색칠'),
  ('hanja8.html', '한자 전 급수 · 자격증', '학습지·색칠'),
- ('english-videos.html', '연령별 영어 영상', '학습지·색칠'),
- ('english-course.html', '영어 2~8단계 풀코스', '학습지·색칠'),
- ('english-books.html', '영어 원서 단계별 추천', '학습지·색칠'),
- ('alphablocks.html', '알파블록스 파닉스 워크지', '학습지·색칠'),
- ('video-worksheets.html', '영어 영상 연계 워크지', '학습지·색칠'),
  ('salary-calc.html', '연봉 실수령액 계산기', '서식·계산기'),
  ('unemployment-calc.html', '실업급여 계산기', '서식·계산기'),
  ('severance-calc.html', '퇴직금 계산기', '서식·계산기'),
@@ -173,6 +167,61 @@ for u in KO_ORDER:
     else:
         t, d, k = KO_TABS[u]
         add(t, '학습지·색칠', u, d, k)
+
+# ---------- 1-c) 영어 8종 — 2026-12-24 확정 이름·순서(전 페이지 내비·forms.html 영어 카드·탭과 동일) ----------
+#   ① 알파벳 쓰기 ② 기초 영단어 52개 ③ 파닉스 (유치·초등 저학년) ④ 사이트 워드 (초등 저학년)
+#   ⑤ 패턴 문장 읽기 (초등) ⑥ 초등 반의어 200쌍 ⑦ 영어 영상 추천 · 워크지 ⑧ 영어 원서 추천
+EN_TABS = {
+    'alphabet.html?tab=alpha': ('알파벳 쓰기', '대문자·소문자 A~Z 4선지 따라쓰기',
+     '알파벳 쓰기, 알파벳 따라쓰기, 대문자 소문자, 4선지, 영어 공책, A~Z 따라쓰기, 유아 영어 학습지'),
+    'alphabet.html?tab=words': ('기초 영단어 52개', 'A~Z 낱말 52개 점선 따라쓰기',
+     '기초 영단어, 기초 영단어 52개, 알파벳 단어, A~Z 낱말, 영단어 따라쓰기, 유아 영단어'),
+    'english-course.html?tab=l2': ('파닉스 (유치·초등 저학년)', 'A~Z 음가·단모음·매직 e·이중자음·이중모음·R모음·문장 84개',
+     '파닉스, 파닉스 학습지, A~Z 음가, 단모음, 장모음, 매직 e, 이중자음, 이중모음, R모음, 파닉스 문장, 파닉스 70문장, 파닉스 84문장'),
+    'english-course.html?tab=l3': ('사이트 워드 (초등 저학년)', '사이트 워드 50개 따라쓰기·예문',
+     '사이트 워드, 사이트 워드 학습지, sight words, 영어 빈출 단어, 초등 사이트 워드'),
+    'english-course.html?tab=l4': ('패턴 문장 읽기 (초등)', '패턴 문장·리딩 지문 따라쓰기',
+     '패턴 문장, 패턴 문장 읽기, 영어 패턴, 리딩 지문, 초등 영어 읽기, 영어 따라쓰기'),
+    'english-course.html?tab=ant': ('초등 반의어 200쌍', '반의어 200쌍 단어장 인쇄',
+     '초등 반의어, 반의어 200쌍, 반대말, 반의어 단어장, 반의어 학습지, big small, give take, lock unlock'),
+    'english-videos.html': ('영어 영상 추천 · 워크지', '연령별 영어 영상 36편 · 알파블록스 워크지 26편 · 작품별 워크지 21장',
+     '영어 영상 추천, 연령별 영어 영상, 유아 영어 영상, 알파블록스, 알파블록스 워크지, 영어 영상 연계 워크지, 블루이 학습지, 페파피그 워크지, 넘버블록스 워크지'),
+    'english-books.html': ('영어 원서 추천', 'Step 1~6 로드맵 27권 · ORT·AR·Lexile',
+     '영어 원서 추천, 영어 원서, 단계별 원서, ORT, AR 지수, Lexile, 유아 영어 원서, 초등 영어 원서'),
+}
+EN_ORDER = [
+    'alphabet.html?tab=alpha',
+    'alphabet.html?tab=words',
+    'english-course.html?tab=l2',
+    'english-course.html?tab=l3',
+    'english-course.html?tab=l4',
+    'english-course.html?tab=ant',
+    'english-videos.html',
+    'english-books.html',
+]
+for u in EN_ORDER:
+    if u == 'english-videos.html':
+        # 통합 허브 안의 세 탭도 검색되게 별도 항목 추가
+        add_page(u, '영어 영상 추천 · 워크지', '학습지·색칠')
+        add('알파블록스 파닉스 워크지 (Ep.1~26)', '학습지·색칠', 'english-videos.html?tab=alphablocks',
+            'A~Z 음가부터 Ep.1~26 · 블록 합체 퍼즐·빠진 글자·따라쓰기·색칠', '알파블록스, 알파블록스 워크지, Alphablocks, 파닉스 워크지, 알파블록스 에피소드')
+        add('영어 영상 연계 워크지 (7작품 21장)', '학습지·색칠', 'english-videos.html?tab=worksheets',
+            '슈퍼 심플 송·블리피·블루이·페파 피그·넘버블록스·스티브 앤 매기·리틀 폭스 워크지 21장',
+            '영어 영상 연계 워크지, 영어 워크지, 슈퍼심플송 워크지, 블리피 워크지, 블루이 워크지, 페파피그 워크지, 넘버블록스 워크지')
+    elif u == 'english-books.html':
+        add_page(u, '영어 원서 추천', '학습지·색칠')
+    else:
+        t, d, k = EN_TABS[u]
+        add(t, '학습지·색칠', u, d, k)
+# 영어 5~8단계·어원(직접 접속 URL) — 메뉴에는 안 보이지만 검색 유입용
+for u, t, d, k in [
+    ('english-course.html?tab=l5', '영어 5단계 · 기초 문법·독해', 'be동사·시제·조동사 기초 문법 요약·연습문제', '영어 문법, 기초 문법, be동사, 현재시제, 초등 영어 문법'),
+    ('english-course.html?tab=l6', '영어 6단계 · 중급 문법·독해', '시제·조동사·관계대명사·to부정사 + 지문 4편', '중급 영어 문법, 관계대명사, to부정사, 영어 독해'),
+    ('english-course.html?tab=l7', '영어 7단계 · 고급 문법·독해', '고급 문법 요약 + 교양·수능형 지문 3편', '고급 영어 문법, 수능형 지문, 영어 독해'),
+    ('english-course.html?tab=l8', '영어 8단계 · 성인 회화·토익/토스', '상황별 역할극 + 토익 Part 5·토스 템플릿', '성인 영어 회화, 토익 Part 5, 토스 템플릿, 오픽 템플릿'),
+    ('english-course.html?tab=etym', '어원·단어짝 — 접두사·어근', '핵심 접두사 10개·어근·헷갈리는 단어 짝·퀴즈', '영어 어원, 접두사, 어근, 헷갈리는 영단어, 어원 퀴즈'),
+]:
+    add(t, '학습지·색칠', u, d, k)
 
 # ---------- 2) 개별 색칠 도안 60 (c/*.html) ----------
 for fpath in sorted(glob.glob('c/*.html')):
