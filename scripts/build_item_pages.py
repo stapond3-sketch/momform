@@ -41,10 +41,10 @@ def header_for(kind):
     h = header
     # 현재 페이지 표시: 색칠공부 그룹은 has-current 유지, jobs/heritage 링크에 aria-current
     if kind == 'jobs':
-        h = h.replace('<a href="../coloring.html" aria-current="page">테마 색칠 33종</a>', '<a href="../coloring.html">테마 색칠 33종</a>')
-        h = h.replace('<a href="../jobs.html">직업 색칠 15종</a>', '<a href="../jobs.html" aria-current="page">직업 색칠 15종</a>')
+        h = h.replace('<a href="../coloring.html" aria-current="page">색칠 도안 33종</a>', '<a href="../coloring.html">색칠 도안 33종</a>')
+        h = h.replace('<a href="../jobs.html">직업 15종</a>', '<a href="../jobs.html" aria-current="page">직업 15종</a>')
     elif kind == 'heritage':
-        h = h.replace('<a href="../coloring.html" aria-current="page">테마 색칠 33종</a>', '<a href="../coloring.html">테마 색칠 33종</a>')
+        h = h.replace('<a href="../coloring.html" aria-current="page">색칠 도안 33종</a>', '<a href="../coloring.html">색칠 도안 33종</a>')
         h = h.replace('<a href="../heritage.html">한국 문화유산 12종</a>', '<a href="../heritage.html" aria-current="page">한국 문화유산 12종</a>')
     return h
 
@@ -317,7 +317,7 @@ for i, it in enumerate(coloring):
         'body_sections': [
             ('이 도안의 특징', [
                 f"<b>{it['label']}</b>은(는) {th['name']} 테마의 {th['level']}입니다. {th['tip']} 이름 칸과 날짜 칸이 있어 아이가 직접 이름을 쓰고 날짜를 남길 수 있습니다.",
-                f"맘폼의 테마 색칠 33종은 캐릭터를 그대로 옮긴 그림이 아니라 이 사이트에서 직접 그린 창작 선화입니다. 가정·어린이집·유치원·학교 수업처럼 아이들과 함께 쓰는 용도로 자유롭게 인쇄해 주세요."]),
+                f"맘폼의 색칠 도안 33종은 캐릭터를 그대로 옮긴 그림이 아니라 이 사이트에서 직접 그린 창작 선화입니다. 가정·어린이집·유치원·학교 수업처럼 아이들과 함께 쓰는 용도로 자유롭게 인쇄해 주세요."]),
             ('이렇게 활용하세요', [('ul', [
                 f"도안을 인쇄한 뒤 {it['label']}에서 눈에 띄는 부분부터 색을 골라 칠해 보세요.",
                 f"같은 {th['name']} 테마의 다른 도안 2개를 나란히 칠해 색의 차이를 비교해 보세요.",
@@ -330,16 +330,16 @@ for i, it in enumerate(coloring):
         'preview_name': f"{it['label']} · A4 미리보기",
         'related_title': f"{th['name']} 테마와 이어지는 색칠 도안 4개",
         'related': rel,
-        'hub_url': '../coloring.html', 'hub_label': '테마 색칠 33종',
+        'hub_url': '../coloring.html', 'hub_label': '색칠 도안 33종',
         'crumbs': [('홈', '/'), ('색칠공부', '/coloring'), (it['label'], f'/c/{slug}')],
         'crumbs_visible': [('홈', '../index.html'), ('색칠공부', '../coloring.html'), (it['label'], '')],
         'image_abs': f"{SITE}/{it['img']}", 'img_w': w, 'img_h': h, 'alt': it['alt'],
-        'hub_links': [('../coloring.html', '테마 색칠 33종', '유아 도안·요정·공주·로봇·탈것·동물·파티 33종'),
-                      ('../jobs.html', '직업 색칠 15종', '직업명 한글·영어·설명·따라쓰기'),
+        'hub_links': [('../coloring.html', '색칠 도안 33종', '유아 도안·요정·공주·로봇·탈것·동물·파티 33종'),
+                      ('../jobs.html', '직업 15종', '직업명 한글·영어·설명·따라쓰기'),
                       ('../heritage.html', '한국 문화유산 12종', '거북선·첨성대·경복궁 색칠 도안'),
                       ('../sticker.html', '칭찬스티커판', '색칠 후 붙여 보기'),
                       ('../diary-dictation.html', '그림일기·독서록', '오늘의 그림을 일기로 남기기'),
-                      ('../heroes.html', '우리나라를 빛낸 100명의 위인들', '위인 74명 색칠 도안')],
+                      ('../heroes.html', '우리나라를 빛낸 100명의 위인들', '1~5절 전곡 도안')],
     })
     open(os.path.join(OUT, slug + '.html'), 'w', encoding='utf-8').write(html_page)
     manifest.append({'kind': 'coloring', 'slug': slug, 'label': it['label'], 'title': title, 'desc': desc, 'url': f'/c/{slug}', 'hub': '/coloring', 'img': it['img']})
@@ -356,9 +356,9 @@ for i, it in enumerate(jobs):
     lead = f"{it['desc']} <b>{it['ko']}({it['en']})</b> 직업 색칠공부 15종 중 하나입니다."
     html_page = page_html({
         'kind': 'jobs', 'slug': slug, 'title': title, 'desc': desc,
-        'keywords': f"{it['ko']} 색칠공부, {it['ko']} 색칠 도안, {it['ko']} 직업 색칠공부, {it['en']} coloring, 직업 색칠공부, 직업 색칠 15종, 직업명 따라쓰기, 유아 직업 놀이, A4 색칠 도안, 맘폼",
+        'keywords': f"{it['ko']} 색칠공부, {it['ko']} 색칠 도안, {it['ko']} 직업 색칠공부, {it['en']} coloring, 직업 색칠공부, 직업 15종, 직업명 따라쓰기, 유아 직업 놀이, A4 색칠 도안, 맘폼",
         'h1': f"{it['ko']} 직업 색칠공부 도안",
-        'badges': ['직업 색칠 15종', f"{it['ko']} · {it['en']}", 'A4 1장', '한글·영어 따라쓰기'],
+        'badges': ['직업 15종', f"{it['ko']} · {it['en']}", 'A4 1장', '한글·영어 따라쓰기'],
         'lead': lead,
         'info': [('직업명', f"{it['ko']} · {it['en']}"), ('권장 연령', '4~8세'), ('형식', 'A4 210×297mm 1장 · 이름·날짜 칸'),
                  ('따라쓰기', '한글 이름 2칸 · 영어 4선지 · 이름 따라쓰기 2칸'), ('용도', '가정·어린이집·유치원·학교 수업 무료 인쇄 (상업적 판매 금지)')],
@@ -371,19 +371,19 @@ for i, it in enumerate(jobs):
                 "한글 점선과 영어 4선지 점선을 따라 쓰며 직업 이름을 소리 내어 읽어 보세요.",
                 "아이 이름을 넣으면 위쪽 이름 칸과 맨 아래 이름 따라쓰기 칸이 함께 바뀝니다."])]),
             ('인쇄 팁', [
-                "인쇄 창에서 용지를 <b>A4</b>, 배율을 <b>100%</b>, 여백을 ‘기본’ 또는 ‘최소’로 두면 도안이 한 장을 채웁니다. 15종 전체를 묶어 미니 직업 책으로 만들고 싶다면 <a href=\"../jobs.html\">직업 색칠 15종</a> 페이지의 전체 인쇄를 이용하세요."]),
+                "인쇄 창에서 용지를 <b>A4</b>, 배율을 <b>100%</b>, 여백을 ‘기본’ 또는 ‘최소’로 두면 도안이 한 장을 채웁니다. 15종 전체를 묶어 미니 직업 책으로 만들고 싶다면 <a href=\"../jobs.html\">직업 15종</a> 페이지의 전체 인쇄를 이용하세요."]),
         ],
         'sheet': clean_sheet(it['raw'], 'jobs'),
         'preview_name': f"{it['label']} · A4 미리보기",
         'related_title': '같은 직업 색칠공부 15종 — 이어지는 도안 4개',
         'related': rel,
-        'hub_url': '../jobs.html', 'hub_label': '직업 색칠 15종',
-        'crumbs': [('홈', '/'), ('색칠공부', '/coloring'), ('직업 색칠 15종', '/jobs'), (it['ko'], f'/c/{slug}')],
-        'crumbs_visible': [('홈', '../index.html'), ('색칠공부', '../coloring.html'), ('직업 색칠 15종', '../jobs.html'), (it['ko'], '')],
+        'hub_url': '../jobs.html', 'hub_label': '직업 15종',
+        'crumbs': [('홈', '/'), ('색칠공부', '/coloring'), ('직업 15종', '/jobs'), (it['ko'], f'/c/{slug}')],
+        'crumbs_visible': [('홈', '../index.html'), ('색칠공부', '../coloring.html'), ('직업 15종', '../jobs.html'), (it['ko'], '')],
         'image_abs': f"{SITE}/{it['img']}", 'img_w': w, 'img_h': h, 'alt': it['alt'],
         'extra_style': JOBS_STYLE,
-        'hub_links': [('../jobs.html', '직업 색칠 15종', '직업명 한글·영어·설명·따라쓰기 색칠 도안'),
-                      ('../coloring.html', '테마 색칠 33종', '유아 도안·요정·공주·로봇·탈것·동물·파티 33종'),
+        'hub_links': [('../jobs.html', '직업 15종', '직업명 한글·영어·설명·따라쓰기 색칠 도안'),
+                      ('../coloring.html', '색칠 도안 33종', '유아 도안·요정·공주·로봇·탈것·동물·파티 33종'),
                       ('../hangul.html', '한글 따라쓰기', '자음·모음·기초 낱말 86개 점선 학습지'),
                       ('../sticker.html', '칭찬스티커판', '직업 이름을 따라 쓴 뒤 붙여 보기'),
                       ('../diary-dictation.html', '그림일기·독서록', '오늘의 직업 이야기를 일기로 남기기')],
@@ -432,8 +432,8 @@ for i, it in enumerate(heritage):
         'image_abs': f"{SITE}/{it['img']}", 'img_w': w, 'img_h': h, 'alt': it['alt'],
         'extra_style': HERITAGE_STYLE,
         'hub_links': [('../heritage.html', '한국 문화유산 12종', '거북선·첨성대·경복궁·훈민정음 색칠 도안'),
-                      ('../coloring.html', '테마 색칠 33종', '유아 도안·요정·공주·로봇·탈것·동물·파티 33종'),
-                      ('../heroes.html', '우리나라를 빛낸 100명의 위인들', '위인 74명 색칠 도안 · 노래 가사·업적'),
+                      ('../coloring.html', '색칠 도안 33종', '유아 도안·요정·공주·로봇·탈것·동물·파티 33종'),
+                      ('../heroes.html', '우리나라를 빛낸 100명의 위인들', '1~5절 전곡 도안 · 노래 가사·업적'),
                       ('../hanja8.html', '한자 전 급수 · 자격증', '한국어문회 8급~1급 3,500자'),
                       ('../proverbs.html', '속담·사자성어 100선', '속담 50선 + 사자성어 50선')],
     })

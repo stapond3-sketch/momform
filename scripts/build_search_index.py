@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # 맘폼(MOMFORM) 통합 검색 인덱스 빌더 → assets/data/search-index.json
-#   색인 대상: 전체 도구·서식·학습지 페이지, 개별 색칠 60(c/*.html), 위인 74, 국기 196,
+#   색인 대상: 전체 도구·서식·학습지 페이지, 개별 색칠 60(c/*.html), 우리나라를 빛낸 100명의 위인들, 국기 196,
 #              나들이·키즈카페 77(+ 전국 공공 키즈카페 안내), 계산기·세금 하위 계산기
 #   각 항목: {t:제목, c:카테고리, u:링크, d:설명, k:키워드, ch:제목 초성, kh:키워드 초성}
 #   사용: python3 scripts/build_search_index.py  (저장소 루트에서 실행)
@@ -62,11 +62,11 @@ PAGES = [
  ('school-safety.html', '학교폭력·관계심리 상황별 대처 19 & 피해 기록지', '육아·건강'),
  ('media-safety.html', '미디어·AI 육아 가이드 — 유튜브 쇼츠 줄이는 설정 3·아이 사진 딥페이크 예방·AI 시대 부모 체크리스트 4', '육아·건강'),
  ('discipline.html', '연령·상황별 훈육법 16 — 대체 한마디 & 우리 집 약속표', '육아·건강'),
- ('coloring.html', '테마 색칠 33종', '학습지·색칠'),
- ('jobs.html', '직업 색칠 15종', '학습지·색칠'),
+ ('coloring.html', '색칠 도안 33종', '학습지·색칠'),
+ ('jobs.html', '직업 15종', '학습지·색칠'),
  ('heritage.html', '한국 문화유산 12종', '학습지·색칠'),
- ('heroes.html', '우리나라를 빛낸 100명의 위인들 색칠공부', '학습지·색칠'),
- ('countries.html', '세계 국기 색칠 196개국', '학습지·색칠'),
+ ('heroes.html', '우리나라를 빛낸 100명의 위인들', '학습지·색칠'),
+ ('countries.html', '세계 국기 196개국', '학습지·색칠'),
  ('origami.html', '종이접기·종이놀이 71종 — 단계별 접기 도해', '학습지·색칠'),
  ('math-print.html', '수학 학습지 — 시계·구구단·초등 연산', '학습지·색칠'),
  ('concept-board.html', '개념 칠판 — 한 단계씩 그려 배우는 수학·영어 개념', '학습지·색칠'),
@@ -233,7 +233,7 @@ for fpath in sorted(glob.glob('c/*.html')):
     slug = os.path.basename(fpath)
     add(t, '학습지·색칠', 'c/' + slug, desc, kw)
 
-# ---------- 3) 위인 74 (heroes.html?item=key) ----------
+# ---------- 3) 우리나라를 빛낸 100명의 위인들 — 위인별 도안 (heroes.html?item=key) ----------
 hsrc = open('heroes.html', encoding='utf-8').read()
 for m in re.finditer(r'<article class="paper color-sheet img-sheet hero-sheet[^"]*" data-key="([^"]+)" data-label="([^"]+)" data-era="([^"]+)"[^>]*>(.*?)</article>', hsrc, re.S):
     key, label, era, body = m.group(1), m.group(2), m.group(3), m.group(4)
