@@ -3462,3 +3462,126 @@ textarea { min-height: 96px; }
 @media (max-width: 768px) {
   .nav-sub a.nav-all, .nav-sub.nav-mega a.nav-mega-all { font-size: 14px; padding: 10px 11px 4px; }
 }
+
+/* =========================================================
+   2026-12-25 — 커피쿠폰·이벤트 (events.html) 공구 캘린더 톤앤매너
+   상단 월간 달력(마감일 기준) + 2열 컴팩트 카드 + 8개 페이지 넘김
+   ========================================================= */
+.ef-cal-wrap { margin: 0 0 14px; }
+.ef-cal-head { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+.ef-cal-title { font-size: 16px; font-weight: 800; letter-spacing: -.03em; color: var(--ink); text-align: center; min-width: 104px; }
+.ef-cal-nav { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 17px; font-weight: 800; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+.ef-cal-nav:hover:not(:disabled) { border-color: var(--ink); }
+.ef-cal-nav:disabled { opacity: .3; cursor: default; }
+.ef-cal-tools { margin-left: auto; display: flex; gap: 5px; }
+.ef-cal-btn { height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.ef-cal-btn:hover { border-color: var(--ink); }
+.ef-cal-btn.is-on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.ef-cal-weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; margin-bottom: 3px; }
+.ef-cal-weekdays span { text-align: center; font-size: 11px; font-weight: 700; color: var(--muted); padding: 2px 0; }
+.ef-cal-weekdays span:first-child { color: var(--ink-2); }
+.ef-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.ef-cal-blank { visibility: hidden; }
+.ef-cal-day { min-width: 0; min-height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 1px; padding: 4px 1px 5px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; line-height: 1.15; cursor: pointer; text-align: center; }
+.ef-cal-day:hover { border-color: var(--ink); }
+.ef-cal-day .d { font-size: 12.5px; font-weight: 800; letter-spacing: -.03em; }
+.ef-cal-day .c { font-size: 8.6px; font-weight: 700; letter-spacing: -.05em; white-space: nowrap; color: var(--ink-2); }
+.ef-cal-day.is-empty .d { color: var(--muted); font-weight: 600; }
+.ef-cal-day.is-today { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.ef-cal-day.is-today .d { background: var(--ink); color: #fff; border-radius: 999px; padding: 0 5px; min-width: 19px; }
+.ef-cal-day[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); }
+.ef-cal-day[aria-pressed="true"] .d, .ef-cal-day[aria-pressed="true"] .c { color: #fff; }
+.ef-cal-day[aria-pressed="true"].is-today .d { background: #fff; color: var(--ink); }
+
+.ef-toolbar { display: grid; gap: 6px; margin: 0 0 12px; }
+.ef-filter-row { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
+.ef-filter-row .flabel { flex: 0 0 34px; font-size: 11.5px; font-weight: 800; color: var(--muted); padding-top: 7px; letter-spacing: .02em; }
+.ef-scroll { min-width: 0; flex: 1; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -ms-overflow-style: none; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
+.ef-scroll::-webkit-scrollbar { display: none; }
+.ef-chips { display: inline-flex; gap: 6px; flex-wrap: nowrap; }
+.ef-chip-btn { border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font: inherit; font-size: 13px; font-weight: 700; padding: 6px 11px; border-radius: 999px; cursor: pointer; white-space: nowrap; line-height: 1.3; }
+.ef-chip-btn:hover { border-color: var(--ink); color: var(--ink); }
+.ef-chip-btn[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.ef-chip-btn .n { font-size: 11px; font-weight: 800; opacity: .7; margin-left: 3px; }
+.ef-chip-btn[aria-selected="true"] .n { opacity: .88; }
+.ef-count { margin: 0; font-size: 13.5px; font-weight: 700; color: var(--muted); text-align: right; }
+.ef-count b { color: var(--ink); }
+
+.ef-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.ef-card { padding: 18px; gap: 8px; min-width: 0; }
+.ef-card:hover { transform: none; }
+.ef-card p { flex: 0 0 auto; margin: 0; }
+.ef-top { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+.ef-cat { font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--bg-soft); color: var(--ink-2); letter-spacing: -.01em; }
+.ef-cat.cat-now { background: var(--brand-soft); color: var(--ink); }
+.ef-cat.cat-attend { background: var(--bg-soft); color: var(--ink-2); }
+.ef-cat.cat-quiz { background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--line); }
+.ef-dday { margin-left: auto; font-size: 11.5px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+.ef-dday.soon { color: #0A0A0A; }
+.ef-dday.today { background: var(--ink); color: #fff; padding: 2px 8px; border-radius: 999px; }
+.ef-dday.ended { color: var(--muted); }
+.ef-card.is-ended { opacity: .68; }
+.ef-card .ef-org { font-size: 12.8px; color: var(--muted); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ef-card h3 { font-size: 16px; font-weight: 800; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+.ef-card .ef-meta { display: grid; gap: 5px; margin: 2px 0 0; font-size: 12.8px; color: var(--ink-2); }
+.ef-meta > div { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 8px; align-items: start; }
+.ef-meta dt { color: var(--muted); font-weight: 800; font-size: 12px; padding-top: 1px; }
+.ef-meta dd { margin: 0; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+.ef-answer { font-weight: 800; background: var(--bg-soft); color: var(--ink); padding: 1px 6px; border-radius: 5px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.ef-actions { display: flex; gap: 7px; flex-wrap: nowrap; margin-top: auto; padding-top: 4px; }
+.ef-actions .btn { flex: 1 1 0; min-width: 0; justify-content: center; white-space: nowrap; padding: 0 6px; min-height: 36px; gap: 5px; border-radius: 9px; font-size: 13px; font-weight: 500; letter-spacing: -.01em; line-height: 1; }
+.ef-actions .btn:hover { transform: none; box-shadow: none; }
+.ef-actions .ef-go, .ef-actions .ef-go:link, .ef-actions .ef-go:visited, .ef-actions .ef-go:hover, .ef-actions .ef-go:focus, .ef-actions .ef-go:focus-visible, .ef-actions .ef-go:active { background: #18181B !important; border-color: #18181B !important; color: #FFFFFF !important; opacity: 1 !important; font-weight: 700; }
+.ef-actions .ef-go:hover, .ef-actions .ef-go:active { background: #27272A !important; border-color: #27272A !important; }
+.ef-actions .ef-gcal, .ef-actions .ef-gcal:link, .ef-actions .ef-gcal:visited, .ef-actions .ef-gcal:hover, .ef-actions .ef-gcal:focus, .ef-actions .ef-gcal:focus-visible, .ef-actions .ef-gcal:active { background: #FFFFFF !important; border-color: #E4E4E7 !important; color: #111111 !important; opacity: 1 !important; }
+.ef-actions .ef-gcal:hover, .ef-actions .ef-gcal:active { background: #FAFAFA !important; border-color: #D4D4D8 !important; }
+.ef-mline, .ef-mprize, .ef-mans, .ef-mtag { display: none; }
+.ef-empty { padding: 26px 12px; text-align: center; font-size: 14px; color: var(--muted); font-weight: 600; }
+
+.ef-pager { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 18px 0 0; }
+.ef-pager[hidden] { display: none !important; }
+.ef-pager .ef-pg-btn { min-width: 64px; padding: 7px 11px; font-size: 12.5px; }
+.ef-pager .ef-pg-btn[disabled] { opacity: .35; cursor: default; box-shadow: none; transform: none; }
+.ef-pg-nums { display: inline-flex; align-items: center; gap: 4px; }
+.ef-pg-num { min-width: 34px; height: 34px; padding: 0 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink-2); font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; line-height: 1; }
+.ef-pg-num:hover { border-color: var(--ink); color: var(--ink); }
+.ef-pg-num.is-active { background: var(--ink); border-color: var(--ink); color: #fff; }
+.ef-pg-gap { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; color: var(--muted); font-size: 13px; font-weight: 800; }
+.ef-pg-pos { display: none; min-width: 52px; text-align: center; font-size: 12.5px; font-weight: 800; color: var(--ink-2); }
+@media (max-width: 520px) {
+  .ef-pg-nums { display: none; }
+  .ef-pg-pos { display: inline-block; }
+  .ef-pager { margin-top: 14px; }
+}
+
+@media (max-width: 768px) {
+  .ef-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .ef-card { padding: 11px 11px 11px; gap: 4px; }
+  .ef-top { gap: 4px; min-width: 0; }
+  .ef-dday { display: none; }
+  .ef-cat { font-size: 9.8px; padding: 2px 7px; line-height: 1.35; letter-spacing: -.02em; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ef-card .ef-org { font-size: 11px; line-height: 1.35; }
+  .ef-card h3 { font-size: 13px; line-height: 1.36; letter-spacing: -.025em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: keep-all; overflow-wrap: anywhere; }
+  .ef-card .ef-mline { display: block; flex: 0 0 auto; margin: 1px 0 0; font-size: 10.8px; line-height: 1.4; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -.02em; }
+  .ef-card .ef-mprize, .ef-card .ef-mans { display: block; flex: 0 0 auto; font-size: 10.8px; line-height: 1.4; font-weight: 600; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -.02em; }
+  .ef-mtag { display: inline; font-size: 9.5px; font-weight: 800; color: var(--muted); margin-right: 2px; }
+  .ef-card .ef-meta { display: none; }
+  .ef-actions { gap: 6px; padding-top: 4px; margin-top: auto; }
+  .ef-actions .btn { min-height: 36px; height: 36px; padding: 0 4px; gap: 4px; font-size: 11.5px; font-weight: 500; line-height: 1; border-radius: 8px; letter-spacing: -.02em; }
+  .ef-actions .ef-go { font-weight: 700; }
+  .ef-cal-wrap { margin-bottom: 12px; }
+  .ef-cal-head { gap: 4px; margin-bottom: 6px; }
+  .ef-cal-title { font-size: 15px; min-width: 86px; }
+  .ef-cal-nav { width: 30px; height: 30px; }
+  .ef-cal-btn { height: 30px; padding: 0 8px; font-size: 11.5px; }
+  .ef-cal-day { min-height: 46px; padding: 3px 0 4px; border-radius: 7px; }
+  .ef-cal-day .d { font-size: 11.5px; }
+  .ef-cal-day .c { font-size: 8px; }
+}
+@media (max-width: 640px) {
+  .ef-grid { gap: 9px; }
+  .ef-card { padding: 10px 10px 10px; }
+  .ef-card h3 { font-size: 12.8px; }
+  .ef-actions { gap: 5px; }
+  .ef-actions .btn { font-size: 11px; }
+}

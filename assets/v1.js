@@ -97,10 +97,6 @@
       ],
       page: { sel: '#bkGrid', item: '.gf-card' }
     },
-    'events.html': {
-      filters: [{ sel: '.event-toolbar .tab[data-filter]', label: '분류', hideSel: ['#eventToolbar'] }, { sel: 'button[data-view], [data-view].tab', label: '보기' }],
-      page: { sel: '#evGrid', item: '.ev-card' }
-    },
     'origami.html': {
       filters: [{ sel: 'button[data-og-level]', label: '난이도', hideSel: ['.og-filters'] }],
       page: { sel: '#ogGrid' }

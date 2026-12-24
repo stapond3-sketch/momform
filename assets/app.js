@@ -172,7 +172,7 @@
     }
 
     /* 이벤트 외부 링크 */
-    var evLink = t.closest('.ev-link, .ev-link-out');
+    var evLink = t.closest('.ef-go, .ev-link, .ev-link-out');
     if (evLink) {
       var src = evLink.hasAttribute('data-ev-title') ? evLink : (evLink.closest('[data-ev-title]') || evLink);
       track('event_outbound_click', {
