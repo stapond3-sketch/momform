@@ -78,6 +78,7 @@
             <a href="absent.html">결석계</a>
             <a href="move.html">이사 체크리스트</a>
             <a href="prep.html">입학 준비물</a>
+            <a href="promise-card.html">우리 집 약속표 · 마음 진정 카드</a>
           </div>
           <div class="nav-mega-col">
             <span class="nav-mega-title">국어</span>
@@ -151,6 +152,7 @@
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navCare">육아·건강 <span class="caret" aria-hidden="true">▼</span></button>
         <div class="nav-sub" id="navCare">
           <a href="discipline.html">연령·상황별 훈육법</a>
+          <a href="parenting-tips.html">엄마표 생활·대화 팁</a>
           <a href="growth.html">어린이 키 성장·영양제·운동</a>
           <a href="school-safety.html">학폭·관계 대처</a>
           <a href="media-safety.html">미디어·AI 육아 가이드</a>
@@ -217,7 +219,6 @@
             <button class="btn btn-primary" type="button" data-print>🖨 이 나라 학습지 인쇄</button>
             <button class="btn btn-sm" type="button" id="printList">현재 목록 196개국 인쇄</button>
           </div>
-          <p class="hint" id="printListHint" style="margin-top:10px">‘현재 목록 인쇄’는 지금 고른 대륙·검색 결과의 나라를 한 나라 한 장씩 이어서 인쇄합니다.</p>
         </section>
 
       </div>
@@ -276,7 +277,7 @@
   var state = { cont: "all", q: "", key: "kr", list: [], shown: PAGE };
   var $ = function(id){ return document.getElementById(id); };
   var grid = $("ctryGrid"), printArea = $("printArea"), countEl = $("ctryCount"), moreBtn = $("ctryMore");
-  var searchEl = $("ctrySearch"), listBtn = $("printList"), listHint = $("printListHint"), curName = $("currentName");
+  var searchEl = $("ctrySearch"), listBtn = $("printList"), curName = $("currentName");
   var nameInput = $("childName");
 
   function esc(s){
@@ -385,7 +386,6 @@
     countEl.innerHTML = label + "<b>" + total + "</b>개국" + tail;
     listBtn.textContent = "현재 목록 " + total + "개국 인쇄";
     listBtn.disabled = total === 0;
-    listHint.textContent = "‘현재 목록 인쇄’는 지금 고른 대륙·검색 결과의 " + total + "개국을 한 나라 한 장씩 이어서 인쇄합니다.";
   }
 
   function applyFilter(){

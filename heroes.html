@@ -119,6 +119,7 @@
             <a href="absent.html">결석계</a>
             <a href="move.html">이사 체크리스트</a>
             <a href="prep.html">입학 준비물</a>
+            <a href="promise-card.html">우리 집 약속표 · 마음 진정 카드</a>
           </div>
           <div class="nav-mega-col">
             <span class="nav-mega-title">국어</span>
@@ -192,6 +193,7 @@
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navCare">육아·건강 <span class="caret" aria-hidden="true">▼</span></button>
         <div class="nav-sub" id="navCare">
           <a href="discipline.html">연령·상황별 훈육법</a>
+          <a href="parenting-tips.html">엄마표 생활·대화 팁</a>
           <a href="growth.html">어린이 키 성장·영양제·운동</a>
           <a href="school-safety.html">학폭·관계 대처</a>
           <a href="media-safety.html">미디어·AI 육아 가이드</a>
@@ -245,7 +247,7 @@
             <button class="tab" type="button" role="tab" aria-selected="false" data-verse-tab="4">4절 (22)</button>
             <button class="tab" type="button" role="tab" aria-selected="false" data-verse-tab="5">5절 (10)</button>
           </div>
-          <p class="book-note" id="verseNote">1절 18명 — 단군부터 서희까지. 위인을 누르면 오른쪽(모바일은 아래) A4 도안이 바뀌어요.</p>
+          <p class="book-note" id="verseNote">1절 18명 — 단군부터 서희까지.</p>
           <div class="hero-grid" id="heroGrid" role="group" aria-label="1~5절 전곡 위인">
           <button class="hero-card" type="button" data-key="dangun" data-verse="1" aria-pressed="true" title="단군 · 고조선 · 기원전 2333년(삼국유사)">
             <img src="assets/heroes/thumbs/01_dangun.png" alt="" width="240" height="320">
@@ -621,7 +623,6 @@
           <div class="field only-v1" style="margin-top:14px">
             <label for="childName">아이 이름</label>
             <input type="text" id="childName" placeholder="예: 하준" autocomplete="off" maxlength="12">
-            <span class="hint">‘이름 따라 쓰기’에 회색 글씨로 들어가요</span>
           </div>
           <div class="btn-row only-v1" style="margin-top:6px">
             <button class="btn btn-primary" type="button" data-print>🖨 인쇄</button>
@@ -2099,8 +2100,8 @@
   sheets.forEach(function(s){ sheetByKey[s.getAttribute('data-key')] = s; });
   var BY_VERSE = {"1": ["dangun", "dongmyeong", "onjo", "hyeokgeose", "gwanggaeto", "isabu", "baekgyeol", "uija", "gyebaek", "gwanchang", "kimyushin", "munmu", "wonhyo", "hyecho", "jangbogo", "daejoyeong", "ganggamchan", "seohee"], "2": ["jeongjungbu", "choemuseon", "jukrim", "kimbushik", "jinul", "uicheon", "leejongmu", "jeongmongju", "munikjeom", "choechung", "ilyeon"], "3": ["choeyoung", "hwanghee", "maengsaseong", "jangyeongsil", "shinsukju", "hanmyeonghoe", "yulgok", "toegye", "saimdang", "gwakjaeu", "joheon", "kimsimin", "yisunsin"], "4": ["taejo", "sejong", "sayuksin", "nongae", "gwonyul", "honggildong", "imkkeokjeong", "samhaksa", "bakmunsu", "hanseokbong", "kimhongdo", "kimsatgat", "kimjeongho", "yeongjo", "jeongjo", "jeongyakyong", "jeonbongjun", "kimdaegeon", "hwangjini", "honggyeongrae", "kimokgyun", "anjunggeun"], "5": ["yundongju", "jiseokyeong", "sonbyeonghui", "yugwansun", "anchangho", "bangjeonghwan", "isuil_simsunae", "kimduhan", "yisang", "leejungseop"]};
   var VERSE_COUNT = {"1": 18, "2": 11, "3": 13, "4": 22, "5": 10};
-  var VERSE_NOTE = {"1": "1절 18명 — 단군부터 서희까지. 위인을 누르면 오른쪽(모바일은 아래) A4 도안이 바뀌어요.", "2": "2절 11명 — 정중부부터 일연까지. 고려 시대 위인을 모았어요.", "3": "3절 13명 — 최영 장군부터 이순신까지. 고려 말~조선 전기 위인이에요.", "4": "4절 22명 — 태조 이성계부터 안중근까지. 조선~대한제국 위인을 모았어요.", "5": "5절 10명 — 윤동주부터 이중섭까지. 일제강점기~대한민국 위인을 모았어요."};
-  var TIME_NOTE = "👑 왕·역사 순 — 고조선부터 대한민국까지 연도·왕대 순서로 정렬했어요. 위인을 누르면 A4 도안이 바뀝니다.";
+  var VERSE_NOTE = {"1": "1절 18명 — 단군부터 서희까지.", "2": "2절 11명 — 정중부부터 일연까지. 고려 시대 위인을 모았어요.", "3": "3절 13명 — 최영 장군부터 이순신까지. 고려 말~조선 전기 위인이에요.", "4": "4절 22명 — 태조 이성계부터 안중근까지. 조선~대한제국 위인을 모았어요.", "5": "5절 10명 — 윤동주부터 이중섭까지. 일제강점기~대한민국 위인을 모았어요."};
+  var TIME_NOTE = "👑 왕·역사 순 — 고조선부터 대한민국까지 연도·왕대 순서로 정렬했어요.";
   var TIME_ORDER = ["dangun", "hyeokgeose", "dongmyeong", "onjo", "gwanggaeto", "baekgyeol", "isabu", "uija", "gyebaek", "gwanchang", "kimyushin", "munmu", "wonhyo", "daejoyeong", "hyecho", "jangbogo", "seohee", "ganggamchan", "choechung", "uicheon", "kimbushik", "jeongjungbu", "jukrim", "jinul", "ilyeon", "munikjeom", "choemuseon", "choeyoung", "jeongmongju", "taejo", "sejong", "leejongmu", "maengsaseong", "hwanghee", "jangyeongsil", "shinsukju", "hanmyeonghoe", "sayuksin", "saimdang", "hwangjini", "hanseokbong", "imkkeokjeong", "toegye", "yulgok", "gwakjaeu", "joheon", "kimsimin", "yisunsin", "nongae", "gwonyul", "honggildong", "samhaksa", "yeongjo", "bakmunsu", "kimhongdo", "jeongjo", "jeongyakyong", "kimsatgat", "honggyeongrae", "kimdaegeon", "kimjeongho", "jiseokyeong", "kimokgyun", "jeonbongjun", "anchangho", "anjunggeun", "isuil_simsunae", "sonbyeonghui", "yugwansun", "bangjeonghwan", "yisang", "yundongju", "kimduhan", "leejungseop"];
   var mode = 'song';
   var verse = '1';

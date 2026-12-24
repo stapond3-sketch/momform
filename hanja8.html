@@ -91,10 +91,10 @@
 </script>
 <style>
 /* 한자 전 급수 (hanja8.html) 전용 */
-.hj-levels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; max-height: 212px; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 2px 4px 2px 2px; }
-.hj-level { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 6px 9px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--surface); font: inherit; text-align: left; cursor: pointer; color: var(--ink); transition: .12s ease; }
-.hj-level b { font-size: 13.5px; font-weight: 800; }
-.hj-level small { font-size: 10.8px; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.hj-levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; max-height: none; overflow: visible; padding: 0; }
+.hj-level { display: flex; flex-direction: row; align-items: baseline; justify-content: center; gap: 3px; padding: 6px 4px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--surface); font: inherit; text-align: center; cursor: pointer; color: var(--ink); transition: .12s ease; white-space: nowrap; }
+.hj-level b { font-size: 13px; font-weight: 800; line-height: 1.2; white-space: nowrap; }
+.hj-level small { font-size: 10.8px; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: visible; text-overflow: clip; max-width: none; line-height: 1.2; }
 .hj-level:hover { border-color: var(--line-2); }
 .hj-level[aria-pressed="true"] { border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand-soft); }
 .hj-level[aria-pressed="true"] b { color: var(--brand); }
@@ -133,7 +133,7 @@
   .hj-words i { font-size: 10px; }
   .hj-cell { padding: 1.8mm 2.2mm; }
   .data-table { font-size: 11px; }
-  .hj-levels { max-height: 188px; }
+  .hj-levels { max-height: none; overflow: visible; gap: 5px; }
 }
 /* 화면: 급수 전체 장을 세로로 이어서 표시 */
 @media screen {
@@ -169,6 +169,7 @@
             <a href="absent.html">결석계</a>
             <a href="move.html">이사 체크리스트</a>
             <a href="prep.html">입학 준비물</a>
+            <a href="promise-card.html">우리 집 약속표 · 마음 진정 카드</a>
           </div>
           <div class="nav-mega-col">
             <span class="nav-mega-title">국어</span>
@@ -242,6 +243,7 @@
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navCare">육아·건강 <span class="caret" aria-hidden="true">▼</span></button>
         <div class="nav-sub" id="navCare">
           <a href="discipline.html">연령·상황별 훈육법</a>
+          <a href="parenting-tips.html">엄마표 생활·대화 팁</a>
           <a href="growth.html">어린이 키 성장·영양제·운동</a>
           <a href="school-safety.html">학폭·관계 대처</a>
           <a href="media-safety.html">미디어·AI 육아 가이드</a>
@@ -384,7 +386,7 @@
 
   function buildLevelButtons(){
     var html = DATA.levels.map(function(lvObj, i){
-      var sub = '신습 ' + lvObj.new + '자' + (lvObj.cum !== lvObj.new ? ' · 누적 ' + lvObj.cum.toLocaleString() + '자' : '');
+      var sub = '· ' + lvObj.new.toLocaleString() + '자';
       return '<button class="hj-level" type="button" data-level-filter="' + esc(lvObj.id) + '" data-i="' + i + '" aria-pressed="' + (i === state.level ? 'true' : 'false') + '"><b>' + esc(lvObj.name) + '</b><small>' + esc(sub) + '</small></button>';
     }).join('');
     $('hjLevels').innerHTML = html;
