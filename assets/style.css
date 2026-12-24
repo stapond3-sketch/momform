@@ -3241,22 +3241,15 @@ textarea { min-height: 96px; }
 #placeModal .pc-modal-head h2 { padding-right: 0; }
 #placeModal .pc-modal-head .pc-modal-sub { margin-top: 3px; }
 
-/* 모달 하단 사진 출처 */
-#placeModal .pc-img-credit { margin: 12px 0 0; font-size: 11.3px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
+/* 모달 하단 사진 출처 — 작은 회색 1줄 */
+#placeModal .pc-img-credit { margin: 10px 0 0; font-size: 11px; line-height: 1.45; color: #8b95a1; word-break: keep-all; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #placeModal .pc-img-credit[hidden] { display: none; }
-#placeModal .pc-img-credit.is-official { padding-top: 8px; border-top: 1px dashed var(--line); }
-#placeModal .pc-img-credit.is-fallback { padding: 9px 10px; background: #FBF6EA; border: 1px solid #EFE2C2; border-radius: 10px; }
-#placeModal .pc-img-credit .pc-credit-tag { display: block; font-size: 10.8px; font-weight: 800; color: var(--ink-2); letter-spacing: .01em; }
-#placeModal .pc-img-credit.is-fallback .pc-credit-tag { color: #8A5A12; }
-#placeModal .pc-img-credit .pc-credit-text { display: block; margin-top: 1px; }
-#placeModal .pc-img-credit .pc-credit-extra { display: block; margin-top: 4px; font-size: 10.7px; line-height: 1.5; color: var(--muted); }
 
 @media (max-width: 640px) {
   #placeModal .pc-modal-head { gap: 10px; padding-right: 30px; }
   #placeModal .pc-modal-photo { width: 88px; height: 88px; border-radius: 10px; }
   #placeModal .pc-modal-headmain .pc-modal-top { gap: 4px; }
   #placeModal .pc-modal-head .pc-badge { font-size: 10px; padding: 2px 7px; }
-  #placeModal .pc-img-credit { font-size: 11px; }
 }
 
 /* =========================================================
