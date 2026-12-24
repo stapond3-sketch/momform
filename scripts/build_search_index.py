@@ -207,8 +207,14 @@ for c in ctry:
 # ---------- 5) 나들이·키즈카페 77 (kids-places.html?place=place-N) ----------
 ksrc = open('kids-places.html', encoding='utf-8').read()
 TYPE_CAT = {'spot': '나들이·산타', 'class': '나들이·산타', 'hotel': '나들이·산타'}
-for m in re.finditer(r'<article class="place-card" id="(place-\d+)" data-region="([^"]+)" data-type="([^"]+)"[^>]*>(.*?)</article>', ksrc, re.S):
-    pid, region, typ, body = m.group(1), m.group(2), m.group(3), m.group(4)
+for m in re.finditer(r'<article class="place-card"([^>]*)>(.*?)</article>', ksrc, re.S):
+    # data-until 등 속성 순서와 무관하게 id/region/type 추출 (한시 카드도 색인에 포함)
+    a_pid = re.search(r'id="(place-\d+)"', m.group(1))
+    a_reg = re.search(r'data-region="([^"]+)"', m.group(1))
+    a_typ = re.search(r'data-type="([^"]+)"', m.group(1))
+    if not (a_pid and a_reg and a_typ):
+        continue
+    pid, region, typ, body = a_pid.group(1), a_reg.group(1), a_typ.group(1), m.group(2)
     h3 = re.search(r'<h3>(.*?)</h3>', body, re.S)
     sub = re.search(r'<p class="pc-sub">(.*?)</p>', body, re.S)
     title = strip_tags(h3.group(1)) if h3 else ''
