@@ -434,7 +434,8 @@ for i, it in enumerate(heritage):
         'hub_links': [('../heritage.html', '한국 문화유산 12종', '거북선·첨성대·경복궁·훈민정음 색칠 도안'),
                       ('../coloring.html', '색칠 도안 33종', '유아 도안·요정·공주·로봇·탈것·동물·파티 33종'),
                       ('../heroes.html', '우리나라를 빛낸 100명의 위인들', '1~5절 전곡 도안 · 노래 가사·업적'),
-                      ('../hanja8.html', '한자 전 급수 · 자격증', '한국어문회 8급~1급 3,500자'),
+                      ('../hanja8.html', '한자 전 급수', '한국어문회 8급~1급 3,500자'),
+                      ('../cert-roadmap.html', '유아·초등 자격증 로드맵', '5~7세~초등 고학년 자격·인증 기준표 2장'),
                       ('../proverbs.html', '속담·사자성어 100선', '속담 50선 + 사자성어 50선')],
     })
     open(os.path.join(OUT, slug + '.html'), 'w', encoding='utf-8').write(html_page)

@@ -6,8 +6,8 @@ import os, glob, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 SITE = 'https://momform.pages.dev'
-LASTMOD = '2026-12-22'
-SKIP = {'404.html', 'googlefe7c8546568153fb.html', 'naver69e685eac009aa6848444ef883ec5f1d.html'}
+LASTMOD = '2026-12-25'
+SKIP = {'404.html', 'googlefe7c8546568153fb.html', 'naver69e685eac009aa6848444ef883ec5f1d.html', 'alphablocks.html', 'video-worksheets.html'}
 
 PRIORITY = {
     'index.html': ('1.0', 'weekly'),
