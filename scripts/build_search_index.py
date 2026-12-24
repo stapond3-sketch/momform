@@ -158,6 +158,7 @@ KO_ORDER = [
     'diary-dictation.html?tab=today',
     'proverbs.html',
     'kids-news.html',
+    'kids-news.html?tab=quiz',
     'diary-dictation.html?tab=book',
 ]
 for u in KO_ORDER:
@@ -165,6 +166,10 @@ for u in KO_ORDER:
         add_page(u, '속담·사자성어 100선', '학습지·색칠')
     elif u == 'kids-news.html':
         add_page(u, '어린이 생각 신문지', '학습지·색칠')
+    elif u == 'kids-news.html?tab=quiz':
+        add('문해력 읽기 · 퀴즈', '학습지·색칠', u, '배경지식 기사 8편 · 문해력 퀴즈 16문항 · A4 문제지',
+            '문해력 읽기, 문해력 퀴즈, 배경지식 기사, 어린이 뉴스 퀴즈, 독해력 문제, 초등 문해력, 어린이 생각 신문지')
+
     else:
         t, d, k = KO_TABS[u]
         add(t, '학습지·색칠', u, d, k)

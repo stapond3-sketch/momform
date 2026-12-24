@@ -344,6 +344,7 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
             <a href="diary-dictation.html?tab=today">오늘의 일기 (초등 고학년)</a>
             <a href="proverbs.html">속담·사자성어 100선</a>
             <a href="kids-news.html">어린이 생각 신문지</a>
+            <a href="kids-news.html?tab=quiz">문해력 읽기 · 퀴즈</a>
             <a href="diary-dictation.html?tab=book">독서기록장</a>
           </div>
           <div class="nav-mega-col">
@@ -485,17 +486,9 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
 
           <div id="dtToday" hidden>
             <div class="think-fld">
-              <label for="todayBody">① 오늘의 이야기 <small>대화·오감·비교·질문 중 하나를 골라 길게 써 보세요</small></label>
-              <textarea id="todayBody" rows="8" placeholder="예: 오늘 아침, 나는 &quot;엄마, 나 오늘 발표했어!&quot;라고 말했다. 가슴이 콩닥콩닥 뛰었지만..."></textarea>
-            </div>
-            <div class="think-fld">
-              <span class="flabel">쓸 거리 — 주제 고르기 <small>누르면 주제와 시작 문장이 들어가요</small></span>
+              <span class="flabel">주제 고르기 <small>누르면 인쇄 시트의 주제와 시작 문장이 바로 바뀌어요</small></span>
               <div class="think-topics" id="todayTopics" role="group" aria-label="오늘의 일기 주제 고르기"></div>
               <p class="think-hintline" id="todayTopicHint" hidden></p>
-            </div>
-            <div class="think-fld today-gap">
-              <label for="todayLine">② 오늘의 한 줄 <small>오늘을 한 문장으로 마무리해요</small></label>
-              <textarea id="todayLine" rows="2" placeholder="예: 작은 목소리였지만 끝까지 말해서 뿌듯한 하루였다."></textarea>
             </div>
           </div>
 
@@ -992,14 +985,19 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
       b.addEventListener('click', function(){
         var i = +b.getAttribute('data-today-topic');
         var t = TODAY_TOPICS[i];
-        state.todayTopic = t;
+        /* 같은 주제를 다시 누르면 선택 해제 → 빈 시트, 다른 주제를 누르면 무조건 새 주제로 교체 */
+        var same = state.todayTopic === t;
+        state.todayTopic = same ? null : t;
         topics.querySelectorAll('[data-today-topic]').forEach(function(o){
-          o.setAttribute('aria-pressed', o === b ? 'true' : 'false');
+          o.setAttribute('aria-pressed', (!same && o === b) ? 'true' : 'false');
         });
-        $('todayTopicHint').textContent = '힌트: ' + t.h;
-        $('todayTopicHint').hidden = false;
-        var el = $('todayBody');
-        if (!el.value.trim()) el.value = t.s + '\n';
+        if (same) {
+          $('todayTopicHint').hidden = true;
+          $('todayTopicHint').textContent = '';
+        } else {
+          $('todayTopicHint').textContent = '힌트: ' + t.h;
+          $('todayTopicHint').hidden = false;
+        }
         syncToday();
       });
     });
@@ -1012,17 +1010,22 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
   }
   function syncToday(){
     $('todayDateText').textContent = '____년 __월 __일';
-    setSheetText($('todaySheetBody'), $('todayBody').value, '오늘 있었던 일을 길게 써 보세요. 대화·오감·비교·질문 중 하나를 골라 넣으면 이야기가 풍성해져요.');
-    setSheetText($('todaySheetLine'), $('todayLine').value, '오늘 하루를 한 문장으로 남겨 보세요.');
     var t = state.todayTopic;
+    /* 인쇄 시트: 주제를 고르면 시작 문장이 첫 줄에 깔리고 그 아래 빈 줄(줄노트)에 이어 쓴다 */
+    var bodyEl = $('todaySheetBody');
+    if (bodyEl) {
+      if (t) bodyEl.textContent = t.s;
+      else bodyEl.innerHTML = '<span class="ph">위에서 주제를 고르면 시작 문장이 여기에 표시돼요. 빈 줄에 이어서 써 보세요.</span>';
+    }
+    var lineEl = $('todaySheetLine');
+    if (lineEl) lineEl.innerHTML = '<span class="ph">오늘 하루를 한 문장으로 남겨 보세요.</span>';
     $('todayTopicLine').hidden = !t;
     $('todayHintSheet').hidden = !t;
     if (t) {
-      $('todayTopicText').textContent = t.t;
+      $('todayTopicText').textContent = (TODAY_TOPICS.indexOf(t) + 1) + '. ' + t.t;
       $('todayHintSheet').textContent = '힌트: ' + t.h;
     }
   }
-  ['todayBody', 'todayLine'].forEach(function(id){ $(id).addEventListener('input', syncToday); });
   buildTodayControls();
 
   $('childName').addEventListener('input', applyName);
@@ -1032,6 +1035,7 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
   function applyDeepLink(){
     var key = '';
     try { key = String(new URLSearchParams(location.search).get('tab') || '').toLowerCase(); } catch (e) {}
+    if (key === 'free') key = 'today';
     if (!Object.prototype.hasOwnProperty.call(TAB_NAMES, key)) return;
     state.tab = key;
     document.body.classList.add('dt-single');

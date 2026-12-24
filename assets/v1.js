@@ -272,6 +272,19 @@
     var page = 1;
     var busy = false;
     var timer = null;
+    /* 페이지 번호 기억 — 뒤로가기(신문지 등에서 돌아왔을 때)에도 보던 쪽 유지 */
+    var PKEY = 'v1_page:' + location.pathname + location.search;
+    function savePage() {
+      try { sessionStorage.setItem(PKEY, String(page)); } catch (e) {}
+      try { history.replaceState({ v1page: page }, '', location.href); } catch (e) {}
+    }
+    function loadPage() {
+      try { if (history.state && history.state.v1page >= 1) return +history.state.v1page; } catch (e) {}
+      try { var sv = parseInt(sessionStorage.getItem(PKEY), 10); if (sv >= 1) return sv; } catch (e) {}
+      return 0;
+    }
+    var initPage = loadPage();
+    if (initPage >= 1) page = initPage;
     var nav = document.createElement('nav');
     nav.className = 'v1-pg no-print';
     nav.setAttribute('aria-label', '페이지');
@@ -297,6 +310,8 @@
       var list = all.filter(function (el) { return !el.hidden && !el.classList.contains('hidden'); });
       var pages = Math.max(1, Math.ceil(list.length / per));
       if (page > pages) page = pages;
+      if (page < 1) page = 1;
+      savePage();
       var start = (page - 1) * per;
       var onSlice = {};
       list.forEach(function (el, i) { onSlice[all.indexOf(el)] = (i >= start && i < start + per); });
@@ -339,6 +354,7 @@
             if (!np || np < 1 || np > pages || np === page) return;
             page = np;
             busy = false;
+            savePage();
             render();
             var hdr = $('.site-header'), barEl = $('#v1bar');
             var off = (hdr ? hdr.getBoundingClientRect().height : 0) + (barEl ? barEl.getBoundingClientRect().height : 0) + 8;
@@ -358,13 +374,20 @@
         timer = null;
         /* 필터 등으로 목록이 바뀌면 1쪽으로 */
         var sig = kids().map(function (el) { return (el.hidden || el.classList.contains('hidden')) ? '0' : '1'; }).join('');
-        if (sig !== lastSig) { lastSig = sig; page = 1; }
+        if (sig !== lastSig) { lastSig = sig; page = 1; savePage(); }
         render();
       }, 40);
     }
     var lastSig = null;
     box.parentNode.insertBefore(nav, box.nextSibling);
     render();
+    /* bfcache 복원·재진입(pageshow) 때도 보던 쪽으로 */
+    window.addEventListener('pageshow', function () {
+      if (!document.body.contains(box)) return;
+      var p2 = loadPage();
+      busy = false;
+      if (p2 >= 1 && p2 !== page) { page = p2; render(); }
+    });
     mo = new MutationObserver(function (muts) {
       if (busy) return;
       for (var i = 0; i < muts.length; i++) {

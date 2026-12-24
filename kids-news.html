@@ -347,6 +347,7 @@
             <a href="diary-dictation.html?tab=today">오늘의 일기 (초등 고학년)</a>
             <a href="proverbs.html">속담·사자성어 100선</a>
             <a href="kids-news.html" aria-current="page">어린이 생각 신문지</a>
+            <a href="kids-news.html?tab=quiz">문해력 읽기 · 퀴즈</a>
             <a href="diary-dictation.html?tab=book">독서기록장</a>
           </div>
           <div class="nav-mega-col">
@@ -436,15 +437,10 @@
     <nav class="breadcrumb no-print" aria-label="위치"><a href="index.html">홈</a> <span aria-hidden="true">›</span> <a href="forms.html">서식·학습지</a> <span aria-hidden="true">›</span> <span>어린이 생각 신문지</span></nav>
 
     <div class="tool-head no-print">
-      <h1>📰 어린이 생각 신문지</h1>
+      <h1 id="knH1">📰 어린이 생각 신문지</h1>
     </div>
 
-    <div class="view-tabs no-print" role="tablist" aria-label="보기 방식">
-      <button class="tab" type="button" role="tab" aria-selected="true" data-kn-view="make">📰 내 신문 만들기</button>
-      <button class="tab" type="button" role="tab" aria-selected="false" data-kn-view="read">📚 배경지식 기사 · 문해력 퀴즈 <span class="tab-n">8</span></button>
-    </div>
-
-    <section id="knMakeView" class="kn-view" aria-label="내 신문 만들기">
+    <section id="knMakeView" class="kn-view" aria-label="어린이 생각 신문지 — 내 신문 만들기">
       <div class="workspace">
         <div>
           <section class="panel no-print" aria-label="신문 양식 선택">
@@ -472,10 +468,10 @@
 
     </section>
 
-    <section id="knReadView" class="kn-view" aria-label="배경지식 기사 · 문해력 퀴즈" hidden>
-      <div class="kn-quiz-bar">
+    <section id="knReadView" class="kn-view" aria-label="문해력 읽기 · 퀴즈" hidden>
+      <div class="kn-quiz-bar no-print">
         <p class="kn-quiz-info">문해력 퀴즈 <b id="knScore">0</b> / <span id="knScoreTotal">16</span> 맞았어요 <span class="kn-quiz-sub">— 기사를 읽고 두 문제씩 풀어 보세요.</span></p>
-        <button class="btn btn-sm" type="button" id="knQuizReset">퀴즈 다시 풀기</button>
+        <div class="btn-row"><button class="btn btn-sm" type="button" id="knQuizReset">퀴즈 다시 풀기</button><button class="btn btn-sm" type="button" data-print>🖨 문제지 인쇄 / PDF</button></div>
       </div>
       <div class="kn-articles" id="knArticles"></div>
     </section>
@@ -526,14 +522,21 @@ window.KN_ARTICLES = [{"id": "hibernation", "emoji": "🐻", "cat": "과학·자
     });
   }
 
-  /* ---------- 탭 전환 ---------- */
+  /* ---------- 보기 전환 (2026-12-24 메뉴 분리: 기본=어린이 생각 신문지 / ?tab=quiz=문해력 읽기·퀴즈) ---------- */
   var viewTabs = document.querySelectorAll('[data-kn-view]');
+  function knTabParam() {
+    try { return String(new URLSearchParams(location.search).get('tab') || '').toLowerCase(); } catch (e) { return ''; }
+  }
+  function knQueryParam(k) {
+    try { return new URLSearchParams(location.search).get(k) || ''; } catch (e) { return ''; }
+  }
+  var SINGLE_QUIZ = knTabParam() === 'quiz';
   function switchView(v) {
     var make = $('knMakeView'), read = $('knReadView');
     if (make) make.hidden = (v !== 'make');
     if (read) read.hidden = (v !== 'read');
     document.body.classList.toggle('kn-read', v === 'read');
-    /* 인쇄·PNG는 지금 탭의 시트를 쓴다 — 만들기 탭: 신문지 시트 / 기사·퀴즈 탭: 기사·퀴즈 학습지 */
+    /* 인쇄·PNG는 지금 보기의 시트를 쓴다 — 신문지 보기: 신문지 시트 / 문해력 읽기·퀴즈 보기: 기사·퀴즈 문제지 */
     var newsSheet = $('knNewsSheet'), readSheet = $('knReadSheet');
     if (newsSheet) newsSheet.classList.toggle('hidden', v !== 'make');
     if (readSheet) readSheet.classList.toggle('hidden', v !== 'read');
@@ -544,6 +547,16 @@ window.KN_ARTICLES = [{"id": "hibernation", "emoji": "🐻", "cat": "과학·자
   Array.prototype.forEach.call(viewTabs, function (t) {
     t.addEventListener('click', function () { switchView(t.getAttribute('data-kn-view')); });
   });
+  /* 단독 보기 머리말 — ?tab=quiz이면 문해력 읽기·퀴즈 페이지로 */
+  (function applyKnSingle() {
+    if (!SINGLE_QUIZ) { switchView('make'); return; }
+    var h1 = $('knH1');
+    if (h1) h1.textContent = '📖 문해력 읽기 · 퀴즈';
+    var crumb = document.querySelector('.breadcrumb span:last-child');
+    if (crumb) crumb.textContent = '문해력 읽기 · 퀴즈';
+    document.title = '문해력 읽기 · 퀴즈 — 어린이 생각 신문지 배경지식 기사 8편 | 맘폼';
+    switchView('read');
+  })();
 
   /* ---------- A4 신문 시트 ---------- */
   var DAYS = ['일', '월', '화', '수', '목', '금', '토'];
@@ -784,8 +797,8 @@ window.KN_ARTICLES = [{"id": "hibernation", "emoji": "🐻", "cat": "과학·자
     });
   }
 
-  /* 이 주제로 내 신문 쓰기 */
-  function applyTopic(id) {
+  /* 이 주제로 내 신문 쓰기 — ?tab=make&topic=<기사 id>로 이동해 신문지에 주제를 채운다 */
+  function applyTopic(id, isInit) {
     var a = ARTICLES.filter(function (x) { return x.id === id; })[0];
     if (!a) return;
     state.knHeadline = a.headline || a.title;
@@ -797,6 +810,9 @@ window.KN_ARTICLES = [{"id": "hibernation", "emoji": "🐻", "cat": "과학·자
     if (note) {
       note.hidden = false;
       note.innerHTML = '✏️ <b>' + esc(a.title) + '</b> 주제로 헤드라인과 새 낱말 3개를 채워 두었어요.';
+    }
+    if (!isInit) {
+      try { location.href = 'kids-news.html?tab=make&topic=' + encodeURIComponent(id); return; } catch (e) {}
     }
     switchView('make');
     render();
@@ -814,7 +830,11 @@ window.KN_ARTICLES = [{"id": "hibernation", "emoji": "🐻", "cat": "과학·자
   buildReadSheet();
   updateScore();
 
-  /* 해시(#article-id)로 들어오면 기사 탭으로 */
+  /* ?tab=make&topic=<기사 id> — 퀴즈의 ‘이 주제로 내 신문 쓰기’로 넘어온 경우 주제를 채운다 */
+  var knTopicInit = knQueryParam('topic');
+  if (knTopicInit) applyTopic(knTopicInit, true);
+
+  /* 해시(#article-id)로 들어오면 기사 보기로 */
   if (location.hash && /^#article-/.test(location.hash)) {
     switchView('read');
     var target = document.getElementById(location.hash.slice(1));
