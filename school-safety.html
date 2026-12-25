@@ -190,8 +190,6 @@ table.rec td textarea.rc-ta { border: 0; min-height: 11mm; height: 11mm; resize:
 .rec-foot { margin-top: auto; padding-top: 2.4mm; font-size: 7.8pt; color: #555; line-height: 1.55; border-top: 1px solid #bbb; }
 
 .rec-actions .btn-row { flex-wrap: wrap; }
-.rec-guide-list { margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink-2); line-height: 1.75; }
-.rec-guide-list b { color: var(--ink); }
 
 @media screen and (max-width: 900px) {
   .sf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -905,23 +903,7 @@ table.rec td textarea.rc-ta { border: 0; min-height: 11mm; height: 11mm; resize:
     </section>
 
     <!-- ============ A4 기록지 ============ -->
-    <div class="workspace">
-      <div>
-        <section class="panel no-print" aria-label="피해 기록지 설정">
-          <h2><span class="dot"></span>피해 기록지</h2>
-          <ol class="rec-guide-list" style="margin-bottom:14px">
-            <li><b>아이 말은 원문 그대로</b> — 따옴표 안에 들은 말을 그대로 적고, 보호자 생각은 괄호 ( )에 적어요.</li>
-            <li><b>일시·장소·목격자를 함께</b> — ‘언제, 어디서, 누구 앞에서’가 있어야 사실이 단단해져요.</li>
-            <li><b>증거는 원본 그대로</b> — 캡처·녹음·사진 파일을 지우지 말고 보관해요.</li>
-            <li><b>상담은 날짜와 함께</b> — 담임 선생님·117·1388 상담 일시와 약속을 적어 두세요.</li>
-          </ol>
-          <div class="btn-row rec-actions" style="margin-bottom:8px">
-            <button class="btn btn-primary" type="button" data-print>🖨 인쇄</button>
-            <button class="btn btn-sm" type="button" id="resetRecord">🔄 기록칸 비우기</button>
-          </div>
-        </section>
-      </div>
-
+    <div class="workspace workspace-single">
       <div class="preview">
         <div class="preview-bar no-print">
           <span id="currentName">학교폭력·관계 피해 기록 · A4 미리보기</span>
@@ -1047,20 +1029,6 @@ table.rec td textarea.rc-ta { border: 0; min-height: 11mm; height: 11mm; resize:
 
   </div>
 </main>
-
-<script>
-(function () {
-  var sheet = document.getElementById('recordSheet');
-  var resetBtn = document.getElementById('resetRecord');
-  if (resetBtn) {
-    resetBtn.addEventListener('click', function () {
-      if (!window.confirm('기록지에 입력한 내용을 모두 지울까요?')) return;
-      sheet.querySelectorAll('input[type="text"], textarea').forEach(function (el) { el.value = ''; });
-      sheet.querySelectorAll('input[type="checkbox"]').forEach(function (el) { el.checked = false; });
-    });
-  }
-})();
-</script>
 
 <footer class="site-footer no-print">
   <div class="wrap footer-slim">

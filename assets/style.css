@@ -3630,3 +3630,95 @@ textarea { min-height: 96px; }
   100% { box-shadow: 0 0 0 2px var(--ink), var(--shadow); }
 }
 @media (prefers-reduced-motion: reduce) { .gg-card.gg-focus { animation: none; } }
+
+/* =========================================================
+   2026-12-25 — 패널 없는 단일 열 작업영역 + 엄마표 생활·대화 팁 카드·모달·A4 시트
+   ========================================================= */
+.workspace.workspace-single { grid-template-columns: minmax(0, 1fr); }
+
+/* 팁 카드 (사진 + 짧은 설명 + 눌러서 상세 모달) */
+.al-card.tip-card { cursor: pointer; text-align: left; color: inherit; font: inherit; padding: 0; border: 1px solid var(--line); transition: border-color .12s ease, box-shadow .12s ease, transform .12s ease; }
+.al-card.tip-card:hover, .al-card.tip-card:focus-visible { border-color: #0A0A0A; box-shadow: 0 4px 14px rgba(10, 10, 10, .09); outline: none; }
+.al-card.tip-card:active { transform: scale(.99); }
+.tip-thumb { aspect-ratio: 16 / 7; overflow: hidden; background: #F4F1ED; display: block; }
+.tip-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tip-open { margin: 4px 0 0; font-size: 10.8px; font-weight: 800; color: #0A0A0A; line-height: 1.3; display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.tip-open::after { content: "›"; font-size: 15px; line-height: 1; color: var(--muted); }
+.al-card.tip-card .al-desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* 상세 모달 */
+#tipModal.gf-modal-backdrop { z-index: 220; }
+#tipModal .tip-modal { max-width: 560px; padding: 18px 16px 14px; }
+.tip-modal-head { display: flex; gap: 11px; align-items: center; padding-right: 32px; }
+.tip-modal-img { flex: 0 0 auto; width: 96px; height: 66px; border-radius: 10px; overflow: hidden; background: #F4F1ED; }
+.tip-modal-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tip-modal-kicker { margin: 0 0 2px; font-size: 11.3px; font-weight: 700; color: var(--muted); }
+.tip-modal-title { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.32; letter-spacing: -.01em; color: var(--ink); word-break: keep-all; }
+.tip-modal-lead { margin: 12px 0 0; font-size: 13.4px; line-height: 1.62; color: var(--ink); font-weight: 700; word-break: keep-all; }
+.tip-steps { margin: 11px 0 0; padding: 0; list-style: none; display: grid; gap: 7px; counter-reset: tipstep; }
+.tip-steps li { position: relative; padding: 8px 10px 8px 33px; border: 1px solid var(--line); border-radius: 10px; font-size: 13px; line-height: 1.6; color: var(--ink-2); word-break: keep-all; counter-increment: tipstep; }
+.tip-steps li::before { content: counter(tipstep); position: absolute; left: 9px; top: 9px; width: 18px; height: 18px; border-radius: 50%; background: #0A0A0A; color: #fff; font-size: 10.5px; font-weight: 800; display: grid; place-items: center; line-height: 1; }
+.tip-steps li b { color: var(--ink); }
+.tip-note { margin: 11px 0 0; padding: 8px 10px; border-radius: 9px; background: var(--brand-soft, #F5F5F3); font-size: 12.3px; font-weight: 600; line-height: 1.55; color: var(--ink-2); word-break: keep-all; }
+.tip-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+.tip-links a { flex: 1 1 auto; text-align: center; padding: 9px 10px; border: 1px solid var(--line); border-radius: 9px; font-size: 12.3px; font-weight: 800; color: var(--ink-2); text-decoration: none; background: var(--surface); word-break: keep-all; }
+.tip-links a:hover { border-color: #0A0A0A; color: #0A0A0A; }
+.tip-modal-foot { margin-top: 13px; display: flex; flex-direction: column; gap: 7px; }
+.tip-print-btn { width: 100%; justify-content: center; }
+.tip-modal-foot .gg-modal-close { margin-top: 0; }
+
+/* 인쇄 전용 A4 시트 (화면에는 숨김) */
+.tip-print-area { display: none; }
+.tip-sheet .ts-top { display: flex; justify-content: space-between; gap: 8px; font-size: 8.4pt; color: #555; border-bottom: 1px solid #bbb; padding-bottom: 1.5mm; margin-bottom: 3mm; }
+.tip-sheet .ts-title { text-align: center; font-size: 19pt; font-weight: 800; letter-spacing: .03em; margin: 1mm 0 1mm; }
+.tip-sheet .ts-sub { text-align: center; font-size: 9.4pt; color: #444; margin: 0 0 4mm; }
+.tip-sheet .ts-meta { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 3mm 6mm; font-size: 9.4pt; margin: 0 0 3mm; }
+.tip-sheet .ts-meta span { display: inline-block; border-bottom: 1px solid #111; min-width: 34mm; height: 5.5mm; }
+.tip-sheet .ts-note { margin: 3mm 0 0; font-size: 8.4pt; color: #555; line-height: 1.5; }
+.tip-sheet table.ts-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.tip-sheet table.ts-table th, .tip-sheet table.ts-table td { border: 1px solid #333; padding: 1.2mm 1.6mm; font-size: 9pt; line-height: 1.35; vertical-align: middle; }
+.tip-sheet table.ts-table thead th { background: #f1f1ef; font-weight: 800; text-align: center; }
+.tip-sheet table.ts-table td.n { text-align: center; font-weight: 800; font-size: 11pt; }
+.tip-sheet table.ts-table td.c { text-align: center; }
+.tip-sheet .ts-steps td.pic { font-size: 9.4pt; font-weight: 700; color: #222; height: 21mm; }
+.tip-sheet .ts-steps td.pic small { display: block; font-weight: 500; font-size: 7.6pt; color: #666; margin-top: .8mm; }
+.tip-sheet .ts-steps td.chk { width: 11mm; height: 21mm; }
+.tip-sheet .ts-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1.6mm; }
+.tip-sheet .ts-day { border: 1.2px solid #333; border-radius: 2mm; min-height: 54mm; padding: 1.6mm; display: flex; flex-direction: column; gap: 1.2mm; }
+.tip-sheet .ts-day b { font-size: 12.5pt; text-align: center; }
+.tip-sheet .ts-day.sun b, .tip-sheet .ts-day.sun { color: #b3261e; }
+.tip-sheet .ts-day.sat b, .tip-sheet .ts-day.sat { color: #1f4e9c; }
+.tip-sheet .ts-day .ts-date { border-bottom: 1px solid #999; height: 5mm; font-size: 8pt; text-align: center; }
+.tip-sheet .ts-day .ts-line { border-bottom: 1px dashed #aaa; height: 7mm; }
+.tip-sheet .ts-today3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4mm; margin-top: 4mm; }
+.tip-sheet .ts-today3 div { border: 1.2px solid #333; border-radius: 2mm; padding: 2.2mm 2.6mm; font-size: 10pt; font-weight: 800; }
+.tip-sheet .ts-today3 span { display: inline-block; border-bottom: 1px solid #111; min-width: 22mm; height: 5mm; }
+.tip-sheet .ts-emogrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.4mm; }
+.tip-sheet .ts-emo { border: 1.2px solid #333; border-radius: 2.4mm; padding: 2mm 1.6mm 1.8mm; text-align: center; }
+.tip-sheet .ts-emo .ts-face { width: 28mm; height: 28mm; border: 1.4px dashed #777; border-radius: 50%; margin: 0 auto 1.4mm; }
+.tip-sheet .ts-emo b { display: block; font-size: 11pt; }
+.tip-sheet .ts-emo small { display: block; font-size: 7.4pt; color: #666; }
+.tip-sheet .ts-chores th, .tip-sheet .ts-chores td { font-size: 9pt; }
+.tip-sheet .ts-chores td.age { width: 21mm; text-align: center; font-weight: 800; }
+.tip-sheet .ts-chores td ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .7mm; }
+.tip-sheet .ts-chores td li { font-size: 8.8pt; }
+.tip-sheet .ts-chores td li::before { content: "□ "; font-weight: 700; }
+.tip-sheet .ts-todo { margin-top: 4mm; border: 1.2px solid #333; border-radius: 2mm; padding: 2.4mm 3mm; }
+.tip-sheet .ts-todo h3 { margin: 0 0 1.6mm; font-size: 10.5pt; }
+.tip-sheet .ts-todo ol { margin: 0; padding: 0 0 0 5mm; font-size: 9.4pt; line-height: 2; }
+.tip-sheet .ts-todo li span { display: inline-block; border-bottom: 1px dashed #aaa; min-width: 110mm; height: 5mm; }
+.tip-sheet .ts-qlist { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5mm 4mm; }
+.tip-sheet .ts-qlist li { border: 1px solid #888; border-radius: 1.6mm; padding: 1.4mm 2mm; font-size: 8.9pt; line-height: 1.4; }
+.tip-sheet .ts-qlist li b { display: inline-block; width: 5mm; color: #333; }
+.tip-sheet .ts-blank { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4mm; margin-top: 3mm; }
+.tip-sheet .ts-blank div { border: 1.2px dashed #555; border-radius: 2mm; min-height: 17mm; padding: 1.6mm; font-size: 8pt; color: #666; }
+.tip-sheet .ts-book td { height: 19mm; }
+.tip-sheet .ts-book td.range { width: 28mm; text-align: center; font-weight: 800; font-size: 9.4pt; }
+
+@media print {
+  #printArea.tip-print-area { display: block !important; }
+  #printArea.tip-print-area .tip-sheet { display: none !important; }
+  #printArea.tip-print-area .tip-sheet.is-active { display: block !important; }
+  #printArea.tip-print-area .tip-sheet.is-active + .tip-sheet.is-active { break-before: page; page-break-before: always; }
+  .tip-sheet .ts-top, .tip-sheet .ts-title { margin-top: 0; }
+}

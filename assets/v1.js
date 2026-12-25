@@ -219,7 +219,9 @@
   }
 
   function makeActions(row, page) {
-    var hasPrint = !!$('#printArea') || !!$('[data-print]');
+    var area = $('#printArea');
+    /* 모달 안 'A4 도안 인쇄' 전용 숨김 시트(#printArea.tip-print-area)만 있는 페이지에는 인쇄 바를 만들지 않는다 */
+    var hasPrint = !!(area && !area.classList.contains('tip-print-area')) || !!$('[data-print]');
     var isCalc = CALC.indexOf(page) >= 0;
     if (isCalc) {
       var copyBtn = $('[data-copy-result]');

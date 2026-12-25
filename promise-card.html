@@ -107,8 +107,6 @@
 .sh-sign label { display: flex; align-items: baseline; gap: 5px; font-size: 8.6pt; font-weight: 800; white-space: nowrap; }
 .sh-sign input { flex: 1 1 auto; min-width: 0; border: 0; border-bottom: 1px solid #444; border-radius: 0; padding: 0 2px 1px; background: transparent; font-size: 9pt; }
 .sh-foot { margin-top: auto; padding-top: 1.6mm; font-size: 7.4pt; color: #555; line-height: 1.5; border-top: 1px solid #bbb; }
-.rec-guide-list { margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink-2); line-height: 1.75; }
-.rec-guide-list b { color: var(--ink); }
 @media screen and (max-width: 768px) {
   .dc-sheet { padding: 4.5mm 4mm 4mm; min-height: 0; font-size: 8.6px; }
   .dc-sheet h2.sh-title { font-size: 15px; }
@@ -264,23 +262,7 @@
     </div>
 
     <!-- ============ A4 약속표 · 마음 진정 카드 ============ -->
-    <div class="workspace">
-      <div>
-        <section class="panel no-print" aria-label="우리 집 약속표 설정">
-          <h2><span class="dot"></span>약속표 설정</h2>
-          <ol class="rec-guide-list" style="margin-bottom:14px">
-            <li><b>약속은 3~5개만</b> — 지킬 수 있는 짧은 문장으로, 아이가 말한 표현을 살려 적어요.</li>
-            <li><b>“안 돼”보다 “이렇게 해요”</b> — 무엇을 해야 하는지가 보이게 적어요.</li>
-            <li><b>마음 진정 3단계를 같이 읽기</b> — 멈춰요 → 말해요 → 돌아와요. 화가 날 때 둘 다 이 순서로.</li>
-            <li><b>회복 문장은 부모용</b> — “미안해” 다음에 “네 탓이 아니야”를 꼭 넣어요.</li>
-          </ol>
-          <div class="btn-row rec-actions" style="margin-bottom:8px">
-            <button class="btn btn-primary" type="button" data-print>🖨 인쇄</button>
-            <button class="btn btn-sm" type="button" id="resetPromise">🔄 칸 비우기</button>
-          </div>
-        </section>
-      </div>
-
+    <div class="workspace workspace-single">
       <div class="preview">
         <div class="preview-bar no-print">
           <span id="currentName">우리 집 약속표 · 마음 진정 카드 — A4 미리보기</span>
@@ -352,20 +334,6 @@
 
   </div>
 </main>
-
-<script>
-(function () {
-  var sheet = document.getElementById('promiseSheet');
-  var resetBtn = document.getElementById('resetPromise');
-  if (resetBtn) {
-    resetBtn.addEventListener('click', function () {
-      if (!window.confirm('약속표에 입력한 내용을 모두 지울까요?')) return;
-      sheet.querySelectorAll('input[type="text"]').forEach(function (el) { el.value = ''; });
-      sheet.querySelectorAll('input[type="checkbox"]').forEach(function (el) { el.checked = false; });
-    });
-  }
-})();
-</script>
 
 <footer class="site-footer no-print">
   <div class="wrap footer-slim">

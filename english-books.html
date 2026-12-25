@@ -160,8 +160,7 @@ table.chk.compact td.cdate, table.chk.compact td.cmemo { background: none; }
 .chk-note { margin: 2.4mm 0 0; font-size: 8.2pt; color: #555; line-height: 1.55; }
 .chk-foot { margin-top: auto; padding-top: 2mm; font-size: 7.8pt; color: #555; line-height: 1.5; border-top: 1px solid #bbb; }
 .eb-guide-note { font-size: 13px; line-height: 1.7; }
-.eb-howto { margin: 0; padding-left: 19px; font-size: 13px; color: var(--ink-2); line-height: 1.75; }
-.eb-howto b { color: var(--ink); }
+
 .eb-lolli { border: 1px solid var(--line); border-radius: 10px; background: var(--bg); padding: 11px 14px; font-size: 13px; color: var(--ink-2); line-height: 1.7; margin: 10px 0; }
 .eb-lolli b { color: var(--ink); }
 
@@ -700,23 +699,7 @@ table.chk.compact td.cdate, table.chk.compact td.cmemo { background: none; }
     </div>
 
     <!-- ============ A4 체크리스트 ============ -->
-    <div class="workspace" style="margin-top:6px">
-      <div>
-        <section class="panel no-print" aria-label="원서 독서 체크리스트">
-          <h2><span class="dot"></span>원서 독서 체크리스트</h2>
-          <ol class="eb-howto" style="margin-bottom:14px">
-            <li><b>책을 끝까지 읽으면</b> 읽은 날짜를 쓰고, 별 5개 만점으로 색칠해요.</li>
-            <li><b>다시 읽고 싶은 책</b>은 제목 옆에 ○표를 해요.</li>
-            <li><b>새로 배운 낱말·한 줄 감상</b>을 한 칸에 하나씩 적어요.</li>
-            <li><b>아이와 함께 고르기</b> — 빈 줄에 직접 고른 책을 적어도 좋아요.</li>
-          </ol>
-          <div class="btn-row" style="margin-bottom:8px">
-            <button class="btn btn-primary" type="button" data-print>🖨 인쇄</button>
-            <button class="btn btn-sm" type="button" id="resetCheck">🔄 체크표 비우기</button>
-          </div>
-        </section>
-      </div>
-
+    <div class="workspace workspace-single" style="margin-top:6px">
       <div class="preview">
         <div class="preview-bar no-print">
           <span id="currentName">내 아이 원서 독서 체크리스트 · 전체 · A4 미리보기</span>
@@ -798,9 +781,6 @@ table.chk.compact td.cdate, table.chk.compact td.cmemo { background: none; }
       if (window.gtag) { try { window.gtag('event', 'filter_click', { page_path: location.pathname, filter: t.getAttribute('data-step-filter') }); } catch (e) {} }
     });
   });
-
-  var resetBtn = document.getElementById('resetCheck');
-  if (resetBtn) resetBtn.addEventListener('click', function () { renderSheet(state.step); });
 
   apply('all');
 })();
