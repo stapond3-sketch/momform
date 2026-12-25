@@ -141,6 +141,11 @@
 .res-chip[aria-pressed="true"] { background:var(--v1-black); border-color:var(--v1-black); color:#fff; }
 .res-chip[aria-pressed="true"] .res-ico { color:#fff; }
 .res-chip[aria-pressed="true"] .res-n { color:rgba(255,255,255,.72); }
+/* 전국 추가 카드: 공식 사진 미확보 시 깔끔한 텍스트 타일 */
+.pc-thumb-noimg { display:grid; place-items:center; background:linear-gradient(145deg,#E7F4EC,#D2EBDD); }
+.pc-thumb-noimg .pc-noimg { display:flex; flex-direction:column; align-items:center; gap:3px; padding:0 8px; font-size:12.5px; font-weight:800; line-height:1.3; color:#166534; letter-spacing:-.03em; text-align:center; word-break:keep-all; }
+.pc-thumb-noimg .pc-noimg small { font-size:9.5px; font-weight:700; color:#4B8A63; letter-spacing:-.02em; }
+#placeModal .pc-modal-photo:empty { display:none; }
 </style>
 </head>
 <body>
@@ -261,6 +266,7 @@
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navTrip">나들이·시즌 <span class="caret" aria-hidden="true">▼</span></button>
         <div class="nav-sub" id="navTrip">
           <a href="kids-places.html" aria-current="page">나들이·키즈 호텔</a>
+          <a href="popups.html">팝업·전시 캘린더</a>
           <a href="christmas.html">크리스마스 산타 특집</a>
           <a class="nav-all" href="trips.html">나들이·시즌 전체 보기 →</a>
         </div>
@@ -282,14 +288,14 @@
         <span class="flabel">권역</span>
         <div class="place-scroll">
           <div class="tabs place-tabs" role="tablist" aria-label="권역 필터">
-            <button class="tab " type="button" role="tab" aria-selected="true" data-region-filter="all">전체 <span class="tab-n">128</span></button>
-            <button class="tab " type="button" role="tab" aria-selected="false" data-region-filter="suwon">수원·동탄·경기 <span class="tab-n">39</span></button>
-            <button class="tab " type="button" role="tab" aria-selected="false" data-region-filter="seoul">서울 <span class="tab-n">40</span></button>
-            <button class="tab " type="button" role="tab" aria-selected="false" data-region-filter="incheon">인천·강원 <span class="tab-n">11</span></button>
-            <button class="tab " type="button" role="tab" aria-selected="false" data-region-filter="chungcheong">충청 <span class="tab-n">16</span></button>
-            <button class="tab " type="button" role="tab" aria-selected="false" data-region-filter="gyeongsang">경상 <span class="tab-n">12</span></button>
-            <button class="tab " type="button" role="tab" aria-selected="false" data-region-filter="jeolla">전라 <span class="tab-n">5</span></button>
-            <button class="tab " type="button" role="tab" aria-selected="false" data-region-filter="jeju">제주 <span class="tab-n">5</span></button>
+            <button class="tab " type="button" role="tab" aria-selected="true" data-region-filter="all">전체 <span class="tab-n">163</span></button>
+            <button class="tab " type="button" role="tab" aria-selected="false" data-region-filter="suwon">수원·동탄·경기 <span class="tab-n">44</span></button>
+            <button class="tab " type="button" role="tab" aria-selected="false" data-region-filter="seoul">서울 <span class="tab-n">43</span></button>
+            <button class="tab " type="button" role="tab" aria-selected="false" data-region-filter="incheon">인천·강원 <span class="tab-n">16</span></button>
+            <button class="tab " type="button" role="tab" aria-selected="false" data-region-filter="chungcheong">충청 <span class="tab-n">21</span></button>
+            <button class="tab " type="button" role="tab" aria-selected="false" data-region-filter="gyeongsang">경상 <span class="tab-n">17</span></button>
+            <button class="tab " type="button" role="tab" aria-selected="false" data-region-filter="jeolla">전라 <span class="tab-n">10</span></button>
+            <button class="tab " type="button" role="tab" aria-selected="false" data-region-filter="jeju">제주 <span class="tab-n">12</span></button>
           </div>
         </div>
       </div>
@@ -297,14 +303,14 @@
         <span class="flabel">유형</span>
         <div class="place-scroll">
           <div class="tabs place-tabs" role="tablist" aria-label="유형 필터">
-            <button class="tab" type="button" role="tab" aria-selected="true" data-type-filter="all">전체 <span class="tab-n">128</span></button>
-            <button class="tab" type="button" role="tab" aria-selected="false" data-type-filter="spot">무료·가성비 나들이 <span class="tab-n">86</span></button>
+            <button class="tab" type="button" role="tab" aria-selected="true" data-type-filter="all">전체 <span class="tab-n">163</span></button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-type-filter="spot">무료·가성비 나들이 <span class="tab-n">121</span></button>
             <button class="tab" type="button" role="tab" aria-selected="false" data-type-filter="class">3천원대 체험수업 · 공공 놀이 <span class="tab-n">30</span></button>
             <button class="tab" type="button" role="tab" aria-selected="false" data-type-filter="hotel">키즈 호텔·리조트 <span class="tab-n">12</span></button>
           </div>
         </div>
       </div>
-      <p class="place-count" id="placeCount" aria-live="polite">전체 <b>128</b>곳</p>
+      <p class="place-count" id="placeCount" aria-live="polite">전체 <b>163</b>곳</p>
     </div>
 
     <div class="pl-grid" id="placeGrid">
@@ -2560,6 +2566,636 @@
   <div class="pc-links"><a class="pc-kakao-map" href="https://map.kakao.com/?q=%EC%84%9C%EB%8C%80%EB%AC%B8%EC%9E%90%EC%97%B0%EC%82%AC%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#FEE500"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#2B7CFF" stroke="#1B1B1B" stroke-width=".6"/><circle cx="8" cy="6.45" r="1.15" fill="#fff"/></svg></span><span class="pc-map-label">카카오맵</span><span class="pc-ext" aria-hidden="true">↗</span></a><a class="pc-naver-map" href="https://map.naver.com/p/search/%EC%84%9C%EB%8C%80%EB%AC%B8%EC%9E%90%EC%97%B0%EC%82%AC%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#03C75A"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#fff"/><path d="M6.6 7.85V5.15h.95l1.5 1.75V5.15h.9v2.7h-.95L7.5 6.1v1.75z" fill="#03C75A"/></svg></span><span class="pc-map-label">네이버 지도</span></a><a href="https://namu.sdm.go.kr" target="_blank" rel="noopener">공식 ↗</a></div>
 </article>
 
+        <article class="place-card" id="place-131" data-res="R" data-region="jeju" data-type="spot" data-img-note="제주안전체험관 공식 누리집" tabindex="0" role="button" aria-haspopup="dialog" aria-label="제주안전체험관 상세 보기">
+  <div class="pc-thumb pc-thumb-spot"><img class="gf-thumb-img" src="assets/img/places/place-131.webp" width="400" height="400" alt="제주안전체험관 사진" decoding="async"></div>
+  <div class="pc-top"><span class="pc-badge region">제주</span><span class="pc-badge spot">무료 · 사전예약</span></div>
+  <h3>제주안전체험관</h3>
+  <p class="pc-sub">제주 제주시 · 애월읍 평화로 1885</p>
+  <p class="pc-sum"><b>요금</b>무료 (입장·주차 무료)</p>
+  <p class="pc-sum"><b>운영</b>화~일 09:00~18:00 · 코스별 회차 운영(각 60분 중심, 어린이안전 회차 09:30·10:50·13:30·15:00)</p>
+  <dl class="pc-meta">
+              <div><dt>요금</dt><dd>무료 (입장·주차 무료)</dd></div>
+              <div><dt>운영</dt><dd>화~일 09:00~18:00 · 코스별 회차 운영(각 60분 중심, 어린이안전 회차 09:30·10:50·13:30·15:00) · 매주 월요일(월요일이 공휴일이면 다음날), 1월 1일, 설날·추석 연휴</dd></div>
+              <div><dt>연령</dt><dd>어린이안전 코스 5~7세 미취학 / 지진·수해·선박·태풍·화재·구급·교통·항공 코스 8세 이상(12세 이하 보호자 동반 예약) / 4D영상·유니버설디자인 5세 이상</dd></div>
+              <div><dt>주차</dt><dd>무료 (야외 주차장 승용 87대·대형버스 9대)</dd></div>
+              <div><dt>예약</dt><dd>인터넷 사전예약 필수(체험 전일 24:00까지, 당일 예약 불가·잔여분만 현장 가능) · 10인 이상 단체·장애인은 전화 064-729-0330 · 코스별 정원 15명</dd></div>
+              <div><dt>팁</dt><dd>무단 미방문 시 6개월 이용 제한 · 바지·운동화·양말 권장 · 문의 064-729-0330</dd></div>
+              <div><dt>확인</dt><dd>2026-12-25 확인 · 출처: 공식 누리집(jeju.go.kr)</dd></div>
+            </dl>
+  <div class="pc-links"><a class="pc-kakao-map" href="https://map.kakao.com/?q=%EC%A0%9C%EC%A3%BC%EC%95%88%EC%A0%84%EC%B2%B4%ED%97%98%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#FEE500"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#2B7CFF" stroke="#1B1B1B" stroke-width=".6"/><circle cx="8" cy="6.45" r="1.15" fill="#fff"/></svg></span><span class="pc-map-label">카카오맵</span><span class="pc-ext" aria-hidden="true">↗</span></a><a class="pc-naver-map" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%95%88%EC%A0%84%EC%B2%B4%ED%97%98%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#03C75A"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#fff"/><path d="M6.6 7.85V5.15h.95l1.5 1.75V5.15h.9v2.7h-.95L7.5 6.1v1.75z" fill="#03C75A"/></svg></span><span class="pc-map-label">네이버 지도</span></a><a href="https://www.jeju.go.kr/119safe/index.htm" target="_blank" rel="noopener">공식 ↗</a></div>
+</article>
+        <article class="place-card" id="place-132" data-res="W" data-region="jeju" data-type="spot" data-img-note="제주항공우주박물관 공식 누리집" tabindex="0" role="button" aria-haspopup="dialog" aria-label="제주항공우주박물관 상세 보기">
+  <div class="pc-thumb pc-thumb-spot"><img class="gf-thumb-img" src="assets/img/places/place-132.webp" width="400" height="400" alt="제주항공우주박물관 사진" decoding="async"></div>
+  <div class="pc-top"><span class="pc-badge region">제주</span><span class="pc-badge spot">어린이 8,000원 · 36개월 미만 무료</span></div>
+  <h3>제주항공우주박물관</h3>
+  <p class="pc-sub">제주 서귀포시 · 안덕면 항공우주로 83</p>
+  <p class="pc-sum"><b>요금</b>성인 10,000원 / 청소년·군경 9,000원 / 어린이(3~12세)·경로 8,000원 / 36개월 미만 무료 · 제주도민 감경 성인 8,000·청소년 7,000·어린이 6,000원 · 테마관 별도 2,000원(폴라리스·캐노프스·프로시온·아리어스)</p>
+  <p class="pc-sum"><b>운영</b>09:00~18:00 (입장·매표 마감 17:00)</p>
+  <dl class="pc-meta">
+              <div><dt>요금</dt><dd>성인 10,000원 / 청소년·군경 9,000원 / 어린이(3~12세)·경로 8,000원 / 36개월 미만 무료 · 제주도민 감경 성인 8,000·청소년 7,000·어린이 6,000원 · 테마관 별도 2,000원(폴라리스·캐노프스·프로시온·아리어스)</dd></div>
+              <div><dt>운영</dt><dd>09:00~18:00 (입장·매표 마감 17:00) · 매월 셋째 월요일 (셋째 월요일이 공휴일이면 그 다음 첫 평일)</dd></div>
+              <div><dt>연령</dt><dd>전 연령 · 6세 이하 보호자 동반 필요 · 36개월 미만 무료</dd></div>
+              <div><dt>주차</dt><dd>무료 (338대: 일반 230·확장 72·버스 22·장애인 14)</dd></div>
+              <div><dt>예약</dt><dd>개인 상설전시 예약 없이 현장 매표·네이버 예매 가능 · 테마관은 당일 선착순 · 문의 064-800-2114</dd></div>
+              <div><dt>팁</dt><dd>1F 항공역사관(실물 항공기 26대)·2F 천문우주관·테마관·어린이홀 · 관람 1.5~2시간, 테마관 포함 2.5시간 이상 · 무료 해설 6회(09:30~16:30, 안내데스크 5분 전 등록)</dd></div>
+              <div><dt>확인</dt><dd>2026-12-25 확인 · 출처: 공식 누리집(jdc-jam.com)</dd></div>
+            </dl>
+  <div class="pc-links"><a class="pc-kakao-map" href="https://map.kakao.com/?q=%EC%A0%9C%EC%A3%BC%ED%95%AD%EA%B3%B5%EC%9A%B0%EC%A3%BC%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#FEE500"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#2B7CFF" stroke="#1B1B1B" stroke-width=".6"/><circle cx="8" cy="6.45" r="1.15" fill="#fff"/></svg></span><span class="pc-map-label">카카오맵</span><span class="pc-ext" aria-hidden="true">↗</span></a><a class="pc-naver-map" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%ED%95%AD%EA%B3%B5%EC%9A%B0%EC%A3%BC%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#03C75A"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#fff"/><path d="M6.6 7.85V5.15h.95l1.5 1.75V5.15h.9v2.7h-.95L7.5 6.1v1.75z" fill="#03C75A"/></svg></span><span class="pc-map-label">네이버 지도</span></a><a href="https://www.jdc-jam.com/" target="_blank" rel="noopener">공식 ↗</a></div>
+</article>
+        <article class="place-card" id="place-133" data-res="R" data-region="jeju" data-type="spot" data-img-note="놀땅 공식 누리집 대표 이미지" tabindex="0" role="button" aria-haspopup="dialog" aria-label="놀땅 (제주시 공공형 어린이 실내놀이터) 상세 보기">
+  <div class="pc-thumb pc-thumb-spot"><img class="gf-thumb-img" src="assets/img/places/place-133.webp" width="400" height="400" alt="놀땅 (제주시 공공형 어린이 실내놀이터) 사진" decoding="async"></div>
+  <div class="pc-top"><span class="pc-badge region">제주</span><span class="pc-badge spot">무료 · 0~5세 · 사전예약</span></div>
+  <h3>놀땅 (제주시 공공형 어린이 실내놀이터)</h3>
+  <p class="pc-sub">제주 제주시 · 아연로 118</p>
+  <p class="pc-sum"><b>요금</b>무료</p>
+  <p class="pc-sum"><b>운영</b>화~토 3회차 · 1회 10:00~12:00 / 2회 13:00~15:00 / 3회 15:30~17:30 (회차 종료 20분 전 정리)</p>
+  <dl class="pc-meta">
+              <div><dt>요금</dt><dd>무료</dd></div>
+              <div><dt>운영</dt><dd>화~토 3회차 · 1회 10:00~12:00 / 2회 13:00~15:00 / 3회 15:30~17:30 (회차 종료 20분 전 정리) · 매주 일·월요일, 공휴일·대체공휴일, 근로자의 날(5월 1일), 지정 휴관일</dd></div>
+              <div><dt>연령</dt><dd>0~5세 취학 전 영유아 (보호자 동반 필수)</dd></div>
+              <div><dt>주차</dt><dd>건물 앞 5대·옆 주차장 10~12대 (CU편의점 주차 불가)</dd></div>
+              <div><dt>예약</dt><dd>제주도육아종합지원센터 누리집 영유아가정지원 &gt; 영유아체험프로그램에서 사전 예약(방문 2일 전까지, 개인 회차당 20명·기관 30명, 하루 1회차) · 문의 070-4548-5559</dd></div>
+              <div><dt>팁</dt><dd>예약은 매월 1일 13:00 오픈 · 시작 30분 후 입실 제한 · 취소는 이용 1일 전 12:00까지 전화</dd></div>
+              <div><dt>확인</dt><dd>2026-12-25 확인 · 출처: 공식 누리집(nolddang.com)</dd></div>
+            </dl>
+  <div class="pc-links"><a class="pc-kakao-map" href="https://map.kakao.com/?q=%EB%86%80%EB%95%85%20%28%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EA%B3%B5%EA%B3%B5%ED%98%95%20%EC%96%B4%EB%A6%B0%EC%9D%B4%20%EC%8B%A4%EB%82%B4%EB%86%80%EC%9D%B4%ED%84%B0%29" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#FEE500"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#2B7CFF" stroke="#1B1B1B" stroke-width=".6"/><circle cx="8" cy="6.45" r="1.15" fill="#fff"/></svg></span><span class="pc-map-label">카카오맵</span><span class="pc-ext" aria-hidden="true">↗</span></a><a class="pc-naver-map" href="https://map.naver.com/p/search/%EB%86%80%EB%95%85%20%28%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EA%B3%B5%EA%B3%B5%ED%98%95%20%EC%96%B4%EB%A6%B0%EC%9D%B4%20%EC%8B%A4%EB%82%B4%EB%86%80%EC%9D%B4%ED%84%B0%29" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#03C75A"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#fff"/><path d="M6.6 7.85V5.15h.95l1.5 1.75V5.15h.9v2.7h-.95L7.5 6.1v1.75z" fill="#03C75A"/></svg></span><span class="pc-map-label">네이버 지도</span></a><a href="https://nolddang.com/pages.php?p=1_1_1_1" target="_blank" rel="noopener">공식 ↗</a></div>
+</article>
+        <article class="place-card" id="place-134" data-res="R" data-region="jeju" data-type="spot" tabindex="0" role="button" aria-haspopup="dialog" aria-label="노리팡 (서귀포시 공공형 실내 어린이 놀이터 1호점) 상세 보기">
+  <div class="pc-thumb pc-thumb-spot pc-thumb-noimg"><span class="pc-noimg">노리팡 (서귀포시 공공형 실내 어린이 놀이터 1호점)<small>공식 사진 준비 중</small></span></div>
+  <div class="pc-top"><span class="pc-badge region">제주</span><span class="pc-badge spot">아동 2,000원 · 4~9세</span></div>
+  <h3>노리팡 (서귀포시 공공형 실내 어린이 놀이터 1호점)</h3>
+  <p class="pc-sub">제주 서귀포시 · 칠십리로 441-1</p>
+  <p class="pc-sum"><b>요금</b>아동 1인 2,000원 / 보호자 무료 · 기초생활수급자·한부모·장애인·다문화·다자녀 가정 등 무료(증빙) · 단체 10명 이상 50% 감면(시설 단체)</p>
+  <p class="pc-sum"><b>운영</b>수~일 3회차 · 1차 09:30~11:30 / 2차 13:00~15:00 / 3차 15:30~17:30</p>
+  <dl class="pc-meta">
+              <div><dt>요금</dt><dd>아동 1인 2,000원 / 보호자 무료 · 기초생활수급자·한부모·장애인·다문화·다자녀 가정 등 무료(증빙) · 단체 10명 이상 50% 감면(시설 단체)</dd></div>
+              <div><dt>운영</dt><dd>수~일 3회차 · 1차 09:30~11:30 / 2차 13:00~15:00 / 3차 15:30~17:30 · 매주 월·화요일, 공휴일 (운영일: 수~일)</dd></div>
+              <div><dt>연령</dt><dd>4~9세 아동 (보호자 동반 필수 · 1층 4~5세, 2층 6~9세)</dd></div>
+              <div><dt>주차</dt><dd>공식 주차 안내 확인 못 함 (방문 전 전화 확인 064-763-9755)</dd></div>
+              <div><dt>예약</dt><dd>사전 예약제(하루 1회차, 가족 단위 각각 예약, 아동 수만큼 예약) · 서귀포시 통합예약발권(eticket.seogwipo.go.kr) 또는 전화 064-763-9755로 예약 문의</dd></div>
+              <div><dt>팁</dt><dd>미끄럼 방지 양말 필수 · 놀이터 내 음식물 반입 금지(휴게실만) · 노쇼 2회 시 다음 달 이용 불가 · 공식 온라인 예약 URL 미확인</dd></div>
+              <div><dt>확인</dt><dd>2026-12-25 확인 · 출처: 공식 누리집(eticket.seogwipo.go.kr)</dd></div>
+            </dl>
+  <div class="pc-links"><a class="pc-kakao-map" href="https://map.kakao.com/?q=%EB%85%B8%EB%A6%AC%ED%8C%A1%20%28%EC%84%9C%EA%B7%80%ED%8F%AC%EC%8B%9C%20%EA%B3%B5%EA%B3%B5%ED%98%95%20%EC%8B%A4%EB%82%B4%20%EC%96%B4%EB%A6%B0%EC%9D%B4%20%EB%86%80%EC%9D%B4%ED%84%B0%201%ED%98%B8%EC%A0%90%29" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#FEE500"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#2B7CFF" stroke="#1B1B1B" stroke-width=".6"/><circle cx="8" cy="6.45" r="1.15" fill="#fff"/></svg></span><span class="pc-map-label">카카오맵</span><span class="pc-ext" aria-hidden="true">↗</span></a><a class="pc-naver-map" href="https://map.naver.com/p/search/%EB%85%B8%EB%A6%AC%ED%8C%A1%20%28%EC%84%9C%EA%B7%80%ED%8F%AC%EC%8B%9C%20%EA%B3%B5%EA%B3%B5%ED%98%95%20%EC%8B%A4%EB%82%B4%20%EC%96%B4%EB%A6%B0%EC%9D%B4%20%EB%86%80%EC%9D%B4%ED%84%B0%201%ED%98%B8%EC%A0%90%29" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#03C75A"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#fff"/><path d="M6.6 7.85V5.15h.95l1.5 1.75V5.15h.9v2.7h-.95L7.5 6.1v1.75z" fill="#03C75A"/></svg></span><span class="pc-map-label">네이버 지도</span></a><a href="https://eticket.seogwipo.go.kr/" target="_blank" rel="noopener">공식 ↗</a></div>
+</article>
+        <article class="place-card" id="place-135" data-res="W" data-region="jeju" data-type="spot" data-img-note="감귤박물관 공식 누리집" tabindex="0" role="button" aria-haspopup="dialog" aria-label="감귤박물관 상세 보기">
+  <div class="pc-thumb pc-thumb-spot"><img class="gf-thumb-img" src="assets/img/places/place-135.webp" width="400" height="400" alt="감귤박물관 사진" decoding="async"></div>
+  <div class="pc-top"><span class="pc-badge region">제주</span><span class="pc-badge spot">성인 1,500원 · 6세 이하 무료</span></div>
+  <h3>감귤박물관</h3>
+  <p class="pc-sub">제주 서귀포시 · 효돈순환로 441</p>
+  <p class="pc-sum"><b>요금</b>성인 1,500원 / 청소년 1,000원 / 어린이(7~12세) 800원 · 6세 이하·65세 이상 무료 · 제주도민 50% · 단체(10인 이상) 성인 1,000·청소년 700·어린이 500원</p>
+  <p class="pc-sum"><b>운영</b>09:00~18:00 (입장 마감 17:30) · 7~9월은 19:00까지</p>
+  <dl class="pc-meta">
+              <div><dt>요금</dt><dd>성인 1,500원 / 청소년 1,000원 / 어린이(7~12세) 800원 · 6세 이하·65세 이상 무료 · 제주도민 50% · 단체(10인 이상) 성인 1,000·청소년 700·어린이 500원</dd></div>
+              <div><dt>운영</dt><dd>09:00~18:00 (입장 마감 17:30) · 7~9월은 19:00까지 · 1월 1일, 설날, 추석</dd></div>
+              <div><dt>연령</dt><dd>전 연령</dd></div>
+              <div><dt>주차</dt><dd>무료 (소형 75대·대형 15대, 전기차 3대)</dd></div>
+              <div><dt>예약</dt><dd>개인 예약 없이 현장 발권 · 단체·체험 프로그램 별도 문의 064-760-6400</dd></div>
+              <div><dt>팁</dt><dd>역사관·미래관·세계감귤전시관·아열대식물원·전통초가 · 관람 1시간 · 2026 특별기획전 &lt;형형색색: 네 개의 세계&gt;</dd></div>
+              <div><dt>확인</dt><dd>2026-12-25 확인 · 출처: 공식 누리집(culture.seogwipo.go.kr)</dd></div>
+            </dl>
+  <div class="pc-links"><a class="pc-kakao-map" href="https://map.kakao.com/?q=%EA%B0%90%EA%B7%A4%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#FEE500"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#2B7CFF" stroke="#1B1B1B" stroke-width=".6"/><circle cx="8" cy="6.45" r="1.15" fill="#fff"/></svg></span><span class="pc-map-label">카카오맵</span><span class="pc-ext" aria-hidden="true">↗</span></a><a class="pc-naver-map" href="https://map.naver.com/p/search/%EA%B0%90%EA%B7%A4%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#03C75A"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#fff"/><path d="M6.6 7.85V5.15h.95l1.5 1.75V5.15h.9v2.7h-.95L7.5 6.1v1.75z" fill="#03C75A"/></svg></span><span class="pc-map-label">네이버 지도</span></a><a href="https://culture.seogwipo.go.kr/citrus/index.htm" target="_blank" rel="noopener">공식 ↗</a></div>
+</article>
+        <article class="place-card" id="place-136" data-res="W" data-region="jeju" data-type="spot" data-img-note="제주별빛누리공원 공식 누리집" tabindex="0" role="button" aria-haspopup="dialog" aria-label="제주별빛누리공원 상세 보기">
+  <div class="pc-thumb pc-thumb-spot"><img class="gf-thumb-img" src="assets/img/places/place-136.webp" width="400" height="400" alt="제주별빛누리공원 사진" decoding="async"></div>
+  <div class="pc-top"><span class="pc-badge region">제주</span><span class="pc-badge spot">어른 5,000원 · 6세 이하 무료</span></div>
+  <h3>제주별빛누리공원</h3>
+  <p class="pc-sub">제주 제주시 · 선돌목동길 60</p>
+  <p class="pc-sum"><b>요금</b>통합관람(4D영상관·천체투영실·천체관측실) 어른 5,000원 / 청소년·군인·어린이 2,000원 · 선택관람 어른 2,000원 / 청소년·군인·어린이 800원 · 6세 이하·65세 이상 무료 · 제주도민 50% · 단체(10명 이상) 통합 어른 3,000·청소년·어린이 1,200원</p>
+  <p class="pc-sum"><b>운영</b>동절기(10월~3월) 14:00~22:00 (매표 마감 21:00) / 하절기(4월~9월) 15:00~23:00 (매표 22:00)</p>
+  <dl class="pc-meta">
+              <div><dt>요금</dt><dd>통합관람(4D영상관·천체투영실·천체관측실) 어른 5,000원 / 청소년·군인·어린이 2,000원 · 선택관람 어른 2,000원 / 청소년·군인·어린이 800원 · 6세 이하·65세 이상 무료 · 제주도민 50% · 단체(10명 이상) 통합 어른 3,000·청소년·어린이 1,200원</dd></div>
+              <div><dt>운영</dt><dd>동절기(10월~3월) 14:00~22:00 (매표 마감 21:00) / 하절기(4월~9월) 15:00~23:00 (매표 22:00) · 매주 월요일(공휴일이면 다음 첫 평일), 1월 1일, 설날, 추석</dd></div>
+              <div><dt>연령</dt><dd>전 연령 (관측실은 연령 제한 없음 · 어린이 요금 7~12세)</dd></div>
+              <div><dt>주차</dt><dd>무료 (소형 약 100대·대형 약 10대)</dd></div>
+              <div><dt>예약</dt><dd>개인 예약 없이 현장 발권 · 단체는 온라인 접수 후 방문 · 문의 064-728-8900</dd></div>
+              <div><dt>팁</dt><dd>관측실은 맑은 날 야간에만 운영 · 관람 마감 90분 전 도착 권장 · 월별 체험 프로그램 별도</dd></div>
+              <div><dt>확인</dt><dd>2026-12-25 확인 · 출처: 공식 누리집(jejusi.go.kr)</dd></div>
+            </dl>
+  <div class="pc-links"><a class="pc-kakao-map" href="https://map.kakao.com/?q=%EC%A0%9C%EC%A3%BC%EB%B3%84%EB%B9%9B%EB%88%84%EB%A6%AC%EA%B3%B5%EC%9B%90" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#FEE500"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#2B7CFF" stroke="#1B1B1B" stroke-width=".6"/><circle cx="8" cy="6.45" r="1.15" fill="#fff"/></svg></span><span class="pc-map-label">카카오맵</span><span class="pc-ext" aria-hidden="true">↗</span></a><a class="pc-naver-map" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EB%B3%84%EB%B9%9B%EB%88%84%EB%A6%AC%EA%B3%B5%EC%9B%90" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#03C75A"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#fff"/><path d="M6.6 7.85V5.15h.95l1.5 1.75V5.15h.9v2.7h-.95L7.5 6.1v1.75z" fill="#03C75A"/></svg></span><span class="pc-map-label">네이버 지도</span></a><a href="https://www.jejusi.go.kr/star/main.do" target="_blank" rel="noopener">공식 ↗</a></div>
+</article>
+        <article class="place-card" id="place-137" data-res="W" data-region="jeju" data-type="spot" data-img-note="제주돌문화공원 공식 누리집" tabindex="0" role="button" aria-haspopup="dialog" aria-label="제주돌문화공원 상세 보기">
+  <div class="pc-thumb pc-thumb-spot"><img class="gf-thumb-img" src="assets/img/places/place-137.webp" width="400" height="400" alt="제주돌문화공원 사진" decoding="async"></div>
+  <div class="pc-top"><span class="pc-badge region">제주</span><span class="pc-badge spot">어른 5,000원 · 12세 이하 무료</span></div>
+  <h3>제주돌문화공원</h3>
+  <p class="pc-sub">제주 제주시 · 조천읍 남조로 2023</p>
+  <p class="pc-sum"><b>요금</b>어른 5,000원 / 청소년·군경 3,500원 / 만 12세 이하·65세 이상·장애인·국가유공자 등 무료 · 제주도민 50% · 단체(10명 이상) 어른 4,000·청소년 2,800원</p>
+  <p class="pc-sum"><b>운영</b>09:00~18:00 (매표 마감 17:00)</p>
+  <dl class="pc-meta">
+              <div><dt>요금</dt><dd>어른 5,000원 / 청소년·군경 3,500원 / 만 12세 이하·65세 이상·장애인·국가유공자 등 무료 · 제주도민 50% · 단체(10명 이상) 어른 4,000·청소년 2,800원</dd></div>
+              <div><dt>운영</dt><dd>09:00~18:00 (매표 마감 17:00) · 매주 월요일(월요일이 공휴일이면 다음의 첫 비공휴일), 1월 1일, 설날·추석 당일</dd></div>
+              <div><dt>연령</dt><dd>만 12세 이하 무료 · 어린이관 운영</dd></div>
+              <div><dt>주차</dt><dd>무료</dd></div>
+              <div><dt>예약</dt><dd>개인 예약 없이 현장 매표(온라인 관람권 있음) · 문화해설 064-710-7762 · 힐링전기차 064-710-7763~65</dd></div>
+              <div><dt>팁</dt><dd>돌박물관·설문대할망전시관·전통초가마을·오백장군갤러리·어린이관 · 관람 1시간 이상 · 2027-01-01 신정 휴원 안내(2026-12-23)</dd></div>
+              <div><dt>확인</dt><dd>2026-12-25 확인 · 출처: 공식 누리집(jeju.go.kr)</dd></div>
+            </dl>
+  <div class="pc-links"><a class="pc-kakao-map" href="https://map.kakao.com/?q=%EC%A0%9C%EC%A3%BC%EB%8F%8C%EB%AC%B8%ED%99%94%EA%B3%B5%EC%9B%90" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#FEE500"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#2B7CFF" stroke="#1B1B1B" stroke-width=".6"/><circle cx="8" cy="6.45" r="1.15" fill="#fff"/></svg></span><span class="pc-map-label">카카오맵</span><span class="pc-ext" aria-hidden="true">↗</span></a><a class="pc-naver-map" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EB%8F%8C%EB%AC%B8%ED%99%94%EA%B3%B5%EC%9B%90" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#03C75A"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#fff"/><path d="M6.6 7.85V5.15h.95l1.5 1.75V5.15h.9v2.7h-.95L7.5 6.1v1.75z" fill="#03C75A"/></svg></span><span class="pc-map-label">네이버 지도</span></a><a href="https://www.jeju.go.kr/jejustonepark/index.htm" target="_blank" rel="noopener">공식 ↗</a></div>
+</article>
+        <article class="place-card" id="place-138" data-res="W" data-region="incheon" data-type="spot" data-img-note="국립생물자원관 공식 누리집" tabindex="0" role="button" aria-haspopup="dialog" aria-label="국립생물자원관 상세 보기">
+  <div class="pc-thumb pc-thumb-spot"><img class="gf-thumb-img" src="assets/img/places/place-138.webp" width="400" height="400" alt="국립생물자원관 사진" decoding="async"></div>
+  <div class="pc-top"><span class="pc-badge region">인천·강원</span><span class="pc-badge spot">무료</span></div>
+  <h3>국립생물자원관</h3>
+  <p class="pc-sub">인천 서구 · 환경로 42</p>
+  <p class="pc-sum"><b>요금</b>무료 (주차 무료)</p>
+  <p class="pc-sum"><b>운영</b>09:30~17:30 (입장 마감 17:00)</p>
+  <dl class="pc-meta">
+              <div><dt>요금</dt><dd>무료 (주차 무료)</dd></div>
+              <div><dt>운영</dt><dd>09:30~17:30 (입장 마감 17:00) · 매주 월요일, 1월 1일, 설날·추석 당일 및 전날</dd></div>
+              <div><dt>연령</dt><dd>전 연령 (어린이 생생채움 운영 · 36개월 미만 유모차 무료 대여)</dd></div>
+              <div><dt>주차</dt><dd>무료 (생생채움 관람객 주차장 · 검암역 무료 셔틀버스)</dd></div>
+              <div><dt>예약</dt><dd>개인 예약 없이 입장 · 10인 이상 단체는 방문 3일 전까지 인터넷 예약 필수 · 문의 032-590-7190</dd></div>
+              <div><dt>팁</dt><dd>기획전시: 염생식물(~2027-03-28), 소금 위에 피어난 식물(~2027-03-31), 숏플 vol.3(~2027-02-28) · 전시관람 문의 032-590-7190</dd></div>
+              <div><dt>확인</dt><dd>2026-12-25 확인 · 출처: 공식 누리집(nibr.go.kr)</dd></div>
+            </dl>
+  <div class="pc-links"><a class="pc-kakao-map" href="https://map.kakao.com/?q=%EA%B5%AD%EB%A6%BD%EC%83%9D%EB%AC%BC%EC%9E%90%EC%9B%90%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#FEE500"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#2B7CFF" stroke="#1B1B1B" stroke-width=".6"/><circle cx="8" cy="6.45" r="1.15" fill="#fff"/></svg></span><span class="pc-map-label">카카오맵</span><span class="pc-ext" aria-hidden="true">↗</span></a><a class="pc-naver-map" href="https://map.naver.com/p/search/%EA%B5%AD%EB%A6%BD%EC%83%9D%EB%AC%BC%EC%9E%90%EC%9B%90%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#03C75A"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#fff"/><path d="M6.6 7.85V5.15h.95l1.5 1.75V5.15h.9v2.7h-.95L7.5 6.1v1.75z" fill="#03C75A"/></svg></span><span class="pc-map-label">네이버 지도</span></a><a href="https://www.nibr.go.kr/cmn/sym/mnu/mpm/1150400001/htmlMenuView.do" target="_blank" rel="noopener">공식 ↗</a></div>
+</article>
+        <article class="place-card" id="place-139" data-res="W" data-region="incheon" data-type="spot" data-img-note="부평굴포누리 기후변화체험관 공식 누리집" tabindex="0" role="button" aria-haspopup="dialog" aria-label="부평굴포누리 기후변화체험관 상세 보기">
+  <div class="pc-thumb pc-thumb-spot"><img class="gf-thumb-img" src="assets/img/places/place-139.webp" width="400" height="400" alt="부평굴포누리 기후변화체험관 사진" decoding="async"></div>
+  <div class="pc-top"><span class="pc-badge region">인천·강원</span><span class="pc-badge spot">무료</span></div>
+  <h3>부평굴포누리 기후변화체험관</h3>
+  <p class="pc-sub">인천 부평구 · 장제로 267</p>
+  <p class="pc-sum"><b>요금</b>무료</p>
+  <p class="pc-sum"><b>운영</b>동절기(11~2월) 09:00~17:00 (입장 마감 16:00) / 하절기(3~10월) 09:00~18:00 (입장 17:00)</p>
+  <dl class="pc-meta">
+              <div><dt>요금</dt><dd>무료</dd></div>
+              <div><dt>운영</dt><dd>동절기(11~2월) 09:00~17:00 (입장 마감 16:00) / 하절기(3~10월) 09:00~18:00 (입장 17:00) · 매주 월요일, 1월 1일, 설날·추석 당일 (2026-12-25 정상 운영)</dd></div>
+              <div><dt>연령</dt><dd>전 연령 (유아·어린이 동반 가족 자유관람)</dd></div>
+              <div><dt>주차</dt><dd>체험관 주차장 있으나 매우 협소(&#x27;항시 만차 가능성&#x27; — 대중교통 권장) · 대안: 신트리공원 공영주차장(30분 400원, 1일 4,000원)</dd></div>
+              <div><dt>예약</dt><dd>20명 이하 개인·가족은 예약 없이 자유관람 · 10인 이상 단체·관람해설·주말 관람프로그램·교육은 홈페이지 인터넷 사전예약(분기 첫날 0시 오픈, 2027년 1분기는 2026-12-01 오픈) · 문의 032-509-3901~3</dd></div>
+              <div><dt>팁</dt><dd>지하철 7호선 굴포천역 6번 출구 도보 5분 · 활동지 퀴즈 코스(&#x27;녹색지구를 위한 편지&#x27;)</dd></div>
+              <div><dt>확인</dt><dd>2026-12-25 확인 · 출처: 공식 누리집(portal.icbp.go.kr)</dd></div>
+            </dl>
+  <div class="pc-links"><a class="pc-kakao-map" href="https://map.kakao.com/?q=%EB%B6%80%ED%8F%89%EA%B5%B4%ED%8F%AC%EB%88%84%EB%A6%AC%20%EA%B8%B0%ED%9B%84%EB%B3%80%ED%99%94%EC%B2%B4%ED%97%98%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#FEE500"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#2B7CFF" stroke="#1B1B1B" stroke-width=".6"/><circle cx="8" cy="6.45" r="1.15" fill="#fff"/></svg></span><span class="pc-map-label">카카오맵</span><span class="pc-ext" aria-hidden="true">↗</span></a><a class="pc-naver-map" href="https://map.naver.com/p/search/%EB%B6%80%ED%8F%89%EA%B5%B4%ED%8F%AC%EB%88%84%EB%A6%AC%20%EA%B8%B0%ED%9B%84%EB%B3%80%ED%99%94%EC%B2%B4%ED%97%98%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#03C75A"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#fff"/><path d="M6.6 7.85V5.15h.95l1.5 1.75V5.15h.9v2.7h-.95L7.5 6.1v1.75z" fill="#03C75A"/></svg></span><span class="pc-map-label">네이버 지도</span></a><a href="https://portal.icbp.go.kr/bpgncce/" target="_blank" rel="noopener">공식 ↗</a></div>
+</article>
+        <article class="place-card" id="place-140" data-res="W" data-region="incheon" data-type="spot" data-img-note="국립세계문자박물관 공식 누리집" tabindex="0" role="button" aria-haspopup="dialog" aria-label="국립세계문자박물관 상세 보기">
+  <div class="pc-thumb pc-thumb-spot"><img class="gf-thumb-img" src="assets/img/places/place-140.webp" width="400" height="400" alt="국립세계문자박물관 사진" decoding="async"></div>
+  <div class="pc-top"><span class="pc-badge region">인천·강원</span><span class="pc-badge spot">무료 · 상설전시</span></div>
+  <h3>국립세계문자박물관</h3>
+  <p class="pc-sub">인천 연수구 · 센트럴로 217</p>
+  <p class="pc-sum"><b>요금</b>상설전시 무료 (유료 기획전시 별도)</p>
+  <p class="pc-sum"><b>운영</b>화~일 10:00~18:00 (입장 마감 17:30)</p>
+  <dl class="pc-meta">
+              <div><dt>요금</dt><dd>상설전시 무료 (유료 기획전시 별도)</dd></div>
+              <div><dt>운영</dt><dd>화~일 10:00~18:00 (입장 마감 17:30) · 매주 월요일(월요일이 공휴일이면 당일 개관 후 다음날 휴관), 1월 1일, 설날·추석 당일</dd></div>
+              <div><dt>연령</dt><dd>전 연령 · 문자 나라 놀이터 4~7세, 아장아장 놀이터 36개월 미만 (어린이는 보호자 동반)</dd></div>
+              <div><dt>주차</dt><dd>옥외 72대·지하 79대(전기차 8대) · 최초 30분 600원, 이후 15분당 300원, 1일 최대 6,000원 · 다자녀 50%</dd></div>
+              <div><dt>예약</dt><dd>개인 상설전시·문자 나라 놀이터 예약 없이 관람(어린이 단체는 평일 사전예약) · 문의 032-290-2000</dd></div>
+              <div><dt>팁</dt><dd>인천1호선 센트럴파크역 3번 출구 도보 약 8분(536m) · 유모차·휠체어 대여(24개월 이하 유아)</dd></div>
+              <div><dt>확인</dt><dd>2026-12-25 확인 · 출처: 공식 누리집(mow.or.kr)</dd></div>
+            </dl>
+  <div class="pc-links"><a class="pc-kakao-map" href="https://map.kakao.com/?q=%EA%B5%AD%EB%A6%BD%EC%84%B8%EA%B3%84%EB%AC%B8%EC%9E%90%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#FEE500"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#2B7CFF" stroke="#1B1B1B" stroke-width=".6"/><circle cx="8" cy="6.45" r="1.15" fill="#fff"/></svg></span><span class="pc-map-label">카카오맵</span><span class="pc-ext" aria-hidden="true">↗</span></a><a class="pc-naver-map" href="https://map.naver.com/p/search/%EA%B5%AD%EB%A6%BD%EC%84%B8%EA%B3%84%EB%AC%B8%EC%9E%90%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#03C75A"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#fff"/><path d="M6.6 7.85V5.15h.95l1.5 1.75V5.15h.9v2.7h-.95L7.5 6.1v1.75z" fill="#03C75A"/></svg></span><span class="pc-map-label">네이버 지도</span></a><a href="https://www.mow.or.kr/kor/sub01_01.do" target="_blank" rel="noopener">공식 ↗</a></div>
+</article>
+        <article class="place-card" id="place-141" data-res="W" data-region="incheon" data-type="spot" data-img-note="애니메이션박물관 공식 누리집" tabindex="0" role="button" aria-haspopup="dialog" aria-label="춘천 애니메이션박물관·토이로봇관 상세 보기">
+  <div class="pc-thumb pc-thumb-spot"><img class="gf-thumb-img" src="assets/img/places/place-141.webp" width="400" height="400" alt="춘천 애니메이션박물관·토이로봇관 사진" decoding="async"></div>
+  <div class="pc-top"><span class="pc-badge region">인천·강원</span><span class="pc-badge spot">통합권 7,000원 · 24개월 미만 무료</span></div>
+  <h3>춘천 애니메이션박물관·토이로봇관</h3>
+  <p class="pc-sub">강원 춘천시 · 서면 박사로 854</p>
+  <p class="pc-sum"><b>요금</b>통합관람권 개인 7,000원 / 단체(20인 이상) 5,600원 / 춘천시민 5,000원 · 24개월 미만 무료 · 매월 마지막 주 수요일 &#x27;문화가 있는 날&#x27; 20% 할인(7월·공휴일 제외) · 다자녀 20%</p>
+  <p class="pc-sum"><b>운영</b>화~일 10:00~18:00 (입장 마감 17:00 · 평일 토이로봇관 12:00~13:00 휴게)</p>
+  <dl class="pc-meta">
+              <div><dt>요금</dt><dd>통합관람권 개인 7,000원 / 단체(20인 이상) 5,600원 / 춘천시민 5,000원 · 24개월 미만 무료 · 매월 마지막 주 수요일 &#x27;문화가 있는 날&#x27; 20% 할인(7월·공휴일 제외) · 다자녀 20%</dd></div>
+              <div><dt>운영</dt><dd>화~일 10:00~18:00 (입장 마감 17:00 · 평일 토이로봇관 12:00~13:00 휴게) · 매주 월요일(월요일이 공휴일이면 다음날), 1월 1일, 설날·추석 당일</dd></div>
+              <div><dt>연령</dt><dd>전 연령 동일 요금 (24개월 미만 무료)</dd></div>
+              <div><dt>주차</dt><dd>무료 (약 350대, 장애인 10면)</dd></div>
+              <div><dt>예약</dt><dd>사전예약·현장 발권 모두 가능 · 온라인 예매는 당일 15:00까지(예매 후 1시간 후 사용) · 문의 033-245-6470(애니메이션박물관)·033-245-6460(토이로봇관)</dd></div>
+              <div><dt>팁</dt><dd>관람 소요 약 1.5~2시간 · 오후 4시 이전 입장 권장</dd></div>
+              <div><dt>확인</dt><dd>2026-12-25 확인 · 출처: 공식 누리집(gica.or.kr)</dd></div>
+            </dl>
+  <div class="pc-links"><a class="pc-kakao-map" href="https://map.kakao.com/?q=%EC%B6%98%EC%B2%9C%20%EC%95%A0%EB%8B%88%EB%A9%94%EC%9D%B4%EC%85%98%EB%B0%95%EB%AC%BC%EA%B4%80%C2%B7%ED%86%A0%EC%9D%B4%EB%A1%9C%EB%B4%87%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#FEE500"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#2B7CFF" stroke="#1B1B1B" stroke-width=".6"/><circle cx="8" cy="6.45" r="1.15" fill="#fff"/></svg></span><span class="pc-map-label">카카오맵</span><span class="pc-ext" aria-hidden="true">↗</span></a><a class="pc-naver-map" href="https://map.naver.com/p/search/%EC%B6%98%EC%B2%9C%20%EC%95%A0%EB%8B%88%EB%A9%94%EC%9D%B4%EC%85%98%EB%B0%95%EB%AC%BC%EA%B4%80%C2%B7%ED%86%A0%EC%9D%B4%EB%A1%9C%EB%B4%87%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#03C75A"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#fff"/><path d="M6.6 7.85V5.15h.95l1.5 1.75V5.15h.9v2.7h-.95L7.5 6.1v1.75z" fill="#03C75A"/></svg></span><span class="pc-map-label">네이버 지도</span></a><a href="https://www.gica.or.kr/Ani/index" target="_blank" rel="noopener">공식 ↗</a></div>
+</article>
+        <article class="place-card" id="place-142" data-res="W" data-region="incheon" data-type="spot" data-img-note="속초시립박물관 공식 누리집" tabindex="0" role="button" aria-haspopup="dialog" aria-label="속초시립박물관·속초실향민문화촌 상세 보기">
+  <div class="pc-thumb pc-thumb-spot"><img class="gf-thumb-img" src="assets/img/places/place-142.webp" width="400" height="400" alt="속초시립박물관·속초실향민문화촌 사진" decoding="async"></div>
+  <div class="pc-top"><span class="pc-badge region">인천·강원</span><span class="pc-badge spot">일반 2,000원 · 미취학 무료</span></div>
+  <h3>속초시립박물관·속초실향민문화촌</h3>
+  <p class="pc-sub">강원 속초시 · 신흥2길 16</p>
+  <p class="pc-sum"><b>요금</b>개인 일반 2,000원 / 청소년·군인 1,500원 / 어린이 700원 · 단체(30인 이상) 1,500·1,000·500원 · 미취학·65세 이상·속초시민 등 무료</p>
+  <p class="pc-sum"><b>운영</b>동절기(11~2월) 09:00~17:00 (입장 마감 16:00) / 하절기(3~10월) 09:00~18:00 (입장 17:00)</p>
+  <dl class="pc-meta">
+              <div><dt>요금</dt><dd>개인 일반 2,000원 / 청소년·군인 1,500원 / 어린이 700원 · 단체(30인 이상) 1,500·1,000·500원 · 미취학·65세 이상·속초시민 등 무료</dd></div>
+              <div><dt>운영</dt><dd>동절기(11~2월) 09:00~17:00 (입장 마감 16:00) / 하절기(3~10월) 09:00~18:00 (입장 17:00) · 매주 월요일, 1월 1일</dd></div>
+              <div><dt>연령</dt><dd>전 연령 (제3전시실 어린이 눈높이 민속체험실·놀이체험·공방)</dd></div>
+              <div><dt>주차</dt><dd>무료 (약 80대, 장애인 4면)</dd></div>
+              <div><dt>예약</dt><dd>개인 예약 없이 현장 매표(단체·체험 프로그램 사전 문의) · 문의 033-639-2974</dd></div>
+              <div><dt>팁</dt><dd>실향민문화촌·발해역사관·노리숲길 · 수유실(2층), 유모차·휠체어 대여(2대씩)</dd></div>
+              <div><dt>확인</dt><dd>2026-12-25 확인 · 출처: 공식 누리집(sokcho.go.kr)</dd></div>
+            </dl>
+  <div class="pc-links"><a class="pc-kakao-map" href="https://map.kakao.com/?q=%EC%86%8D%EC%B4%88%EC%8B%9C%EB%A6%BD%EB%B0%95%EB%AC%BC%EA%B4%80%C2%B7%EC%86%8D%EC%B4%88%EC%8B%A4%ED%96%A5%EB%AF%BC%EB%AC%B8%ED%99%94%EC%B4%8C" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#FEE500"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#2B7CFF" stroke="#1B1B1B" stroke-width=".6"/><circle cx="8" cy="6.45" r="1.15" fill="#fff"/></svg></span><span class="pc-map-label">카카오맵</span><span class="pc-ext" aria-hidden="true">↗</span></a><a class="pc-naver-map" href="https://map.naver.com/p/search/%EC%86%8D%EC%B4%88%EC%8B%9C%EB%A6%BD%EB%B0%95%EB%AC%BC%EA%B4%80%C2%B7%EC%86%8D%EC%B4%88%EC%8B%A4%ED%96%A5%EB%AF%BC%EB%AC%B8%ED%99%94%EC%B4%8C" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#03C75A"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#fff"/><path d="M6.6 7.85V5.15h.95l1.5 1.75V5.15h.9v2.7h-.95L7.5 6.1v1.75z" fill="#03C75A"/></svg></span><span class="pc-map-label">네이버 지도</span></a><a href="https://www.sokcho.go.kr/ct/museum" target="_blank" rel="noopener">공식 ↗</a></div>
+</article>
+        <article class="place-card" id="place-143" data-res="W" data-region="chungcheong" data-type="spot" data-img-note="청주랜드 공식 누리집" tabindex="0" role="button" aria-haspopup="dialog" aria-label="청주랜드 (어린이회관·어린이체험관·동물원) 상세 보기">
+  <div class="pc-thumb pc-thumb-spot"><img class="gf-thumb-img" src="assets/img/places/place-143.webp" width="400" height="400" alt="청주랜드 (어린이회관·어린이체험관·동물원) 사진" decoding="async"></div>
+  <div class="pc-top"><span class="pc-badge region">충청</span><span class="pc-badge spot">어린이회관 무료 · 체험관 4,000원</span></div>
+  <h3>청주랜드 (어린이회관·어린이체험관·동물원)</h3>
+  <p class="pc-sub">충북 청주시 상당구 · 명암로 171</p>
+  <p class="pc-sum"><b>요금</b>어린이회관 무료 · 어린이체험관 36개월 미만 무료, 36개월 이상 4,000원 · 동물원 어린이 500원·청소년 800원·성인 1,000원</p>
+  <p class="pc-sum"><b>운영</b>09:00~18:00 (입장 마감 17:00)</p>
+  <dl class="pc-meta">
+              <div><dt>요금</dt><dd>어린이회관 무료 · 어린이체험관 36개월 미만 무료, 36개월 이상 4,000원 · 동물원 어린이 500원·청소년 800원·성인 1,000원</dd></div>
+              <div><dt>운영</dt><dd>09:00~18:00 (입장 마감 17:00) · 매주 월요일, 1월 1일, 설날, 추석</dd></div>
+              <div><dt>연령</dt><dd>전 연령 (어린이체험관 36개월 이상)</dd></div>
+              <div><dt>주차</dt><dd>무료</dd></div>
+              <div><dt>예약</dt><dd>개인 예약 없이 현장 · 문의 043-201-4863(주말·공휴일 043-201-4869·4880)</dd></div>
+              <div><dt>팁</dt><dd>어린이회관 제2관이 어린이체험관 · 동물원·놀이시설 함께 운영</dd></div>
+              <div><dt>확인</dt><dd>2026-12-25 확인 · 출처: 공식 누리집(cheongju.go.kr)</dd></div>
+            </dl>
+  <div class="pc-links"><a class="pc-kakao-map" href="https://map.kakao.com/?q=%EC%B2%AD%EC%A3%BC%EB%9E%9C%EB%93%9C%20%28%EC%96%B4%EB%A6%B0%EC%9D%B4%ED%9A%8C%EA%B4%80%C2%B7%EC%96%B4%EB%A6%B0%EC%9D%B4%EC%B2%B4%ED%97%98%EA%B4%80%C2%B7%EB%8F%99%EB%AC%BC%EC%9B%90%29" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#FEE500"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#2B7CFF" stroke="#1B1B1B" stroke-width=".6"/><circle cx="8" cy="6.45" r="1.15" fill="#fff"/></svg></span><span class="pc-map-label">카카오맵</span><span class="pc-ext" aria-hidden="true">↗</span></a><a class="pc-naver-map" href="https://map.naver.com/p/search/%EC%B2%AD%EC%A3%BC%EB%9E%9C%EB%93%9C%20%28%EC%96%B4%EB%A6%B0%EC%9D%B4%ED%9A%8C%EA%B4%80%C2%B7%EC%96%B4%EB%A6%B0%EC%9D%B4%EC%B2%B4%ED%97%98%EA%B4%80%C2%B7%EB%8F%99%EB%AC%BC%EC%9B%90%29" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#03C75A"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#fff"/><path d="M6.6 7.85V5.15h.95l1.5 1.75V5.15h.9v2.7h-.95L7.5 6.1v1.75z" fill="#03C75A"/></svg></span><span class="pc-map-label">네이버 지도</span></a><a href="https://www.cheongju.go.kr/land/index.do" target="_blank" rel="noopener">공식 ↗</a></div>
+</article>
+        <article class="place-card" id="place-144" data-res="W" data-region="chungcheong" data-type="spot" data-img-note="위키미디어 공용 (hyolee2 · CC BY-SA 3.0)" tabindex="0" role="button" aria-haspopup="dialog" aria-label="청주고인쇄박물관 상세 보기">
+  <div class="pc-thumb pc-thumb-spot"><img class="gf-thumb-img" src="assets/img/places/place-144.webp" width="400" height="400" alt="청주고인쇄박물관 사진" decoding="async"></div>
+  <div class="pc-top"><span class="pc-badge region">충청</span><span class="pc-badge spot">무료 · 어린이체험실 4~7세</span></div>
+  <h3>청주고인쇄박물관</h3>
+  <p class="pc-sub">충북 청주시 흥덕구 · 직지대로 713</p>
+  <p class="pc-sum"><b>요금</b>무료</p>
+  <p class="pc-sum"><b>운영</b>09:00~18:00 · 어린이체험실 09:00~17:00(16:30 마감)</p>
+  <dl class="pc-meta">
+              <div><dt>요금</dt><dd>무료</dd></div>
+              <div><dt>운영</dt><dd>09:00~18:00 · 어린이체험실 09:00~17:00(16:30 마감) · 매주 월요일, 1월 1일, 설날·추석 당일은 14:00까지 휴관 후 14:00 개관</dd></div>
+              <div><dt>연령</dt><dd>전 연령 · 어린이체험실 만 4~7세 (시간당 30명, 현장 접수)</dd></div>
+              <div><dt>주차</dt><dd>유료(관람 시 3시간 무료 주차권) · 최초 30분 초과 500원, 10분당 200원, 1일 6,000원</dd></div>
+              <div><dt>예약</dt><dd>상시 관람 예약 없음 · 체험(납활자 인쇄 등) 사전예약 043-201-4288 · 문의 043-201-4266</dd></div>
+              <div><dt>팁</dt><dd>직지(直指)와 금속활자 인쇄문화 · 흥덕사지·근현대인쇄전시관·금속활자전수교육관 포함</dd></div>
+              <div><dt>확인</dt><dd>2026-12-25 확인 · 출처: 공식 누리집(cheongju.go.kr)</dd></div>
+            </dl>
+  <div class="pc-links"><a class="pc-kakao-map" href="https://map.kakao.com/?q=%EC%B2%AD%EC%A3%BC%EA%B3%A0%EC%9D%B8%EC%87%84%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#FEE500"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#2B7CFF" stroke="#1B1B1B" stroke-width=".6"/><circle cx="8" cy="6.45" r="1.15" fill="#fff"/></svg></span><span class="pc-map-label">카카오맵</span><span class="pc-ext" aria-hidden="true">↗</span></a><a class="pc-naver-map" href="https://map.naver.com/p/search/%EC%B2%AD%EC%A3%BC%EA%B3%A0%EC%9D%B8%EC%87%84%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#03C75A"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#fff"/><path d="M6.6 7.85V5.15h.95l1.5 1.75V5.15h.9v2.7h-.95L7.5 6.1v1.75z" fill="#03C75A"/></svg></span><span class="pc-map-label">네이버 지도</span></a><a href="https://www.cheongju.go.kr/jikjiworld/index.do" target="_blank" rel="noopener">공식 ↗</a></div>
+</article>
+        <article class="place-card" id="place-145" data-res="W" data-region="chungcheong" data-type="spot" data-img-note="국립부여박물관 공식 누리집" tabindex="0" role="button" aria-haspopup="dialog" aria-label="국립부여박물관 (어린이박물관) 상세 보기">
+  <div class="pc-thumb pc-thumb-spot"><img class="gf-thumb-img" src="assets/img/places/place-145.webp" width="400" height="400" alt="국립부여박물관 (어린이박물관) 사진" decoding="async"></div>
+  <div class="pc-top"><span class="pc-badge region">충청</span><span class="pc-badge spot">무료 · 어린이박물관</span></div>
+  <h3>국립부여박물관 (어린이박물관)</h3>
+  <p class="pc-sub">충남 부여군 · 부여읍 금성로 5</p>
+  <p class="pc-sum"><b>요금</b>무료 (주차 무료)</p>
+  <p class="pc-sum"><b>운영</b>09:00~18:00 (입장 마감 17:30) · 어린이박물관 1일 6회: 09:30~10:20 / 10:30~11:20 / 13:30~14:20 / 14:30~15:20 / 15:30~16:20 / 16:30~17:20 (회차당 70명, 한 가족 최대 5명)</p>
+  <dl class="pc-meta">
+              <div><dt>요금</dt><dd>무료 (주차 무료)</dd></div>
+              <div><dt>운영</dt><dd>09:00~18:00 (입장 마감 17:30) · 어린이박물관 1일 6회: 09:30~10:20 / 10:30~11:20 / 13:30~14:20 / 14:30~15:20 / 15:30~16:20 / 16:30~17:20 (회차당 70명, 한 가족 최대 5명) · 매주 월요일, 1월 1일, 설날·추석 당일 (월요일이 공휴일이면 다음 첫 평일)</dd></div>
+              <div><dt>연령</dt><dd>어린이 동반 가족 (어린이 없이 성인만·성인 없이 어린이만 입장 불가)</dd></div>
+              <div><dt>주차</dt><dd>무료 (소형 82대·대형 29대, 전기차 2면)</dd></div>
+              <div><dt>예약</dt><dd>2026-07-28~2027-01-24 어린이박물관 사전예약 불가 → 사비마루 공연장 키오스크에서 당일 QR 무료입장권 발권(오전 9시 오픈, 선착순) · 문의 041-830-8431·8439</dd></div>
+              <div><dt>팁</dt><dd>상설전시실 개편 휴관(~2027-01-25), 백제대향로관·어린이박물관만 운영 · 방문 예정 시간 20분 경과 시 예약 취소</dd></div>
+              <div><dt>확인</dt><dd>2026-12-25 확인 · 출처: 공식 누리집(buyeo.museum.go.kr)</dd></div>
+            </dl>
+  <div class="pc-links"><a class="pc-kakao-map" href="https://map.kakao.com/?q=%EA%B5%AD%EB%A6%BD%EB%B6%80%EC%97%AC%EB%B0%95%EB%AC%BC%EA%B4%80%20%28%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%B0%95%EB%AC%BC%EA%B4%80%29" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#FEE500"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#2B7CFF" stroke="#1B1B1B" stroke-width=".6"/><circle cx="8" cy="6.45" r="1.15" fill="#fff"/></svg></span><span class="pc-map-label">카카오맵</span><span class="pc-ext" aria-hidden="true">↗</span></a><a class="pc-naver-map" href="https://map.naver.com/p/search/%EA%B5%AD%EB%A6%BD%EB%B6%80%EC%97%AC%EB%B0%95%EB%AC%BC%EA%B4%80%20%28%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%B0%95%EB%AC%BC%EA%B4%80%29" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#03C75A"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#fff"/><path d="M6.6 7.85V5.15h.95l1.5 1.75V5.15h.9v2.7h-.95L7.5 6.1v1.75z" fill="#03C75A"/></svg></span><span class="pc-map-label">네이버 지도</span></a><a href="https://buyeo.museum.go.kr/content.do?key=2301110011" target="_blank" rel="noopener">공식 ↗</a></div>
+</article>
+        <article class="place-card" id="place-146" data-res="W" data-region="chungcheong" data-type="spot" data-img-note="독립기념관 공식 누리집" tabindex="0" role="button" aria-haspopup="dialog" aria-label="독립기념관 상세 보기">
+  <div class="pc-thumb pc-thumb-spot"><img class="gf-thumb-img" src="assets/img/places/place-146.webp" width="400" height="400" alt="독립기념관 사진" decoding="async"></div>
+  <div class="pc-top"><span class="pc-badge region">충청</span><span class="pc-badge spot">무료</span></div>
+  <h3>독립기념관</h3>
+  <p class="pc-sub">충남 천안시 동남구 · 목천읍 독립기념관로 1</p>
+  <p class="pc-sum"><b>요금</b>무료 (일부 유료: 대한독립 부릉이 일반 5,000원·어린이 3,500원)</p>
+  <p class="pc-sum"><b>운영</b>동절기(11~2월) 09:30~17:00 (입장 마감 16:00) / 하절기(3~10월) 09:30~18:00 (입장 17:00)</p>
+  <dl class="pc-meta">
+              <div><dt>요금</dt><dd>무료 (일부 유료: 대한독립 부릉이 일반 5,000원·어린이 3,500원)</dd></div>
+              <div><dt>운영</dt><dd>동절기(11~2월) 09:30~17:00 (입장 마감 16:00) / 하절기(3~10월) 09:30~18:00 (입장 17:00) · 매주 월요일(공휴일이면 정상 운영) · 상설전시관 외 야외전시·쉼터는 개방</dd></div>
+              <div><dt>연령</dt><dd>전 연령</dd></div>
+              <div><dt>주차</dt><dd>유료: 소형 2,000원 / 경차 1,000원 / 대형 3,000원 (약 1,354면)</dd></div>
+              <div><dt>예약</dt><dd>개인 예약 없이 관람 · 단체·해설 문의 041-560-0114</dd></div>
+              <div><dt>팁</dt><dd>7개 전시관(겨레의 집 등)과 야외전시 · 겨레의 탑~전시관 거리가 멀어 셔틀(부릉이) 이용 가능</dd></div>
+              <div><dt>확인</dt><dd>2026-12-25 확인 · 출처: 공식 누리집(i815.or.kr)</dd></div>
+            </dl>
+  <div class="pc-links"><a class="pc-kakao-map" href="https://map.kakao.com/?q=%EB%8F%85%EB%A6%BD%EA%B8%B0%EB%85%90%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#FEE500"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#2B7CFF" stroke="#1B1B1B" stroke-width=".6"/><circle cx="8" cy="6.45" r="1.15" fill="#fff"/></svg></span><span class="pc-map-label">카카오맵</span><span class="pc-ext" aria-hidden="true">↗</span></a><a class="pc-naver-map" href="https://map.naver.com/p/search/%EB%8F%85%EB%A6%BD%EA%B8%B0%EB%85%90%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#03C75A"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#fff"/><path d="M6.6 7.85V5.15h.95l1.5 1.75V5.15h.9v2.7h-.95L7.5 6.1v1.75z" fill="#03C75A"/></svg></span><span class="pc-map-label">네이버 지도</span></a><a href="https://i815.or.kr/" target="_blank" rel="noopener">공식 ↗</a></div>
+</article>
+        <article class="place-card" id="place-147" data-res="W" data-region="chungcheong" data-type="spot" data-img-note="대전시민천문대 공식 누리집" tabindex="0" role="button" aria-haspopup="dialog" aria-label="대전시민천문대 상세 보기">
+  <div class="pc-thumb pc-thumb-spot"><img class="gf-thumb-img" src="assets/img/places/place-147.webp" width="400" height="400" alt="대전시민천문대 사진" decoding="async"></div>
+  <div class="pc-top"><span class="pc-badge region">충청</span><span class="pc-badge spot">무료</span></div>
+  <h3>대전시민천문대</h3>
+  <p class="pc-sub">대전 유성구 · 과학로 213-48</p>
+  <p class="pc-sum"><b>요금</b>무료 (주차 무료)</p>
+  <p class="pc-sum"><b>운영</b>14:00~22:00 (이용 마감 21:50 · 18:00~19:00은 전시실만 운영)</p>
+  <dl class="pc-meta">
+              <div><dt>요금</dt><dd>무료 (주차 무료)</dd></div>
+              <div><dt>운영</dt><dd>14:00~22:00 (이용 마감 21:50 · 18:00~19:00은 전시실만 운영) · 매주 월요일, 공휴일 다음 날, 명절 및 신정 연휴</dd></div>
+              <div><dt>연령</dt><dd>전 연령 · 천체투영관 만 5세 이상, 별 음악회·시낭송회 만 7세 이상 · 관측실은 연령 제한 없음</dd></div>
+              <div><dt>주차</dt><dd>무료 (경내 주차장)</dd></div>
+              <div><dt>예약</dt><dd>개인 예약 없이 관람 · 20인 이상 단체는 사전예약(전날까지) · 문의 042-863-8762 / 0507-1336-8762</dd></div>
+              <div><dt>팁</dt><dd>회차 14:25~21:50(8회차) · 천체투영관은 상영 시작 5분 전까지 입장 · 관람 1~1.5시간</dd></div>
+              <div><dt>확인</dt><dd>2026-12-25 확인 · 출처: 공식 누리집(djstar.kr)</dd></div>
+            </dl>
+  <div class="pc-links"><a class="pc-kakao-map" href="https://map.kakao.com/?q=%EB%8C%80%EC%A0%84%EC%8B%9C%EB%AF%BC%EC%B2%9C%EB%AC%B8%EB%8C%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#FEE500"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#2B7CFF" stroke="#1B1B1B" stroke-width=".6"/><circle cx="8" cy="6.45" r="1.15" fill="#fff"/></svg></span><span class="pc-map-label">카카오맵</span><span class="pc-ext" aria-hidden="true">↗</span></a><a class="pc-naver-map" href="https://map.naver.com/p/search/%EB%8C%80%EC%A0%84%EC%8B%9C%EB%AF%BC%EC%B2%9C%EB%AC%B8%EB%8C%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#03C75A"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#fff"/><path d="M6.6 7.85V5.15h.95l1.5 1.75V5.15h.9v2.7h-.95L7.5 6.1v1.75z" fill="#03C75A"/></svg></span><span class="pc-map-label">네이버 지도</span></a><a href="https://www.djstar.kr/" target="_blank" rel="noopener">공식 ↗</a></div>
+</article>
+        <article class="place-card" id="place-148" data-res="W" data-region="gyeongsang" data-type="spot" data-img-note="부산관광 아카이브 (공공누리 1유형)" tabindex="0" role="button" aria-haspopup="dialog" aria-label="국립해양박물관 상세 보기">
+  <div class="pc-thumb pc-thumb-spot"><img class="gf-thumb-img" src="assets/img/places/place-148.webp" width="400" height="400" alt="국립해양박물관 사진" decoding="async"></div>
+  <div class="pc-top"><span class="pc-badge region">경상</span><span class="pc-badge spot">무료 · 어린이박물관 무료</span></div>
+  <h3>국립해양박물관</h3>
+  <p class="pc-sub">부산 영도구 · 해양로301번길 45</p>
+  <p class="pc-sum"><b>요금</b>무료 (상설전시·어린이박물관·3층 수족관 무료) · 4D영상관 5,000원(단체 4,000·다자녀 4,000·장애인·국가유공자 2,000원, 키 100cm 미만 입장 불가)</p>
+  <p class="pc-sum"><b>운영</b>화~금 09:00~18:00 (입장 마감 17:30) / 토·일·공휴일 09:00~19:00 (입장 마감 18:30) · 어린이박물관 화~일 10:00~17:00 (1회 10:00~11:10 / 2회 11:30~12:40 / 3회 13:00~14:10 / 4회 14:30~15:40 / 5회 16:00~17:00)</p>
+  <dl class="pc-meta">
+              <div><dt>요금</dt><dd>무료 (상설전시·어린이박물관·3층 수족관 무료) · 4D영상관 5,000원(단체 4,000·다자녀 4,000·장애인·국가유공자 2,000원, 키 100cm 미만 입장 불가)</dd></div>
+              <div><dt>운영</dt><dd>화~금 09:00~18:00 (입장 마감 17:30) / 토·일·공휴일 09:00~19:00 (입장 마감 18:30) · 어린이박물관 화~일 10:00~17:00 (1회 10:00~11:10 / 2회 11:30~12:40 / 3회 13:00~14:10 / 4회 14:30~15:40 / 5회 16:00~17:00) · 매주 월요일(월요일이 공휴일이면 다음 평일)</dd></div>
+              <div><dt>연령</dt><dd>어린이박물관 6~10세 주 대상(회차별 접수) · 섬마을놀이터 5세 이하 유아 자유관람</dd></div>
+              <div><dt>주차</dt><dd>유료: 승용 기본 3시간 2,000원, 이후 10분당 100원, 1일 최대 10,000원 (305대, 30분 내 출차 무료)</dd></div>
+              <div><dt>예약</dt><dd>상설전시·수족관 개인 예약 없이 관람 · 어린이박물관 개인은 2층 안내데스크 현장 선착순 접수(누리집 서비스 중단 기간 2026-10-26~12-28 예정) · 단체는 평일 방문 2일 전 전화예약 · 문의 051-309-1900, 어린이박물관 051-309-1902</dd></div>
+              <div><dt>팁</dt><dd>공식 누리집 서비스 잠정 중단 안내(2026-10-26~점검·정비 완료 시까지, 예상 12-28 재개) · 박물관은 정상 운영</dd></div>
+              <div><dt>확인</dt><dd>2026-12-25 확인 · 출처: 공식 누리집(mmk.or.kr)</dd></div>
+            </dl>
+  <div class="pc-links"><a class="pc-kakao-map" href="https://map.kakao.com/?q=%EA%B5%AD%EB%A6%BD%ED%95%B4%EC%96%91%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#FEE500"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#2B7CFF" stroke="#1B1B1B" stroke-width=".6"/><circle cx="8" cy="6.45" r="1.15" fill="#fff"/></svg></span><span class="pc-map-label">카카오맵</span><span class="pc-ext" aria-hidden="true">↗</span></a><a class="pc-naver-map" href="https://map.naver.com/p/search/%EA%B5%AD%EB%A6%BD%ED%95%B4%EC%96%91%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#03C75A"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#fff"/><path d="M6.6 7.85V5.15h.95l1.5 1.75V5.15h.9v2.7h-.95L7.5 6.1v1.75z" fill="#03C75A"/></svg></span><span class="pc-map-label">네이버 지도</span></a><a href="https://www.mmk.or.kr/" target="_blank" rel="noopener">공식 ↗</a></div>
+</article>
+        <article class="place-card" id="place-149" data-res="W" data-region="gyeongsang" data-type="spot" data-img-note="국립부산과학관 공식 누리집" tabindex="0" role="button" aria-haspopup="dialog" aria-label="국립부산과학관 상세 보기">
+  <div class="pc-thumb pc-thumb-spot"><img class="gf-thumb-img" src="assets/img/places/place-149.webp" width="400" height="400" alt="국립부산과학관 사진" decoding="async"></div>
+  <div class="pc-top"><span class="pc-badge region">경상</span><span class="pc-badge spot">상설 성인 3,000원 · 6세 이하 무료</span></div>
+  <h3>국립부산과학관</h3>
+  <p class="pc-sub">부산 기장군 · 기장읍 동부산관광6로 59</p>
+  <p class="pc-sum"><b>요금</b>상설전시관 성인 3,000원 / 청소년(7~18세) 2,000원 / 13개월~6세 무료 · 어린이과학관 성인 2,000원 · 상설통합권 성인 4,000원·청소년 3,000원·유아 2,000원 · 새싹누리관 1,000원 · 천체투영관 1,500원 · 꼬마기차 1,000원 · 우대고객(65세 이상·장애인·국가유공자·기초수급자 등) 무료</p>
+  <p class="pc-sum"><b>운영</b>화~일 09:30~17:30 (발권 마감 16:30)</p>
+  <dl class="pc-meta">
+              <div><dt>요금</dt><dd>상설전시관 성인 3,000원 / 청소년(7~18세) 2,000원 / 13개월~6세 무료 · 어린이과학관 성인 2,000원 · 상설통합권 성인 4,000원·청소년 3,000원·유아 2,000원 · 새싹누리관 1,000원 · 천체투영관 1,500원 · 꼬마기차 1,000원 · 우대고객(65세 이상·장애인·국가유공자·기초수급자 등) 무료</dd></div>
+              <div><dt>운영</dt><dd>화~일 09:30~17:30 (발권 마감 16:30) · 매주 월요일(공휴일이면 그 다음날), 1월 1일, 설날·추석 당일</dd></div>
+              <div><dt>연령</dt><dd>전 연령 (새싹누리관 유아·보호자 · 어린이과학관·천체투영관·꼬마기차 3세 이상)</dd></div>
+              <div><dt>주차</dt><dd>2,000원 1일 정액 (후불, 카드 전용 · 09:00~18:00)</dd></div>
+              <div><dt>예약</dt><dd>개인 온라인 발권(당일 0시부터)·현장 발권 · 문의 1422-23</dd></div>
+              <div><dt>팁</dt><dd>동해선 오시리아역 1번 출구 → 버스 185 환승 · 2026 성탄절(12/25) 정상 운영 공지(2026-12-20)</dd></div>
+              <div><dt>확인</dt><dd>2026-12-25 확인 · 출처: 공식 누리집(sciport.or.kr)</dd></div>
+            </dl>
+  <div class="pc-links"><a class="pc-kakao-map" href="https://map.kakao.com/?q=%EA%B5%AD%EB%A6%BD%EB%B6%80%EC%82%B0%EA%B3%BC%ED%95%99%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#FEE500"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#2B7CFF" stroke="#1B1B1B" stroke-width=".6"/><circle cx="8" cy="6.45" r="1.15" fill="#fff"/></svg></span><span class="pc-map-label">카카오맵</span><span class="pc-ext" aria-hidden="true">↗</span></a><a class="pc-naver-map" href="https://map.naver.com/p/search/%EA%B5%AD%EB%A6%BD%EB%B6%80%EC%82%B0%EA%B3%BC%ED%95%99%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#03C75A"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#fff"/><path d="M6.6 7.85V5.15h.95l1.5 1.75V5.15h.9v2.7h-.95L7.5 6.1v1.75z" fill="#03C75A"/></svg></span><span class="pc-map-label">네이버 지도</span></a><a href="https://www.sciport.or.kr/kor/CMS/Contents/Contents.do?mCode=MN002" target="_blank" rel="noopener">공식 ↗</a></div>
+</article>
+        <article class="place-card" id="place-150" data-res="W" data-region="gyeongsang" data-type="spot" data-img-note="국립대구기상과학관 공식 누리집" tabindex="0" role="button" aria-haspopup="dialog" aria-label="국립대구기상과학관 상세 보기">
+  <div class="pc-thumb pc-thumb-spot"><img class="gf-thumb-img" src="assets/img/places/place-150.webp" width="400" height="400" alt="국립대구기상과학관 사진" decoding="async"></div>
+  <div class="pc-top"><span class="pc-badge region">경상</span><span class="pc-badge spot">성인 2,000원 · 6세 이하 무료</span></div>
+  <h3>국립대구기상과학관</h3>
+  <p class="pc-sub">대구 동구 · 효동로2길 10</p>
+  <p class="pc-sum"><b>요금</b>성인 2,000원 / 청소년·어린이(7~18세) 1,000원 / 6세 이하·65세 이상·우대고객 무료 · 단체(20인 이상) 성인 1,000·청소년·어린이 500원 · 다자녀·한부모·병역명문가 등 단체요금</p>
+  <p class="pc-sum"><b>운영</b>화~일 10:00~17:30 (입장 마감 17:00)</p>
+  <dl class="pc-meta">
+              <div><dt>요금</dt><dd>성인 2,000원 / 청소년·어린이(7~18세) 1,000원 / 6세 이하·65세 이상·우대고객 무료 · 단체(20인 이상) 성인 1,000·청소년·어린이 500원 · 다자녀·한부모·병역명문가 등 단체요금</dd></div>
+              <div><dt>운영</dt><dd>화~일 10:00~17:30 (입장 마감 17:00) · 매주 월요일(월요일이 공휴일이면 그 다음날), 1월 1일, 설날·추석 당일</dd></div>
+              <div><dt>연령</dt><dd>전 연령 (6세 이하 면제)</dd></div>
+              <div><dt>주차</dt><dd>무료 (소형 22대·전기차 2대·버스 2대·장애인 4대 · 부족 시 동촌유원지 3공영주차장)</dd></div>
+              <div><dt>예약</dt><dd>개인 예약 없이 관람 · 단체(20인 이상) 사전예약 필수 · 문의 053-953-0365</dd></div>
+              <div><dt>팁</dt><dd>대구지방기상청 방문 불가 · 킥보드·자전거 반입 금지</dd></div>
+              <div><dt>확인</dt><dd>2026-12-25 확인 · 출처: 공식 누리집(science.kma.go.kr)</dd></div>
+            </dl>
+  <div class="pc-links"><a class="pc-kakao-map" href="https://map.kakao.com/?q=%EA%B5%AD%EB%A6%BD%EB%8C%80%EA%B5%AC%EA%B8%B0%EC%83%81%EA%B3%BC%ED%95%99%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#FEE500"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#2B7CFF" stroke="#1B1B1B" stroke-width=".6"/><circle cx="8" cy="6.45" r="1.15" fill="#fff"/></svg></span><span class="pc-map-label">카카오맵</span><span class="pc-ext" aria-hidden="true">↗</span></a><a class="pc-naver-map" href="https://map.naver.com/p/search/%EA%B5%AD%EB%A6%BD%EB%8C%80%EA%B5%AC%EA%B8%B0%EC%83%81%EA%B3%BC%ED%95%99%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#03C75A"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#fff"/><path d="M6.6 7.85V5.15h.95l1.5 1.75V5.15h.9v2.7h-.95L7.5 6.1v1.75z" fill="#03C75A"/></svg></span><span class="pc-map-label">네이버 지도</span></a><a href="https://science.kma.go.kr/daegu/exhibit/info" target="_blank" rel="noopener">공식 ↗</a></div>
+</article>
+        <article class="place-card" id="place-151" data-res="R" data-region="gyeongsang" data-type="spot" data-img-note="국립경주박물관 어린이박물관 공식 누리집" tabindex="0" role="button" aria-haspopup="dialog" aria-label="국립경주박물관 어린이박물관 상세 보기">
+  <div class="pc-thumb pc-thumb-spot"><img class="gf-thumb-img" src="assets/img/places/place-151.webp" width="400" height="400" alt="국립경주박물관 어린이박물관 사진" decoding="async"></div>
+  <div class="pc-top"><span class="pc-badge region">경상</span><span class="pc-badge spot">무료 · 사전예약</span></div>
+  <h3>국립경주박물관 어린이박물관</h3>
+  <p class="pc-sub">경북 경주시 · 일정로 186</p>
+  <p class="pc-sum"><b>요금</b>무료</p>
+  <p class="pc-sum"><b>운영</b>어린이박물관 10:00~17:50 (1일 8회 · 회차 50분 · 회당 60명) / 국립경주박물관 10:00~18:00 (입장 17:30)</p>
+  <dl class="pc-meta">
+              <div><dt>요금</dt><dd>무료</dd></div>
+              <div><dt>운영</dt><dd>어린이박물관 10:00~17:50 (1일 8회 · 회차 50분 · 회당 60명) / 국립경주박물관 10:00~18:00 (입장 17:30) · 1월 1일, 설날·추석 당일, 기타 지정일 · 국립경주박물관 정기휴실 3·6·9·12월 둘째 월요일</dd></div>
+              <div><dt>연령</dt><dd>유아·어린이 (어린이 및 보호자 동반 · 1인당 최대 5명 예약)</dd></div>
+              <div><dt>주차</dt><dd>국립경주박물관 주차장 이용 (요금·운영시간 공식 안내 별도 확인 필요)</dd></div>
+              <div><dt>예약</dt><dd>인터넷 사전예약 필수(선착순, 현장 발권 불가 · 회당 60명) · 문의 054-740-7555</dd></div>
+              <div><dt>팁</dt><dd>전시 &lt;반짝반짝 신라, 두근두근 경주&gt; · 예약은 매시 20분까지 가능</dd></div>
+              <div><dt>확인</dt><dd>2026-12-25 확인 · 출처: 공식 누리집(gyeongju.museum.go.kr)</dd></div>
+            </dl>
+  <div class="pc-links"><a class="pc-kakao-map" href="https://map.kakao.com/?q=%EA%B5%AD%EB%A6%BD%EA%B2%BD%EC%A3%BC%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#FEE500"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#2B7CFF" stroke="#1B1B1B" stroke-width=".6"/><circle cx="8" cy="6.45" r="1.15" fill="#fff"/></svg></span><span class="pc-map-label">카카오맵</span><span class="pc-ext" aria-hidden="true">↗</span></a><a class="pc-naver-map" href="https://map.naver.com/p/search/%EA%B5%AD%EB%A6%BD%EA%B2%BD%EC%A3%BC%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#03C75A"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#fff"/><path d="M6.6 7.85V5.15h.95l1.5 1.75V5.15h.9v2.7h-.95L7.5 6.1v1.75z" fill="#03C75A"/></svg></span><span class="pc-map-label">네이버 지도</span></a><a href="https://gyeongju.museum.go.kr/kid/html/sub01/0103.html" target="_blank" rel="noopener">공식 ↗</a></div>
+</article>
+        <article class="place-card" id="place-152" data-res="W" data-region="gyeongsang" data-type="spot" data-img-note="국립낙동강생물자원관 공식 누리집" tabindex="0" role="button" aria-haspopup="dialog" aria-label="국립낙동강생물자원관 상세 보기">
+  <div class="pc-thumb pc-thumb-spot"><img class="gf-thumb-img" src="assets/img/places/place-152.webp" width="400" height="400" alt="국립낙동강생물자원관 사진" decoding="async"></div>
+  <div class="pc-top"><span class="pc-badge region">경상</span><span class="pc-badge spot">성인 3,000원 · 5~18세 2,000원</span></div>
+  <h3>국립낙동강생물자원관</h3>
+  <p class="pc-sub">경북 상주시 · 도남2길 137</p>
+  <p class="pc-sum"><b>요금</b>성인(19~64세) 3,000원 / 청소년·소인(5~18세) 2,000원 / 4세 이하·65세 이상·장애인·국가유공자·기초수급자 등 무료 · 상주시민·다자녀 50% · 4D영상관 1,000원</p>
+  <p class="pc-sum"><b>운영</b>09:30~17:30 (입장 마감 17:00)</p>
+  <dl class="pc-meta">
+              <div><dt>요금</dt><dd>성인(19~64세) 3,000원 / 청소년·소인(5~18세) 2,000원 / 4세 이하·65세 이상·장애인·국가유공자·기초수급자 등 무료 · 상주시민·다자녀 50% · 4D영상관 1,000원</dd></div>
+              <div><dt>운영</dt><dd>09:30~17:30 (입장 마감 17:00) · 매주 월요일(월요일이 공휴일이면 그 다음 평일), 1월 1일, 설날·추석 전일 및 당일, 설립일(6.3.)</dd></div>
+              <div><dt>연령</dt><dd>전 연령 (5~18세 소인 요금 · 4세 이하 무료)</dd></div>
+              <div><dt>주차</dt><dd>주차 가능 (요금 공식 페이지 확인 필요)</dd></div>
+              <div><dt>예약</dt><dd>개인 자유관람(현장 매표·온라인 매표) · 교육 프로그램 사전예약 · 문의 054-530-0780</dd></div>
+              <div><dt>팁</dt><dd>생물누리관 입구 좌측 무인 키오스크 · 유모차 대여·수유실(2층)</dd></div>
+              <div><dt>확인</dt><dd>2026-12-25 확인 · 출처: 공식 누리집(nnibr.re.kr)</dd></div>
+            </dl>
+  <div class="pc-links"><a class="pc-kakao-map" href="https://map.kakao.com/?q=%EA%B5%AD%EB%A6%BD%EB%82%99%EB%8F%99%EA%B0%95%EC%83%9D%EB%AC%BC%EC%9E%90%EC%9B%90%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#FEE500"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#2B7CFF" stroke="#1B1B1B" stroke-width=".6"/><circle cx="8" cy="6.45" r="1.15" fill="#fff"/></svg></span><span class="pc-map-label">카카오맵</span><span class="pc-ext" aria-hidden="true">↗</span></a><a class="pc-naver-map" href="https://map.naver.com/p/search/%EA%B5%AD%EB%A6%BD%EB%82%99%EB%8F%99%EA%B0%95%EC%83%9D%EB%AC%BC%EC%9E%90%EC%9B%90%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#03C75A"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#fff"/><path d="M6.6 7.85V5.15h.95l1.5 1.75V5.15h.9v2.7h-.95L7.5 6.1v1.75z" fill="#03C75A"/></svg></span><span class="pc-map-label">네이버 지도</span></a><a href="https://www.nnibr.re.kr/index.do?menu_id=00000012" target="_blank" rel="noopener">공식 ↗</a></div>
+</article>
+        <article class="place-card" id="place-153" data-res="W" data-region="jeolla" data-type="spot" data-img-note="국립나주박물관 공식 누리집" tabindex="0" role="button" aria-haspopup="dialog" aria-label="국립나주박물관 (어린이박물관) 상세 보기">
+  <div class="pc-thumb pc-thumb-spot"><img class="gf-thumb-img" src="assets/img/places/place-153.webp" width="400" height="400" alt="국립나주박물관 (어린이박물관) 사진" decoding="async"></div>
+  <div class="pc-top"><span class="pc-badge region">전라</span><span class="pc-badge spot">무료</span></div>
+  <h3>국립나주박물관 (어린이박물관)</h3>
+  <p class="pc-sub">전남광주 나주시 · 반남면 고분로 747</p>
+  <p class="pc-sum"><b>요금</b>무료 (일부 기획전시 유료 가능)</p>
+  <p class="pc-sum"><b>운영</b>09:00~18:00 (입장 17:30) · 어린이박물관 10:00~12:00(입장 11:30) / 13:00~17:30(입장 17:00), 12:00~13:00 휴게 · 실감콘텐츠체험관 10:00~18:00</p>
+  <dl class="pc-meta">
+              <div><dt>요금</dt><dd>무료 (일부 기획전시 유료 가능)</dd></div>
+              <div><dt>운영</dt><dd>09:00~18:00 (입장 17:30) · 어린이박물관 10:00~12:00(입장 11:30) / 13:00~17:30(입장 17:00), 12:00~13:00 휴게 · 실감콘텐츠체험관 10:00~18:00 · 매주 월요일, 1월 1일, 설날·추석 당일</dd></div>
+              <div><dt>연령</dt><dd>어린이 포함 가족 (성인 보호자 동반 필수 · 6세~초등 저학년 주 대상)</dd></div>
+              <div><dt>주차</dt><dd>주차 가능 (공식 페이지 주차 안내 확인 필요)</dd></div>
+              <div><dt>예약</dt><dd>개인 예약 없이 관람 · 단체(평일) 온라인 사전예약(회당 80명) · 문의 061-330-7878·7879</dd></div>
+              <div><dt>팁</dt><dd>마한 문화 · 실감콘텐츠 체험관·전시해설은 회차 예약 · 양말 착용</dd></div>
+              <div><dt>확인</dt><dd>2026-12-25 확인 · 출처: 공식 누리집(naju.museum.go.kr)</dd></div>
+            </dl>
+  <div class="pc-links"><a class="pc-kakao-map" href="https://map.kakao.com/?q=%EA%B5%AD%EB%A6%BD%EB%82%98%EC%A3%BC%EB%B0%95%EB%AC%BC%EA%B4%80%20%28%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%B0%95%EB%AC%BC%EA%B4%80%29" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#FEE500"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#2B7CFF" stroke="#1B1B1B" stroke-width=".6"/><circle cx="8" cy="6.45" r="1.15" fill="#fff"/></svg></span><span class="pc-map-label">카카오맵</span><span class="pc-ext" aria-hidden="true">↗</span></a><a class="pc-naver-map" href="https://map.naver.com/p/search/%EA%B5%AD%EB%A6%BD%EB%82%98%EC%A3%BC%EB%B0%95%EB%AC%BC%EA%B4%80%20%28%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%B0%95%EB%AC%BC%EA%B4%80%29" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#03C75A"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#fff"/><path d="M6.6 7.85V5.15h.95l1.5 1.75V5.15h.9v2.7h-.95L7.5 6.1v1.75z" fill="#03C75A"/></svg></span><span class="pc-map-label">네이버 지도</span></a><a href="https://naju.museum.go.kr/kor/sub01_01.do" target="_blank" rel="noopener">공식 ↗</a></div>
+</article>
+        <article class="place-card" id="place-154" data-res="R" data-region="jeolla" data-type="spot" data-img-note="위키미디어 공용 (Saigen Jiro · CC0)" tabindex="0" role="button" aria-haspopup="dialog" aria-label="국립광주박물관 어린이박물관 상세 보기">
+  <div class="pc-thumb pc-thumb-spot"><img class="gf-thumb-img" src="assets/img/places/place-154.webp" width="400" height="400" alt="국립광주박물관 어린이박물관 사진" decoding="async"></div>
+  <div class="pc-top"><span class="pc-badge region">전라</span><span class="pc-badge spot">무료 · 사전예약 권장</span></div>
+  <h3>국립광주박물관 어린이박물관</h3>
+  <p class="pc-sub">전남광주 북구 · 하서로 110</p>
+  <p class="pc-sum"><b>요금</b>무료</p>
+  <p class="pc-sum"><b>운영</b>10:00~17:00 (1일 5회: 10:00~10:50 / 11:10~12:00 / 13:00~14:00 / 14:30~15:30 / 16:00~17:00) · 유아놀이터 10:00~17:00(12:00~13:00 쉼)</p>
+  <dl class="pc-meta">
+              <div><dt>요금</dt><dd>무료</dd></div>
+              <div><dt>운영</dt><dd>10:00~17:00 (1일 5회: 10:00~10:50 / 11:10~12:00 / 13:00~14:00 / 14:30~15:30 / 16:00~17:00) · 유아놀이터 10:00~17:00(12:00~13:00 쉼) · 1월 1일, 설날·추석 당일, 9월·12월 둘째 월요일</dd></div>
+              <div><dt>연령</dt><dd>5세 이하 유아는 보호자 동반 · 유아놀이터 36개월 이하(예약 없이 상시)</dd></div>
+              <div><dt>주차</dt><dd>주차 가능 (박물관 주차장 · 요금 공식 페이지 확인 필요)</dd></div>
+              <div><dt>예약</dt><dd>개인: 온라인 사전예약 권장(회당 100명, 당일 현장 예약 가능 — 회차 시작 10분 후 미입장 인원 추가 입장) · 단체: 온라인 예약 필수(인솔자 포함 70명) · 문의 062-570-7048</dd></div>
+              <div><dt>팁</dt><dd>주말·공휴일 단체 예약 불가 · 유모차는 보관소 보관(회차 10명 이하 예외)</dd></div>
+              <div><dt>확인</dt><dd>2026-12-25 확인 · 출처: 공식 누리집(gwangju.museum.go.kr)</dd></div>
+            </dl>
+  <div class="pc-links"><a class="pc-kakao-map" href="https://map.kakao.com/?q=%EA%B5%AD%EB%A6%BD%EA%B4%91%EC%A3%BC%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#FEE500"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#2B7CFF" stroke="#1B1B1B" stroke-width=".6"/><circle cx="8" cy="6.45" r="1.15" fill="#fff"/></svg></span><span class="pc-map-label">카카오맵</span><span class="pc-ext" aria-hidden="true">↗</span></a><a class="pc-naver-map" href="https://map.naver.com/p/search/%EA%B5%AD%EB%A6%BD%EA%B4%91%EC%A3%BC%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#03C75A"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#fff"/><path d="M6.6 7.85V5.15h.95l1.5 1.75V5.15h.9v2.7h-.95L7.5 6.1v1.75z" fill="#03C75A"/></svg></span><span class="pc-map-label">네이버 지도</span></a><a href="https://gwangju.museum.go.kr/child/index.do" target="_blank" rel="noopener">공식 ↗</a></div>
+</article>
+        <article class="place-card" id="place-155" data-res="W" data-region="jeolla" data-type="spot" data-img-note="목포자연사박물관 공식 누리집" tabindex="0" role="button" aria-haspopup="dialog" aria-label="목포자연사박물관 상세 보기">
+  <div class="pc-thumb pc-thumb-spot"><img class="gf-thumb-img" src="assets/img/places/place-155.webp" width="400" height="400" alt="목포자연사박물관 사진" decoding="async"></div>
+  <div class="pc-top"><span class="pc-badge region">전라</span><span class="pc-badge spot">어른 3,000원 · 유치원생 500원</span></div>
+  <h3>목포자연사박물관</h3>
+  <p class="pc-sub">전남광주 목포시 · 남농로 135</p>
+  <p class="pc-sum"><b>요금</b>어른 3,000원 / 청소년·군인 2,000원 / 초등학생 1,000원 / 유치원생 500원 · 65세 이상·국가유공자·장애인(동행 1인)·목포시 거주 초등학생 이하 무료 · 목포시·신안군 거주자 50% · 4D영상관 2,000원</p>
+  <p class="pc-sum"><b>운영</b>09:00~18:00 (입장 마감 17:00) · 토·일·공휴일은 6~8월 1시간 연장</p>
+  <dl class="pc-meta">
+              <div><dt>요금</dt><dd>어른 3,000원 / 청소년·군인 2,000원 / 초등학생 1,000원 / 유치원생 500원 · 65세 이상·국가유공자·장애인(동행 1인)·목포시 거주 초등학생 이하 무료 · 목포시·신안군 거주자 50% · 4D영상관 2,000원</dd></div>
+              <div><dt>운영</dt><dd>09:00~18:00 (입장 마감 17:00) · 토·일·공휴일은 6~8월 1시간 연장 · 1월 1일, 매주 월요일(월요일이 공휴일·연휴면 그 다음날)</dd></div>
+              <div><dt>연령</dt><dd>전 연령</dd></div>
+              <div><dt>주차</dt><dd>무료 (관광통역안내소 앞 주차장 · 목포시공용주차장 약 100m)</dd></div>
+              <div><dt>예약</dt><dd>개인 예약 없이 현장 발권 · 단체 사전예약(4D영상관 061-270-4110) · 문의 061-270-4124 / 274-3655</dd></div>
+              <div><dt>팁</dt><dd>자연사관+문예역사관+생활도자박물관 통합 입장권 · 관람 1~1.5시간</dd></div>
+              <div><dt>확인</dt><dd>2026-12-25 확인 · 출처: 공식 누리집(museum.mokpo.go.kr)</dd></div>
+            </dl>
+  <div class="pc-links"><a class="pc-kakao-map" href="https://map.kakao.com/?q=%EB%AA%A9%ED%8F%AC%EC%9E%90%EC%97%B0%EC%82%AC%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#FEE500"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#2B7CFF" stroke="#1B1B1B" stroke-width=".6"/><circle cx="8" cy="6.45" r="1.15" fill="#fff"/></svg></span><span class="pc-map-label">카카오맵</span><span class="pc-ext" aria-hidden="true">↗</span></a><a class="pc-naver-map" href="https://map.naver.com/p/search/%EB%AA%A9%ED%8F%AC%EC%9E%90%EC%97%B0%EC%82%AC%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#03C75A"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#fff"/><path d="M6.6 7.85V5.15h.95l1.5 1.75V5.15h.9v2.7h-.95L7.5 6.1v1.75z" fill="#03C75A"/></svg></span><span class="pc-map-label">네이버 지도</span></a><a href="https://museum.mokpo.go.kr/" target="_blank" rel="noopener">공식 ↗</a></div>
+</article>
+        <article class="place-card" id="place-156" data-res="R" data-region="jeolla" data-type="spot" data-img-note="국립익산박물관 어린이박물관 공식 누리집" tabindex="0" role="button" aria-haspopup="dialog" aria-label="국립익산박물관 어린이박물관 상세 보기">
+  <div class="pc-thumb pc-thumb-spot"><img class="gf-thumb-img" src="assets/img/places/place-156.webp" width="400" height="400" alt="국립익산박물관 어린이박물관 사진" decoding="async"></div>
+  <div class="pc-top"><span class="pc-badge region">전라</span><span class="pc-badge spot">무료 · 사전예약</span></div>
+  <h3>국립익산박물관 어린이박물관</h3>
+  <p class="pc-sub">전북 익산시 · 금마면 미륵사지로 362</p>
+  <p class="pc-sum"><b>요금</b>무료 (주차 무료)</p>
+  <p class="pc-sum"><b>운영</b>어린이박물관 화~일 10:00~16:50 (회차제 5회 · 학기 중 평일 4회차: 10:00~10:50 / 11:00~11:50 / 14:00~14:50 / 15:00~15:50) · 박물관 09:00~18:00 (입장 17:30)</p>
+  <dl class="pc-meta">
+              <div><dt>요금</dt><dd>무료 (주차 무료)</dd></div>
+              <div><dt>운영</dt><dd>어린이박물관 화~일 10:00~16:50 (회차제 5회 · 학기 중 평일 4회차: 10:00~10:50 / 11:00~11:50 / 14:00~14:50 / 15:00~15:50) · 박물관 09:00~18:00 (입장 17:30) · 매주 월요일(공휴일이면 다음 평일), 1월 1일, 설날·추석 당일</dd></div>
+              <div><dt>연령</dt><dd>7~10세 주 대상 (어린이+보호자 동반 입장만 가능 · 성인 1인당 어린이 1~3인 권장)</dd></div>
+              <div><dt>주차</dt><dd>무료 (일반 69대·버스 8대·여성우선 15대·장애인 7대)</dd></div>
+              <div><dt>예약</dt><dd>어린이박물관 누리집 사전예약(회차당 40명, 1인 최대 5명) 또는 현장 키오스크(잔여 인원) · 단체 평일 수~금 예약필수 · 문의 063-830-0950</dd></div>
+              <div><dt>팁</dt><dd>11:50~13:30 정비 시간 · 1~2월·7~8월 방학기간 평일도 5회차 · 미취학 동반 시 보호자 주의</dd></div>
+              <div><dt>확인</dt><dd>2026-12-25 확인 · 출처: 공식 누리집(iksan.museum.go.kr)</dd></div>
+            </dl>
+  <div class="pc-links"><a class="pc-kakao-map" href="https://map.kakao.com/?q=%EA%B5%AD%EB%A6%BD%EC%9D%B5%EC%82%B0%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#FEE500"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#2B7CFF" stroke="#1B1B1B" stroke-width=".6"/><circle cx="8" cy="6.45" r="1.15" fill="#fff"/></svg></span><span class="pc-map-label">카카오맵</span><span class="pc-ext" aria-hidden="true">↗</span></a><a class="pc-naver-map" href="https://map.naver.com/p/search/%EA%B5%AD%EB%A6%BD%EC%9D%B5%EC%82%B0%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#03C75A"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#fff"/><path d="M6.6 7.85V5.15h.95l1.5 1.75V5.15h.9v2.7h-.95L7.5 6.1v1.75z" fill="#03C75A"/></svg></span><span class="pc-map-label">네이버 지도</span></a><a href="https://iksan.museum.go.kr/ismchild/html/sub01/0102.html" target="_blank" rel="noopener">공식 ↗</a></div>
+</article>
+        <article class="place-card" id="place-157" data-res="W" data-region="jeolla" data-type="spot" data-img-note="위키미디어 공용 (Trainholic · CC BY-SA 3.0)" tabindex="0" role="button" aria-haspopup="dialog" aria-label="광주시립미술관 (어린이미술관) 상세 보기">
+  <div class="pc-thumb pc-thumb-spot"><img class="gf-thumb-img" src="assets/img/places/place-157.webp" width="400" height="400" alt="광주시립미술관 (어린이미술관) 사진" decoding="async"></div>
+  <div class="pc-top"><span class="pc-badge region">전라</span><span class="pc-badge spot">무료</span></div>
+  <h3>광주시립미술관 (어린이미술관)</h3>
+  <p class="pc-sub">전남광주 북구 · 하서로 52</p>
+  <p class="pc-sum"><b>요금</b>무료 (특별 기획전시는 유료 가능)</p>
+  <p class="pc-sum"><b>운영</b>10:00~18:00</p>
+  <dl class="pc-meta">
+              <div><dt>요금</dt><dd>무료 (특별 기획전시는 유료 가능)</dd></div>
+              <div><dt>운영</dt><dd>10:00~18:00 · 매주 월요일, 1월 1일, 설날·추석 당일</dd></div>
+              <div><dt>연령</dt><dd>전 연령 (어린이미술관·어린이갤러리 운영)</dd></div>
+              <div><dt>주차</dt><dd>주차 가능 (장애인·임산부 주차석 있음 · 요금 공식 확인 필요)</dd></div>
+              <div><dt>예약</dt><dd>개인 예약 없이 관람 · 단체(20인 이상) 사전 연락 · 문의 062-613-7100</dd></div>
+              <div><dt>팁</dt><dd>2026 광주시립미술관 어린이갤러리 &lt;보다, 그리다. 나만의 그림&gt; 2026-03-31~2026-12-31(무료) · 국제 하이퍼리얼리즘(~2027-02-14), 한·중 수교 35주년 특별전(~2027-02-28), 하정웅청년작가초대전(~2027-02-28)</dd></div>
+              <div><dt>확인</dt><dd>2026-12-25 확인 · 출처: 공식 누리집(gjartmuse.jeonnam-gwangju.go.kr)</dd></div>
+            </dl>
+  <div class="pc-links"><a class="pc-kakao-map" href="https://map.kakao.com/?q=%EA%B4%91%EC%A3%BC%EC%8B%9C%EB%A6%BD%EB%AF%B8%EC%88%A0%EA%B4%80%20%28%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%AF%B8%EC%88%A0%EA%B4%80%29" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#FEE500"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#2B7CFF" stroke="#1B1B1B" stroke-width=".6"/><circle cx="8" cy="6.45" r="1.15" fill="#fff"/></svg></span><span class="pc-map-label">카카오맵</span><span class="pc-ext" aria-hidden="true">↗</span></a><a class="pc-naver-map" href="https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%EC%8B%9C%EB%A6%BD%EB%AF%B8%EC%88%A0%EA%B4%80%20%28%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%AF%B8%EC%88%A0%EA%B4%80%29" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#03C75A"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#fff"/><path d="M6.6 7.85V5.15h.95l1.5 1.75V5.15h.9v2.7h-.95L7.5 6.1v1.75z" fill="#03C75A"/></svg></span><span class="pc-map-label">네이버 지도</span></a><a href="https://gjartmuse.jeonnam-gwangju.go.kr/" target="_blank" rel="noopener">공식 ↗</a></div>
+</article>
+        <article class="place-card" id="place-158" data-res="R" data-region="seoul" data-type="spot" data-img-note="서울생활사박물관 공식 누리집" tabindex="0" role="button" aria-haspopup="dialog" aria-label="서울생활사박물관 어린이체험실 「옴팡」 (서울형 키즈카페 시립 옴팡점) 상세 보기">
+  <div class="pc-thumb pc-thumb-spot"><img class="gf-thumb-img" src="assets/img/places/place-158.webp" width="400" height="400" alt="서울생활사박물관 어린이체험실 「옴팡」 (서울형 키즈카페 시립 옴팡점) 사진" decoding="async"></div>
+  <div class="pc-top"><span class="pc-badge region">서울</span><span class="pc-badge spot">무료 · 사전예약+현장</span></div>
+  <h3>서울생활사박물관 어린이체험실 「옴팡」 (서울형 키즈카페 시립 옴팡점)</h3>
+  <p class="pc-sub">서울 노원구 · 동일로174길 27</p>
+  <p class="pc-sum"><b>요금</b>무료</p>
+  <p class="pc-sum"><b>운영</b>화~일 09:00~18:00 (입장 17:30) · 옴팡 회차: 1회 09:40~11:40 / 2회 13:00~15:00 / 3회 15:30~17:30 (화~목 1회차는 단체 전용, 금·주말·공휴일 전 회차 개인)</p>
+  <dl class="pc-meta">
+              <div><dt>요금</dt><dd>무료</dd></div>
+              <div><dt>운영</dt><dd>화~일 09:00~18:00 (입장 17:30) · 옴팡 회차: 1회 09:40~11:40 / 2회 13:00~15:00 / 3회 15:30~17:30 (화~목 1회차는 단체 전용, 금·주말·공휴일 전 회차 개인) · 매주 월요일, 1월 1일 (월요일이 공휴일이면 정상 운영)</dd></div>
+              <div><dt>연령</dt><dd>유아·어린이 (권장 36개월 이상~초등학생 · 0~13세 · 보호자 동반)</dd></div>
+              <div><dt>주차</dt><dd>서울생활사박물관 부설주차장 유료</dd></div>
+              <div><dt>예약</dt><dd>서울시 공공서비스예약 사전예약(관람일 14일 전 09:00~전날 23:00, 아이디당 2~5명) + 현장접수 회차당 30명(1회차 09:00부터, 2·3회차 이용 1시간 전부터) · 문의 02-3399-2900</dd></div>
+              <div><dt>팁</dt><dd>일반 양말 불가(맨발 또는 미끄럼 방지 양말) · 미끄럼틀 키 100cm 이상 · 체험실 내 음식물 불가</dd></div>
+              <div><dt>확인</dt><dd>2026-12-25 확인 · 출처: 공식 누리집(museum.seoul.go.kr)</dd></div>
+            </dl>
+  <div class="pc-links"><a class="pc-kakao-map" href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%EC%83%9D%ED%99%9C%EC%82%AC%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%96%B4%EB%A6%B0%EC%9D%B4%EC%B2%B4%ED%97%98%EC%8B%A4%20%E3%80%8C%EC%98%B4%ED%8C%A1%E3%80%8D%20%28%EC%84%9C%EC%9A%B8%ED%98%95%20%ED%82%A4%EC%A6%88%EC%B9%B4%ED%8E%98%20%EC%8B%9C%EB%A6%BD%20%EC%98%B4%ED%8C%A1%EC%A0%90%29" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#FEE500"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#2B7CFF" stroke="#1B1B1B" stroke-width=".6"/><circle cx="8" cy="6.45" r="1.15" fill="#fff"/></svg></span><span class="pc-map-label">카카오맵</span><span class="pc-ext" aria-hidden="true">↗</span></a><a class="pc-naver-map" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EC%83%9D%ED%99%9C%EC%82%AC%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%96%B4%EB%A6%B0%EC%9D%B4%EC%B2%B4%ED%97%98%EC%8B%A4%20%E3%80%8C%EC%98%B4%ED%8C%A1%E3%80%8D%20%28%EC%84%9C%EC%9A%B8%ED%98%95%20%ED%82%A4%EC%A6%88%EC%B9%B4%ED%8E%98%20%EC%8B%9C%EB%A6%BD%20%EC%98%B4%ED%8C%A1%EC%A0%90%29" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#03C75A"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#fff"/><path d="M6.6 7.85V5.15h.95l1.5 1.75V5.15h.9v2.7h-.95L7.5 6.1v1.75z" fill="#03C75A"/></svg></span><span class="pc-map-label">네이버 지도</span></a><a href="https://museum.seoul.go.kr/sulm/index.do" target="_blank" rel="noopener">공식 ↗</a></div>
+</article>
+        <article class="place-card" id="place-159" data-res="R" data-region="seoul" data-type="spot" data-img-note="서울백제어린이박물관 공식 누리집" tabindex="0" role="button" aria-haspopup="dialog" aria-label="서울백제어린이박물관 (특별전 「DIMA」) 상세 보기">
+  <div class="pc-thumb pc-thumb-spot"><img class="gf-thumb-img" src="assets/img/places/place-159.webp" width="400" height="400" alt="서울백제어린이박물관 (특별전 「DIMA」) 사진" decoding="async"></div>
+  <div class="pc-top"><span class="pc-badge region">서울</span><span class="pc-badge spot">무료 · 평일 자율관람</span></div>
+  <h3>서울백제어린이박물관 (특별전 「DIMA」)</h3>
+  <p class="pc-sub">서울 송파구 · 올림픽로 424</p>
+  <p class="pc-sum"><b>요금</b>무료</p>
+  <p class="pc-sum"><b>운영</b>평일 09:00~18:00 (17:30 입장 마감, 자율관람) · 주말·공휴일 09:30~17:30 회차제(1회 09:30~10:30 / 2회 10:40~11:40 / 3회 13:00~14:00 / 4회 14:10~15:10 / 5회 15:20~16:20 / 6회 16:30~17:30)</p>
+  <dl class="pc-meta">
+              <div><dt>요금</dt><dd>무료</dd></div>
+              <div><dt>운영</dt><dd>평일 09:00~18:00 (17:30 입장 마감, 자율관람) · 주말·공휴일 09:30~17:30 회차제(1회 09:30~10:30 / 2회 10:40~11:40 / 3회 13:00~14:00 / 4회 14:10~15:10 / 5회 15:20~16:20 / 6회 16:30~17:30) · 매주 월요일, 1월 1일 (월요일이 공휴일이면 정상 개관)</dd></div>
+              <div><dt>연령</dt><dd>만 12세 이하 어린이 동반 가족 (어린이·성인 단독 입장 불가)</dd></div>
+              <div><dt>주차</dt><dd>올림픽공원 P4 주차장(올림픽수영장 앞 · 최초 10분 무료, 이후 10분당 600원, 1일 최대 20,000원)</dd></div>
+              <div><dt>예약</dt><dd>평일 개인 현장 자율관람 · 주말·공휴일 서울시 공공서비스예약 사전예약(회차당 70명, 회차 시작 10분 전 현장 선착순 10명) · 문의 02-2152-5900·5898·5899</dd></div>
+              <div><dt>팁</dt><dd>특별전 &lt;DIMA: 아기 매머드 디마와 함께하는 빙하기 탐험&gt; 2026-11-17~2027-03-07 (예약 없이 상설전시 입장과 함께 관람) · 상설전시 &lt;슝슝! 백제로!&gt; · 유모차·큰 가방 반입 불가</dd></div>
+              <div><dt>확인</dt><dd>2026-12-25 확인 · 출처: 공식 누리집(baekjemuseum.seoul.go.kr)</dd></div>
+            </dl>
+  <div class="pc-links"><a class="pc-kakao-map" href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%EB%B0%B1%EC%A0%9C%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%B0%95%EB%AC%BC%EA%B4%80%20%28%ED%8A%B9%EB%B3%84%EC%A0%84%20%E3%80%8CDIMA%E3%80%8D%29" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#FEE500"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#2B7CFF" stroke="#1B1B1B" stroke-width=".6"/><circle cx="8" cy="6.45" r="1.15" fill="#fff"/></svg></span><span class="pc-map-label">카카오맵</span><span class="pc-ext" aria-hidden="true">↗</span></a><a class="pc-naver-map" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EB%B0%B1%EC%A0%9C%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%B0%95%EB%AC%BC%EA%B4%80%20%28%ED%8A%B9%EB%B3%84%EC%A0%84%20%E3%80%8CDIMA%E3%80%8D%29" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#03C75A"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#fff"/><path d="M6.6 7.85V5.15h.95l1.5 1.75V5.15h.9v2.7h-.95L7.5 6.1v1.75z" fill="#03C75A"/></svg></span><span class="pc-map-label">네이버 지도</span></a><a href="https://baekjemuseum.seoul.go.kr/dreamvillage/" target="_blank" rel="noopener">공식 ↗</a></div>
+</article>
+        <article class="place-card" id="place-160" data-res="R" data-region="seoul" data-type="spot" data-img-note="서울역사박물관 어린이박물관 공식 누리집" tabindex="0" role="button" aria-haspopup="dialog" aria-label="서울역사박물관 어린이박물관 상세 보기">
+  <div class="pc-thumb pc-thumb-spot"><img class="gf-thumb-img" src="assets/img/places/place-160.webp" width="400" height="400" alt="서울역사박물관 어린이박물관 사진" decoding="async"></div>
+  <div class="pc-top"><span class="pc-badge region">서울</span><span class="pc-badge spot">무료 · 사전예약</span></div>
+  <h3>서울역사박물관 어린이박물관</h3>
+  <p class="pc-sub">서울 종로구 · 새문안로 55</p>
+  <p class="pc-sum"><b>요금</b>무료</p>
+  <p class="pc-sum"><b>운영</b>화~일 10:00~17:20 (4회차: 1회 10:00~11:30 / 2회 13:10~14:20 / 3회 14:40~15:50 / 4회 16:10~17:20)</p>
+  <dl class="pc-meta">
+              <div><dt>요금</dt><dd>무료</dd></div>
+              <div><dt>운영</dt><dd>화~일 10:00~17:20 (4회차: 1회 10:00~11:30 / 2회 13:10~14:20 / 3회 14:40~15:50 / 4회 16:10~17:20) · 매주 월요일(공휴일이면 정상 운영), 1월 1일</dd></div>
+              <div><dt>연령</dt><dd>초등학교 3~4학년 주 대상 · 6~13세 어린이·보호자 동반 (어린이·성인 단독 입장 불가)</dd></div>
+              <div><dt>주차</dt><dd>서울역사박물관 주차장 (유료)</dd></div>
+              <div><dt>예약</dt><dd>온라인 사전예약(관람일 7일 전 14:00~전날, 2~5명, 1인 기간 내 1회) · 현장접수 회차당 10명(회차 시작 30분 전부터 선착순) · 문의 02-724-0299·0290</dd></div>
+              <div><dt>팁</dt><dd>회차 시작 후 20분 경과 시 예약 자동취소·60일 관람제한 · 5세 미만은 보호자에게 패롱이 지급</dd></div>
+              <div><dt>확인</dt><dd>2026-12-25 확인 · 출처: 공식 누리집(museum.seoul.go.kr)</dd></div>
+            </dl>
+  <div class="pc-links"><a class="pc-kakao-map" href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%EC%97%AD%EC%82%AC%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#FEE500"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#2B7CFF" stroke="#1B1B1B" stroke-width=".6"/><circle cx="8" cy="6.45" r="1.15" fill="#fff"/></svg></span><span class="pc-map-label">카카오맵</span><span class="pc-ext" aria-hidden="true">↗</span></a><a class="pc-naver-map" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EC%97%AD%EC%82%AC%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#03C75A"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#fff"/><path d="M6.6 7.85V5.15h.95l1.5 1.75V5.15h.9v2.7h-.95L7.5 6.1v1.75z" fill="#03C75A"/></svg></span><span class="pc-map-label">네이버 지도</span></a><a href="https://museum.seoul.go.kr/chd/index.do" target="_blank" rel="noopener">공식 ↗</a></div>
+</article>
+        <article class="place-card" id="place-161" data-res="W" data-region="suwon" data-type="spot" data-img-note="위키미디어 공용 (Mobius6 · CC BY-SA 4.0)" tabindex="0" role="button" aria-haspopup="dialog" aria-label="수원화성박물관 상세 보기">
+  <div class="pc-thumb pc-thumb-spot"><img class="gf-thumb-img" src="assets/img/places/place-161.webp" width="400" height="400" alt="수원화성박물관 사진" decoding="async"></div>
+  <div class="pc-top"><span class="pc-badge region">수원·동탄·경기</span><span class="pc-badge spot">어른 2,000원 · 12세 이하 무료</span></div>
+  <h3>수원화성박물관</h3>
+  <p class="pc-sub">수원 팔달구 · 창룡대로 21</p>
+  <p class="pc-sum"><b>요금</b>어른 2,000원 / 청소년·군인 1,000원 / 어린이(12세 이하)·노인 무료 · 수원시민 어른 1,500·청소년 750원 · 수원시민 다자녀 동반 무료</p>
+  <p class="pc-sum"><b>운영</b>화~일 09:00~18:00 (매표 09:00~17:00)</p>
+  <dl class="pc-meta">
+              <div><dt>요금</dt><dd>어른 2,000원 / 청소년·군인 1,000원 / 어린이(12세 이하)·노인 무료 · 수원시민 어른 1,500·청소년 750원 · 수원시민 다자녀 동반 무료</dd></div>
+              <div><dt>운영</dt><dd>화~일 09:00~18:00 (매표 09:00~17:00) · 매주 월요일(월요일이 공휴일이면 그 다음 날), 그 밖에 시장이 정하는 휴관일</dd></div>
+              <div><dt>연령</dt><dd>전 연령 · 어린이체험실 36개월~9세</dd></div>
+              <div><dt>주차</dt><dd>유료: 최초 60분 무료, 이후 10분당 300원, 1일 7,000원</dd></div>
+              <div><dt>예약</dt><dd>개인 예약 없이 현장 매표 · 어린이체험실 사전예약(홈페이지 통합예약, 주말·공휴일 현장 이용 · 1일 15회, 회당 20분, 15명) · 문의 031-5191-4242 / 어린이체험실 031-5191-4216~7</dd></div>
+              <div><dt>팁</dt><dd>거중기 원리 체험·화홍문 자석블록·스탬프 체험·수유실 · 야외 실물 거중기·녹로</dd></div>
+              <div><dt>확인</dt><dd>2026-12-25 확인 · 출처: 공식 누리집(smuseum.suwon.go.kr)</dd></div>
+            </dl>
+  <div class="pc-links"><a class="pc-kakao-map" href="https://map.kakao.com/?q=%EC%88%98%EC%9B%90%ED%99%94%EC%84%B1%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#FEE500"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#2B7CFF" stroke="#1B1B1B" stroke-width=".6"/><circle cx="8" cy="6.45" r="1.15" fill="#fff"/></svg></span><span class="pc-map-label">카카오맵</span><span class="pc-ext" aria-hidden="true">↗</span></a><a class="pc-naver-map" href="https://map.naver.com/p/search/%EC%88%98%EC%9B%90%ED%99%94%EC%84%B1%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#03C75A"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#fff"/><path d="M6.6 7.85V5.15h.95l1.5 1.75V5.15h.9v2.7h-.95L7.5 6.1v1.75z" fill="#03C75A"/></svg></span><span class="pc-map-label">네이버 지도</span></a><a href="https://smuseum.suwon.go.kr" target="_blank" rel="noopener">공식 ↗</a></div>
+</article>
+        <article class="place-card" id="place-162" data-res="R" data-region="suwon" data-type="spot" data-img-note="위키미디어 공용 (johyen_ · CC BY-SA 2.0 KR)" tabindex="0" role="button" aria-haspopup="dialog" aria-label="한국잡월드 어린이체험관 상세 보기">
+  <div class="pc-thumb pc-thumb-spot"><img class="gf-thumb-img" src="assets/img/places/place-162.webp" width="400" height="400" alt="한국잡월드 어린이체험관 사진" decoding="async"></div>
+  <div class="pc-top"><span class="pc-badge region">수원·동탄·경기</span><span class="pc-badge spot">어린이 18,000원 · 보호자 9,000원</span></div>
+  <h3>한국잡월드 어린이체험관</h3>
+  <p class="pc-sub">성남 분당구 · 분당수서로 501</p>
+  <p class="pc-sum"><b>요금</b>어린이 18,000원 / 보호자 9,000원 / 단체인솔자 4,000원 · 종일 어린이 33,000원·보호자 14,000원 · 장애인·국가유공자·65세 이상 50% · 기초수급자 면제</p>
+  <p class="pc-sum"><b>운영</b>화~토 09:00~18:30 · 1부 09:30~13:30 / 2부 14:30~18:30 (42개 체험실, 회차 4시간)</p>
+  <dl class="pc-meta">
+              <div><dt>요금</dt><dd>어린이 18,000원 / 보호자 9,000원 / 단체인솔자 4,000원 · 종일 어린이 33,000원·보호자 14,000원 · 장애인·국가유공자·65세 이상 50% · 기초수급자 면제</dd></div>
+              <div><dt>운영</dt><dd>화~토 09:00~18:30 · 1부 09:30~13:30 / 2부 14:30~18:30 (42개 체험실, 회차 4시간) · 매주 일요일, 1월 1일, 설날·추석 연휴</dd></div>
+              <div><dt>연령</dt><dd>48개월~10세(초등 4학년)</dd></div>
+              <div><dt>주차</dt><dd>유료: 소형차 5,000원·대형차 10,000원 1일 정액 (유료 체험관 이용 고객)</dd></div>
+              <div><dt>예약</dt><dd>사전예약제(홈페이지 통합예약) · 잔여석에 한해 당일 현장신청(2층 안내데스크 09:00~16:30) · 문의 1644-1333</dd></div>
+              <div><dt>팁</dt><dd>수인분당선 수내(한국잡월드)역 3번 출구 도보 800m · 직업 체험 42개실</dd></div>
+              <div><dt>확인</dt><dd>2026-12-25 확인 · 출처: 공식 누리집(koreajobworld.or.kr)</dd></div>
+            </dl>
+  <div class="pc-links"><a class="pc-kakao-map" href="https://map.kakao.com/?q=%ED%95%9C%EA%B5%AD%EC%9E%A1%EC%9B%94%EB%93%9C%20%EC%96%B4%EB%A6%B0%EC%9D%B4%EC%B2%B4%ED%97%98%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#FEE500"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#2B7CFF" stroke="#1B1B1B" stroke-width=".6"/><circle cx="8" cy="6.45" r="1.15" fill="#fff"/></svg></span><span class="pc-map-label">카카오맵</span><span class="pc-ext" aria-hidden="true">↗</span></a><a class="pc-naver-map" href="https://map.naver.com/p/search/%ED%95%9C%EA%B5%AD%EC%9E%A1%EC%9B%94%EB%93%9C%20%EC%96%B4%EB%A6%B0%EC%9D%B4%EC%B2%B4%ED%97%98%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#03C75A"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#fff"/><path d="M6.6 7.85V5.15h.95l1.5 1.75V5.15h.9v2.7h-.95L7.5 6.1v1.75z" fill="#03C75A"/></svg></span><span class="pc-map-label">네이버 지도</span></a><a href="https://www.koreajobworld.or.kr/page.do?id=2&amp;site=1" target="_blank" rel="noopener">공식 ↗</a></div>
+</article>
+        <article class="place-card" id="place-163" data-res="W" data-region="suwon" data-type="spot" data-img-note="물향기수목원 공식 누리집" tabindex="0" role="button" aria-haspopup="dialog" aria-label="물향기수목원 상세 보기">
+  <div class="pc-thumb pc-thumb-spot"><img class="gf-thumb-img" src="assets/img/places/place-163.webp" width="400" height="400" alt="물향기수목원 사진" decoding="async"></div>
+  <div class="pc-top"><span class="pc-badge region">수원·동탄·경기</span><span class="pc-badge spot">무료</span></div>
+  <h3>물향기수목원</h3>
+  <p class="pc-sub">오산 · 청학로 211</p>
+  <p class="pc-sum"><b>요금</b>무료 (입장료 2025-07-01부터 무료)</p>
+  <p class="pc-sum"><b>운영</b>3~10월 09:00~18:00 (입장 17:00) / 11~2월 09:00~17:00 (입장 16:00)</p>
+  <dl class="pc-meta">
+              <div><dt>요금</dt><dd>무료 (입장료 2025-07-01부터 무료)</dd></div>
+              <div><dt>운영</dt><dd>3~10월 09:00~18:00 (입장 17:00) / 11~2월 09:00~17:00 (입장 16:00) · 매주 월요일(월요일이 공휴일·연휴면 그 다음 평일), 1월 1일, 설날, 추석</dd></div>
+              <div><dt>연령</dt><dd>전 연령</dd></div>
+              <div><dt>주차</dt><dd>유료: 소형·중형 3시간 이내 2,000원 / 3~6시간 3,000원 / 6~9시간 6,000원 · 경차 1,000·1,500·3,000원 · 대형 4,000·5,000·8,000원 · 경기아이플러스카드 무료</dd></div>
+              <div><dt>예약</dt><dd>개인 예약 없이 입장 · 단체·프로그램 문의 031-378-1261</dd></div>
+              <div><dt>팁</dt><dd>수목원 내 취사·배식 금지(포장 도시락은 지정 장소) · 반려동물 금지</dd></div>
+              <div><dt>확인</dt><dd>2026-12-25 확인 · 출처: 공식 누리집(forest.gg.go.kr)</dd></div>
+            </dl>
+  <div class="pc-links"><a class="pc-kakao-map" href="https://map.kakao.com/?q=%EB%AC%BC%ED%96%A5%EA%B8%B0%EC%88%98%EB%AA%A9%EC%9B%90" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#FEE500"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#2B7CFF" stroke="#1B1B1B" stroke-width=".6"/><circle cx="8" cy="6.45" r="1.15" fill="#fff"/></svg></span><span class="pc-map-label">카카오맵</span><span class="pc-ext" aria-hidden="true">↗</span></a><a class="pc-naver-map" href="https://map.naver.com/p/search/%EB%AC%BC%ED%96%A5%EA%B8%B0%EC%88%98%EB%AA%A9%EC%9B%90" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#03C75A"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#fff"/><path d="M6.6 7.85V5.15h.95l1.5 1.75V5.15h.9v2.7h-.95L7.5 6.1v1.75z" fill="#03C75A"/></svg></span><span class="pc-map-label">네이버 지도</span></a><a href="https://forest.gg.go.kr/forest/10320" target="_blank" rel="noopener">공식 ↗</a></div>
+</article>
+        <article class="place-card" id="place-164" data-res="W" data-region="suwon" data-type="spot" data-img-note="용인시박물관 공식 누리집" tabindex="0" role="button" aria-haspopup="dialog" aria-label="용인시박물관 상세 보기">
+  <div class="pc-thumb pc-thumb-spot"><img class="gf-thumb-img" src="assets/img/places/place-164.webp" width="400" height="400" alt="용인시박물관 사진" decoding="async"></div>
+  <div class="pc-top"><span class="pc-badge region">수원·동탄·경기</span><span class="pc-badge spot">무료</span></div>
+  <h3>용인시박물관</h3>
+  <p class="pc-sub">용인 기흥구 · 동백3로 79</p>
+  <p class="pc-sum"><b>요금</b>무료</p>
+  <p class="pc-sum"><b>운영</b>화~일 09:00~18:00 (3층 어린이 체험공간 &#x27;노리마루&#x27;는 12:00~13:00 제외)</p>
+  <dl class="pc-meta">
+              <div><dt>요금</dt><dd>무료</dd></div>
+              <div><dt>운영</dt><dd>화~일 09:00~18:00 (3층 어린이 체험공간 &#x27;노리마루&#x27;는 12:00~13:00 제외) · 매주 월요일, 1월 1일, 설날·추석(연휴 포함), 용인시장이 정하는 휴관일</dd></div>
+              <div><dt>연령</dt><dd>전 연령 (노리마루 어린이 체험)</dd></div>
+              <div><dt>주차</dt><dd>무료 (15대, 협소 — 용인경전철 동백역 2번 출구 도보 약 7분, 대중교통 권장)</dd></div>
+              <div><dt>예약</dt><dd>개인 예약 없이 관람 · 단체(10인 이상) 전시해설 예약 031-6193-4796</dd></div>
+              <div><dt>팁</dt><dd>3층 노리마루 어린이 체험 공간 · 전시해설 1일 5회(10:00~15:00, 회차 30명)</dd></div>
+              <div><dt>확인</dt><dd>2026-12-25 확인 · 출처: 공식 누리집(yongin.go.kr)</dd></div>
+            </dl>
+  <div class="pc-links"><a class="pc-kakao-map" href="https://map.kakao.com/?q=%EC%9A%A9%EC%9D%B8%EC%8B%9C%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#FEE500"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#2B7CFF" stroke="#1B1B1B" stroke-width=".6"/><circle cx="8" cy="6.45" r="1.15" fill="#fff"/></svg></span><span class="pc-map-label">카카오맵</span><span class="pc-ext" aria-hidden="true">↗</span></a><a class="pc-naver-map" href="https://map.naver.com/p/search/%EC%9A%A9%EC%9D%B8%EC%8B%9C%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#03C75A"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#fff"/><path d="M6.6 7.85V5.15h.95l1.5 1.75V5.15h.9v2.7h-.95L7.5 6.1v1.75z" fill="#03C75A"/></svg></span><span class="pc-map-label">네이버 지도</span></a><a href="https://www.yongin.go.kr/museum/index.do" target="_blank" rel="noopener">공식 ↗</a></div>
+</article>
+        <article class="place-card" id="place-165" data-res="W" data-region="suwon" data-type="spot" data-img-note="안성맞춤박물관 공식 누리집" tabindex="0" role="button" aria-haspopup="dialog" aria-label="안성맞춤박물관 상세 보기">
+  <div class="pc-thumb pc-thumb-spot"><img class="gf-thumb-img" src="assets/img/places/place-165.webp" width="400" height="400" alt="안성맞춤박물관 사진" decoding="async"></div>
+  <div class="pc-top"><span class="pc-badge region">수원·동탄·경기</span><span class="pc-badge spot">무료</span></div>
+  <h3>안성맞춤박물관</h3>
+  <p class="pc-sub">안성 · 대덕면 서동대로 4726-15</p>
+  <p class="pc-sum"><b>요금</b>무료</p>
+  <p class="pc-sum"><b>운영</b>09:00~18:00 (입장 마감 17:00)</p>
+  <dl class="pc-meta">
+              <div><dt>요금</dt><dd>무료</dd></div>
+              <div><dt>운영</dt><dd>09:00~18:00 (입장 마감 17:00) · 매주 월요일(월요일이 공휴일이면 그 다음날), 1월 1일, 설날, 추석</dd></div>
+              <div><dt>연령</dt><dd>전 연령 (어린이라운지 운영 · 6세 이하 보호자 동반)</dd></div>
+              <div><dt>주차</dt><dd>무료 (대형주차장 약 40면·소형 14면)</dd></div>
+              <div><dt>예약</dt><dd>개인 예약 없이 관람 · 단체(10인 이상)·전시해설 사전예약 권장 031-678-2508 · 문의 031-676-4352</dd></div>
+              <div><dt>팁</dt><dd>농업역사실·향토사료실·유기전시실·기획전시실 · 문화관광해설사 동절기 10:30~15:30</dd></div>
+              <div><dt>확인</dt><dd>2026-12-25 확인 · 출처: 공식 누리집(anseong.go.kr)</dd></div>
+            </dl>
+  <div class="pc-links"><a class="pc-kakao-map" href="https://map.kakao.com/?q=%EC%95%88%EC%84%B1%EB%A7%9E%EC%B6%A4%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#FEE500"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#2B7CFF" stroke="#1B1B1B" stroke-width=".6"/><circle cx="8" cy="6.45" r="1.15" fill="#fff"/></svg></span><span class="pc-map-label">카카오맵</span><span class="pc-ext" aria-hidden="true">↗</span></a><a class="pc-naver-map" href="https://map.naver.com/p/search/%EC%95%88%EC%84%B1%EB%A7%9E%EC%B6%A4%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener"><span class="pc-map-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><rect width="16" height="16" rx="4" fill="#03C75A"/><path d="M8 3.1c-2.15 0-3.9 1.5-3.9 3.35 0 1.3.83 2.42 2.05 3.07l-.5 1.68c-.1.37.3.66.63.45l2.03-1.12c1.98-.17 3.59-1.6 3.59-3.55C11.9 4.6 10.15 3.1 8 3.1z" fill="#fff"/><path d="M6.6 7.85V5.15h.95l1.5 1.75V5.15h.9v2.7h-.95L7.5 6.1v1.75z" fill="#03C75A"/></svg></span><span class="pc-map-label">네이버 지도</span></a><a href="https://www.anseong.go.kr/tourPortal/museum/contents.do?mId=0201000000" target="_blank" rel="noopener">공식 ↗</a></div>
+</article>
     </div>
     <div class="place-empty" id="placeEmpty" hidden>조건에 맞는 곳이 없습니다. 다른 권역·유형을 골라 보세요.</div>
 

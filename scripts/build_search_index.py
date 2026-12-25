@@ -88,6 +88,7 @@ PAGES = [
  ('gifts.html', '아이 학습 선물 추천 — 연령·가격대별 39선', '공구·이벤트·선물'),
  ('books.html', '연령별 책 추천 — 한국어 그림책·전집 35 + 영어 원서 27', '학습지·색칠'),
  ('christmas.html', '크리스마스 산타 특집 — 산타 이벤트 7 + 저자극 영어 영상 13', '나들이·산타'),
+ ('popups.html', '팝업·전시 캘린더 — 전국 한시 전시·팝업·시즌 행사 23곳', '나들이·산타'),
  ('growth.html', '어린이 키 성장·영양제·운동 — 영양제 12종 비교·중복 상한 체크기·영양소 8종·운동 루틴', '육아·건강'),
 ]
 def add_page(fn, title, cat):
@@ -408,6 +409,17 @@ for t, cat, u, d, k in [
  ('체험학습 보고서에 쓸 활동·놀이 아이디어', '서식·계산기', 'exp.html#expAlH', '민들레 사자 갈기·색의 혼합·얼음 속 그림·바다 만들기·위치 개념·베이킹소다 거품 놀이', '교외체험학습, 현장체험학습, 체험학습 보고서, 활동 아이디어, 민들레 사자, 색의 혼합, 얼음 놀이'),
 ]:
     add(t, cat, u, d, k)
+
+# ---------- 11) 팝업·전시 캘린더 (popups.html#pu-N) ----------
+if os.path.exists('popups.html'):
+    psrc = open('popups.html', encoding='utf-8').read()
+    pm = re.search(r'window\.PU_DATA = (\[.*?\]);\n</script>', psrc, re.S)
+    if pm:
+        for it in json.loads(pm.group(1).replace('<\\/', '</')):
+            per = (it.get('start') + '~' + it['end']) if it.get('start') and it.get('end') else ('~' + (it.get('end') or '') if it.get('end') else '')
+            d = ' · '.join(x for x in [it.get('kind', ''), it.get('venue', ''), per, it.get('fee_short', '')] if x)
+            k = ', '.join(x for x in [it['title'], it.get('venue', ''), it.get('kind', ''), it.get('fee_short', ''), it.get('region_label', ''), '팝업', '전시', '특별전', '겨울방학', '나들이·산타'] if x)
+            add(it['title'], '나들이·산타', 'popups.html#pu-' + str(it['id']), d, k)
 
 # ---------- 저장 ----------
 os.makedirs('assets/data', exist_ok=True)
