@@ -103,6 +103,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://momform.pages.dev/english-reading-log</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://momform.pages.dev/english-videos</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>

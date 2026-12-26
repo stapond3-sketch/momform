@@ -173,7 +173,7 @@ for u in KO_ORDER:
         t, d, k = KO_TABS[u]
         add(t, '학습지·색칠', u, d, k)
 
-# ---------- 1-c) 영어 8종 — 2026-12-24 확정 이름·순서(전 페이지 내비·forms.html 영어 카드·탭과 동일) ----------
+# ---------- 1-c) 영어 형태 9종(8종 + 원서 독서 체크리스트) — 2026-12-24 확정 이름·순서 + 12-26 원서 독서 체크리스트 추가 ----------
 #   ① 알파벳 쓰기 ② 기초 영단어 52개 ③ 파닉스 (유치·초등 저학년) ④ 사이트 워드 (초등 저학년)
 #   ⑤ 패턴 문장 읽기 (초등) ⑥ 초등 반의어 200쌍 ⑦ 영어 영상 추천 · 워크지 ⑧ 영어 원서 추천
 EN_TABS = {
@@ -193,6 +193,8 @@ EN_TABS = {
      '영어 영상 추천, 연령별 영어 영상, 유아 영어 영상, 알파블록스, 알파블록스 워크지, 영어 영상 연계 워크지, 블루이 학습지, 페파피그 워크지, 넘버블록스 워크지'),
     'english-books.html': ('영어 원서 추천', 'Step 1~6 로드맵 27권 · ORT·AR·Lexile',
      '영어 원서 추천, 영어 원서, 단계별 원서, ORT, AR 지수, Lexile, 유아 영어 원서, 초등 영어 원서'),
+    'english-reading-log.html': ('원서 독서 체크리스트', 'Step 1~6 27권 · 읽은 날짜·별점·낱말·감상',
+     '원서 독서 체크리스트, 영어 원서 독서 기록장, 영어 독서 체크리스트, 원서 독서록, 영어 독서록 양식, A4 독서 기록장'),
 }
 EN_ORDER = [
     'alphabet.html?tab=alpha',
@@ -203,6 +205,7 @@ EN_ORDER = [
     'english-course.html?tab=ant',
     'english-videos.html',
     'english-books.html',
+    'english-reading-log.html',
 ]
 for u in EN_ORDER:
     if u == 'english-videos.html':
@@ -215,6 +218,8 @@ for u in EN_ORDER:
             '영어 영상 연계 워크지, 영어 워크지, 슈퍼심플송 워크지, 블리피 워크지, 블루이 워크지, 페파피그 워크지, 넘버블록스 워크지, 알파블록스 워크지')
     elif u == 'english-books.html':
         add_page(u, '영어 원서 추천', '학습지·색칠')
+    elif u == 'english-reading-log.html':
+        add_page(u, '원서 독서 체크리스트', '학습지·색칠')
     else:
         t, d, k = EN_TABS[u]
         add(t, '학습지·색칠', u, d, k)
