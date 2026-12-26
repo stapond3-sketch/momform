@@ -69,7 +69,7 @@ PAGES = [
  ('heritage.html', '한국 문화유산 12종', '학습지·색칠'),
  ('heroes.html', '우리나라를 빛낸 100명의 위인들', '학습지·색칠'),
  ('countries.html', '세계 국기 196개국', '학습지·색칠'),
- ('origami.html', '종이접기·종이놀이 73종 — 단계별 접기 도해', '학습지·색칠'),
+ ('origami.html', '종이접기·종이놀이 74종 — 단계별 접기 도해', '학습지·색칠'),
  ('math-print.html', '수학 학습지 — 시계·구구단·초등 연산', '학습지·색칠'),
  ('concept-board.html', '개념 칠판 — 한 단계씩 그려 배우는 수학·영어 개념', '학습지·색칠'),
  ('maze.html', '미로찾기', '학습지·색칠'),
@@ -308,7 +308,7 @@ if os.path.exists('kids-news.html'):
             kw = ', '.join([a['title'], a['cat'], '어린이 기사', '배경지식', '문해력 퀴즈', '어린이 신문'] + [w[0] for w in a.get('words', [])])
             add(a['title'], '학습지·색칠', 'kids-news.html#article-' + a['id'], a['fact'], kw)
 
-# ---------- 7) 종이접기·종이놀이 73종 (origami.html#id) ----------
+# ---------- 7) 종이접기·종이놀이 74종 (origami.html#id) ----------
 if os.path.exists('origami.html'):
     osrc = open('origami.html', encoding='utf-8').read()
     om = re.search(r'window\.OG_DATA = (\[.*?\]);', osrc, re.S)
