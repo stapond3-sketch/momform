@@ -272,7 +272,26 @@ table.rm-table th { background: var(--bg-soft, #f6f6f6); font-weight: 800; white
 table.rm-table td:first-child { white-space: nowrap; }
 table.rm-table td:first-child span { font-weight: 700; color: var(--brand); font-size: 11.5px; }
 .rm-note { font-size: 11.8px; color: var(--muted); line-height: 1.6; margin: 10px 0 0; }
-@media (max-width: 640px) { .math-roadmap { padding: 14px 13px; border-radius: 10px; } .math-roadmap h2 { font-size: 16px; } }
+.rm-note-fold { margin: 10px 0 0; }
+.rm-note-fold summary { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; list-style: none; font-size: 12.2px; font-weight: 700; color: var(--ink-2); line-height: 1.4; }
+.rm-note-fold summary::-webkit-details-marker { display: none; }
+.rm-note-fold summary::before { content: "▸"; flex: none; font-size: 10px; color: var(--muted); transition: transform .15s ease; }
+.rm-note-fold[open] summary::before { transform: rotate(90deg); }
+.rm-note-fold .rm-note { margin: 6px 0 0; }
+@media (max-width: 640px) {
+  .math-roadmap { padding: 14px 13px; border-radius: 10px; }
+  .math-roadmap h2 { font-size: 16px; }
+  /* 2026-12-26: 4열 로드맵 표가 모바일(334px) 안에서 254px 넘쳐 잘림 → 단계별 카드로 전환 */
+  table.rm-table, .rm-table tbody { display: block; width: 100%; }
+  .rm-table thead { display: none; }
+  table.rm-table tr { display: block; border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px 10px; margin: 0 0 8px; background: var(--surface); }
+  table.rm-table td { display: block; border: 0; padding: 3px 0 0; font-size: 12.8px; }
+  table.rm-table td:first-child { padding-top: 0; white-space: normal; font-size: 14.5px; line-height: 1.35; }
+  table.rm-table td:first-child br { display: none; }
+  table.rm-table td:first-child span { margin-left: 4px; font-size: 11.5px; }
+  table.rm-table td[data-label]::before { content: attr(data-label); display: block; margin: 5px 0 1px; font-size: 10.3px; font-weight: 800; color: var(--muted); letter-spacing: .01em; }
+  table.rm-table td:nth-child(2) { padding-top: 4px; }
+}
 @media screen and (max-width: 640px) {
   .paper.math-sheet { padding:4.5mm 4mm 4mm; min-height:0; }
   .math-head { gap:2mm; padding-bottom:2mm; margin-bottom:2.4mm; }
@@ -288,11 +307,11 @@ table.rm-table td:first-child span { font-weight: 700; color: var(--brand); font
   .clock-answer .qno { font-size:8px; margin-right:.5mm; }
   .clock-answer .blank { width:9mm; height:5mm; }
   .clock-answer b { font-size:11.5pt; }
-  .times-grid { gap:1mm 2mm; }
-  .times-item { font-size:12.5pt; padding:1.6mm 0; gap:.7mm; }
-  .times-no { flex-basis:4mm; font-size:8px; }
-  .times-eq { gap:.7mm; }
-  .times-blank { width:8.5mm; height:7mm; font-size:12pt; }
+  .times-grid { gap:1mm 1.4mm; }
+  .times-item { font-size:12pt; padding:1.6mm 0; gap:.4mm; }
+  .times-no { flex-basis:3mm; font-size:8px; }
+  .times-eq { gap:.5mm; }
+  .times-blank { width:8mm; height:7mm; font-size:12pt; }
   .trace-grid { gap:1.8mm; }
   .trace-cell { border-width:1px; padding:1mm; }
   .trace-cell svg { max-height:none; }
@@ -620,45 +639,48 @@ table.rm-table td:first-child span { font-weight: 700; color: var(--brand); font
           <thead><tr><th>단계 · 권장 시기</th><th>이 시기에 배우는 것</th><th>이 페이지 학습지</th><th>함께 쓰면 좋은 교재 (출판사 공식 안내)</th></tr></thead>
           <tbody>
             <tr>
-              <td><b>1단계 · 유아</b><br><span>만 3~5세</span></td>
-              <td>1~20 수 세기·숫자 모양 익히기, 10까지 더하고 빼기, 모양·규칙 놀이</td>
-              <td>🔢 숫자 연산 → 1~20 점선 따라쓰기 · 1~100 빈칸 채우기 · 한 자리 덧셈·뺄셈</td>
-              <td><b>시매쓰 영재사고력수학 1031 키즈</b> (만 3~6세) · <b>시매쓰 유아수학</b> (5~7세)</td>
+              <td data-label="단계 · 권장 시기"><b>1단계 · 유아</b><br><span>만 3~5세</span></td>
+              <td data-label="이 시기에 배우는 것">1~20 수 세기·숫자 모양 익히기, 10까지 더하고 빼기, 모양·규칙 놀이</td>
+              <td data-label="이 페이지 학습지">🔢 숫자 연산 → 1~20 점선 따라쓰기 · 1~100 빈칸 채우기 · 한 자리 덧셈·뺄셈</td>
+              <td data-label="함께 쓰면 좋은 교재 (출판사 공식 안내)"><b>시매쓰 영재사고력수학 1031 키즈</b> (만 3~6세) · <b>시매쓰 유아수학</b> (5~7세)</td>
             </tr>
             <tr>
-              <td><b>2단계 · 예비 초등</b><br><span>만 5~7세</span></td>
-              <td>받아올림·받아내림 없는 두 자리 수, 구구단 첫걸음, 시계 정각·30분, 화폐·단위 맛보기</td>
-              <td>⏰ 시계 보기(정각·30분·5분 단위) · ✖️ 구구단 · ➕ 두 자리 받아올림·내림</td>
-              <td><b>시매쓰 상위권연산960</b> (7세~초등 4) · <b>시매쓰 상위권도형960·측정960·문제해결960</b> (7세, 초등 1~4) · <b>기적의 계산법</b> 1~2권(초등 1~2학년)</td>
+              <td data-label="단계 · 권장 시기"><b>2단계 · 예비 초등</b><br><span>만 5~7세</span></td>
+              <td data-label="이 시기에 배우는 것">받아올림·받아내림 없는 두 자리 수, 구구단 첫걸음, 시계 정각·30분, 화폐·단위 맛보기</td>
+              <td data-label="이 페이지 학습지">⏰ 시계 보기(정각·30분·5분 단위) · ✖️ 구구단 · ➕ 두 자리 받아올림·내림</td>
+              <td data-label="함께 쓰면 좋은 교재 (출판사 공식 안내)"><b>시매쓰 상위권연산960</b> (7세~초등 4) · <b>시매쓰 상위권도형960·측정960·문제해결960</b> (7세, 초등 1~4) · <b>기적의 계산법</b> 1~2권(초등 1~2학년)</td>
             </tr>
             <tr>
-              <td><b>3단계 · 초등 저학년</b><br><span>초등 1~2학년</span></td>
-              <td>받아올림·내림이 있는 두 자리 연산, 구구단, 시계·달력, 화폐 계산, 길이·무게 단위</td>
-              <td>➕ 두·세 자리 덧셈/뺄셈 · ✖️ 구구단 · 💰 화폐·단위 생활수학 · ⏰ 시계 보기</td>
-              <td><b>시매쓰 영재사고력수학 1031 Pre</b> (초등 1학년 과정을 이수한 1~2학년) · <b>기적의 계산법</b> 1~4권(초등 1~2학년)</td>
+              <td data-label="단계 · 권장 시기"><b>3단계 · 초등 저학년</b><br><span>초등 1~2학년</span></td>
+              <td data-label="이 시기에 배우는 것">받아올림·내림이 있는 두 자리 연산, 구구단, 시계·달력, 화폐 계산, 길이·무게 단위</td>
+              <td data-label="이 페이지 학습지">➕ 두·세 자리 덧셈/뺄셈 · ✖️ 구구단 · 💰 화폐·단위 생활수학 · ⏰ 시계 보기</td>
+              <td data-label="함께 쓰면 좋은 교재 (출판사 공식 안내)"><b>시매쓰 영재사고력수학 1031 Pre</b> (초등 1학년 과정을 이수한 1~2학년) · <b>기적의 계산법</b> 1~4권(초등 1~2학년)</td>
             </tr>
             <tr>
-              <td><b>4단계 · 초등 3~4학년</b><br><span>초등 3~4학년</span></td>
-              <td>세 자리 덧셈·뺄셈, 두 자리×한 자리, 나눗셈 몫과 나머지, 분수 크기 비교·동분모 덧셈뺄셈, 소수</td>
-              <td>➕ 두·세 자리 덧셈/뺄셈 · ➗ 곱셈·나눗셈(몫과 나머지) · ½ 분수·소수 기초</td>
-              <td><b>시매쓰 영재사고력수학 1031 입문·초급</b>(초등 1~6 대상 시리즈) · <b>기적의 계산법</b> 3~8권(세 자리 수 연산→분수 덧셈뺄셈)</td>
+              <td data-label="단계 · 권장 시기"><b>4단계 · 초등 3~4학년</b><br><span>초등 3~4학년</span></td>
+              <td data-label="이 시기에 배우는 것">세 자리 덧셈·뺄셈, 두 자리×한 자리, 나눗셈 몫과 나머지, 분수 크기 비교·동분모 덧셈뺄셈, 소수</td>
+              <td data-label="이 페이지 학습지">➕ 두·세 자리 덧셈/뺄셈 · ➗ 곱셈·나눗셈(몫과 나머지) · ½ 분수·소수 기초</td>
+              <td data-label="함께 쓰면 좋은 교재 (출판사 공식 안내)"><b>시매쓰 영재사고력수학 1031 입문·초급</b>(초등 1~6 대상 시리즈) · <b>기적의 계산법</b> 3~8권(세 자리 수 연산→분수 덧셈뺄셈)</td>
             </tr>
             <tr>
-              <td><b>5단계 · 초등 고학년</b><br><span>초등 5~6학년</span></td>
-              <td>분수·소수 사칙연산, 비와 비율, 입체도형, 문장제 해결</td>
-              <td>½ 분수·소수 기초(기초 복습) · 💰 화폐·단위 생활수학(문장제 감각)</td>
-              <td><b>기적의 계산법</b> 9~12권(분수·소수 나눗셈, 비와 비율) · <b>시매쓰 빨라지고 강해지는 이것이 연산이다 / 이것이 도형이다</b> (초등 1~6) · <b>1031 중급·고급</b></td>
+              <td data-label="단계 · 권장 시기"><b>5단계 · 초등 고학년</b><br><span>초등 5~6학년</span></td>
+              <td data-label="이 시기에 배우는 것">분수·소수 사칙연산, 비와 비율, 입체도형, 문장제 해결</td>
+              <td data-label="이 페이지 학습지">½ 분수·소수 기초(기초 복습) · 💰 화폐·단위 생활수학(문장제 감각)</td>
+              <td data-label="함께 쓰면 좋은 교재 (출판사 공식 안내)"><b>기적의 계산법</b> 9~12권(분수·소수 나눗셈, 비와 비율) · <b>시매쓰 빨라지고 강해지는 이것이 연산이다 / 이것이 도형이다</b> (초등 1~6) · <b>1031 중급·고급</b></td>
             </tr>
             <tr>
-              <td><b>6단계 · 예비 중등</b><br><span>초등 고학년~중학생</span></td>
-              <td>음수·문자와 식, 방정식·함수로 이어지는 중등 개념 첫걸음</td>
-              <td>초등 연산·분수·소수 복습으로 기초 다지기</td>
-              <td><b>시매쓰 빨라지고 강해지는 중등수학</b> (초등 고학년~중학생, 개념 입문서)</td>
+              <td data-label="단계 · 권장 시기"><b>6단계 · 예비 중등</b><br><span>초등 고학년~중학생</span></td>
+              <td data-label="이 시기에 배우는 것">음수·문자와 식, 방정식·함수로 이어지는 중등 개념 첫걸음</td>
+              <td data-label="이 페이지 학습지">초등 연산·분수·소수 복습으로 기초 다지기</td>
+              <td data-label="함께 쓰면 좋은 교재 (출판사 공식 안내)"><b>시매쓰 빨라지고 강해지는 중등수학</b> (초등 고학년~중학생, 개념 입문서)</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p class="rm-note">※ 교재의 단계·대상은 출판사 공식 안내를 기준으로 정리했어요. <b>시매쓰</b>는 공식 홈페이지(cmath.co.kr) 안내 — 1031 키즈 만3~6세 / 1031 초등 1~6 / 1031 Pre 초등 1학년 과정 이수 1~2학년 / 상위권연산960 7세~초등4 / 상위권도형·측정·문제해결960 7세·초등1~4 / 이것이 연산이다·도형이다 초등1~6 / 중등수학 초등 고학년~중학생. <b>기적의 계산법</b>(길벗스쿨)은 공식 도서 안내 기준 학년 표기가 권장 학년이에요(3~4권 세 자리 수 덧셈·뺄셈·구구단, 7권 분수 덧셈뺄셈, 10권 분수·소수 나눗셈, 12권 비와 비율). 구매 전 최신 판본과 아이 수준을 함께 확인해 주세요.</p>
+      <details class="rm-note-fold">
+        <summary>교재 단계·대상 기준 안내 <span>— 출판사 공식 안내 기준</span></summary>
+        <p class="rm-note">※ 교재의 단계·대상은 출판사 공식 안내를 기준으로 정리했어요. <b>시매쓰</b>는 공식 홈페이지(cmath.co.kr) 안내 — 1031 키즈 만3~6세 / 1031 초등 1~6 / 1031 Pre 초등 1학년 과정 이수 1~2학년 / 상위권연산960 7세~초등4 / 상위권도형·측정·문제해결960 7세·초등1~4 / 이것이 연산이다·도형이다 초등1~6 / 중등수학 초등 고학년~중학생. <b>기적의 계산법</b>(길벗스쿨)은 공식 도서 안내 기준 학년 표기가 권장 학년이에요(3~4권 세 자리 수 덧셈·뺄셈·구구단, 7권 분수 덧셈뺄셈, 10권 분수·소수 나눗셈, 12권 비와 비율). 구매 전 최신 판본과 아이 수준을 함께 확인해 주세요.</p>
+      </details>
     </section>
 
 

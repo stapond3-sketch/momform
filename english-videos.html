@@ -346,6 +346,26 @@
   .ev-tabs .tab { justify-content: center; padding: 8px 4px; font-size: 12px; gap: 3px; }
   .ev-tabs .tab .tab-n { display: none; }
 }
+@media (max-width: 768px) {
+  /* 2026-12-26: 카드 본문 탭 → 펼침. 말줄임 풀고 메타·팁·출처까지 보여 준다 */
+  .vid-card.open { cursor: default; }
+  .vid-card.open > p:not(.vid-meta):not(.vid-src) { display: block; -webkit-line-clamp: unset; overflow: visible; }
+  .vid-card.open .vid-meta, .vid-card.open .vid-src { display: block; }
+  .vid-card.open .vid-tip { display: block; margin: 0 10px; padding: 8px 9px; font-size: 10.5px; line-height: 1.5; border-radius: 8px; }
+}
+@media (max-width: 640px) {
+  /* 2026-12-26: 알파블록스 티어표·학습 게임 앱 표가 480px 고정폭으로 잘리던 문제 → 화면 폭에 맞게 열 축약 */
+  .al-table { min-width: 0; width: 100%; table-layout: fixed; font-size: 11px; }
+  .al-table th, .al-table td { padding: 6px 6px; }
+  .al-table thead th { font-size: 10.5px; white-space: normal; }
+  .al-table tbody th { white-space: normal; }
+  .al-table tbody th small { font-size: 9.5px; }
+  .al-tier th:first-child { width: 22%; }
+  .al-apps th:first-child, .al-apps td:first-child { width: 28%; }
+  .al-apps th:nth-child(2), .al-apps td:nth-child(2) { width: 42%; }
+  .al-apps th:nth-child(3), .al-apps td:nth-child(3) { width: 30%; }
+  .al-table-wrap { overflow-x: visible; }
+}
 
 </style>
 </head>
@@ -1171,7 +1191,7 @@
 
       <h3 class="al-h3" id="alTier">아이 영어 영상 티어표</h3>
       <div class="al-table-wrap">
-        <table class="al-table">
+        <table class="al-table al-tier">
           <thead><tr><th>티어</th><th>작품</th></tr></thead>
           <tbody>
             <tr><th><b>S</b></th><td>블루이 (Bluey)</td></tr>
@@ -1185,7 +1205,7 @@
 
       <h3 class="al-h3" id="alApps">게임은 시켜도 됩니다 — 학습 게임 앱 9선 <span>4~8세 · 2026-12-02 확인 기준</span></h3>
       <div class="al-table-wrap">
-        <table class="al-table">
+        <table class="al-table al-apps">
           <thead><tr><th>앱</th><th>무엇을 배우나요</th><th>가격·메모</th></tr></thead>
           <tbody>
             <tr><th>칸아카데미 키즈<br><small>Khan Academy</small></th><td>귀여운 동물 친구들과 읽기·수학·생각하기</td><td>무료 · 광고·결제 없음</td></tr>
@@ -1382,6 +1402,13 @@
     if (box) { box.hidden = true; box.innerHTML = ''; }
     if (btn) { btn.setAttribute('aria-expanded', 'false'); btn.textContent = '▶ 사이트에서 바로 보기'; }
   }
+  /* 2026-12-26: 모바일 2줄 말줄임 설명·시청 팁을 보려고 카드 본문을 탭하면 펼침(다시 탭하면 접힘) */
+  cards.forEach(function(card){
+    card.addEventListener('click', function(e){
+      if (e.target.closest('a, button, iframe, .vid-player')) return;
+      card.classList.toggle('open');
+    });
+  });
   cards.forEach(function(card){
     var box = card.querySelector('.vid-player');
     var btn = card.querySelector('[data-play-video]');

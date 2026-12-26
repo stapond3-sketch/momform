@@ -454,15 +454,17 @@
 
     html += '<div class="sch-wrap">';
     html += '<p class="sch-title">회차별 상환 스케줄 <small>총 ' + n + '회 · ' + METHOD_NAME[v.method] + '</small></p>';
-    html += '<div class="sch-scroll"><table class="sch-table"><thead><tr><th>회차</th><th>납입 원금</th><th>이자</th><th>월 납입액</th><th>남은 원금</th></tr></thead><tbody>';
+    html += '<div class="sch-scroll"><table class="sch-table"><thead><tr><th>회차</th><th class="sch-pi">납입 원금</th><th class="sch-pi">이자</th><th>월 납입액</th><th>남은 원금</th></tr></thead><tbody>';
     for (var k = 0; k < rows.length; k++){
       var row = rows[k];
       var extra = k >= PREVIEW_ROWS ? ' class="sch-extra"' : '';
-      html += '<tr' + extra + '><td>' + row.k + '</td><td>' + row.p.toLocaleString('ko-KR') + '</td><td>' + row.i.toLocaleString('ko-KR') +
-        '</td><td>' + row.pay.toLocaleString('ko-KR') + '</td><td>' + row.bal.toLocaleString('ko-KR') + '</td></tr>';
+      var pStr = row.p.toLocaleString('ko-KR'), iStr = row.i.toLocaleString('ko-KR');
+      html += '<tr' + extra + '><td>' + row.k + '</td><td class="sch-pi">' + pStr + '</td><td class="sch-pi">' + iStr +
+        '</td><td class="sch-pay">' + row.pay.toLocaleString('ko-KR') + '<span class="sch-sub">원금 ' + pStr + ' · 이자 ' + iStr + '</span></td><td>' + row.bal.toLocaleString('ko-KR') + '</td></tr>';
     }
-    html += '</tbody><tfoot><tr><td>합계</td><td>' + sumP.toLocaleString('ko-KR') + '</td><td>' + sumI.toLocaleString('ko-KR') +
-      '</td><td>' + totalPay.toLocaleString('ko-KR') + '</td><td>0</td></tr></tfoot></table></div>';
+    var sumPStr = sumP.toLocaleString('ko-KR'), sumIStr = sumI.toLocaleString('ko-KR');
+    html += '</tbody><tfoot><tr><td>합계</td><td class="sch-pi">' + sumPStr + '</td><td class="sch-pi">' + sumIStr +
+      '</td><td class="sch-pay">' + totalPay.toLocaleString('ko-KR') + '<span class="sch-sub">원금 ' + sumPStr + ' · 이자 ' + sumIStr + '</span></td><td>0</td></tr></tfoot></table></div>';
     if (rows.length > PREVIEW_ROWS){
       html += '<p class="sch-more">처음 ' + PREVIEW_ROWS + '회차까지 표시했습니다. ‘전체 회차 보기’를 누르면 모든 회차가 보이고, 인쇄에는 전체 회차가 들어갑니다.</p>';
     }

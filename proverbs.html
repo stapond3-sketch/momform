@@ -282,8 +282,8 @@
             <button class="tab" type="button" role="tab" aria-selected="false" data-pv-tab="idiom">사자성어 50</button>
           </div>
           <div class="tabs sort-tabs pv-mode-tabs" role="group" aria-label="고르기 방식">
-            <button class="tab" type="button" data-pv-mode="all" aria-pressed="true">전체 50개 (10장)</button>
-            <button class="tab" type="button" data-pv-mode="pick" aria-pressed="false">개별 선택</button>
+            <button class="tab" type="button" data-pv-mode="all" aria-pressed="false">전체 50개 (10장)</button>
+            <button class="tab" type="button" data-pv-mode="pick" aria-pressed="true">개별 선택</button>
           </div>
           <div class="pick-grid" id="pvItems" role="group" aria-label="항목 개별 선택" hidden></div>
           <div class="field pv-name">
@@ -348,7 +348,7 @@
   };
   var TAB_NAME = { proverb: '어린이 속담 50', idiom: '사자성어 50' };
   var PER_PAGE = 5;
-  var state = { tab: 'proverb', mode: 'all', picked: { proverb: [], idiom: [] } };
+  var state = { tab: 'proverb', mode: 'pick', picked: { proverb: [], idiom: [] } };
   var printArea = $('printArea');
   var previewEl = document.querySelector('.preview');
 

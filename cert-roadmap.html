@@ -103,14 +103,36 @@
   .rd-sheet .sh-title small { font-size: 8.8px; margin-bottom: .3mm; }
   .rd-sheet .sh-meta { font-size: 10.5px; line-height: 1.5; }
   .rd-sheet .sheet-note { font-size: 10px; margin: -1mm 0 2.4mm; }
-  .rd-table { font-size: 10px; }
   .rd-notes { font-size: 10.5px; }
+  /* 2026-12-26: 5열 표가 모바일 .paper 안쪽(약 309px)을 넘어 잘리던 문제 → 행을 카드로 펼침 */
+  .rd-table, .rd-table tbody { display: block; width: 100%; }
+  .rd-table thead { display: none; }
+  .rd-table tr { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 6px; align-items: center;
+    border: 1px solid #9a9a9a; border-radius: 6px; padding: 6px 8px 7px; margin: 0 0 6px; background: #fff; }
+  .rd-table td { display: block; border: 0; padding: 2px 0 0; text-align: left; font-size: 11.5px; line-height: 1.5; }
+  .rd-table td:first-child, .rd-table .rd-age { grid-column: 1; align-self: start; text-align: center; font-size: 10px; font-weight: 800; color: #444;
+    background: #f2f2f2; border: 1px solid #cfcfcf; border-radius: 4px; padding: 1px 6px; margin-top: 1px; }
+  .rd-table td:nth-child(2) { grid-column: 2; padding-top: 0; font-size: 12.5px; font-weight: 800; color: #111; }
+  .rd-table td:nth-child(3), .rd-table td:nth-child(4), .rd-table td:nth-child(5) { grid-column: 1 / -1; }
+  .rd-table td[data-label]::before { content: attr(data-label); display: block; font-size: 9.5px; font-weight: 800; color: #777; letter-spacing: .01em; line-height: 1.3; }
+  /* 하단 안내 접기(기본 접힘) — v1 아코디언 */
+  .rd-fold .v1-acc-b { padding: 8px 9px 10px; }
+}
+@media screen {
+  #rdTipFold .rd-tip { margin: 0; padding: 0; border: 0; background: transparent; font-size: 10.5px; line-height: 1.6; }
+}
+@media screen and (min-width: 641px) {
+  #rdTipFold .rd-tip { font-size: 10pt; }
+  .rd-fold .v1-acc-b { padding: 12px 14px 14px; }
 }
 @media print {
   #printArea .rd-sheet { break-inside: avoid; page-break-inside: avoid; }
   #printArea .rd-sheet + .rd-sheet { break-before: page; page-break-before: always; }
   #printArea .rd-table thead th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   #printArea .rd-h span { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #printArea .rd-fold-h { display: block !important; }
+  #printArea .v1-acc, #printArea .v1-acc-item { border: 0 !important; }
+  #printArea .v1-acc-b { padding: 0 !important; background: transparent !important; border: 0 !important; }
 }
 </style>
 <link rel="stylesheet" href="assets/v1.css">
@@ -273,24 +295,24 @@
           <div class="table-scroll"><table class="rd-table">
             <thead><tr><th>나이</th><th>자격·활동</th><th>주관·종류</th><th>응시 대상·나이 기준</th><th>단계·급수</th></tr></thead>
             <tbody>
-              <tr><td class="rd-age">5~7세</td><td><b>한자 8급</b></td><td>한국어문회 한자능력검정시험</td><td>응시 연령 제한 없음 · 50자 읽기(쓰기 없음) · 50문항 중 35문항(70%) 이상 합격</td><td>8급 (50자) — 첫 도전</td></tr>
-              <tr><td class="rd-age">5~7세</td><td><b>종이접기 유아 급수</b></td><td>(사)한국종이접기협회 급수제도</td><td>유아 5~7세 (각 등급 교육 12시간)</td><td>3급 → 2급 → 1급</td></tr>
-              <tr><td class="rd-age">5~7세</td><td><b>태권도 승급·승품</b></td><td>국기원(세계태권도본부)</td><td>만 15세 미만은 ‘품’ 심사 (4품은 만 18세 미만)</td><td>색띠 승급 → 1품 → 2품</td></tr>
-              <tr><td class="rd-age">5~7세</td><td><b>TOSEL Cocoon (선택)</b></td><td>국제TOSEL위원회 영어능력 인증시험</td><td>미취학 5~7세 (15문항+15문항 / 30분)</td><td>Cocoon (1~10등급)</td></tr>
-              <tr><td class="rd-age">5~7세</td><td><b>블록코딩 놀이</b></td><td>엔트리·스크래치 놀이 활동</td><td>정식 시험보다 놀이로 순서·반복·조건 익히기</td><td>본격 자격은 초등 저학년부터</td></tr>
+              <tr><td class="rd-age">5~7세</td><td><b>한자 8급</b></td><td data-label="주관·종류">한국어문회 한자능력검정시험</td><td data-label="응시 대상·나이 기준">응시 연령 제한 없음 · 50자 읽기(쓰기 없음) · 50문항 중 35문항(70%) 이상 합격</td><td data-label="단계·급수">8급 (50자) — 첫 도전</td></tr>
+              <tr><td class="rd-age">5~7세</td><td><b>종이접기 유아 급수</b></td><td data-label="주관·종류">(사)한국종이접기협회 급수제도</td><td data-label="응시 대상·나이 기준">유아 5~7세 (각 등급 교육 12시간)</td><td data-label="단계·급수">3급 → 2급 → 1급</td></tr>
+              <tr><td class="rd-age">5~7세</td><td><b>태권도 승급·승품</b></td><td data-label="주관·종류">국기원(세계태권도본부)</td><td data-label="응시 대상·나이 기준">만 15세 미만은 ‘품’ 심사 (4품은 만 18세 미만)</td><td data-label="단계·급수">색띠 승급 → 1품 → 2품</td></tr>
+              <tr><td class="rd-age">5~7세</td><td><b>TOSEL Cocoon (선택)</b></td><td data-label="주관·종류">국제TOSEL위원회 영어능력 인증시험</td><td data-label="응시 대상·나이 기준">미취학 5~7세 (15문항+15문항 / 30분)</td><td data-label="단계·급수">Cocoon (1~10등급)</td></tr>
+              <tr><td class="rd-age">5~7세</td><td><b>블록코딩 놀이</b></td><td data-label="주관·종류">엔트리·스크래치 놀이 활동</td><td data-label="응시 대상·나이 기준">정식 시험보다 놀이로 순서·반복·조건 익히기</td><td data-label="단계·급수">본격 자격은 초등 저학년부터</td></tr>
             </tbody>
           </table></div>
           <h2 class="rd-h"><span>2</span>초등 저학년 (1~3학년, 7~9세)</h2>
           <div class="table-scroll"><table class="rd-table">
             <thead><tr><th>학년</th><th>자격·활동</th><th>주관·종류</th><th>응시 대상·나이 기준</th><th>단계·급수</th></tr></thead>
             <tbody>
-              <tr><td class="rd-age">초1~3</td><td><b>한자 7급Ⅱ·7급 → 6급Ⅱ·6급</b></td><td>한국어문회 한자능력검정시험</td><td>7급Ⅱ 누적 100자 · 7급 150자 · 6급Ⅱ 225자(쓰기 50자 시작) · 6급 300자(쓰기 150자)</td><td>7급Ⅱ → 7급 → 6급Ⅱ → 6급</td></tr>
-              <tr><td class="rd-age">초1~3</td><td><b>SW코딩자격 3·2급</b></td><td>한국생산성본부(KPC) 등록민간자격</td><td>응시 자격 제한 없음 · 엔트리/스크래치 블록코딩 실기</td><td>3급 → 2급</td></tr>
-              <tr><td class="rd-age">초1~3</td><td><b>코딩활용능력 3·2급</b></td><td>한국정보통신진흥협회(KAIT) 등록민간자격</td><td>응시 자격 제한 없음 · 3·2급은 엔트리 실기 (1급은 파이썬 객관식 20문항)</td><td>3급 → 2급</td></tr>
-              <tr><td class="rd-age">초1~3</td><td><b>DIAT 초급</b></td><td>KAIT 디지털정보활용능력 · 국가공인 (등록 2008-0265)</td><td>응시 자격 제한 없음 · 프레젠테이션·스프레드시트·워드프로세서·인터넷정보검색·정보통신상식 등 과목별 응시</td><td>과목별 초급 80점 이상 (200점 만점)</td></tr>
-              <tr><td class="rd-age">초1~3</td><td><b>TOSEL Pre-Starter · Starter</b></td><td>국제TOSEL위원회</td><td>Pre-Starter 초1~2 (35문항/40분) · Starter 초3~4 (40문항/40분)</td><td>단계별 1~10등급</td></tr>
-              <tr><td class="rd-age">초1~3</td><td><b>종이접기 어린이 급수</b></td><td>(사)한국종이접기협회</td><td>7세~초등학교 6학년</td><td>3급 → 2급 → 1급</td></tr>
-              <tr><td class="rd-age">초1~3</td><td><b>태권도 1~3품</b></td><td>국기원</td><td>만 15세 미만 승품 심사 (1→2품 1년, 2→3품 2년)</td><td>1품 → 2품 → 3품</td></tr>
+              <tr><td class="rd-age">초1~3</td><td><b>한자 7급Ⅱ·7급 → 6급Ⅱ·6급</b></td><td data-label="주관·종류">한국어문회 한자능력검정시험</td><td data-label="응시 대상·나이 기준">7급Ⅱ 누적 100자 · 7급 150자 · 6급Ⅱ 225자(쓰기 50자 시작) · 6급 300자(쓰기 150자)</td><td data-label="단계·급수">7급Ⅱ → 7급 → 6급Ⅱ → 6급</td></tr>
+              <tr><td class="rd-age">초1~3</td><td><b>SW코딩자격 3·2급</b></td><td data-label="주관·종류">한국생산성본부(KPC) 등록민간자격</td><td data-label="응시 대상·나이 기준">응시 자격 제한 없음 · 엔트리/스크래치 블록코딩 실기</td><td data-label="단계·급수">3급 → 2급</td></tr>
+              <tr><td class="rd-age">초1~3</td><td><b>코딩활용능력 3·2급</b></td><td data-label="주관·종류">한국정보통신진흥협회(KAIT) 등록민간자격</td><td data-label="응시 대상·나이 기준">응시 자격 제한 없음 · 3·2급은 엔트리 실기 (1급은 파이썬 객관식 20문항)</td><td data-label="단계·급수">3급 → 2급</td></tr>
+              <tr><td class="rd-age">초1~3</td><td><b>DIAT 초급</b></td><td data-label="주관·종류">KAIT 디지털정보활용능력 · 국가공인 (등록 2008-0265)</td><td data-label="응시 대상·나이 기준">응시 자격 제한 없음 · 프레젠테이션·스프레드시트·워드프로세서·인터넷정보검색·정보통신상식 등 과목별 응시</td><td data-label="단계·급수">과목별 초급 80점 이상 (200점 만점)</td></tr>
+              <tr><td class="rd-age">초1~3</td><td><b>TOSEL Pre-Starter · Starter</b></td><td data-label="주관·종류">국제TOSEL위원회</td><td data-label="응시 대상·나이 기준">Pre-Starter 초1~2 (35문항/40분) · Starter 초3~4 (40문항/40분)</td><td data-label="단계·급수">단계별 1~10등급</td></tr>
+              <tr><td class="rd-age">초1~3</td><td><b>종이접기 어린이 급수</b></td><td data-label="주관·종류">(사)한국종이접기협회</td><td data-label="응시 대상·나이 기준">7세~초등학교 6학년</td><td data-label="단계·급수">3급 → 2급 → 1급</td></tr>
+              <tr><td class="rd-age">초1~3</td><td><b>태권도 1~3품</b></td><td data-label="주관·종류">국기원</td><td data-label="응시 대상·나이 기준">만 15세 미만 승품 심사 (1→2품 1년, 2→3품 2년)</td><td data-label="단계·급수">1품 → 2품 → 3품</td></tr>
             </tbody>
           </table></div>
         </article>
@@ -301,15 +323,16 @@
           <div class="table-scroll"><table class="rd-table">
             <thead><tr><th>학년</th><th>자격·활동</th><th>주관·종류</th><th>응시 대상·나이 기준</th><th>단계·급수</th></tr></thead>
             <tbody>
-              <tr><td class="rd-age">초4~6</td><td><b>한자 5급Ⅱ·5급 → 4급Ⅱ·4급</b></td><td>한국어문회 한자능력검정시험</td><td>5급Ⅱ 400자 · 5급 500자 · 4급Ⅱ 750자 · 4급 1,000자 (100문항, 70문항 이상 합격)</td><td>5급Ⅱ → 5급 → 4급Ⅱ → 4급</td></tr>
-              <tr><td class="rd-age">초4~6</td><td><b>한국사능력검정시험 기본 (4~6급)</b></td><td>국사편찬위원회</td><td>응시 대상 제한 없음 · 기본은 초등 심화~중·고 학습 수준, 50문항(4지 택1)</td><td>6급(60~69) → 5급(70~79) → 4급(80~100)</td></tr>
-              <tr><td class="rd-age">초4~6</td><td><b>ITQ 정보기술자격</b></td><td>한국생산성본부(KPC) · 국가공인 민간자격</td><td>응시 자격 제한 없음 · 아래한글·한글엑셀·한글파워포인트 등 과목별 60분 실기(PBT)</td><td>500점 만점: C 200~299 · B 300~399 · A 400~500</td></tr>
-              <tr><td class="rd-age">초4~6</td><td><b>파이썬 — 코딩활용능력 1급</b></td><td>한국정보통신진흥협회(KAIT)</td><td>파이썬 기본 문법·데이터 처리(리스트·딕셔너리)·함수와 모듈 객관식 20문항</td><td>1급 (파이썬)</td></tr>
-              <tr><td class="rd-age">초4~6</td><td><b>파이썬 — COS Pro 3·2급</b></td><td>YBM 민간자격</td><td>실기 10문항(완성·부분 수정), Python 등 언어 선택</td><td>3급 → 2급 → 1급</td></tr>
-              <tr><td class="rd-age">초4~6</td><td><b>TOSEL Basic</b></td><td>국제TOSEL위원회</td><td>초등학교 5~6학년 (60문항 / 50분)</td><td>단계별 1~10등급</td></tr>
+              <tr><td class="rd-age">초4~6</td><td><b>한자 5급Ⅱ·5급 → 4급Ⅱ·4급</b></td><td data-label="주관·종류">한국어문회 한자능력검정시험</td><td data-label="응시 대상·나이 기준">5급Ⅱ 400자 · 5급 500자 · 4급Ⅱ 750자 · 4급 1,000자 (100문항, 70문항 이상 합격)</td><td data-label="단계·급수">5급Ⅱ → 5급 → 4급Ⅱ → 4급</td></tr>
+              <tr><td class="rd-age">초4~6</td><td><b>한국사능력검정시험 기본 (4~6급)</b></td><td data-label="주관·종류">국사편찬위원회</td><td data-label="응시 대상·나이 기준">응시 대상 제한 없음 · 기본은 초등 심화~중·고 학습 수준, 50문항(4지 택1)</td><td data-label="단계·급수">6급(60~69) → 5급(70~79) → 4급(80~100)</td></tr>
+              <tr><td class="rd-age">초4~6</td><td><b>ITQ 정보기술자격</b></td><td data-label="주관·종류">한국생산성본부(KPC) · 국가공인 민간자격</td><td data-label="응시 대상·나이 기준">응시 자격 제한 없음 · 아래한글·한글엑셀·한글파워포인트 등 과목별 60분 실기(PBT)</td><td data-label="단계·급수">500점 만점: C 200~299 · B 300~399 · A 400~500</td></tr>
+              <tr><td class="rd-age">초4~6</td><td><b>파이썬 — 코딩활용능력 1급</b></td><td data-label="주관·종류">한국정보통신진흥협회(KAIT)</td><td data-label="응시 대상·나이 기준">파이썬 기본 문법·데이터 처리(리스트·딕셔너리)·함수와 모듈 객관식 20문항</td><td data-label="단계·급수">1급 (파이썬)</td></tr>
+              <tr><td class="rd-age">초4~6</td><td><b>파이썬 — COS Pro 3·2급</b></td><td data-label="주관·종류">YBM 민간자격</td><td data-label="응시 대상·나이 기준">실기 10문항(완성·부분 수정), Python 등 언어 선택</td><td data-label="단계·급수">3급 → 2급 → 1급</td></tr>
+              <tr><td class="rd-age">초4~6</td><td><b>TOSEL Basic</b></td><td data-label="주관·종류">국제TOSEL위원회</td><td data-label="응시 대상·나이 기준">초등학교 5~6학년 (60문항 / 50분)</td><td data-label="단계·급수">단계별 1~10등급</td></tr>
             </tbody>
           </table></div>
-          <h2 class="rd-h"><span>✓</span>기관별 공식 기준 · 꼭 확인하세요</h2>
+          <section class="rd-fold">
+          <h2 class="rd-h rd-fold-h"><span>✓</span>기관별 공식 기준 · 꼭 확인하세요</h2>
           <ul class="rd-notes">
               <li>한자 급수: 한국어문회 8급은 신습 50자·읽기만 평가(쓰기 배정 없음), 8급부터 2급까지는 출제 문항의 70% 이상 맞히면 합격이에요. 7급Ⅱ 누적 100자, 7급 150자, 6급Ⅱ 225자, 6급 300자, 5급Ⅱ 400자, 5급 500자, 4급Ⅱ 750자, 4급 1,000자입니다.</li>
               <li>DIAT: 한국정보통신진흥협회(KAIT) 국가공인자격(등록번호 2008-0265). 작업식 5과목·객관식 1과목으로 1과목만으로도 자격취득이 가능하고, 과목별 점수에 따라 초급·중급·고급이 주어져요.</li>
@@ -320,7 +343,11 @@
               <li>코딩: SW코딩자격(한국생산성본부)과 코딩활용능력(KAIT)은 등록민간자격이고, ITQ·DIAT는 국가공인자격이에요. 코딩활용능력 1급은 파이썬 객관식, 2·3급은 엔트리 실기예요.</li>
               <li>※ 응시 자격·시험 일정·응시료·급수 체계는 기관 공고에 따라 달라질 수 있어요. 접수 전 각 시행 기관 공식 누리집에서 반드시 확인하세요. (2026-12-20 기준 정리)</li>
           </ul>
-          <p class="rd-tip"><b>부모 팁</b> — 자격증은 아이의 배움을 확인하는 중간 목표로 삼고, 한 번에 1~2개만 골라 즐겁게 도전하게 해 주세요. 응시 자격 제한이 없어도 아이의 읽기·쓰기·타자 실력에 맞춰 급수를 고르는 것이 좋아요.</p>
+          </section>
+          <section class="rd-fold" id="rdTipFold">
+          <h2 class="rd-h rd-fold-h">부모 팁</h2>
+          <p class="rd-tip">자격증은 아이의 배움을 확인하는 중간 목표로 삼고, 한 번에 1~2개만 골라 즐겁게 도전하게 해 주세요. 응시 자격 제한이 없어도 아이의 읽기·쓰기·타자 실력에 맞춰 급수를 고르는 것이 좋아요.</p>
+          </section>
         </article>
           </div>
         </div>

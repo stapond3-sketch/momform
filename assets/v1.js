@@ -113,6 +113,9 @@
     'media-safety.html': {
       accordion: { items: '.ms-scene', title: 'h2', hideHead: 'h2', wrapper: true, firstOpen: 0 }
     },
+    'cert-roadmap.html': {
+      accordion: { items: '.rd-fold', title: '.rd-fold-h', hideHead: '.rd-fold-h', wrapper: true, firstOpen: -1 }
+    },
     'english-videos.html': {
       filters: [{ sel: 'button[data-level-filter]', label: '연령', hideSel: ['.level-tabs'] }],
       page: { sel: '#vidGrid', item: '.vid-card' }
