@@ -178,7 +178,11 @@ def page_html(d):
 <meta name="twitter:image" content="{image_abs}">
 <meta property="og:locale" content="ko_KR">
 <meta name="theme-color" content="#FAF8F4">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
 <link rel="stylesheet" href="../assets/style.css">
 {extra_style}
 {PAGE_CSS}
