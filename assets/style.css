@@ -3726,6 +3726,9 @@ textarea { min-height: 96px; }
 .tip-sheet .ts-blank div { border: 1.2px dashed #555; border-radius: 2mm; min-height: 17mm; padding: 1.6mm; font-size: 8pt; color: #666; }
 .tip-sheet .ts-book td { height: 19mm; }
 .tip-sheet .ts-book td.range { width: 28mm; text-align: center; font-weight: 800; font-size: 9.4pt; }
+.tip-sheet .ts-rules td.rule b { display: block; font-size: 9.6pt; font-weight: 800; line-height: 1.35; color: #111; }
+.tip-sheet .ts-rules td.rule small { display: block; margin-top: .8mm; font-size: 8pt; font-weight: 500; line-height: 1.42; color: #444; }
+.tip-sheet .ts-rules td.practice { height: 13mm; }
 
 @media print {
   #printArea.tip-print-area { display: block !important; }
