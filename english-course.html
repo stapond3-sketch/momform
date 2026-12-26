@@ -2707,6 +2707,7 @@
     speakTTS(raw);
   }
   /* ---------- 파닉스 음가 듣기 (assets/audio/ph/{key}.mp3 · 사람 목소리 음가 클립, TTS 아님) ---------- */
+  var PH_VER = '20261226l'; /* 음원을 바꾸면 올려서 브라우저 캐시를 무효화한다 */
   var lastPhBtn = null;
   function playPhoneme(key, btn){
     ++speakSeq;
@@ -2714,7 +2715,7 @@
     try { if (synth) synth.cancel(); } catch (e) {}
     stopAudio();
     var a = null;
-    try { a = new Audio('assets/audio/ph/' + key + '.mp3'); } catch (e) { return; }
+    try { a = new Audio('assets/audio/ph/' + key + '.mp3?v=' + PH_VER); } catch (e) { return; }
     curAudio = a;
     a.playbackRate = speed;
     a.onerror = function(){ if (curAudio === a) curAudio = null; };
