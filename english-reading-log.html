@@ -88,7 +88,7 @@ table.chk { width: 100%; border-collapse: collapse; table-layout: fixed; }
 table.chk th, table.chk td { border: 1px solid #555; padding: 0.9mm 1.2mm; vertical-align: middle; }
 table.chk th { background: #f6f6f6; font-size: 8pt; font-weight: 800; text-align: center; line-height: 1.25; }
 table.chk td { font-size: 8.4pt; height: 7.4mm; }
-table.chk td.cs { text-align: center; font-weight: 800; color: #0a0a0a; width: 9mm; }
+table.chk td.cs { text-align: center; vertical-align: middle; font-weight: 800; color: #0a0a0a; width: 9mm; letter-spacing: 0; }
 table.chk td.ct b { display: block; font-size: 8.6pt; line-height: 1.25; }
 table.chk td.ct small { display: block; font-size: 7.2pt; color: #666; line-height: 1.2; }
 table.chk td.cstar { text-align: center; white-space: nowrap; letter-spacing: .08em; color: #b48a4e; font-size: 9pt; }
@@ -325,16 +325,24 @@ table.chk.compact td.cdate, table.chk.compact td.cmemo { background: none; }
     var sub = step === 'all'
       ? '전체 · Step 1~6 · ' + list.length + '권'
       : STEPS[step].step + ' · ' + STEPS[step].sub + ' · ' + list.length + '권';
-    var rows = list.map(function (b) {
-      var st = STEPS[b.step].step.replace('Step ', '');
-      return '<tr><td class="cs">' + st + '</td><td class="ct"><b>' + esc(b.title) + '</b><small>' + esc(b.kr) + '</small></td>' +
-        '<td class="cdate"></td><td class="cstar">☆☆☆☆☆</td><td class="cmemo"></td></tr>';
-    }).join('');
+    var cells = list.map(function (b) {
+      return { cs: STEPS[b.step].step.replace('Step ', ''), title: esc(b.title), kr: esc(b.kr) };
+    });
     if (step !== 'all') {
-      for (var i = 0; i < 2; i++) {
-        rows += '<tr><td class="cs">+</td><td class="ct"><b>직접 고른 책</b><small>&nbsp;</small></td>' +
+      for (var x = 0; x < 2; x++) cells.push({ cs: '+', title: '직접 고른 책', kr: '&nbsp;' });
+    }
+    /* 같은 Step 이 연속되면 첫 행의 Step 칸에 rowspan 을 주어 세로로 한 번만 표시 */
+    var rows = '';
+    for (var i = 0; i < cells.length;) {
+      var j = i + 1;
+      while (j < cells.length && cells[j].cs === cells[i].cs) j++;
+      var span = j - i;
+      for (var k = i; k < j; k++) {
+        rows += '<tr>' + (k === i ? '<td class="cs"' + (span > 1 ? ' rowspan="' + span + '"' : '') + '>' + cells[k].cs + '</td>' : '') +
+          '<td class="ct"><b>' + cells[k].title + '</b><small>' + cells[k].kr + '</small></td>' +
           '<td class="cdate"></td><td class="cstar">☆☆☆☆☆</td><td class="cmemo"></td></tr>';
       }
+      i = j;
     }
     var meta = step === 'all'
       ? '<span>권장 연령 <i>단계별 참고</i></span><span>AR·Lexile <i>단계별 참고</i></span>'

@@ -55,10 +55,6 @@
      페이지별 설정 — 필터 그룹 · 목록 컨테이너 · 아코디언
      --------------------------------------------------------- */
   var CFG = {
-    'forms.html': {
-      filters: [{ sel: 'button[data-sub-filter]', label: '분류', hideSel: ['.cat-scroll'] }],
-      page: { sel: '#toolGrid', item: '.card-compact', labels: '.sub-head' }
-    },
     'coloring.html': {
       filters: [{ sel: 'button[data-book-filter]', label: '테마', hideSel: ['.book-tabs'] }],
       page: { sel: '#designGrid' }

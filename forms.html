@@ -62,6 +62,66 @@
   gtag('config', 'G-1XYWM0FQEH');
 </script>
 <link rel="stylesheet" href="assets/v1.css">
+<style id="forms-depth-css">
+[hidden] { display: none !important; }
+.forms-head { display: flex; align-items: baseline; gap: 8px; }
+.forms-head h1 { flex: 0 1 auto; min-width: 0; }
+.forms-total { flex: none; margin-left: auto; font-size: 13px; font-weight: 800; color: var(--v1-muted); letter-spacing: -.01em; white-space: nowrap; }
+
+/* 2뎁스 — ← 전체 분야로 버튼 + 분야 제목 + 2열 목록 (이전 시안 그대로) */
+.depth-bar { margin: 0 0 10px; }
+.depth-back {
+  display: inline-flex; align-items: center; gap: 5px;
+  height: 32px; padding: 0 11px;
+  border: 1px solid var(--v1-ctl); border-radius: 6px; background: #fff;
+  font-size: 12.5px; font-weight: 800; letter-spacing: -.02em; color: #0A0A0A;
+  text-decoration: none; line-height: 1;
+}
+.depth-back .arr { font-size: 14px; font-weight: 700; line-height: 1; margin-top: -1px; }
+.depth-back:hover { border-color: #0A0A0A; background: var(--v1-soft); text-decoration: none; }
+.depth-back:focus-visible { outline: 2px solid #0A0A0A; outline-offset: 2px; }
+
+/* =========================================================
+   A안 — 납작 2열 카드 (기존 176×204 → 약 176×130, 3행 632px → 410px)
+   상단 행: [작은 아이콘 34px] ......... [5종 pill]
+   그 아래: 제목(16.5px) + 대표 키워드 1줄(12px 회색). '보러 가기' 생략(카드 전체 클릭).
+   ========================================================= */
+.forms-hub-a { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
+.forms-hub-a > .hc-a {
+  display: flex; flex-direction: column; align-items: stretch; justify-content: center;
+  gap: 0; min-height: 130px; height: 100%; padding: 13px 13px;
+  background: #fff; border: 1px solid var(--v1-line); border-radius: 12px;
+  box-shadow: none; color: #0A0A0A; text-align: left; text-decoration: none;
+  transition: border-color .15s ease;
+}
+.forms-hub-a > .hc-a:hover { border-color: #0A0A0A; background: #fff; box-shadow: none; transform: none; text-decoration: none; }
+.forms-hub-a > .hc-a:active { transform: none; }
+.forms-hub-a > .hc-a .hc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.forms-hub-a > .hc-a .card-icon {
+  flex: none; margin: 0; width: 34px; height: 34px; border-radius: 9px;
+  background: #FAFAFA; border: 1px solid var(--v1-line); color: #0A0A0A;
+  display: grid; place-items: center;
+}
+.forms-hub-a > .hc-a .card-icon svg { width: 19px; height: 19px; }
+.forms-hub-a > .hc-a .hub-n {
+  flex: none; display: inline-flex; align-items: center; margin: 0; padding: 3px 8px;
+  background: #F4F4F4; border-radius: 99px; color: #0A0A0A;
+  font-size: 10.5px; font-weight: 800; line-height: 1.35; letter-spacing: 0; white-space: nowrap;
+}
+.forms-hub-a > .hc-a h3 {
+  margin: 11px 0 0; font-size: 16.5px; font-weight: 800; line-height: 1.3;
+  letter-spacing: -.03em; color: #0A0A0A; white-space: nowrap;
+}
+.forms-hub-a > .hc-a p {
+  margin: 3px 0 0; flex: none; font-size: 12px; font-weight: 600; line-height: 1.5;
+  letter-spacing: -.01em; color: var(--v1-muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.forms-hub-a > .hc-a:focus-visible { outline: 2px solid #0A0A0A; outline-offset: 2px; }
+@media (min-width: 769px) {
+  .forms-hub-a { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -192,25 +252,77 @@
 </header>
 <main id="main" class="tool">
   <div class="wrap">
-    <nav class="breadcrumb no-print" aria-label="위치"><a href="index.html">홈</a> <span aria-hidden="true">›</span> <span>서식·학습지</span></nav>
 
-    <div class="tool-head no-print">
-      <h1>서식·학습지</h1>
-    </div>
+    <!-- 1뎁스: 분야 허브 6장 (A안 — 납작 2열 카드 · 769px+ 3열×2행) -->
+    <section id="depth1" class="depth-view" aria-label="서식·학습지 분야">
+      <nav class="breadcrumb no-print" aria-label="위치"><a href="index.html">홈</a> <span aria-hidden="true">›</span> <span>서식·학습지</span></nav>
+      <div class="tool-head no-print forms-head">
+        <h1>서식·학습지</h1>
+        <span class="forms-total" id="formsTotal">38종</span>
+      </div>
+      <div class="cards tool-cards forms-hub-a" id="hubGrid">
+<a class="card hc-a" href="#form" data-cat="form">
+  <span class="hc-top">
+    <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 12h7M9 16h5"/></svg></span>
+    <span class="hub-n">5종</span>
+  </span>
+  <h3>생활 서식</h3>
+  <p>교외체험학습·결석계·이사</p>
+</a>
+<a class="card hc-a" href="#ko" data-cat="ko">
+  <span class="hc-top">
+    <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4H10a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4.5A1.5 1.5 0 0 0 3 18.5z"/><path d="M21 5.5A1.5 1.5 0 0 0 19.5 4H14a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg></span>
+    <span class="hub-n">13종</span>
+  </span>
+  <h3>국어</h3>
+  <p>한글 따라쓰기·받아쓰기</p>
+</a>
+<a class="card hc-a" href="#en" data-cat="en">
+  <span class="hc-top">
+    <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 12 5l7 14"/><path d="M8 14h8"/></svg></span>
+    <span class="hub-n">9종</span>
+  </span>
+  <h3>영어</h3>
+  <p>알파벳·영단어·파닉스·원서</p>
+</a>
+<a class="card hc-a" href="#math" data-cat="math">
+  <span class="hc-top">
+    <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8 7h8"/><path d="M8.5 11.5h1M12 11.5h1M15.5 11.5h1M8.5 15.5h1M12 15.5h1M15.5 15.5h1"/></svg></span>
+    <span class="hub-n">2종</span>
+  </span>
+  <h3>수학</h3>
+  <p>수학 학습지·개념 칠판 8종</p>
+</a>
+<a class="card hc-a" href="#think" data-cat="think">
+  <span class="hc-top">
+    <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4a2 2 0 1 1 4 0v1h3a1 1 0 0 1 1 1v3h1a2 2 0 1 1 0 4h-1v3a1 1 0 0 1-1 1h-3v-1a2 2 0 1 0-4 0v1H7a1 1 0 0 1-1-1v-3H5a2 2 0 1 1 0-4h1V6a1 1 0 0 1 1-1h3z"/></svg></span>
+    <span class="hub-n">3종</span>
+  </span>
+  <h3>한자·사고력</h3>
+  <p>한자 전 급수·사고력 퍼즐</p>
+</a>
+<a class="card hc-a" href="#color" data-cat="color">
+  <span class="hc-top">
+    <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 0-4h-1a2 2 0 0 1 0-4h4a4 4 0 0 0 4-4c0-3.3-3.6-6-8-6z"/><circle cx="8" cy="9" r="1.2"/><circle cx="12" cy="7" r="1.2"/><circle cx="7" cy="14" r="1.2"/></svg></span>
+    <span class="hub-n">6종</span>
+  </span>
+  <h3>색칠·종이접기</h3>
+  <p>종이접기·색칠·위인 도안</p>
+</a>
+      </div>
+    </section>
 
-      <div class="cat-scroll no-print">
-        <div class="tabs cat-tabs pill-tabs" role="tablist" aria-label="서식·학습지 분류">
-          <button class="tab" type="button" role="tab" aria-selected="true" data-sub-filter="all">전체 <span class="tab-n">38</span></button>
-          <button class="tab" type="button" role="tab" aria-selected="false" data-sub-filter="form">생활 서식 <span class="tab-n">5</span></button>
-          <button class="tab" type="button" role="tab" aria-selected="false" data-sub-filter="ko">국어 <span class="tab-n">13</span></button>
-          <button class="tab" type="button" role="tab" aria-selected="false" data-sub-filter="en">영어 <span class="tab-n">9</span></button>
-          <button class="tab" type="button" role="tab" aria-selected="false" data-sub-filter="math">수학 <span class="tab-n">2</span></button>
-          <button class="tab" type="button" role="tab" aria-selected="false" data-sub-filter="think">한자·사고력 <span class="tab-n">3</span></button>
-          <button class="tab" type="button" role="tab" aria-selected="false" data-sub-filter="color">색칠·종이접기 <span class="tab-n">6</span></button>
-        </div>
+    <!-- 2뎁스: 선택한 분야의 항목만 2열 그리드 -->
+    <section id="depth2" class="depth-view" aria-label="분야별 서식·학습지" hidden>
+      <nav class="breadcrumb no-print" aria-label="위치"><a href="index.html">홈</a> <span aria-hidden="true">›</span> <a href="#" id="crumbUp">서식·학습지</a> <span aria-hidden="true">›</span> <span id="crumbCat">국어</span></nav>
+      <div class="depth-bar no-print">
+        <a class="depth-back" id="backLink" href="#"><span class="arr" aria-hidden="true">←</span> 전체 분야로</a>
+      </div>
+      <div class="tool-head no-print forms-head">
+        <h1 id="catTitle">국어</h1>
+        <span class="forms-total" id="catTotal">13종</span>
       </div>
 <div class="cards tool-cards" id="toolGrid">
-<div class="sub-head" data-subgroup="form"><span>생활·학교 서식</span><em>5</em></div>
 <a class="card card-compact card-half" href="exp.html" data-cat="forms" data-subgroup="form">
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 12h7M9 16h5"/></svg>
@@ -266,7 +378,6 @@
             <span class="go">만들기</span>
           </span>
         </a>
-<div class="sub-head" data-subgroup="ko"><span>국어</span><em>13</em></div>
 <a class="card card-compact card-half" href="hangul.html?tab=cons" data-cat="forms" data-subgroup="ko">
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L18 10l-4-4L4 16z"/><path d="m13 7 4 4"/><path d="M4 20h16"/></svg>
@@ -410,7 +521,6 @@
             <span class="go">만들기</span>
           </span>
         </a>
-<div class="sub-head" data-subgroup="en"><span>영어</span><em>9</em></div>
 <a class="card card-compact card-half" href="alphabet.html?tab=alpha" data-cat="forms" data-subgroup="en">
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 12 5l7 14"/><path d="M8 14h8"/></svg>
@@ -510,7 +620,6 @@
             <span class="go">만들기</span>
           </span>
         </a>
-<div class="sub-head" data-subgroup="math"><span>수학</span><em>2</em></div>
 <a class="card card-compact card-half" href="math-print.html" data-cat="forms" data-subgroup="math">
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v5l3 2"/><path d="M5 3v3M19 3v3"/></svg>
@@ -533,7 +642,6 @@
             <span class="go">보러 가기</span>
           </span>
         </a>
-<div class="sub-head" data-subgroup="think"><span>한자·사고력</span><em>3</em></div>
 <a class="card card-compact" href="hanja8.html" data-cat="forms" data-subgroup="think">
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8M12 8v8M8 12h8M8 16h8"/></svg>
@@ -567,7 +675,6 @@
             <span class="go">만들기</span>
           </span>
         </a>
-<div class="sub-head" data-subgroup="color"><span>색칠·종이접기</span><em>6</em></div>
 <a class="card card-compact" href="origami.html" data-cat="forms" data-subgroup="color">
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l9 4 9-4-4 12-5-3-5 3z"/><path d="M12 10v5"/></svg>
@@ -635,6 +742,8 @@
           </span>
         </a>
       </div>
+    </section>
+
   </div>
 </main>
 
@@ -653,25 +762,61 @@
   </div>
 </footer>
 
-<script>
-(function () {
-  var tabs = document.querySelectorAll('[data-sub-filter]');
-  var items = document.querySelectorAll('#toolGrid [data-subgroup]');
-  function apply(sub) {
-    for (var i = 0; i < items.length; i++) {
-      var on = sub === 'all' || items[i].getAttribute('data-subgroup') === sub;
-      items[i].classList.toggle('hidden', !on);
-    }
-    for (var j = 0; j < tabs.length; j++) {
-      tabs[j].setAttribute('aria-selected', tabs[j].getAttribute('data-sub-filter') === sub ? 'true' : 'false');
-    }
-  }
-  for (var k = 0; k < tabs.length; k++) {
-    tabs[k].addEventListener('click', function () { apply(this.getAttribute('data-sub-filter')); });
-  }
-})();
-</script>
 <script src="assets/app.js"></script>
 <script src="assets/v1.js"></script>
+<script>
+(function () {
+  var CATS = ['form', 'ko', 'en', 'math', 'think', 'color'];
+  var TITLES = { form: '생활 서식', ko: '국어', en: '영어', math: '수학', think: '한자·사고력', color: '색칠·종이접기' };
+  var d1 = document.getElementById('depth1');
+  var d2 = document.getElementById('depth2');
+  var grid = document.getElementById('toolGrid');
+  var cards = Array.prototype.slice.call(grid.children).filter(function (el) { return el.matches && el.matches('.card-compact'); });
+  var baseTitle = document.title;
+  var last = null;
+
+  /* 개수 pill · 총계(38종)는 실제 카드 수에서 계산한다 */
+  var counts = {};
+  cards.forEach(function (c) {
+    var k = c.getAttribute('data-subgroup');
+    if (k) counts[k] = (counts[k] || 0) + 1;
+  });
+  var total = cards.length;
+  var totalEl = document.getElementById('formsTotal');
+  if (totalEl) totalEl.textContent = total + '종';
+  Array.prototype.forEach.call(document.querySelectorAll('#hubGrid .hc-a'), function (a) {
+    var pill = a.querySelector('.hub-n');
+    if (pill) pill.textContent = (counts[a.getAttribute('data-cat')] || 0) + '종';
+  });
+  baseTitle = baseTitle.replace(/\d+종/, total + '종');
+  document.title = baseTitle;
+
+  function apply() {
+    var key = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+    var cat = CATS.indexOf(key) >= 0 ? key : '';
+    if (cat === last) return;
+    last = cat;
+    if (!cat) {
+      d2.hidden = true; d1.hidden = false;
+      document.title = baseTitle;
+      return;
+    }
+    var n = 0;
+    cards.forEach(function (c) {
+      var on = c.getAttribute('data-subgroup') === cat;
+      c.classList.toggle('hidden', !on);
+      if (on) n++;
+    });
+    document.getElementById('catTitle').textContent = TITLES[cat];
+    document.getElementById('catTotal').textContent = n + '종';
+    document.getElementById('crumbCat').textContent = TITLES[cat];
+    d1.hidden = true; d2.hidden = false;
+    document.title = TITLES[cat] + ' (' + n + '종) — 서식·학습지 | 맘폼';
+    if (window.scrollY) window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', apply);
+  apply();
+})();
+</script>
 </body>
 </html>
