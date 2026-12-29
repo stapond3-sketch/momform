@@ -440,6 +440,66 @@
   gtag('config', 'G-1XYWM0FQEH');
 </script>
 <link rel="stylesheet" href="assets/v1.css">
+<style id="efc-1b-css">
+/* ===== 커피쿠폰·이벤트 카드 1-b안 — 나들이(.place-card) 모바일 톤 · 2026-12-29 확정 ===== */
+.ef-grid { gap: 10px; grid-auto-rows: 1fr; }
+.efc {
+  position: relative; display: flex; flex-direction: column; min-width: 0; height: 100%;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  padding: 0 0 10px; gap: 3px; overflow: hidden; cursor: pointer; box-shadow: none;
+  color: var(--ink); text-align: left;
+}
+.efc:active { transform: scale(.99); }
+.efc:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.efc.is-ended { opacity: .62; }
+.efc-top { flex: 0 0 auto; display: flex; flex-wrap: nowrap; align-items: center; gap: 3px; padding: 10px 10px 0; min-width: 0; overflow: hidden; }
+.efc-badge {
+  flex: 0 0 auto; display: inline-flex; align-items: center; font-size: 9.5px; font-weight: 800;
+  line-height: 1.45; padding: 2px 6px; border-radius: 999px; letter-spacing: -.01em;
+  white-space: nowrap; background: var(--bg-soft); color: var(--ink-2);
+}
+.efc-badge.cat-now { background: #E7F3EC; color: #16704F; }
+.efc-badge.cat-attend { background: #FBF1DC; color: #7A4B12; }
+.efc-badge.cat-quiz { background: #ECF0FA; color: #2C4E8A; }
+.efc-badge.efc-dday { background: var(--bg-soft); color: var(--muted); }
+.efc-badge.efc-dday.today { background: var(--ink); color: #fff; }
+.efc-badge.efc-dday.soon { background: #FDEEE7; color: #B4401F; }
+.efc-badge.efc-dday.ended { background: var(--bg-soft); color: #A3A3A3; }
+.efc-org { flex: 0 0 auto; margin: 0; padding: 0 10px; font-size: 10.5px; font-weight: 600; line-height: 1.4; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.efc h3 {
+  flex: 0 0 auto; margin: 0; padding: 0 10px; color: var(--ink);
+  font-size: 12.8px; font-weight: 800; line-height: 1.34; letter-spacing: -.01em;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  min-height: calc(1.34em * 2); word-break: keep-all;
+}
+.efc-meta { flex: 0 0 auto; margin: 0; padding: 0 10px; font-size: 10.6px; font-weight: 600; line-height: 1.45; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.efc-meta b { color: var(--brand); font-weight: 800; margin-right: 4px; }
+
+/* ===== 1-b: 맨 아래 경품 줄 — 연한 배경 칩 + 경품 종류 이모지 + 굵은 검정 글씨 ===== */
+.efc-prize {
+  flex: 0 0 auto; display: flex; align-items: center; gap: 4px;
+  margin: 1px 10px 0; padding: 5px 8px; min-width: 0;
+  background: #F7F6F3; border-radius: 8px;
+  font-size: 10.6px; font-weight: 800; line-height: 1.4; color: #0A0A0A;
+  letter-spacing: -.01em;
+}
+.efc-prize-ico { flex: 0 0 auto; font-size: 11px; line-height: 1; }
+.efc-prize-txt { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ===== 카드 탭 모달 (응모하러 가기 · 📅 캘린더 추가 · 퀴즈 정답) ===== */
+#evModal .evm { max-width: 430px; }
+.evm-top { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; padding-right: 38px; margin: 0 0 8px; }
+.evm-org { margin: 0 0 2px; font-size: 12px; font-weight: 700; color: var(--muted); }
+.evm h2 { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.36; letter-spacing: -.01em; word-break: keep-all; }
+.evm-meta { margin: 12px 0 0; padding: 10px 0 0; border-top: 1px solid var(--line); display: grid; gap: 6px; font-size: 13px; color: var(--ink-2); }
+.evm-meta > div { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 8px; align-items: start; }
+.evm-meta dt { color: var(--muted); font-weight: 800; font-size: 12px; padding-top: 2px; }
+.evm-meta dd { margin: 0; line-height: 1.58; word-break: keep-all; overflow-wrap: anywhere; }
+.evm-actions { display: flex; gap: 8px; margin: 14px 0 0; }
+.evm-actions .btn { flex: 1 1 0; min-width: 0; padding: 12px 8px; font-size: 14px; border-radius: 10px; white-space: nowrap; }
+.evm-actions .btn.evm-go { flex: 1.25 1 0; }
+.evm .evm-close-btn { width: 100%; margin-top: 8px; }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -630,6 +690,21 @@
   </div>
 </footer>
 
+<div class="gg-modal-backdrop gf-modal-backdrop" id="evModal" hidden>
+  <div class="gg-modal gf-modal evm" role="dialog" aria-modal="true" aria-labelledby="evModalTitle" tabindex="-1">
+    <button type="button" class="gf-modal-x" data-evm-close aria-label="닫기">✕</button>
+    <div class="evm-top" id="evModalTop"></div>
+    <p class="evm-org" id="evModalOrg"></p>
+    <h2 id="evModalTitle"></h2>
+    <dl class="evm-meta" id="evModalMeta"></dl>
+    <div class="evm-actions">
+      <a class="btn btn-primary evm-go" id="evModalGo" href="#" target="_blank" rel="noopener noreferrer nofollow">응모하러 가기</a>
+      <a class="btn evm-cal" id="evModalCal" href="#" target="_blank" rel="noopener noreferrer nofollow">📅 캘린더 추가</a>
+    </div>
+    <button type="button" class="btn btn-sm gg-modal-close evm-close-btn" data-evm-close>닫기</button>
+  </div>
+</div>
+
 <script src="assets/app.js"></script>
 <script src="assets/v1.js"></script>
 <script>
@@ -728,30 +803,34 @@ window.EVF_CAL = [{"t": "2027년 구미경찰 치안정책 수립 시민의견 �
       '&ctz=Asia%2FSeoul';
   }
 
+  /* 1b: 경품 종류 이모지 (☕ 커피 · 🎁 상품권 · 🍗 간식 · ✨ 기타) — 2안과 같은 분류 규칙 */
+  var PRIZE_ICO = { coffee: '☕', voucher: '🎁', snack: '🍗', etc: '✨' };
+  function prizeKind(p) {
+    var s = String(p || '');
+    var first = s.split(' · ')[0].split(' + ')[0];
+    function hit(x) {
+      if (/치킨|BBQ|피자|케이크|사브레|버터링|쿠키|디저트|토스트|망고|간식/.test(x)) return 'snack';
+      if (/커피|아메리카노|스타벅스|투썸|메가|커피 ?쿠폰|커피상품권/.test(x)) return 'coffee';
+      if (/상품권|네이버페이|기프티콘|포인트|금액권|올리브영|배달|백화점|신세계|GS\s/.test(x)) return 'voucher';
+      return '';
+    }
+    return hit(first) || hit(s) || 'etc';
+  }
   function renderCard(e) {
     var dd = dday(e);
-    var when = fmtDate(e.dl) + (e.tm ? ' ' + e.tm : '');
     var cat = e.c || 'now';
-    var meta = '';
-    meta += '<div class="ef-m-prize"><dt>경품</dt><dd>' + esc(e.p) + '</dd></div>';
-    meta += '<div><dt>마감</dt><dd><time datetime="' + esc(e.dl) + '">' + esc(when) + '</time></dd></div>';
-    if (e.a) meta += '<div class="ef-m-ans"><dt>정답</dt><dd><strong class="ef-answer">' + esc(e.a) + '</strong></dd></div>';
-    var mline = (dd.c === 'ended' ? '마감됨' : dd.t) + ' · ' + when;
-    return '<article class="card ef-card' + (dd.c === 'ended' ? ' is-ended' : '') + '" data-cat="' + esc(cat) + '" data-dl="' + esc(e.dl) + '">' +
-      '<div class="ef-top">' +
-        '<span class="ef-cat cat-' + esc(cat) + '">' + esc(CAT_LABEL[cat] || cat) + '</span>' +
-        '<span class="ef-dday ' + dd.c + '">' + esc(dd.t) + '</span>' +
+    var idx = DATA.indexOf(e);
+    var when = fmtDate(e.dl) + (e.tm ? ' ' + e.tm : '');
+    var pk = prizeKind(e.p);
+    return '<article class="efc efc-v1" data-idx="' + idx + '" data-cat="' + esc(cat) + '" data-dl="' + esc(e.dl) + '" data-pk="' + pk + '" tabindex="0" role="button" aria-haspopup="dialog" aria-label="' + esc(e.t) + ' 상세 보기">' +
+      '<div class="efc-top">' +
+        '<span class="efc-badge cat-' + esc(cat) + '">' + esc(CAT_LABEL[cat] || cat) + '</span>' +
+        '<span class="efc-badge efc-dday ' + dd.c + '">' + esc(dd.t) + '</span>' +
       '</div>' +
-      '<p class="ef-org">' + esc(e.o) + '</p>' +
+      '<p class="efc-org">' + esc(e.o) + '</p>' +
       '<h3>' + esc(e.t) + '</h3>' +
-      '<p class="ef-mline">' + esc(mline) + '</p>' +
-      '<p class="ef-mprize"><span class="ef-mtag">경품</span> ' + esc(e.p) + '</p>' +
-      (e.a ? '<p class="ef-mans"><span class="ef-mtag">정답</span> ' + esc(e.a) + '</p>' : '') +
-      '<dl class="ef-meta">' + meta + '</dl>' +
-      '<div class="ef-actions">' +
-        '<a class="btn btn-sm ef-go" href="' + esc(e.u) + '" target="_blank" rel="noopener noreferrer nofollow" data-ev-title="' + esc(e.t) + '" data-ev-org="' + esc(e.o) + '" data-ev-cat="' + esc(cat) + '">응모하러 가기</a>' +
-        '<a class="btn btn-sm ef-gcal" href="' + esc(gcalUrl(e)) + '" target="_blank" rel="noopener noreferrer nofollow" aria-label="' + esc(e.t) + ' 마감일을 구글 캘린더에 추가">📅 캘린더</a>' +
-      '</div>' +
+      '<p class="efc-meta"><b>마감</b>' + esc(when) + '</p>' +
+      '<p class="efc-prize k-' + pk + '"><span class="efc-prize-ico" aria-hidden="true">' + PRIZE_ICO[pk] + '</span><span class="efc-prize-txt">' + esc(e.p) + '</span></p>' +
     '</article>';
   }
 
@@ -933,5 +1012,99 @@ window.EVF_CAL = [{"t": "2027년 구미경찰 치안정책 수립 시민의견 �
 })();
 </script>
 
+<script>
+/* 1-b: 카드 탭 → 모달 (응모하러 가기 · 📅 캘린더 추가 · 퀴즈 정답 유지) */
+(function () {
+  'use strict';
+  var DATA = window.EVF_CAL || [];
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+  var CAT_LABEL = { now: '바로 응모', attend: '매일 출석체크', quiz: '퀴즈·정답' };
+  var modal = document.getElementById('evModal');
+  var grid = document.getElementById('efGrid');
+  if (!modal || !grid) return;
+  var box = modal.querySelector('.evm');
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function todayISO() { var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  var TODAY = todayISO();
+  function parseISO(iso) { var p = String(iso).split('-'); return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])); }
+  function diffDays(a, b) { return Math.round((parseISO(b) - parseISO(a)) / 86400000); }
+  function fmtDate(iso) {
+    if (!iso) return '';
+    var d = parseISO(iso);
+    var y = d.getFullYear() === Number(TODAY.slice(0, 4)) ? '' : d.getFullYear() + '.';
+    return y + (d.getMonth() + 1) + '.' + d.getDate() + '(' + WD[d.getDay()] + ')';
+  }
+  function ymd(iso) { return String(iso).replace(/-/g, ''); }
+  function addDay(iso) { var d = parseISO(iso); d.setDate(d.getDate() + 1); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function dday(e) {
+    var n = diffDays(TODAY, e.dl);
+    if (n < 0) return { t: '마감', c: 'ended' };
+    if (n === 0) return { t: '오늘 마감', c: 'today' };
+    if (n === 1) return { t: '내일 마감', c: 'soon' };
+    if (n <= 3) return { t: 'D-' + n, c: 'soon' };
+    return { t: 'D-' + n, c: '' };
+  }
+  function gcalUrl(e) {
+    var title = '⏰ 커피쿠폰·이벤트 마감: ' + e.t + ' — ' + e.o;
+    var lines = ['마감: ' + e.dl + (e.tm ? ' ' + e.tm : ''), '경품: ' + (e.p || '')];
+    if (e.a) lines.push('정답: ' + e.a);
+    lines.push('응모: ' + e.u);
+    lines.push('※ 마감 시각·경품은 주최 측 사정에 따라 바뀔 수 있습니다. (맘폼 커피쿠폰·이벤트)');
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+      '&text=' + encodeURIComponent(title) +
+      '&dates=' + ymd(e.dl) + '/' + ymd(addDay(e.dl)) +
+      '&details=' + encodeURIComponent(lines.join('\n')) +
+      '&ctz=Asia%2FSeoul';
+  }
+  function open(idx) {
+    var e = DATA[idx];
+    if (!e) return;
+    var dd = dday(e);
+    var cat = e.c || 'now';
+    var when = fmtDate(e.dl) + (e.tm ? ' ' + e.tm : '');
+    document.getElementById('evModalTop').innerHTML =
+      '<span class="efc-badge cat-' + esc(cat) + '">' + esc(CAT_LABEL[cat] || cat) + '</span>' +
+      '<span class="efc-badge efc-dday ' + dd.c + '">' + esc(dd.t) + '</span>';
+    document.getElementById('evModalOrg').textContent = e.o;
+    document.getElementById('evModalTitle').textContent = e.t;
+    var rows = '';
+    rows += '<div><dt>마감</dt><dd>' + esc(when) + '</dd></div>';
+    rows += '<div><dt>경품</dt><dd>' + esc(e.p) + '</dd></div>';
+    if (e.a) rows += '<div class="evm-ans"><dt>정답</dt><dd><strong class="ef-answer">' + esc(e.a) + '</strong></dd></div>';
+    if (e.m) rows += '<div><dt>방법</dt><dd>' + esc(e.m) + '</dd></div>';
+    if (e.ax || e.an) rows += '<div><dt>발표</dt><dd>' + esc(e.ax || e.an) + '</dd></div>';
+    document.getElementById('evModalMeta').innerHTML = rows;
+    document.getElementById('evModalGo').setAttribute('href', e.u || '#');
+    document.getElementById('evModalCal').setAttribute('href', gcalUrl(e));
+    modal.hidden = false;
+    document.body.classList.add('gf-modal-open', 'evm-open');
+    box.focus();
+  }
+  function close() {
+    modal.hidden = true;
+    document.body.classList.remove('gf-modal-open', 'evm-open');
+  }
+  grid.addEventListener('click', function (ev) {
+    var c = ev.target.closest ? ev.target.closest('.efc') : null;
+    if (c) open(Number(c.getAttribute('data-idx')));
+  });
+  grid.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Enter' && ev.key !== ' ') return;
+    var c = ev.target.closest ? ev.target.closest('.efc') : null;
+    if (c) { ev.preventDefault(); open(Number(c.getAttribute('data-idx'))); }
+  });
+  modal.addEventListener('click', function (ev) {
+    if (ev.target === modal || (ev.target.closest && ev.target.closest('[data-evm-close]'))) close();
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && !modal.hidden) close();
+  });
+})();
+</script>
 </body>
 </html>

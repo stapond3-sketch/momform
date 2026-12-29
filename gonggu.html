@@ -373,6 +373,74 @@
   gtag('config', 'G-1XYWM0FQEH');
 </script>
 <link rel="stylesheet" href="assets/v1.css">
+<style id="ggc-1b-css">
+/* ===== 인스타 공구 캘린더 카드 1-b안 — 커피쿠폰·이벤트(events) 1-b와 같은 톤 · 2026-12-29 확정 ===== */
+.gg-grid { gap: 10px; grid-auto-rows: 1fr; }
+.gg-card.ggc {
+  position: relative; display: flex; flex-direction: column; min-width: 0; height: 100%;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  padding: 0 0 10px; gap: 3px; overflow: hidden; cursor: pointer; box-shadow: none;
+  color: var(--ink); text-align: left; transition: none;
+}
+.gg-card.ggc:hover { transform: none; border-color: var(--line); box-shadow: none; }
+.gg-card.ggc:active { transform: scale(.99); }
+.gg-card.ggc:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.gg-card.ggc.is-ended { opacity: .62; }
+.gg-card.ggc.gg-focus { border-color: var(--ink); box-shadow: 0 0 0 2px var(--ink), var(--shadow); }
+.ggc-top { flex: 0 0 auto; display: flex; flex-wrap: nowrap; align-items: center; gap: 3px; padding: 10px 10px 0; min-width: 0; overflow: hidden; }
+.ggc-badge {
+  flex: 0 0 auto; display: inline-flex; align-items: center; font-size: 9.5px; font-weight: 800;
+  line-height: 1.45; padding: 2px 6px; border-radius: 999px; letter-spacing: -.01em;
+  white-space: nowrap; background: var(--bg-soft); color: var(--ink-2);
+}
+.ggc-badge.ggc-cat.cat-edu { background: #E7F3EC; color: #16704F; }
+.ggc-badge.ggc-cat.cat-books { background: #ECF0FA; color: #2C4E8A; }
+.ggc-badge.ggc-cat.cat-beauty { background: #FBEAF0; color: #9B2C53; }
+.ggc-badge.ggc-cat.cat-living { background: #FBF1DC; color: #7A4B12; }
+.ggc-badge.ggc-cat.cat-food { background: #FDEEE7; color: #B4401F; }
+.ggc-badge.ggc-dday { background: var(--bg-soft); color: var(--muted); }
+.ggc-badge.ggc-dday.today { background: var(--ink); color: #fff; }
+.ggc-badge.ggc-dday.soon { background: #FDEEE7; color: #B4401F; }
+.ggc-badge.ggc-dday.ended { background: var(--bg-soft); color: #A3A3A3; }
+.ggc-who { flex: 0 0 auto; margin: 0; padding: 0 10px; font-size: 10.5px; font-weight: 600; line-height: 1.4; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ggc-who .handle { font-weight: 600; color: var(--muted); }
+.ggc h3 {
+  flex: 0 0 auto; margin: 0; padding: 0 10px; color: var(--ink);
+  font-size: 12.8px; font-weight: 800; line-height: 1.34; letter-spacing: -.01em;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  min-height: calc(1.34em * 2); word-break: keep-all; overflow-wrap: anywhere;
+}
+.ggc-meta { flex: 0 0 auto; margin: 0; padding: 0 10px; font-size: 10.6px; font-weight: 600; line-height: 1.45; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ggc-meta b { color: var(--brand); font-weight: 800; margin-right: 4px; }
+.ggc-chip {
+  flex: 0 0 auto; display: flex; align-items: center; gap: 4px;
+  margin: 1px 10px 0; padding: 5px 8px; min-width: 0;
+  background: #F7F6F3; border-radius: 8px;
+  font-size: 10.6px; font-weight: 800; line-height: 1.4; color: #0A0A0A;
+  letter-spacing: -.01em;
+}
+.ggc-chip-ico { flex: 0 0 auto; font-size: 11px; line-height: 1; }
+.ggc-chip-txt { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ===== 카드 탭 모달 (인스타 보기 · 📅 캘린더 추가 · 상세) ===== */
+#ggModal .ggm { max-width: 430px; }
+.ggm-top { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; padding-right: 38px; margin: 0 0 8px; }
+.ggm-who { margin: 0 0 2px; font-size: 12px; font-weight: 700; color: var(--muted); word-break: keep-all; }
+.ggm h2 { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.36; letter-spacing: -.01em; word-break: keep-all; }
+.ggm-meta { margin: 12px 0 0; padding: 10px 0 0; border-top: 1px solid var(--line); display: grid; gap: 6px; font-size: 13px; color: var(--ink-2); }
+.ggm-meta > div { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 8px; align-items: start; }
+.ggm-meta dt { color: var(--muted); font-weight: 800; font-size: 12px; padding-top: 2px; }
+.ggm-meta dd { margin: 0; line-height: 1.58; word-break: keep-all; overflow-wrap: anywhere; }
+.ggm-nodate { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); font-weight: 700; line-height: 1.5; }
+.ggm-nodate[hidden] { display: none !important; }
+.ggm-actions { display: flex; gap: 8px; margin: 14px 0 0; }
+.ggm-actions .btn { flex: 1 1 0; min-width: 0; padding: 12px 8px; font-size: 14px; border-radius: 10px; white-space: nowrap; }
+.ggm-actions .btn.ggm-ig { flex: 1.25 1 0; }
+.ggm-actions .btn[hidden], .ggm-ics[hidden] { display: none !important; }
+.ggm-actions .ig-ico { flex: 0 0 auto; display: block; width: 15px; height: 15px; }
+.ggm-ics { width: 100%; margin-top: 8px; }
+.ggm .ggm-close-btn { width: 100%; margin-top: 8px; }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -603,6 +671,22 @@
   </div>
 </footer>
 
+<div class="gg-modal-backdrop gf-modal-backdrop" id="ggModal" hidden>
+  <div class="gg-modal gf-modal ggm" role="dialog" aria-modal="true" aria-labelledby="ggModalTitle" tabindex="-1">
+    <button type="button" class="gf-modal-x" id="ggModalClose" aria-label="닫기">✕</button>
+    <div class="ggm-top" id="ggModalTop"></div>
+    <p class="ggm-who" id="ggModalWho"></p>
+    <h2 id="ggModalTitle"></h2>
+    <dl class="ggm-meta" id="ggModalMeta"></dl>
+    <p class="ggm-nodate" id="ggModalNodate" hidden>오픈일·마감일이 공개되지 않아 캘린더 알림을 만들 수 없어요.</p>
+    <div class="ggm-actions">
+      <a class="btn btn-primary ggm-ig" id="ggModalIg" href="#" target="_blank" rel="noopener noreferrer nofollow"><svg class="ig-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>인스타 보기</a>
+      <a class="btn ggm-cal" id="ggModalCal" href="#" target="_blank" rel="noopener noreferrer nofollow">📅 캘린더 추가</a>
+    </div>
+    <button type="button" class="btn btn-sm ggm-ics" id="ggModalIcs">⬇ ICS 파일 다운로드</button>
+    <button type="button" class="btn btn-sm gg-modal-close ggm-close-btn" id="ggModalCloseBtn">닫기</button>
+  </div>
+</div>
 
 <script src="assets/app.js"></script>
 <script src="assets/v1.js"></script>
@@ -908,52 +992,34 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-29", "title": "인스타 공�
     return s;
   }
 
+  /* 1-b안: 상단 카테고리·상태 배지 → 인플루언서/핸들(회색) → 상품명 2줄 고정 → 기간 줄 → 맨 아래 #F7F6F3 칩 */
+  function statusTone(st, sd) {
+    if (st === 'ended') return 'ended';
+    if (sd === '오늘 오픈' || sd === '오늘 마감') return 'today';
+    if (sd === '내일 오픈' || sd === '내일 마감' || /^D-[23] /.test(sd)) return 'soon';
+    return '';
+  }
+  function cardChip(it, sd) {
+    if (it.price_text) return { ico: '💰', txt: priceShort(it.price_text) };
+    return { ico: '🏷️', txt: '가격 미확인' };
+  }
   function renderItemCard(it) {
     var st = effStatus(it);
-    var catLabel = CAT_SHORT[it.category] || it.category;
-    var catSm = CAT_TAG_SM[it.category] || CAT_TAG[it.category] || catLabel;
-    var period;
-    if (it.open && it.close) period = fmtFull(it.open) + ' ~ ' + fmtDate(it.close);
-    else if (it.open) period = fmtFull(it.open) + ' 오픈 · 마감일 미확인';
-    else if (it.close) period = '오픈일 미확인 ~ ' + fmtFull(it.close);
-    else period = '일정 미확인';
-
+    var catSm = CAT_TAG_SM[it.category] || CAT_TAG[it.category] || CAT_SHORT[it.category] || it.category;
     var sp = shortPeriod(it);
     var sd = ddayText(it);
     var mobileLine = sp === '일정 미확인' ? sd : sp + ' · ' + sd;
-    var mobilePrice = it.price_text ? priceShort(it.price_text) : '';
-
-    var meta = [];
-    meta.push('<div class="gg-m-period"><dt>기간</dt><dd><time datetime="' + esc(it.open || it.close || '') + '">' + esc(period) + '</time></dd></div>');
-    if (it.price_text) meta.push('<div class="gg-m-price"><dt>가격</dt><dd>' + esc(it.price_text) + '</dd></div>');
-    if (it.note) meta.push('<div class="gg-m-note"><dt>메모</dt><dd>' + esc(it.note) + '</dd></div>');
-    if (it.source) meta.push('<div class="gg-m-src"><dt>출처</dt><dd>' + esc(it.source) + '</dd></div>');
-
-    /* 카드 하단 2버튼(2026-12-23): 왼쪽 인스타 SVG 아이콘(검정) + 오른쪽 📅 캘린더(연한 테두리) */
-    var profile = 'https://www.instagram.com/' + encodeURIComponent(it.handle) + '/';
-    var igBtn = '<a class="btn btn-sm btn-ig gg-ig" href="' + esc(profile) + '" target="_blank" rel="noopener" data-gg-ig="' + it.idx + '"><svg class="ig-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg><span>인스타</span></a>';
-    var actions = '';
-    if (it.open || it.close) {
-      actions = '<div class="gg-actions">' + igBtn +
-        '<a class="btn btn-sm btn-gcal gg-gcal" href="' + esc(gcalUrl(it)) + '" target="_blank" rel="noopener noreferrer nofollow" data-gg-gcal="' + it.idx + '">📅 캘린더</a>' +
-        '</div>';
-    } else {
-      actions = '<div class="gg-actions">' + igBtn + '</div>' +
-        '<p class="gg-nodate">오픈일·마감일이 공개되지 않아 캘린더 알림을 만들 수 없어요.</p>';
-    }
-
-    return '<article class="card gg-card' + (st === 'ended' ? ' is-ended' : '') + '" id="gg-' + it.idx + '" data-cat="' + esc(it.category) + '" data-status="' + esc(st) + '">' +
-      '<div class="gg-top">' +
-        '<span class="gg-cat cat-' + esc(it.category) + '"><span class="gg-cat-lg">' + esc(catLabel) + '</span><span class="gg-cat-sm">' + esc(catSm) + '</span></span>' +
-        '<span class="gg-status ' + esc(st) + '">' + esc(STATUS_LABEL[st] || st) + '</span>' +
-        '<span class="gg-dday">' + esc(sd) + '</span>' +
+    var tone = statusTone(st, sd);
+    var chip = cardChip(it, sd);
+    return '<article class="gg-card ggc' + (st === 'ended' ? ' is-ended' : '') + '" id="gg-' + it.idx + '" data-idx="' + it.idx + '" data-cat="' + esc(it.category) + '" data-status="' + esc(st) + '" tabindex="0" role="button" aria-haspopup="dialog" aria-label="' + esc(it.item) + ' 상세 보기">' +
+      '<div class="ggc-top">' +
+        '<span class="ggc-badge ggc-cat cat-' + esc(it.category) + '">' + esc(catSm) + '</span>' +
+        '<span class="ggc-badge ggc-dday ' + tone + '">' + esc(sd) + '</span>' +
       '</div>' +
-      '<p class="gg-who"><a href="' + esc(profile) + '" target="_blank" rel="noopener noreferrer nofollow">' + esc(it.name) + '</a> <span class="handle">@' + esc(it.handle) + '</span></p>' +
+      '<p class="ggc-who">' + esc(it.name) + ' <span class="handle">@' + esc(it.handle) + '</span></p>' +
       '<h3>' + esc(it.item) + '</h3>' +
-      '<p class="gg-mline">' + esc(mobileLine) + '</p>' +
-      (mobilePrice ? '<p class="gg-mprice">' + esc(mobilePrice) + '</p>' : '') +
-      '<dl class="gg-meta">' + meta.join('') + '</dl>' +
-      actions +
+      '<p class="ggc-meta"><b>기간</b>' + esc(mobileLine) + '</p>' +
+      '<p class="ggc-chip"><span class="ggc-chip-ico" aria-hidden="true">' + chip.ico + '</span><span class="ggc-chip-txt">' + esc(chip.txt) + '</span></p>' +
     '</article>';
   }
 
@@ -1330,6 +1396,100 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-29", "title": "인스타 공�
       if (focusIdx != null) focusCard(focusIdx);
     }
   });
+
+  /* ---------- 카드 탭 → 상세 모달 (인스타 보기 · 📅 캘린더 추가 · 상세 내용) ---------- */
+  var gModal = $('ggModal');
+  var gLastFocus = null;
+  var gOpenIdx = null;
+  function profileUrl(it) { return 'https://www.instagram.com/' + encodeURIComponent(it.handle) + '/'; }
+  function badgeHtml(it, st, sd) {
+    var catSm = CAT_TAG_SM[it.category] || CAT_TAG[it.category] || CAT_SHORT[it.category] || it.category;
+    return '<span class="ggc-badge ggc-cat cat-' + esc(it.category) + '">' + esc(catSm) + '</span>' +
+      '<span class="ggc-badge ggc-dday ' + statusTone(st, sd) + '">' + esc(sd) + '</span>';
+  }
+  function openCardModal(card) {
+    if (!gModal) return;
+    var idx = Number(card.getAttribute('data-idx'));
+    var it = ITEMS[idx];
+    if (!it) return;
+    var st = effStatus(it), sd = ddayText(it);
+    var period;
+    if (it.open && it.close) period = fmtFull(it.open) + ' ~ ' + fmtFull(it.close);
+    else if (it.open) period = fmtFull(it.open) + ' 오픈 · 마감일 미확인';
+    else if (it.close) period = '오픈일 미확인 ~ ' + fmtFull(it.close);
+    else period = '일정 미확인';
+    var wasHidden = gModal.hidden;
+    gLastFocus = card;
+    gOpenIdx = idx;
+    $('ggModalTop').innerHTML = badgeHtml(it, st, sd);
+    $('ggModalWho').textContent = it.name + ' @' + it.handle;
+    $('ggModalTitle').textContent = it.item;
+    var rows = '';
+    rows += '<div><dt>기간</dt><dd><time datetime="' + esc(it.open || it.close || '') + '">' + esc(period) + '</time></dd></div>';
+    rows += '<div><dt>상태</dt><dd>' + esc((STATUS_LABEL[st] || st) + ' · ' + sd) + '</dd></div>';
+    if (it.price_text) rows += '<div><dt>가격</dt><dd>' + esc(it.price_text) + '</dd></div>';
+    if (it.note) rows += '<div><dt>메모</dt><dd>' + esc(it.note) + '</dd></div>';
+    if (it.source) rows += '<div><dt>출처</dt><dd>' + esc(it.source) + '</dd></div>';
+    $('ggModalMeta').innerHTML = rows;
+    $('ggModalIg').setAttribute('href', profileUrl(it));
+    var hasDate = !!(it.open || it.close);
+    var cal = $('ggModalCal'), nd = $('ggModalNodate'), icsBtn = $('ggModalIcs');
+    if (hasDate) {
+      cal.setAttribute('href', gcalUrl(it)); cal.hidden = false;
+      if (nd) nd.hidden = true;
+      if (icsBtn) icsBtn.hidden = false;
+    } else {
+      cal.hidden = true;
+      if (nd) nd.hidden = false;
+      if (icsBtn) icsBtn.hidden = true;
+    }
+    gModal.hidden = false;
+    if (wasHidden) { try { history.pushState({ momformModal: true }, '', location.href); } catch (e) {} }
+    var box = gModal.querySelector('.gg-modal'); if (box) box.scrollTop = 0;
+    document.body.classList.add('gf-modal-open');
+    var cx = $('ggModalClose');
+    if (cx) { try { cx.focus({ preventScroll: true }); } catch (e) { cx.focus(); } }
+  }
+  function closeCardModal(fromPop) {
+    if (!gModal || gModal.hidden) return;
+    gModal.hidden = true;
+    document.body.classList.remove('gf-modal-open');
+    if (gLastFocus && gLastFocus.focus) { try { gLastFocus.focus({ preventScroll: true }); } catch (e) {} }
+    gLastFocus = null;
+    gOpenIdx = null;
+    if (fromPop !== true && history.state && history.state.momformModal) {
+      try { history.back(); } catch (e) {}
+    }
+  }
+  window.addEventListener('popstate', function () {
+    if (gModal && !gModal.hidden) closeCardModal(true);
+    else if (history.state && history.state.momformModal) {
+      try { history.replaceState(null, '', location.href); } catch (e) {}
+    }
+  });
+  if (grid) {
+    grid.addEventListener('click', function (e) {
+      var card = e.target.closest ? e.target.closest('.gg-card') : null;
+      if (card) openCardModal(card);
+    });
+    grid.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var card = e.target.closest ? e.target.closest('.gg-card') : null;
+      if (!card) return;
+      e.preventDefault(); openCardModal(card);
+    });
+  }
+  if (gModal) {
+    var gcx = $('ggModalClose'), gcb = $('ggModalCloseBtn');
+    if (gcx) gcx.addEventListener('click', function () { closeCardModal(); });
+    if (gcb) gcb.addEventListener('click', function () { closeCardModal(); });
+    gModal.addEventListener('click', function (e) { if (e.target === gModal) closeCardModal(); });
+    var gics = $('ggModalIcs');
+    if (gics) gics.addEventListener('click', function () {
+      if (gOpenIdx != null && ITEMS[gOpenIdx]) downloadIcs(ITEMS[gOpenIdx]);
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !gModal.hidden) closeCardModal(); });
+  }
 })();
 </script>
 </body>
