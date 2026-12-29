@@ -159,9 +159,13 @@
 .rm-sec { margin-top: 3.2mm; }
 .rm-sec h3 { margin: 0 0 1.4mm; font-size: 10.5pt; font-weight: 800; }
 .rm-foot { margin-top: 2.6mm; font-size: 7.9pt; color: #666; line-height: 1.5; }
-.rm-panel-links { margin: 12px 0 0; display: flex; flex-direction: column; gap: 6px; }
-.rm-panel-links a { display: block; padding: 9px 11px; border: 1px solid var(--v1-line, #E4E4E4); border-radius: 10px; text-decoration: none; color: #0A0A0A; font-size: 13.5px; font-weight: 800; }
-.rm-panel-links a span { display: block; font-size: 11.5px; font-weight: 600; color: var(--v1-muted, #757575); margin-top: 1px; }
+.rm-top { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 12.5px; }
+.rm-top label { flex: none; font-weight: 800; color: var(--v1-muted, #757575); white-space: nowrap; }
+.rm-top input { flex: 1 1 auto; max-width: 190px; min-width: 0; padding: 5px 9px; font-size: 13px; border-radius: 6px; }
+@media screen and (max-width: 640px) {
+  .rm-top { margin-bottom: 8px; }
+  .rm-top input { font-size: 16px; min-height: 36px; padding: 4px 9px; max-width: 168px; }
+}
 @media screen and (max-width: 640px) {
   .rm-lead { font-size: 10.5px; }
   .rm-tip { font-size: 10.5px; }
@@ -191,6 +195,7 @@
             <a href="absent.html">결석계</a>
             <a href="move.html">이사 체크리스트</a>
             <a href="prep.html">입학 준비물</a>
+            <a href="school-ready.html">예비 초1 입학 준비·방학 루틴</a>
             <a href="promise-card.html">우리 집 약속표 · 마음 진정 카드</a>
           </div>
           <div class="nav-mega-col">
@@ -204,7 +209,7 @@
             <a href="diary-dictation.html?tab=diary">그림일기장 (유치·초등 저학년)</a>
             <a href="diary-dictation.html?tab=think">3칸 생각 정리 일기 (초등 저학년)</a>
             <a href="diary-dictation.html?tab=today">오늘의 일기 (초등 고학년)</a>
-            <a href="proverbs.html">속담·사자성어 100선</a>
+            <a href="proverbs.html">속담·사자성어 200선·맞춤법 50</a>
             <a href="kids-news.html">어린이 생각 신문지</a>
             <a href="kids-news.html?tab=quiz">문해력 읽기 · 퀴즈</a>
             <a href="diary-dictation.html?tab=book">독서기록장</a>
@@ -276,6 +281,7 @@
           <a href="sticker.html">칭찬 스티커판</a>
           <a href="books.html">연령별 책 추천</a>
           <a href="cert-roadmap.html">유아·초등 자격증 로드맵</a>
+          <a href="child-meal.html">유아 식단·제철 반찬 달력</a>
           <a class="nav-all" href="care.html">육아·건강 전체 보기 →</a>
         </div>
       </div>
@@ -309,27 +315,13 @@
       <h1>수학 로드맵</h1>
     </div>
 
-    <div class="workspace">
-      <div>
-        <section class="panel no-print" aria-label="수학 로드맵">
-          <h2><span class="dot"></span>수학 로드맵</h2>
-          <div class="field">
-            <label for="childName">아이 이름</label>
-            <input type="text" id="childName" placeholder="예: 하늘" autocomplete="off" maxlength="12">
-          </div>
-          <div class="btn-row" style="margin-top:6px">
-            <button class="btn btn-primary" type="button" data-print>🖨 로드맵 인쇄 / PDF</button>
-          </div>
-          <div class="rm-panel-links">
-            <a href="math-basic.html">기초 연산·수세기<span>1~20 따라쓰기 · 1~100 빈칸 · 덧셈뺄셈 · 곱셈나눗셈</span></a>
-            <a href="math-times.html">구구단 연습<span>2~9단 구구단 학습지 + 눌러서 답 보기</span></a>
-            <a href="math-clock.html">시계 보기<span>시곗바늘 읽기 학습지 + 바늘 돌려보기</span></a>
-            <a href="math-fractions.html">분수·도형·단위<span>분수·소수 · 둘레·넓이 · 화폐·단위</span></a>
-          </div>
-        </section>
-      </div>
+    <div class="rm-top no-print">
+      <label for="childName">아이 이름</label>
+      <input type="text" id="childName" placeholder="예: 하늘" autocomplete="off" maxlength="12">
+      <button class="btn btn-primary" type="button" data-print>🖨 로드맵 인쇄 / PDF</button>
+    </div>
 
-      <div class="preview">
+    <div class="preview rm-preview">
         <div class="preview-bar no-print">
           <span id="currentName">수학 로드맵 · A4 미리보기</span>
           <div class="btn-row"><button class="btn btn-sm" type="button" data-print>인쇄 / PDF</button></div>
@@ -338,7 +330,7 @@
 <article class="paper sheet rd-sheet rm-sheet" data-label="수학 로드맵 1 유아·초등">
 <div class="sheet-head"><div class="sh-title"><small>맘폼 · 수학 로드맵 (유아~수능)</small>수학 로드맵 ① 유아 · 초등 1~6학년</div><div class="sh-meta">이름 <b class="sh-name">○○○</b><br>날짜 ____년 __월 __일</div></div>
 <h2 class="rd-h"><span>1</span>유아 · 초등 1~6학년</h2>
-<p class="rm-lead">아이 학년에 맞는 단원을 먼저 확인하고, 오른쪽 맘폼 학습지로 바로 연습하세요. 학년별 묶음은 초등 수학 교육과정을 기준으로 정리했어요.</p>
+<p class="rm-lead">아이 학년에 맞는 단원을 먼저 확인하고, 같은 이름의 맘폼 학습지로 바로 연습하세요. 학년별 묶음은 초등 수학 교육과정을 기준으로 정리했어요.</p>
 <div class="table-scroll"><table class="rd-table">
 <thead><tr><th>학년</th><th>이 시기에 배우는 것</th><th>맘폼 학습지</th></tr></thead>
 <tbody>
@@ -451,7 +443,6 @@
 <tr><td class="rd-age">분수·도형·단위</td><td data-label="무엇을 연습하나요">분수·소수 비교와 덧셈뺄셈, 도형의 둘레·넓이, 화폐·시간·길이·무게 단위</td><td data-label="주소">math-fractions.html</td></tr>
 </tbody></table></div>
 </article>
-        </div>
       </div>
     </div>
 

@@ -149,9 +149,13 @@
 .rm-sec { margin-top: 3.2mm; }
 .rm-sec h3 { margin: 0 0 1.4mm; font-size: 10.5pt; font-weight: 800; }
 .rm-foot { margin-top: 2.6mm; font-size: 7.9pt; color: #666; line-height: 1.5; }
-.rm-panel-links { margin: 12px 0 0; display: flex; flex-direction: column; gap: 6px; }
-.rm-panel-links a { display: block; padding: 9px 11px; border: 1px solid var(--v1-line, #E4E4E4); border-radius: 10px; text-decoration: none; color: #0A0A0A; font-size: 13.5px; font-weight: 800; }
-.rm-panel-links a span { display: block; font-size: 11.5px; font-weight: 600; color: var(--v1-muted, #757575); margin-top: 1px; }
+.rm-top { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 12.5px; }
+.rm-top label { flex: none; font-weight: 800; color: var(--v1-muted, #757575); white-space: nowrap; }
+.rm-top input { flex: 1 1 auto; max-width: 190px; min-width: 0; padding: 5px 9px; font-size: 13px; border-radius: 6px; }
+@media screen and (max-width: 640px) {
+  .rm-top { margin-bottom: 8px; }
+  .rm-top input { font-size: 16px; min-height: 36px; padding: 4px 9px; max-width: 168px; }
+}
 @media screen and (max-width: 640px) {
   .rm-lead { font-size: 10.5px; }
   .rm-tip { font-size: 10.5px; }
@@ -181,6 +185,7 @@
             <a href="absent.html">결석계</a>
             <a href="move.html">이사 체크리스트</a>
             <a href="prep.html">입학 준비물</a>
+            <a href="school-ready.html">예비 초1 입학 준비·방학 루틴</a>
             <a href="promise-card.html">우리 집 약속표 · 마음 진정 카드</a>
           </div>
           <div class="nav-mega-col">
@@ -194,7 +199,7 @@
             <a href="diary-dictation.html?tab=diary">그림일기장 (유치·초등 저학년)</a>
             <a href="diary-dictation.html?tab=think">3칸 생각 정리 일기 (초등 저학년)</a>
             <a href="diary-dictation.html?tab=today">오늘의 일기 (초등 고학년)</a>
-            <a href="proverbs.html">속담·사자성어 100선</a>
+            <a href="proverbs.html">속담·사자성어 200선·맞춤법 50</a>
             <a href="kids-news.html">어린이 생각 신문지</a>
             <a href="kids-news.html?tab=quiz">문해력 읽기 · 퀴즈</a>
             <a href="diary-dictation.html?tab=book">독서기록장</a>
@@ -266,6 +271,7 @@
           <a href="sticker.html">칭찬 스티커판</a>
           <a href="books.html">연령별 책 추천</a>
           <a href="cert-roadmap.html">유아·초등 자격증 로드맵</a>
+          <a href="child-meal.html">유아 식단·제철 반찬 달력</a>
           <a class="nav-all" href="care.html">육아·건강 전체 보기 →</a>
         </div>
       </div>
@@ -299,27 +305,13 @@
       <h1>영어 로드맵</h1>
     </div>
 
-    <div class="workspace">
-      <div>
-        <section class="panel no-print" aria-label="영어 로드맵">
-          <h2><span class="dot"></span>영어 로드맵</h2>
-          <div class="field">
-            <label for="childName">아이 이름</label>
-            <input type="text" id="childName" placeholder="예: 하늘" autocomplete="off" maxlength="12">
-          </div>
-          <div class="btn-row" style="margin-top:6px">
-            <button class="btn btn-primary" type="button" data-print>🖨 로드맵 인쇄 / PDF</button>
-          </div>
-          <div class="rm-panel-links">
-            <a href="english-exam.html">어학시험 스킬 — 토익·토플·아이엘츠·텝스<span>파트 구성·목표 점수대·시간 배분·빈출 표현</span></a>
-            <a href="english-phonics.html">알파벳·파닉스<span>알파벳 밀어서 듣기 · A~Z 쓰기 · 파닉스 6단계</span></a>
-            <a href="english-words.html">기초 영단어<span>기초 영단어 52개 · 사이트 워드 · 어원 단어짝</span></a>
-            <a href="english-reading.html">문장 패턴·리딩<span>패턴 문장 · 기초/중급/고급 문법·독해 · 성인 회화</span></a>
-          </div>
-        </section>
-      </div>
+    <div class="rm-top no-print">
+      <label for="childName">아이 이름</label>
+      <input type="text" id="childName" placeholder="예: 하늘" autocomplete="off" maxlength="12">
+      <button class="btn btn-primary" type="button" data-print>🖨 로드맵 인쇄 / PDF</button>
+    </div>
 
-      <div class="preview">
+    <div class="preview rm-preview">
         <div class="preview-bar no-print">
           <span id="currentName">영어 로드맵 · A4 미리보기</span>
           <div class="btn-row"><button class="btn btn-sm" type="button" data-print>인쇄 / PDF</button></div>
@@ -328,7 +320,7 @@
 <article class="paper sheet rd-sheet" data-label="영어 로드맵 1 유아·초등">
 <div class="sheet-head"><div class="sh-title"><small>맘폼 · 영어 로드맵 (유아~수능)</small>영어 로드맵 ① 유아 · 초등 1~6학년</div><div class="sh-meta">이름 <b class="sh-name">○○○</b><br>날짜 ____년 __월 __일</div></div>
 <h2 class="rd-h"><span>1</span>유아 · 초등 1~6학년</h2>
-<p class="rm-lead">파닉스로 글자 소리를 익히고 → 낱말·사이트 워드 → 패턴 문장 → 짧은 문법·독해 순서로 올라가요. 학년에 맞는 단계를 골라 오른쪽 맘폼 학습지로 바로 연습하세요.</p>
+<p class="rm-lead">파닉스로 글자 소리를 익히고 → 낱말·사이트 워드 → 패턴 문장 → 짧은 문법·독해 순서로 올라가요. 학년에 맞는 단계를 골라 같은 이름의 맘폼 학습지로 바로 연습하세요.</p>
 <div class="table-scroll"><table class="rd-table">
 <thead><tr><th>학년</th><th>이 시기에 배우는 것</th><th>맘폼 학습지</th></tr></thead>
 <tbody>
@@ -412,7 +404,6 @@
 <li><b>고등·수능</b> — 구문(끊어 읽기) → 유형별 독해 → 어휘·듣기 순으로 매일 반복. 매일 한 지문씩 유형을 정해 시간을 재며 풀어 보세요.</li>
 </ul>
 </article>
-        </div>
       </div>
     </div>
 

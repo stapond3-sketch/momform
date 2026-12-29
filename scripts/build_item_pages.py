@@ -440,7 +440,7 @@ for i, it in enumerate(heritage):
                       ('../heroes.html', '우리나라를 빛낸 100명의 위인들', '1~5절 전곡 도안 · 노래 가사·업적'),
                       ('../hanja8.html', '한자 전 급수', '한국어문회 8급~1급 3,500자'),
                       ('../cert-roadmap.html', '유아·초등 자격증 로드맵', '5~7세~초등 고학년 자격·인증 기준표 2장'),
-                      ('../proverbs.html', '속담·사자성어 100선', '속담 50선 + 사자성어 50선')],
+                      ('../proverbs.html', '속담·사자성어 200선·맞춤법 50', '속담 100·사자성어 100·맞춤법·띄어쓰기 50')],
     })
     open(os.path.join(OUT, slug + '.html'), 'w', encoding='utf-8').write(html_page)
     manifest.append({'kind': 'heritage', 'slug': slug, 'label': it['label'], 'title': title, 'desc': desc, 'url': f'/c/{slug}', 'hub': '/heritage', 'img': it['img']})
