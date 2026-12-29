@@ -126,6 +126,17 @@
       filters: [{ sel: 'button[data-level-filter]', label: '연령', hideSel: ['.level-tabs'] }],
       page: { sel: '#vidGrid', item: '.vid-card' }
     },
+    'korean-videos.html': {
+      filters: [
+        { sel: 'button[data-kv-age]', label: '연령', hideSel: ['.kv-age-tabs'] },
+        { sel: 'button[data-kv-topic]', label: '주제', hideSel: ['.kv-topic-tabs'] }
+      ],
+      page: { sel: '#kvGrid', item: '.kv-card' }
+    },
+    'science-qa.html': {
+      filters: [{ sel: 'button[data-sq-cat]', label: '영역', hideSel: ['.sq-cat-tabs'] }],
+      page: { sel: '#qaGrid', item: '.qa-card' }
+    },
     'alphablocks.html': {
       page: { sel: '#epGrid' }
     }

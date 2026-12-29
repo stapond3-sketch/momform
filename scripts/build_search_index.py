@@ -96,6 +96,8 @@ PAGES = [
  ('popups.html', '팝업·전시 캘린더 — 전국 8권역 한시 전시·팝업·시즌 행사 181곳', '나들이·산타'),
  ('growth.html', '어린이 키 성장·영양제·운동 — 속설·팩트 7·운동 8동작·골든타임 체크리스트 13', '육아·건강'),
  ('supplements.html', '어린이 영양제·상한 체크 — 영양제 34종 연령별 상한 비교·영양소 8종 기준표', '육아·건강'),
+ ('korean-videos.html', '한국어 영상 추천 — 유아·어린이 19작품 98개 영상 + EBS 무료 과학 실험 영상 3선', '학습지·색칠'),
+ ('science-qa.html', '호기심 과학 Q&A 34 — 무료 가상 실험실 4곳·과학 실험 영상 3선·A4 활동지', '학습지·색칠'),
 ]
 def add_page(fn, title, cat):
     if not os.path.exists(fn):
@@ -258,6 +260,55 @@ if os.path.exists('english-videos.html'):
     add('작품별 워크지 (37작품 220장)', '학습지·색칠', 'english-videos.html?tab=worksheets',
         '슈퍼 심플 송·코코멜론·핑크퐁·리틀 베이비 붐·블루이·페파 피그·넘버블록스·알파블록스 26편 등 37작품 워크지 220장',
         '영어 영상 연계 워크지, 작품별 워크지, 영어 워크지, 슈퍼심플송 워크지, 블리피 워크지, 블루이 워크지, 페파피그 워크지, 넘버블록스 워크지, 알파블록스 워크지, 코코멜론 워크지, 핑크퐁 워크지, 리틀베이비붐 워크지, 옥토넛 워크지, PAW 패트롤 워크지, 내셔널지오그래픽 워크지')
+
+# ---------- 1-d) 한국어 영상 추천 · 호기심 과학 Q&A (2026-12-30) ----------
+if os.path.exists('korean-videos.html'):
+    kvsrc = open('korean-videos.html', encoding='utf-8').read()
+    for m in re.finditer(r'<article class="kv-card"([^>]*)>(.*?)</article>', kvsrc, re.S):
+        attrs, body = m.group(1), m.group(2)
+        wid = re.search(r'data-kv-work="([^"]+)"', attrs)
+        ttl = re.search(r'data-kv-title="([^"]+)"', attrs)
+        if not (wid and ttl):
+            continue
+        wid, title = wid.group(1), html.unescape(ttl.group(1))
+        tm = re.search(r'<p class="kv-type">(.*?)</p>', body, re.S)
+        dm = re.search(r'<p class="vid-desc">(.*?)</p>', body, re.S)
+        km = re.search(r'<p class="kv-kw">키워드 · (.*?)</p>', body, re.S)
+        typ = strip_tags(tm.group(1)) if tm else ''
+        dsc = strip_tags(dm.group(1)) if dm else ''
+        kw = strip_tags(km.group(1)) if km else ''
+        is_sci = wid.startswith('sci_')
+        t = title + (' — EBS 무료 과학 실험 영상' if is_sci else ' — 한국어 영상 추천')
+        k = ', '.join(x for x in [title, typ, kw, 'EBS 과학 실험 영상' if is_sci else '한국어 영상 추천, 유아 영상, 어린이 영상', '무료 영상'] if x)
+        add(t, '학습지·색칠', 'korean-videos.html?work=' + wid, dsc, k)
+
+if os.path.exists('science-qa.html'):
+    sqsrc = open('science-qa.html', encoding='utf-8').read()
+    sm = re.search(r'window\.SQ_DATA = (\[.*?\]);</script>', sqsrc, re.S)
+    if sm:
+        sqd = json.loads(sm.group(1).replace('<\\/', '</'))
+        for t in sqd:
+            q = t['question']; qid = t['id']
+            first = t['three_lines'][0]
+            blocks = t['worksheet']['blocks']
+            k = ', '.join([q, t['category'], t['age_label'], '과학 Q&A', '호기심 과학', '과학 활동지', '왜 그럴까'] + [p[0] for p in blocks[0].get('pairs', [])])
+            add(q + ' — 호기심 과학 Q&A', '학습지·색칠', 'science-qa.html?topic=' + qid, first, k)
+            add('호기심 과학 1장 — ' + q + ' (A4 활동지)', '학습지·색칠', 'science-qa.html?tab=sheet&topic=' + qid,
+                '선잇기·O/X 퀴즈·색칠·그리기·빈칸 채우기 4블록 · A4 1장 인쇄·PNG 저장',
+                ', '.join([q, '과학 활동지', '호기심 과학 1장', '선잇기', 'O/X 퀴즈', '빈칸 채우기', '색칠', 'A4 인쇄']))
+    for m in re.finditer(r'<a class="lab-card" id="([^"]+)"[^>]*>(.*?)</a>', sqsrc, re.S):
+        lid, body = m.group(1), m.group(2)
+        nm = re.search(r'<h3>(.*?)</h3>', body, re.S)
+        op = re.search(r'<p class="lab-op">(.*?)</p>', body, re.S)
+        mt = re.search(r'<span class="lab-meta">(.*?)</span>', body, re.S)
+        kd = re.search(r'<span class="lab-kind">(.*?)</span>', body, re.S)
+        feats = [strip_tags(x) for x in re.findall(r'<li>(.*?)</li>', body, re.S)]
+        if not nm:
+            continue
+        name = strip_tags(nm.group(1)); kind = strip_tags(kd.group(1)) if kd else ''
+        d = ' · '.join(x for x in [strip_tags(mt.group(1)) if mt else '', strip_tags(op.group(1)) if op else '', ' '.join(feats)[:70]] if x)
+        k = ', '.join(x for x in [name, kind, '무료 과학 실험', '가상 실험실' if kind != '영상' else '과학 실험 영상', '무료 과학 실험 사이트'] + feats[:2] if x)
+        add(name + (' — 무료 과학 실험 영상' if kind == '영상' else ' — 무료 가상 실험실'), '학습지·색칠', 'science-qa.html?tab=lab#' + lid, d, k)
 
 # ---------- 2) 개별 색칠 도안 60 (c/*.html) ----------
 for fpath in sorted(glob.glob('c/*.html')):
