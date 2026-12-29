@@ -70,8 +70,11 @@ PAGES = [
  ('heroes.html', '우리나라를 빛낸 100명의 위인들', '학습지·색칠'),
  ('countries.html', '세계 국기 196개국', '학습지·색칠'),
  ('origami.html', '종이접기·종이놀이 80종 — 단계별 접기 도해', '학습지·색칠'),
- ('math-print.html', '수학 학습지 — 시계·구구단·초등 연산', '학습지·색칠'),
- ('concept-board.html', '개념 칠판 — 한 단계씩 그려 배우는 수학·영어 개념', '학습지·색칠'),
+ ('math-roadmap.html', '수학 로드맵 (유아~수능) — 유아·초등·중등·고등·수능 단원·핵심 공식', '학습지·색칠'),
+ ('math-basic.html', '기초 연산·수세기 — 1~20 따라쓰기·1~100 빈칸·덧셈뺄셈·곱셈나눗셈', '학습지·색칠'),
+ ('math-times.html', '구구단 연습 — 2~9단 구구단 학습지·눌러서 답 보기', '학습지·색칠'),
+ ('math-clock.html', '시계 보기 — 시곗바늘 읽기 학습지·바늘 돌려보기', '학습지·색칠'),
+ ('math-fractions.html', '분수·도형·단위 — 분수·소수·도형 둘레·넓이·화폐·단위', '학습지·색칠'),
  ('maze.html', '미로찾기', '학습지·색칠'),
  ('thinking.html', '시지각·사고력 퍼즐 12종 — 같은 그림·규칙·미로 길·그림자·틀린 그림·대칭·점 잇기', '학습지·색칠'),
  ('hanja8.html', '한자 전 급수', '학습지·색칠'),
@@ -173,65 +176,50 @@ for u in KO_ORDER:
         t, d, k = KO_TABS[u]
         add(t, '학습지·색칠', u, d, k)
 
-# ---------- 1-c) 영어 형태 9종(8종 + 원서 독서 체크리스트) — 2026-12-24 확정 이름·순서 + 12-26 원서 독서 체크리스트 추가 ----------
-#   ① 알파벳 쓰기 ② 기초 영단어 52개 ③ 파닉스 (유치·초등 저학년) ④ 사이트 워드 (초등 저학년)
-#   ⑤ 패턴 문장 읽기 (초등) ⑥ 초등 반의어 200쌍 ⑦ 영어 영상 추천 · 워크지 ⑧ 영어 원서 추천
-EN_TABS = {
-    'alphabet.html?tab=alpha': ('알파벳 쓰기', '대문자·소문자 A~Z 4선지 따라쓰기',
-     '알파벳 쓰기, 알파벳 따라쓰기, 대문자 소문자, 4선지, 영어 공책, A~Z 따라쓰기, 유아 영어 학습지'),
-    'alphabet.html?tab=words': ('기초 영단어 52개', 'A~Z 낱말 52개 점선 따라쓰기',
-     '기초 영단어, 기초 영단어 52개, 알파벳 단어, A~Z 낱말, 영단어 따라쓰기, 유아 영단어'),
-    'english-course.html?tab=l2': ('파닉스 (유치·초등 저학년)', 'A~Z 음가·단모음·매직 e·이중자음·이중모음·R모음·문장 84개',
-     '파닉스, 파닉스 학습지, A~Z 음가, 단모음, 장모음, 매직 e, 이중자음, 이중모음, R모음, 파닉스 문장, 파닉스 70문장, 파닉스 84문장'),
-    'english-course.html?tab=l3': ('사이트 워드 (초등 저학년)', '사이트 워드 50개 따라쓰기·예문',
-     '사이트 워드, 사이트 워드 학습지, sight words, 영어 빈출 단어, 초등 사이트 워드'),
-    'english-course.html?tab=l4': ('패턴 문장 읽기 (초등)', '패턴 문장·리딩 지문 따라쓰기',
-     '패턴 문장, 패턴 문장 읽기, 영어 패턴, 리딩 지문, 초등 영어 읽기, 영어 따라쓰기'),
-    'english-course.html?tab=ant': ('초등 반의어 200쌍', '반의어 200쌍 단어장 인쇄',
-     '초등 반의어, 반의어 200쌍, 반대말, 반의어 단어장, 반의어 학습지, big small, give take, lock unlock'),
-    'english-videos.html': ('영어 영상 추천 · 워크지', '연령별 영어 영상 36편 · 작품별 워크지 37작품 220장 (알파블록스 26편 포함)',
-     '영어 영상 추천, 연령별 영어 영상, 유아 영어 영상, 알파블록스, 알파블록스 워크지, 영어 영상 연계 워크지, 작품별 워크지, 코코멜론 워크지, 핑크퐁 워크지, 블루이 학습지, 페파피그 워크지, 넘버블록스 워크지'),
-    'english-books.html': ('영어 원서 추천', 'Step 1~6 로드맵 66권 · ORT·AR·Lexile',
-     '영어 원서 추천, 영어 원서, 단계별 원서, ORT, AR 지수, Lexile, 유아 영어 원서, 초등 영어 원서, Goodnight Moon, Where’s Spot, Dear Zoo, Pete the Cat, Green Eggs and Ham, The Cat in the Hat, Amelia Bedelia, Curious George, Cam Jansen, A to Z Mysteries, Ivy and Bean, The Boxcar Children, Geronimo Stilton, Because of Winn-Dixie, Frindle, The Wild Robot, The Giver, Number the Stars, Bridge to Terabithia, The Outsiders, The Hunger Games, The Lion the Witch and the Wardrobe'),
-    'english-reading-log.html': ('원서 독서 체크리스트', 'Step 1~6 66권 · 읽은 날짜·별점·낱말·감상',
-     '원서 독서 체크리스트, 영어 원서 독서 기록장, 영어 독서 체크리스트, 원서 독서록, 영어 독서록 양식, A4 독서 기록장, 영어 원서 66권'),
-}
-EN_ORDER = [
-    'alphabet.html?tab=alpha',
-    'alphabet.html?tab=words',
-    'english-course.html?tab=l2',
-    'english-course.html?tab=l3',
-    'english-course.html?tab=l4',
-    'english-course.html?tab=ant',
-    'english-videos.html',
-    'english-books.html',
-    'english-reading-log.html',
+# ---------- 1-c) 영어 — 2026-12-30 3뎁스 분리 (로드맵·어학시험·알파벳·파닉스·기초 영단어·문장 패턴·리딩·반의어·영상·원서) ----------
+EN_PAGES = [
+    ('english-roadmap.html', '영어 로드맵 (유아~수능) — 유아·초등·중등·고등·수능 영어 학습 순서와 독해·어휘·듣기 전략', '학습지·색칠'),
+    ('english-exam.html', '어학시험 스킬 — 토익·토플·아이엘츠·텝스 파트 구성·목표 점수대별 공략·빈출 표현', '학습지·색칠'),
+    ('english-phonics.html', '알파벳·파닉스 — 알파벳 쓰기 A~Z·파닉스 6단계·밀어서 듣기', '학습지·색칠'),
+    ('english-words.html', '기초 영단어 — 기초 영단어 52개·사이트 워드 50개·어원·단어짝', '학습지·색칠'),
+    ('english-reading.html', '문장 패턴·리딩 — 패턴 문장·기초/중급/고급 문법·독해·성인 회화(4~8단계)', '학습지·색칠'),
 ]
-for u in EN_ORDER:
-    if u == 'english-videos.html':
-        # 통합 허브 안의 세 탭도 검색되게 별도 항목 추가
-        add_page(u, '영어 영상 추천 · 워크지', '학습지·색칠')
-        add('알파블록스 파닉스 워크지 (Ep.1~26)', '학습지·색칠', 'english-videos.html?tab=worksheets&work=alphablocks',
-            '작품별 워크지 안 알파블록스 Ep.1~26 · A~Z 음가부터 블록 합체 퍼즐·빠진 글자·따라쓰기·색칠', '알파블록스, 알파블록스 워크지, Alphablocks, 파닉스 워크지, 알파블록스 에피소드')
-        add('작품별 워크지 (37작품 220장)', '학습지·색칠', 'english-videos.html?tab=worksheets',
-            '슈퍼 심플 송·코코멜론·핑크퐁·리틀 베이비 붐·블루이·페파 피그·넘버블록스·알파블록스 26편 등 37작품 워크지 220장',
-            '영어 영상 연계 워크지, 작품별 워크지, 영어 워크지, 슈퍼심플송 워크지, 블리피 워크지, 블루이 워크지, 페파피그 워크지, 넘버블록스 워크지, 알파블록스 워크지, 코코멜론 워크지, 핑크퐁 워크지, 리틀베이비붐 워크지, 옥토넛 워크지, PAW 패트롤 워크지, 내셔널지오그래픽 워크지')
-    elif u == 'english-books.html':
-        add_page(u, '영어 원서 추천', '학습지·색칠')
-    elif u == 'english-reading-log.html':
-        add_page(u, '원서 독서 체크리스트', '학습지·색칠')
-    else:
-        t, d, k = EN_TABS[u]
-        add(t, '학습지·색칠', u, d, k)
-# 영어 5~8단계·어원(직접 접속 URL) — 메뉴에는 안 보이지만 검색 유입용
-for u, t, d, k in [
-    ('english-course.html?tab=l5', '영어 5단계 · 기초 문법·독해', 'be동사·시제·조동사 기초 문법 요약·연습문제', '영어 문법, 기초 문법, be동사, 현재시제, 초등 영어 문법'),
-    ('english-course.html?tab=l6', '영어 6단계 · 중급 문법·독해', '시제·조동사·관계대명사·to부정사 + 지문 4편', '중급 영어 문법, 관계대명사, to부정사, 영어 독해'),
-    ('english-course.html?tab=l7', '영어 7단계 · 고급 문법·독해', '고급 문법 요약 + 교양·수능형 지문 3편', '고급 영어 문법, 수능형 지문, 영어 독해'),
-    ('english-course.html?tab=l8', '영어 8단계 · 성인 회화·토익/토스', '상황별 역할극 + 토익 Part 5·토스 템플릿', '성인 영어 회화, 토익 Part 5, 토스 템플릿, 오픽 템플릿'),
-    ('english-course.html?tab=etym', '어원·단어짝 — 접두사·어근', '핵심 접두사 10개·어근·헷갈리는 단어 짝·퀴즈', '영어 어원, 접두사, 어근, 헷갈리는 영단어, 어원 퀴즈'),
-]:
+for fn, title, cat in EN_PAGES:
+    add_page(fn, title, cat)
+
+EN_TABS = {
+    'english-phonics.html?tab=alpha': ('알파벳 쓰기', '대문자·소문자 A~Z 4선지 점선 따라쓰기',
+     '알파벳 쓰기, 알파벳 따라쓰기, 대문자 소문자, 4선지, 영어 공책, A~Z 따라쓰기, 유아 영어 학습지'),
+    'english-phonics.html?tab=l2': ('파닉스 (유치·초등 저학년)', 'A~Z 음가·단모음·매직 e·이중자음·이중모음·R모음·문장 84개',
+     '파닉스, 파닉스 학습지, A~Z 음가, 단모음, 장모음, 매직 e, 이중자음, 이중모음, R모음, 파닉스 문장, 파닉스 84문장'),
+    'english-words.html?tab=words': ('기초 영단어 52개', 'A~Z 낱말 52개 점선 따라쓰기',
+     '기초 영단어, 기초 영단어 52개, 알파벳 단어, A~Z 낱말, 영단어 따라쓰기, 유아 영단어'),
+    'english-words.html?tab=l3': ('사이트 워드 (초등 저학년)', '사이트 워드 50개 따라쓰기·예문',
+     '사이트 워드, 사이트 워드 학습지, sight words, 영어 빈출 단어, 초등 사이트 워드'),
+    'english-words.html?tab=etym': ('어원·단어짝 — 접두사·어근', '핵심 접두사 10개·어근·헷갈리는 단어 짝·퀴즈',
+     '영어 어원, 접두사, 어근, 헷갈리는 영단어, 어원 퀴즈'),
+    'english-reading.html?tab=l4': ('패턴 문장 읽기 (초등)', '패턴 문장·리딩 지문 따라쓰기',
+     '패턴 문장, 패턴 문장 읽기, 영어 패턴, 리딩 지문, 초등 영어 읽기, 영어 따라쓰기'),
+    'english-reading.html?tab=l5': ('영어 5단계 · 기초 문법·독해', 'be동사·시제·조동사 기초 문법 요약·연습문제', '영어 문법, 기초 문법, be동사, 현재시제, 초등 영어 문법'),
+    'english-reading.html?tab=l6': ('영어 6단계 · 중급 문법·독해', '시제·조동사·관계대명사·to부정사 + 지문 4편', '중급 영어 문법, 관계대명사, to부정사, 영어 독해'),
+    'english-reading.html?tab=l7': ('영어 7단계 · 고급 문법·독해', '고급 문법 요약 + 교양·수능형 지문 3편', '고급 영어 문법, 수능형 지문, 영어 독해'),
+    'english-reading.html?tab=l8': ('영어 8단계 · 성인 회화·토익/토스', '상황별 역할극 + 토익 Part 5·토스 템플릿', '성인 영어 회화, 토익 Part 5, 토스 템플릿, 오픽 템플릿'),
+}
+for u, (t, d, k) in EN_TABS.items():
     add(t, '학습지·색칠', u, d, k)
+
+if os.path.exists('antonyms.html'):
+    add_page('antonyms.html', '영단어 반의어 — 9레벨 × 200쌍', '학습지·색칠')
+for fn, title in [('english-videos.html', '영어 영상 추천 · 워크지'), ('english-books.html', '영어 원서 추천'), ('english-reading-log.html', '원서 독서 체크리스트')]:
+    if os.path.exists(fn):
+        add_page(fn, title, '학습지·색칠')
+if os.path.exists('english-videos.html'):
+    # 통합 허브 안의 세 탭도 검색되게 별도 항목 추가
+    add('알파블록스 파닉스 워크지 (Ep.1~26)', '학습지·색칠', 'english-videos.html?tab=worksheets&work=alphablocks',
+        '작품별 워크지 안 알파블록스 Ep.1~26 · A~Z 음가부터 블록 합체 퍼즐·빠진 글자·따라쓰기·색칠', '알파블록스, 알파블록스 워크지, Alphablocks, 파닉스 워크지, 알파블록스 에피소드')
+    add('작품별 워크지 (37작품 220장)', '학습지·색칠', 'english-videos.html?tab=worksheets',
+        '슈퍼 심플 송·코코멜론·핑크퐁·리틀 베이비 붐·블루이·페파 피그·넘버블록스·알파블록스 26편 등 37작품 워크지 220장',
+        '영어 영상 연계 워크지, 작품별 워크지, 영어 워크지, 슈퍼심플송 워크지, 블리피 워크지, 블루이 워크지, 페파피그 워크지, 넘버블록스 워크지, 알파블록스 워크지, 코코멜론 워크지, 핑크퐁 워크지, 리틀베이비붐 워크지, 옥토넛 워크지, PAW 패트롤 워크지, 내셔널지오그래픽 워크지')
 
 # ---------- 2) 개별 색칠 도안 60 (c/*.html) ----------
 for fpath in sorted(glob.glob('c/*.html')):
@@ -411,7 +399,6 @@ for t, cat, u, d, k in [
  ('AI 시대 부모 체크리스트 4 — 정답 찾는 힘보다 말로 꺼내는 힘', '육아·건강', 'media-safety.html#msAi', '진짜 놀이·멍때리는 시간·넌 뭐가 좋아 왜·AI를 대화 상대로', 'AI 시대 부모 체크리스트, AI 육아, AI 교육, 말하기 교육, 자기주도, 멍때리는 시간'),
  ('로블록스 키즈 설정·안전 수칙 (미디어·AI 육아 가이드 참고)', '육아·건강', 'media-safety.html#msRoblox', '로블록스 키즈 설정으로 이상한 게임 거르기 · 채팅·결제·외부 링크 막기', '로블록스 키즈 설정, 로블록스 안전, 위험 게임 3가지, 게임 안전, 미디어 안전'),
  ('엄마표 생활 도안·대화 팁 — 아침 루틴 차트·요일표·감정 표현·하원 후 질문', '육아·건강', 'diary-dictation.html#ddAlH', '림림월드 공개 게시물 정리 — 아침 등원 루틴 차트, 요일표, 감정 포스터·감정 큐브·슬라이딩 표정, 집안일 리스트, 하원 후 질문', '아침 루틴 차트, 요일표, 감정 표현, 감정 큐브, 슬라이딩 표정, 집안일 리스트, 하원 후 질문, 림림월드'),
- ('수 감각 놀이·교구 아이디어 — 포도알 세기·연산 보드게임 탑7', '학습지·색칠', 'math-print.html#mpAlH', '수와 양의 일치 세기 도안, 4~7세 연산 보드게임 탑7, 수감각 꿀템 3가지', '수 감각, 수와 양의 일치, 포도알 세기, 몬스터 수세기, 숫자 피자, 연산 보드게임, 캔디파티, 더블셔터, 벤도미노'),
  ('체험학습 보고서에 쓸 활동·놀이 아이디어', '서식·계산기', 'exp.html#expAlH', '민들레 사자 갈기·색의 혼합·얼음 속 그림·바다 만들기·위치 개념·베이킹소다 거품 놀이', '교외체험학습, 현장체험학습, 체험학습 보고서, 활동 아이디어, 민들레 사자, 색의 혼합, 얼음 놀이'),
 ]:
     add(t, cat, u, d, k)
