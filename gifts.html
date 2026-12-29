@@ -139,9 +139,9 @@
 #gfModal .m1-foot .gg-modal-close { margin-top: 0; }
 #gfModal .m1-gonggu { display: block; width: 100%; padding: 4px 0; text-align: center; font-size: 12.5px; font-weight: 700; color: var(--ink-2); line-height: 1.45; letter-spacing: -.01em; text-decoration: underline; text-decoration-color: #C6C6C6; text-decoration-thickness: 1px; text-underline-offset: 4px; white-space: nowrap; }
 #gfModal .m1-gonggu:hover { color: var(--ink); text-decoration-color: var(--ink); }
-/* 2026-12-29 — 카카오톡 선물하기 큐레이터 링크 카드: 쿠팡·네이버 2열 + 카카오톡 선물하기 전체폭 + 공정위 대가성 문구 */
-#gfModal .m1-buy.is-curator { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-#gfModal .m1-buy.is-curator a.is-curator { grid-column: 1 / -1; height: 44px; background: var(--bg-soft); border-color: transparent; font-size: 13.5px; }
+/* 2026-12-29 — 카카오톡 선물하기 큐레이터 링크 카드: 카카오톡 선물하기 단독 전체폭 버튼(쿠팡·네이버 숨김) + 공정위 대가성 문구 */
+#gfModal .m1-buy.is-curator { grid-template-columns: minmax(0, 1fr); }
+#gfModal .m1-buy.is-curator a.is-curator { height: 46px; background: var(--bg-soft); border-color: transparent; font-size: 14px; }
 #gfModal .m1-disclosure { margin: 0; padding: 8px 10px; border-radius: 10px; background: var(--bg-soft); color: var(--ink-2); font-size: 11.3px; font-weight: 600; line-height: 1.5; letter-spacing: -.01em; word-break: keep-all; text-align: center; }
 </style>
 </head>
@@ -2034,19 +2034,20 @@
       var mHref = mFirst ? mFirst.getAttribute('href') : '#';
       buyEl.classList.toggle('is-curator', !!curLink);
       buyEl.innerHTML = '';
-      [['https://www.coupang.com/np/search?q=' + mQ, '<span class="m1-emo" aria-hidden="true">🛒</span>쿠팡'],
-       ['https://search.shopping.naver.com/search/all?query=' + mQ, '<span class="m1-emo" aria-hidden="true">💚</span>네이버']].forEach(function (it) {
-        var a = document.createElement('a');
-        a.href = it[0]; a.target = '_blank'; a.rel = 'noopener noreferrer nofollow'; a.innerHTML = it[1];
-        buyEl.appendChild(a);
-      });
       if (curLink) {
+        // 큐레이터 링크 카드: 카카오톡 선물하기 버튼만 단독 노출(쿠팡·네이버 버튼은 렌더링하지 않음)
         var ca = document.createElement('a');
         ca.className = 'is-official is-curator';
         ca.href = curLink; ca.target = '_blank'; ca.rel = 'noopener noreferrer nofollow sponsored';
         ca.innerHTML = '<span class="m1-emo" aria-hidden="true">🎁</span>카카오톡 선물하기';
         buyEl.appendChild(ca);
       } else {
+        [['https://www.coupang.com/np/search?q=' + mQ, '<span class="m1-emo" aria-hidden="true">🛒</span>쿠팡'],
+         ['https://search.shopping.naver.com/search/all?query=' + mQ, '<span class="m1-emo" aria-hidden="true">💚</span>네이버']].forEach(function (it) {
+          var a = document.createElement('a');
+          a.href = it[0]; a.target = '_blank'; a.rel = 'noopener noreferrer nofollow'; a.innerHTML = it[1];
+          buyEl.appendChild(a);
+        });
         var sa = document.createElement('a');
         sa.className = 'is-official';
         sa.href = mHref; sa.target = '_blank'; sa.rel = 'noopener noreferrer nofollow'; sa.innerHTML = '<span class="m1-emo" aria-hidden="true">🔗</span>공식몰';
