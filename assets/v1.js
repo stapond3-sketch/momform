@@ -36,7 +36,17 @@
       }
     });
   }
-  window.MFv1 = { todayISO: todayISO, isExpired: isExpired };
+  /* data-from="YYYY-MM-DD" 속성이 달린 시즌 메뉴·카드: 지정일 전에는 숨김, 지정일이 되면 표시(방문자 기기 로컬 기준) */
+  function seasonFrom() {
+    $$('[data-from]').forEach(function (el) {
+      var f = el.getAttribute('data-from');
+      if (!f) return;
+      if (todayISO() >= f) el.classList.remove('hidden');
+      else el.classList.add('hidden');
+      el.removeAttribute('aria-hidden');
+    });
+  }
+  window.MFv1 = { todayISO: todayISO, isExpired: isExpired, seasonFrom: seasonFrom };
   function norm(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
   function clean(s) {
     return norm(s)
@@ -473,6 +483,7 @@
   function init() {
     swapLogo();
     expireOld();
+    seasonFrom();
     syncBarTop();
     window.addEventListener('resize', syncBarTop);
     var page = currentPage();
