@@ -380,10 +380,10 @@
   position: relative; display: flex; flex-direction: column; min-width: 0; height: 100%;
   background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
   padding: 0 0 10px; gap: 3px; overflow: hidden; cursor: pointer; box-shadow: none;
-  color: var(--ink); text-align: left; transition: none;
+  color: var(--ink); text-align: left; transition: transform 0.1s ease, background-color 0.1s ease;
 }
 .gg-card.ggc:hover { transform: none; border-color: var(--line); box-shadow: none; }
-.gg-card.ggc:active { transform: scale(.99); }
+.gg-card.ggc:active { transform: scale(.99); background-color: #FAFAFA; }
 .gg-card.ggc:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .gg-card.ggc.is-ended { opacity: .62; }
 .gg-card.ggc.gg-focus { border-color: var(--ink); box-shadow: 0 0 0 2px var(--ink), var(--shadow); }

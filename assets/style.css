@@ -3737,3 +3737,21 @@ textarea { min-height: 96px; }
   #printArea.tip-print-area .tip-sheet.is-active + .tip-sheet.is-active { break-before: page; page-break-before: always; }
   .tip-sheet .ts-top, .tip-sheet .ts-title { margin-top: 0; }
 }
+
+/* =========================================================
+   2026-12-29 — 탭 가능한 카드 터치 피드백 (사용자 요청)
+   · 모바일 기본 터치 하이라이트 제거 + 0.1초 짧은 눌림 피드백
+   · -webkit-tap-highlight-color: transparent / touch-action: manipulation
+   · :active transform: scale(.99) + background-color: #FAFAFA
+   ========================================================= */
+.place-card, .pu-card, .ev-card, .efc, .vid-card, .gg-card, .gf-card, .og-card,
+.design-card, .ctry-card, .job-card, .tip-card, .al-card.tip-card, .eb-bk-card, .ant-card, .hero-card, .gm-card {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform 0.1s ease, background-color 0.1s ease;
+}
+.place-card:active, .pu-card:active, .ev-card:active, .efc:active, .vid-card:active, .gg-card:active, .gf-card:active, .og-card:active,
+.design-card:active, .ctry-card:active, .job-card:active, .tip-card:active, .al-card.tip-card:active, .eb-bk-card:active, .ant-card:active, .hero-card:active, .gm-card:active {
+  transform: scale(0.99);
+  background-color: #FAFAFA;
+}
