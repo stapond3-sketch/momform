@@ -3750,8 +3750,8 @@ textarea { min-height: 96px; }
   touch-action: manipulation;
   transition: transform 0.1s ease, background-color 0.1s ease;
 }
-.place-card:active, .pu-card:active, .ev-card:active, .efc:active, .vid-card:active, .gg-card:active, .gf-card:active, .og-card:active,
-.design-card:active, .ctry-card:active, .job-card:active, .tip-card:active, .al-card.tip-card:active, .eb-bk-card:active, .ant-card:active, .hero-card:active, .gm-card:active {
+html body .place-card:active, html body .pu-card:active, html body .ev-card:active, html body .efc:active, html body .vid-card:active, html body .gg-card:active, html body .gf-card:active, html body .og-card:active,
+html body .design-card:active, html body .ctry-card:active, html body .job-card:active, html body .tip-card:active, html body .al-card.tip-card:active, html body .eb-bk-card:active, html body .ant-card:active, html body .hero-card:active, html body .gm-card:active {
   transform: scale(0.99);
   background-color: #FAFAFA;
 }
