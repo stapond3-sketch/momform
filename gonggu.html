@@ -454,7 +454,6 @@
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navCalc">계산기 <span class="caret" aria-hidden="true">▼</span></button>
         <div class="nav-sub nav-mega nav-mega-calc" id="navCalc">
           <div class="nav-mega-col">
-            <span class="nav-mega-title">생활 계산기 6종</span>
             <a href="salary-calc.html">연봉 실수령액 계산기</a>
             <a href="unemployment-calc.html">실업급여 계산기</a>
             <a href="severance-calc.html">퇴직금 계산기</a>
@@ -1246,9 +1245,27 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-29", "title": "인스타 공�
     if (it) downloadIcs(it);
   });
 
-  /* ---------- URL ?q= 검색 연결 (gifts.html → gonggu.html?q=…) ---------- */
+  /* ---------- URL 진입 연결 — ?q= 검색(예전 링크 호환) / #gg-N 특정 공구 카드(gifts.html 모달 →) ---------- */
   var qnoteEl = $('ggQNote');
   var focusIdx = null;
+  function setView(view) {
+    state.view = view;
+    var isCal = view === 'calendar';
+    document.querySelectorAll('[data-gg-view]').forEach(function (t) {
+      t.setAttribute('aria-selected', t.getAttribute('data-gg-view') === view ? 'true' : 'false');
+    });
+    if (calView) calView.classList.toggle('hidden', !isCal);
+    if (inflView) inflView.classList.toggle('hidden', isCal);
+    if (statusRow) statusRow.classList.toggle('hidden', !isCal);
+    if (daysWrap) daysWrap.classList.toggle('hidden', !isCal);
+    if (searchEl) searchEl.placeholder = isCal ? '인플루언서 이름 · 핸들 · 상품명 검색' : '인플루언서 이름 · 핸들 · 대표 품목 검색';
+  }
+  function focusCard(idx) {
+    var fcard = document.getElementById('gg-' + idx);
+    if (!fcard) return;
+    fcard.classList.add('gg-focus');
+    setTimeout(function () { try { fcard.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }, 120);
+  }
   (function initQuery() {
     var iq = '';
     try {
@@ -1274,26 +1291,45 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-29", "title": "인스타 공�
     }
   })();
 
-  /* 월간 달력 첫 렌더 (오늘 강조 포함) — #gg-N 링크로 들어오면 해당 카드 페이지로 이동 */
-  (function jumpToHash() {
+  /* #gg-N — 그 공구가 실제로 보이도록 상태 필터를 맞추고(진행 중/오픈 예정) 해당 카드 페이지로 이동해 강조·스크롤 */
+  function applyHashTarget() {
     var m = /^#gg-(\d+)$/.exec(location.hash || '');
-    if (!m) return;
+    if (!m) return false;
     var idx = Number(m[1]);
+    var target = null;
+    for (var k = 0; k < ITEMS.length; k++) { if (ITEMS[k].idx === idx) { target = ITEMS[k]; break; } }
+    if (!target) return false;
+    var st = effStatus(target);
+    setView('calendar');
+    state.cat = 'all';
+    state.status = (st === 'ended') ? 'all' : st;
+    state.date = null;
+    state.q = '';
+    state.page = 1;
+    if (searchEl) searchEl.value = '';
+    if (qnoteEl) qnoteEl.classList.add('hidden');
     var list = sortItems(ITEMS.filter(matchItem));
     for (var i = 0; i < list.length; i++) {
       if (list[i].idx === idx) { state.page = Math.floor(i / PAGE_SIZE) + 1; break; }
     }
-  })();
+    focusIdx = idx;
+    return true;
+  }
+  applyHashTarget();
   updateSummary();
   renderCal();
   render();
-  if (focusIdx != null) {
-    var fcard = document.getElementById('gg-' + focusIdx);
-    if (fcard) {
-      fcard.classList.add('gg-focus');
-      setTimeout(function () { try { fcard.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }, 120);
+  if (focusIdx != null) focusCard(focusIdx);
+  window.addEventListener('hashchange', function () {
+    focusIdx = null;
+    if (!/^#gg-\d+$/.test(location.hash || '')) return;
+    document.querySelectorAll('.gg-card.gg-focus').forEach(function (c) { c.classList.remove('gg-focus'); });
+    if (applyHashTarget()) {
+      renderCal();
+      render();
+      if (focusIdx != null) focusCard(focusIdx);
     }
-  }
+  });
 })();
 </script>
 </body>

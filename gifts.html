@@ -139,6 +139,7 @@
 #gfModal .m1-foot .gg-modal-close { margin-top: 0; }
 #gfModal .m1-gonggu { display: block; width: 100%; padding: 4px 0; text-align: center; font-size: 12.5px; font-weight: 700; color: var(--ink-2); line-height: 1.45; letter-spacing: -.01em; text-decoration: underline; text-decoration-color: #C6C6C6; text-decoration-thickness: 1px; text-underline-offset: 4px; white-space: nowrap; }
 #gfModal .m1-gonggu:hover { color: var(--ink); text-decoration-color: var(--ink); }
+#gfModal .m1-gonggu[hidden] { display: none !important; }
 /* 2026-12-29 — 카카오톡 선물하기 큐레이터 링크 카드: 카카오톡 선물하기 단독 전체폭 버튼(쿠팡·네이버 숨김) + 공정위 대가성 문구 */
 #gfModal .m1-buy.is-curator { grid-template-columns: minmax(0, 1fr); }
 #gfModal .m1-buy.is-curator a.is-curator { height: 46px; background: var(--bg-soft); border-color: transparent; font-size: 14px; }
@@ -225,7 +226,6 @@
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navCalc">계산기 <span class="caret" aria-hidden="true">▼</span></button>
         <div class="nav-sub nav-mega nav-mega-calc" id="navCalc">
           <div class="nav-mega-col">
-            <span class="nav-mega-title">생활 계산기 6종</span>
             <a href="salary-calc.html">연봉 실수령액 계산기</a>
             <a href="unemployment-calc.html">실업급여 계산기</a>
             <a href="severance-calc.html">퇴직금 계산기</a>
@@ -1836,7 +1836,7 @@
     <div class="m1-buy" id="gfModalBuy"></div>
     <div class="m1-foot">
       <p class="m1-disclosure" id="gfModalDisclosure" hidden>이 포스팅은 선물하기 큐레이터 활동의 일환으로, 주문 발생 시 일정액의 수수료를 제공받습니다.</p>
-      <a class="m1-gonggu" id="gfModalGonggu" href="gonggu.html">📅 인스타 공구 캘린더에서 최저가 공구 보기 →</a>
+      <a class="m1-gonggu" id="gfModalGonggu" href="gonggu.html" hidden>📅 진행 중인 인스타 최저가 공구 바로 보기 →</a>
       <button type="button" class="btn btn-primary gg-modal-close" id="gfModalCloseBtn">닫기</button>
     </div>
   </div>
@@ -1903,6 +1903,155 @@
   var closeX = document.getElementById('gfModalClose');
   var closeBtn = document.getElementById('gfModalCloseBtn');
   var lastFocus = null;
+  var currentCard = null;
+
+  /* ---------- 인스타 공구 매칭 — gonggu.html window.GG_DATA.items(진행 중·오픈 예정)와 실시간 대조 ----------
+     선물 상품 고유명(브랜드·라인·모델명)만 적는다. '보드게임·원목·한글' 같은 분류어는 다른 상품의 공구까지
+     엮이므로 넣지 않는다. 매칭되는 진행/예정 공구가 없으면 모달 하단 공구 버튼을 숨긴다. */
+  var GIFT_GONGGU_KW = {
+    'gift-1': ['마그마그', '매직맥', '스마트브레인'],
+    'gift-2': ['10913', '레고 듀플로', '듀플로', '레고'],
+    'gift-3': ['클래식월드', '숫자 퍼즐', '우든 123'],
+    'gift-4': ['핑크퐁 사운드북', '한글동요가방', '핑크퐁'],
+    'gift-5': ['캐스B', '실로폰'],
+    'gift-6': ['기적의 한글'],
+    'gift-7': ['기적의 파닉스'],
+    'gift-8': ['11041', '레고 클래식', '창의력 공룡', '레고'],
+    'gift-9': ['할리갈리'],
+    'gift-10': ['소마큐브'],
+    'gift-11': ['코드앤고', '로봇마우스', 'LER2841'],
+    'gift-12': ['아피토', '코딩로봇'],
+    'gift-13': ['브레인탭', '퀴즈마스터'],
+    'gift-14': ['블로커스'],
+    'gift-15': ['쿼리도'],
+    'gift-16': ['조이매스', '입체도형', '전개도'],
+    'gift-17': ['키즈사이언스', '현미경'],
+    'gift-18': ['설민석', '한국사 대모험'],
+    'gift-19': ['루빅스'],
+    'gift-20': ['카탄'],
+    'gift-21': ['스플렌더'],
+    'gift-22': ['마이크로비트', 'micro:bit'],
+    'gift-23': ['아두이노'],
+    'gift-24': ['카시오', '전자사전'],
+    'gift-25': ['천체망원경', '망원경', '러닝리소스', 'NANCY', 'EI5351'],
+    'gift-26': ['손도리', '3D펜'],
+    'gift-27': ['큐블로', '매직큐브'],
+    'gift-28': ['코코지'],
+    'gift-29': ['케미', '전자노트'],
+    'gift-30': ['도블'],
+    'gift-31': ['칼림바', '영창'],
+    'gift-32': ['하이라라', '토이카메라'],
+    'gift-33': ['블루래빗', '재밌다 워크북'],
+    'gift-34': ['루미큐브'],
+    'gift-35': ['그래비트랙스'],
+    'gift-36': ['다빈치 코드'],
+    'gift-37': ['카르카손'],
+    'gift-38': ['코드네임'],
+    'gift-39': ['스피드 스택스', '스포츠스태킹'],
+    'gift-40': ['그림스', '빅레인보우'],
+    'gift-41': ['슈퍼제이맥', '관람차'],
+    'gift-42': ['그라팟'],
+    'gift-43': ['10698', '레고 클래식', '라지 조립박스', '레고'],
+    'gift-44': ['맥포머스'],
+    'gift-45': ['마이크로킥보드', '마이크로 킥보드'],
+    'gift-46': ['42221', '아르테미스', '레고 테크닉', '레고'],
+    'gift-47': ['꼬치의 달인'],
+    'gift-48': ['티니핑', '하트샤인', '쥬얼스타'],
+    'gift-49': ['10914', '레고 듀플로', '듀플로', '레고'],
+    'gift-50': ['마블런', '제이맥타일즈'],
+    'gift-51': ['헬로카봇', '샌드버스터'],
+    'kg-01': ['10412', '레고 듀플로', '듀플로', '레고'],
+    'kg-02': ['10446', '레고 듀플로', '듀플로', '레고'],
+    'kg-03': ['아가드 소프트블럭', '소프트블럭'],
+    'kg-04': ['옥스포드', '베베 멜로디'],
+    'kg-05': ['레고'],
+    'kg-06': ['벨베이비'],
+    'kg-07': ['루나스토리'],
+    'kg-08': ['플라워가든', '베티베카'],
+    'kg-09': ['넘버블럭스', '넘버블록스'],
+    'kg-10': ['초등학생이 알아야 할'],
+    'kg-11': ['아띠래빗', '마이퍼니북']
+  };
+  var ggMatch = null;   // null = 아직 gonggu.html 안 읽음 / {} = 읽었지만 매칭 없음
+  var ggFetching = false;
+  function ggCompact(s) { return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ''); }
+  function ggTodaySeoul() {
+    try {
+      if (window.Intl && Intl.DateTimeFormat) {
+        var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+        var yy = '', mm = '', dd = '';
+        parts.forEach(function (p) { if (p.type === 'year') yy = p.value; else if (p.type === 'month') mm = p.value; else if (p.type === 'day') dd = p.value; });
+        if (yy && mm && dd) return yy + '-' + mm + '-' + dd;
+      }
+    } catch (e) {}
+    var n = new Date();
+    return n.getFullYear() + '-' + ('0' + (n.getMonth() + 1)).slice(-2) + '-' + ('0' + n.getDate()).slice(-2);
+  }
+  /* gonggu.html effStatus()와 같은 규칙 — 접속 날짜(Asia/Seoul) 기준 */
+  function ggEffStatus(it, today) {
+    var s = it.status;
+    if (it.close && today > it.close) return 'ended';
+    if (it.open && today < it.open) return 'upcoming';
+    if (s === 'ended') return 'ended';
+    if (it.open && today >= it.open) return 'ongoing';
+    if (it.close && today <= it.close) return 'ongoing';
+    return s;
+  }
+  function buildGiftGonggu(items) {
+    var today = ggTodaySeoul();
+    var active = [];
+    (items || []).forEach(function (it) {
+      var st = ggEffStatus(it, today);
+      if (st !== 'ongoing' && st !== 'upcoming') return;
+      active.push({ idx: it.idx, status: st, item: it.item || '', name: it.name || '', open: it.open || '', close: it.close || '', hay: ggCompact(it.item || '') });
+    });
+    var out = {};
+    Object.keys(GIFT_GONGGU_KW).forEach(function (cid) {
+      var kws = GIFT_GONGGU_KW[cid];
+      var best = null;
+      active.forEach(function (it) {
+        var hit = 0;
+        kws.forEach(function (k) {
+          var kc = ggCompact(k);
+          if (kc && it.hay.indexOf(kc) !== -1 && kc.length > hit) hit = kc.length;
+        });
+        if (!hit) return;
+        var ong = it.status === 'ongoing' ? 1 : 0;
+        if (!best || ong > best.ong || (ong === best.ong && (hit > best.hit || (hit === best.hit && (it.open || '9999') < (best.it.open || '9999'))))) {
+          best = { it: it, ong: ong, hit: hit };
+        }
+      });
+      if (best) out[cid] = best.it;
+    });
+    return out;
+  }
+  function loadGiftGonggu() {
+    if (ggMatch !== null || ggFetching) return;
+    ggFetching = true;
+    fetch('gonggu.html')
+      .then(function (r) { return r.ok ? r.text() : ''; })
+      .then(function (txt) {
+        var m = /^window\.GG_DATA\s*=\s*(\{.*\});\s*$/m.exec(txt || '');
+        if (!m) throw new Error('GG_DATA not found');
+        var data = JSON.parse(m[1]);
+        ggMatch = buildGiftGonggu(data.items || []);
+      })
+      .catch(function () { /* 네트워크 실패 → ggMatch null 유지: 버튼은 숨기고 다음 모달 열 때 재시도 */ })
+      .then(function () { ggFetching = false; updateModalGonggu(); });
+  }
+  function updateModalGonggu() {
+    if (!modalGonggu) return;
+    var m = (ggMatch && currentCard) ? ggMatch[currentCard.id] : null;
+    if (!m) {
+      modalGonggu.hidden = true;
+      modalGonggu.setAttribute('href', 'gonggu.html');
+      return;
+    }
+    modalGonggu.hidden = false;
+    modalGonggu.href = 'gonggu.html#gg-' + m.idx;
+    modalGonggu.textContent = m.status === 'ongoing' ? '📅 진행 중인 인스타 최저가 공구 바로 보기 →' : '📅 오픈 예정 인스타 공구 보기 →';
+  }
+  loadGiftGonggu();
 
   function escHtml(str) {
     return String(str == null ? '' : str).replace(/[&<>"']/g, function (c) {
@@ -2056,10 +2205,9 @@
     }
     var discEl = document.getElementById('gfModalDisclosure');
     if (discEl) discEl.hidden = !curLink;
-    if (modalGonggu) {
-      var qk = card.getAttribute('data-gg-q') || '';
-      modalGonggu.href = 'gonggu.html' + (qk ? '?q=' + encodeURIComponent(qk) : '');
-    }
+    currentCard = card;
+    updateModalGonggu();
+    loadGiftGonggu();
     modal.hidden = false;
     if (wasHidden) { try { history.pushState({ momformModal: true }, '', location.href); } catch (e) {} }
     var mBox = modal.querySelector('.gg-modal');
@@ -2070,6 +2218,7 @@
   function closeModal(fromPop) {
     if (!modal || modal.hidden) return;
     modal.hidden = true;
+    currentCard = null;
     document.body.classList.remove('gf-modal-open');
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
     lastFocus = null;
