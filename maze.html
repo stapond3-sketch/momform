@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>미로찾기 — 무한 미로찾기 프린트 무료 인쇄 | 맘폼</title>
-<meta name="description" content="누를 때마다 새로 만들어지는 무료 미로찾기 프린트. 쉬움 8×8(4~6세)·보통 12×12(7~8세)·어려움 16×16(9세+) 난이도와 5가지 테마를 골라 아이 이름과 함께 A4 인쇄·PNG 저장하세요. 정답 길 포함.">
-<meta name="keywords" content="미로찾기, 미로찾기 프린트, 어린이 미로, 유아 미로, 무료 미로, 미로 도안, 미로 학습지, 간단한 미로, 쉬운 미로, 어려운 미로, 8x8 미로, 12x12 미로, 16x16 미로, 꿀벌 미로, 자동차 미로, 로켓 미로, 강아지 미로, 토끼 미로, 미로 정답, 미로 A4 인쇄, 미로 PNG, 맘폼, MOMFORM, 한장서식">
+<meta name="description" content="누를 때마다 새로 만들어지는 무료 미로찾기 프린트. 쉬움 8×8(4~6세)·보통 12×12(7~8세)·어려움 16×16(9세+) 난이도와 4가지 테마를 골라 아이 이름과 함께 A4 인쇄·PNG 저장하세요. 정답 길 포함.">
+<meta name="keywords" content="미로찾기, 미로찾기 프린트, 어린이 미로, 유아 미로, 무료 미로, 미로 도안, 미로 학습지, 간단한 미로, 쉬운 미로, 어려운 미로, 8x8 미로, 12x12 미로, 16x16 미로, 꿀벌 미로, 로켓 미로, 강아지 미로, 토끼 미로, 미로 정답, 미로 A4 인쇄, 미로 PNG, 맘폼, MOMFORM, 한장서식">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://momform.pages.dev/maze">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="맘폼">
 <meta property="og:title" content="무한 미로찾기 프린트 — 난이도별 어린이 미로 학습지 무료 인쇄 | 맘폼">
-<meta property="og:description" content="누를 때마다 새로 만들어지는 무료 미로찾기 프린트. 쉬움 8×8(4~6세)·보통 12×12(7~8세)·어려움 16×16(9세+) 난이도와 5가지 테마를 골라 아이 이름과 함께 A4 인쇄·PNG 저장하세요. 정답 길 포함.">
+<meta property="og:description" content="누를 때마다 새로 만들어지는 무료 미로찾기 프린트. 쉬움 8×8(4~6세)·보통 12×12(7~8세)·어려움 16×16(9세+) 난이도와 4가지 테마를 골라 아이 이름과 함께 A4 인쇄·PNG 저장하세요. 정답 길 포함.">
 <meta property="og:url" content="https://momform.pages.dev/maze">
 <meta property="og:image" content="https://momform.pages.dev/assets/og-default.png?v=2">
 <meta property="og:image:width" content="1200">
@@ -122,7 +122,6 @@
 .maze-theme-btn > span:last-child { min-width:0; }
 .maze-theme-ic { width:52px; height:26px; flex:0 0 52px; display:flex; align-items:center; gap:1px; }
 .maze-theme-ic svg { width:25px; height:25px; display:block; flex:0 0 25px; }
-.maze-theme-btn:last-child:nth-child(odd) { grid-column:1 / -1; }
 .maze-actions { margin-bottom:2px; }
 .maze-actions .btn { flex:1 1 auto; }
 .maze-actions .btn[aria-pressed="true"] { background:var(--accent-soft); border-color:var(--accent); color:var(--accent); }
@@ -302,7 +301,6 @@
             <span class="label">출발 → 도착 테마</span>
             <div class="maze-theme-grid" id="themeGrid" role="group" aria-label="미로 테마">
               <button class="maze-theme-btn" type="button" data-theme="beeHoney" aria-pressed="true"><span class="maze-theme-ic" aria-hidden="true"></span><span>꿀벌 → 꿀단지</span></button>
-              <button class="maze-theme-btn" type="button" data-theme="carHouse" aria-pressed="false"><span class="maze-theme-ic" aria-hidden="true"></span><span>자동차 → 집</span></button>
               <button class="maze-theme-btn" type="button" data-theme="rocketStar" aria-pressed="false"><span class="maze-theme-ic" aria-hidden="true"></span><span>로켓 → 별</span></button>
               <button class="maze-theme-btn" type="button" data-theme="dogBone" aria-pressed="false"><span class="maze-theme-ic" aria-hidden="true"></span><span>강아지 → 뼈다귀</span></button>
               <button class="maze-theme-btn" type="button" data-theme="rabbitCarrot" aria-pressed="false"><span class="maze-theme-ic" aria-hidden="true"></span><span>토끼 → 당근</span></button>
@@ -376,8 +374,6 @@
   var ICON = {
     bee: '<ellipse cx="24" cy="20" rx="11" ry="7" transform="rotate(-28 24 20)" fill="#EAF4FF" stroke="#71849A" stroke-width="2.5"/><ellipse cx="36" cy="17" rx="10" ry="6" transform="rotate(20 36 17)" fill="#EAF4FF" stroke="#71849A" stroke-width="2.5"/><ellipse cx="29" cy="35" rx="16" ry="11" fill="#FFD34E" stroke="#3A2E1E" stroke-width="2.8"/><path d="M24 26c3 6 3 13 0 18M32 25c3 7 3 13 0 20" fill="none" stroke="#3A2E1E" stroke-width="3.6" stroke-linecap="round"/><circle cx="46" cy="33" r="7" fill="#3A2E1E"/><circle cx="48" cy="31" r="1.8" fill="#fff"/><path d="M44 27l3-7M48 28l5-5" fill="none" stroke="#3A2E1E" stroke-width="2.2" stroke-linecap="round"/><path d="M13 36l-4 4" fill="none" stroke="#3A2E1E" stroke-width="3" stroke-linecap="round"/>',
     honey: '<path d="M21 27h22l-2.5 25a6 6 0 0 1-6 5h-5a6 6 0 0 1-6-5z" fill="#F2B441" stroke="#5A3A12" stroke-width="3"/><path d="M18 27c7 4 21 4 28 0" fill="none" stroke="#5A3A12" stroke-width="3"/><rect x="16" y="18" width="32" height="9" rx="4" fill="#EAD8B5" stroke="#5A3A12" stroke-width="3"/><circle cx="32" cy="15" r="5" fill="#F2B441" stroke="#5A3A12" stroke-width="3"/><rect x="23" y="36" width="18" height="13" rx="3" fill="#FFF8E7" stroke="#5A3A12" stroke-width="2.2"/><path d="M32 40c-4 3-4 7 0 7s4-4 0-7z" fill="#E88922"/>',
-    car: '<path d="M6 43V34l8-11h29l8 11h7v9z" fill="#E85D4A" stroke="#3B2B26" stroke-width="3" stroke-linejoin="round"/><path d="M18 34l5-8h17l6 8z" fill="#CFE6F7" stroke="#3B2B26" stroke-width="2.2" stroke-linejoin="round"/><circle cx="19" cy="45" r="8" fill="#2E2E2E"/><circle cx="19" cy="45" r="3" fill="#BFC4C9"/><circle cx="50" cy="45" r="8" fill="#2E2E2E"/><circle cx="50" cy="45" r="3" fill="#BFC4C9"/><circle cx="57" cy="37" r="2.5" fill="#FFD34E"/>',
-    house: '<path d="M7 31L32 9l25 22" fill="#D96B43" stroke="#3B2B26" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="14" y="29" width="36" height="27" fill="#FFF1D6" stroke="#3B2B26" stroke-width="3"/><rect x="28" y="42" width="10" height="14" fill="#0a0a0a" stroke="#3B2B26" stroke-width="2.2"/><rect x="18" y="35" width="7" height="7" fill="#BCE3F2" stroke="#3B2B26" stroke-width="2"/><rect x="41" y="35" width="7" height="7" fill="#BCE3F2" stroke="#3B2B26" stroke-width="2"/><rect x="43" y="13" width="6" height="11" fill="#D96B43" stroke="#3B2B26" stroke-width="2.2"/>',
     rocket: '<path d="M32 5c10 8 15 21 11 36H21C17 26 22 13 32 5z" fill="#F4F6F9" stroke="#2E3A4A" stroke-width="3"/><path d="M32 5c5 4 8 9 10 15H22c2-6 5-11 10-15z" fill="#E85D4A" stroke="#2E3A4A" stroke-width="2.6"/><circle cx="32" cy="29" r="5.5" fill="#8FD3F4" stroke="#2E3A4A" stroke-width="2.5"/><path d="M21 38l-9 11 11-4zM43 38l9 11-11-4z" fill="#E85D4A" stroke="#2E3A4A" stroke-width="2.6" stroke-linejoin="round"/><path d="M27 43h10l-5 16z" fill="#F2B441" stroke="#7A4A12" stroke-width="2.4" stroke-linejoin="round"/><path d="M32 48l3 6-3 7-3-7z" fill="#FFF3B8"/>',
     star: '<path d="M32 5l8.2 17 18.8 2.7-13.6 13.2 3.2 18.7L32 48l-16.6 8.6 3.2-18.7L5 24.7 23.8 22z" fill="#FFD34E" stroke="#7A5A12" stroke-width="3" stroke-linejoin="round"/><path d="M32 13l4 9.5 10 1.4-7.3 7 1.7 10L32 36l-8.4 4.9 1.7-10-7.3-7 10-1.4z" fill="#FFF3B8"/>',
     dog: '<path d="M18 18C6 21 5 39 16 42zM46 18c12 3 13 21 2 24z" fill="#8B5E3C" stroke="#4A2E1C" stroke-width="2.8" stroke-linejoin="round"/><circle cx="32" cy="33" r="20" fill="#C68B59" stroke="#4A2E1C" stroke-width="3"/><ellipse cx="32" cy="41" rx="11" ry="8" fill="#F3DFC6"/><circle cx="24" cy="30" r="2.7" fill="#2B1C12"/><circle cx="40" cy="30" r="2.7" fill="#2B1C12"/><ellipse cx="32" cy="37" rx="4" ry="3" fill="#2B1C12"/><path d="M32 40v3M32 43c-2 3-6 3-8 0M32 43c2 3 6 3 8 0" fill="none" stroke="#2B1C12" stroke-width="2.2" stroke-linecap="round"/>',
@@ -394,7 +390,6 @@
 
   var THEMES = {
     beeHoney:       { start: 'bee',    end: 'honey',  label: '꿀벌 → 꿀단지', prompt: '꿀벌이 꿀단지까지 갈 수 있도록 길을 찾아보세요!' },
-    carHouse:       { start: 'car',    end: 'house',  label: '자동차 → 집',   prompt: '자동차가 집으로 돌아갈 수 있도록 길을 찾아보세요!' },
     rocketStar:     { start: 'rocket', end: 'star',   label: '로켓 → 별',     prompt: '로켓이 반짝이는 별까지 날아갈 수 있도록 길을 찾아보세요!' },
     dogBone:        { start: 'dog',    end: 'bone',   label: '강아지 → 뼈다귀', prompt: '강아지가 뼈다귀를 찾아갈 수 있도록 길을 찾아보세요!' },
     rabbitCarrot:   { start: 'rabbit', end: 'carrot', label: '토끼 → 당근',   prompt: '토끼가 아삭한 당근을 찾아갈 수 있도록 길을 찾아보세요!' }
