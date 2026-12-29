@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>영어 원서 추천 — 유아·초등·중등 6단계 로드맵 (ORT·AR·Lexile) | 맘폼</title>
-<meta name="description" content="유아 입문부터 청소년 원서까지 Step 1~6 영어 원서 로드맵. ORT·페파 피그·Magic Tree House·Harry Potter 등 27권·시리즈의 특징과 AR/Lexile 참고 범위.">
-<meta name="keywords" content="영어 원서 추천, 영어 원서 단계별, 영어 원서 로드맵, ORT 단계, 옥스퍼드 리딩 트리, AR 지수, Lexile 렉사일, 유아 영어 원서, 초등 영어 원서, 매직트리하우스, Elephant and Piggie, Fly Guy, Frog and Toad, Nate the Great, Junie B. Jones, Mercy Watson, Dragon Masters, 로알드달, Diary of a Wimpy Kid, Who Was, Charlotte's Web, Wonder, Holes, Harry Potter, Percy Jackson, 맘폼, MOMFORM, 한장서식">
+<meta name="description" content="유아 입문부터 청소년 원서까지 Step 1~6 영어 원서 로드맵. ORT·페파 피그·Magic Tree House·Harry Potter 등 66권·시리즈의 특징과 AR/Lexile 참고 범위.">
+<meta name="keywords" content="영어 원서 추천, 영어 원서 단계별, 영어 원서 로드맵, ORT 단계, 옥스퍼드 리딩 트리, AR 지수, Lexile 렉사일, 유아 영어 원서, 초등 영어 원서, 매직트리하우스, Elephant and Piggie, Fly Guy, Frog and Toad, Nate the Great, Junie B. Jones, Mercy Watson, Dragon Masters, 로알드달, Diary of a Wimpy Kid, Who Was, Charlotte's Web, Wonder, Holes, Harry Potter, Percy Jackson, Goodnight Moon, Where’s Spot, Dear Zoo, Pete the Cat, Green Eggs and Ham, Go Dog Go, The Cat in the Hat, Amelia Bedelia, Curious George, The Snowy Day, Flat Stanley, Horrible Harry, Cam Jansen, A to Z Mysteries, Ivy and Bean, Ricky Ricotta, The Boxcar Children, Geronimo Stilton, Because of Winn-Dixie, Frindle, The Wild Robot, Out of My Mind, Sarah Plain and Tall, The Giver, Number the Stars, Bridge to Terabithia, Tuck Everlasting, The Outsiders, The Hunger Games, The Lion the Witch and the Wardrobe, 맘폼, MOMFORM, 한장서식">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://momform.pages.dev/english-books">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="맘폼">
 <meta property="og:title" content="영어 원서 추천 — 유아·초등·중등 6단계 로드맵 (ORT·AR·Lexile) | 맘폼">
-<meta property="og:description" content="유아 입문부터 청소년 원서까지 Step 1~6 영어 원서 로드맵. ORT·페파 피그·Magic Tree House·Harry Potter 등 27권·시리즈의 특징과 AR/Lexile 참고 범위.">
+<meta property="og:description" content="유아 입문부터 청소년 원서까지 Step 1~6 영어 원서 로드맵. ORT·페파 피그·Magic Tree House·Harry Potter 등 66권·시리즈의 특징과 AR/Lexile 참고 범위.">
 <meta property="og:url" content="https://momform.pages.dev/english-books">
 <meta property="og:image" content="https://momform.pages.dev/assets/og-default.png?v=2">
 <meta property="og:image:width" content="1200">
@@ -83,7 +83,7 @@
       "name": "원서 독서 체크리스트는 어디에 있나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "이 페이지 아래 ‘원서 독서 체크리스트 인쇄’ 링크 또는 《원서 독서 체크리스트》 페이지(english-reading-log)에서 Step 1~6 단계별, 또는 전체 27권 체크리스트를 A4로 인쇄하거나 PNG로 저장할 수 있어요."
+        "text": "이 페이지 아래 ‘원서 독서 체크리스트 인쇄’ 링크 또는 《원서 독서 체크리스트》 페이지(english-reading-log)에서 Step 1~6 단계별, 또는 전체 66권 체크리스트를 Step 1~3·4~6 두 장으로 나눠 A4로 인쇄하거나 PNG로 저장할 수 있어요."
       }
     },
     {
@@ -137,6 +137,12 @@
 @media screen and (max-width: 640px) {
   .eb-step-head h2 { font-size: 16px; }
 }
+
+/* 2026-12-29 — 모달 하단 공식·찾아보기: gifts.html 과 같은 둥근 알약 버튼 2열 그리드 */
+#ebModal .eb-buy { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+#ebModal .eb-buy a { display: flex; align-items: center; justify-content: center; gap: 4px; height: 42px; padding: 0 8px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 800; line-height: 1; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#ebModal .eb-buy a.is-official { background: var(--bg-soft); border-color: transparent; }
+#ebModal .eb-buy a:active { background: var(--bg-soft); }
 </style>
 <link rel="stylesheet" href="assets/v1.css">
 </head>
@@ -276,13 +282,13 @@
     </div>
 
     <div class="tabs level-tabs eb-tabs" role="tablist" aria-label="영어 원서 단계 선택">
-      <button class="tab" type="button" role="tab" aria-selected="true" data-step-filter="all">전체 <span class="tab-n">27</span></button>
-      <button class="tab" type="button" role="tab" aria-selected="false" data-step-filter="step1">Step 1 유아 입문 <span class="tab-n">5</span></button>
-      <button class="tab" type="button" role="tab" aria-selected="false" data-step-filter="step2">Step 2 초기 리더스 <span class="tab-n">5</span></button>
-      <button class="tab" type="button" role="tab" aria-selected="false" data-step-filter="step3">Step 3 본격 리더스 <span class="tab-n">5</span></button>
-      <button class="tab" type="button" role="tab" aria-selected="false" data-step-filter="step4">Step 4 초기 챕터북 <span class="tab-n">4</span></button>
-      <button class="tab" type="button" role="tab" aria-selected="false" data-step-filter="step5">Step 5 본격 챕터북 <span class="tab-n">4</span></button>
-      <button class="tab" type="button" role="tab" aria-selected="false" data-step-filter="step6">Step 6 청소년 <span class="tab-n">4</span></button>
+      <button class="tab" type="button" role="tab" aria-selected="true" data-step-filter="all">전체 <span class="tab-n">66</span></button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-step-filter="step1">Step 1 유아 입문 <span class="tab-n">11</span></button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-step-filter="step2">Step 2 초기 리더스 <span class="tab-n">11</span></button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-step-filter="step3">Step 3 본격 리더스 <span class="tab-n">11</span></button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-step-filter="step4">Step 4 초기 챕터북 <span class="tab-n">11</span></button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-step-filter="step5">Step 5 본격 챕터북 <span class="tab-n">11</span></button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-step-filter="step6">Step 6 청소년 <span class="tab-n">11</span></button>
     </div>
 
     <div id="ebSteps">
@@ -290,10 +296,10 @@
         <div class="eb-step-head">
           <span class="eb-badge">Step 1</span>
           <h2 id="step1-title">유아 입문 · 파닉스·반복문</h2>
-          <span class="eb-count">5권</span>
+          <span class="eb-count">11권</span>
         </div>
         <div class="eb-step-meta">
-          <span class="eb-meta-chip"><b>권장 연령</b> 만 3~5세</span>          <span class="eb-meta-chip"><b>AR·Lexile 참고</b> AR 0~1점대 · Lexile BR~300L</span>
+          <span class="eb-meta-chip"><b>권장 연령</b> 만 3~5세</span>          <span class="eb-meta-chip"><b>AR·Lexile 참고</b> AR 0.9~2.9 · Lexile BR150L~530L</span>
         </div>
         <div class="gf-grid eb-grid">
           <article class="gf-card eb-bk-card" id="eb-1" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Oxford Reading Tree Stage 1~2 상세 보기" data-step="step1" data-tint="know">
@@ -391,16 +397,130 @@
               <p class="gf-src"><span>공식·찾아보기</span> <a href="https://www.eric-carle.com/" target="_blank" rel="noopener noreferrer nofollow">Eric Carle 공식</a> · <a href="https://search.kyobobook.co.kr/search?keyword=The%20Very%20Hungry%20Caterpillar" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=The%20Very%20Hungry%20Caterpillar" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=The%20Very%20Hungry%20Caterpillar" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
             </div>
           </article>
+          <article class="gf-card eb-bk-card" id="eb-28" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Goodnight Moon 상세 보기" data-step="step1" data-tint="lang">
+            <div class="gf-thumb gf-thumb-lang">
+              <img class="gf-thumb-img" src="assets/img/books/book-85.webp" alt="Goodnight Moon" width="400" height="400" loading="lazy">
+              <span class="gf-badges"><span class="gf-badge gf-badge-en">영어</span></span>
+            </div>
+            <div class="gf-card-body">
+              <p class="gf-brand">굿나이트 문 · 반복문 그림책 <span aria-hidden="true">›</span></p>
+              <h3 class="gf-name">Goodnight Moon</h3>
+              <p class="gf-price"><b>AR 1.8</b></p>
+              <p class="gf-price-note">Lexile AD360L</p>
+              <div class="gf-tags"><span class="gf-tag gf-tag-age">Step 1</span><span class="gf-tag gf-tag-area">반복문 그림책</span></div>
+            </div>
+            <div class="gf-detail" hidden>
+              <p class="gf-detail-sub">Step 1 · 굿나이트 문 · 반복문 그림책</p>
+              <p class="gf-detail-note">AR 1.8 · Lexile AD360L</p>
+              <dl class="gf-meta"><div><dt>특징</dt><dd>Margaret Wise Brown 글 · Clement Hurd 그림. 토끼가 방 안의 모든 것에 ‘Goodnight’이라고 인사하며 잠드는 이야기예요.</dd></div><div><dt>추천 이유</dt><dd>같은 인사말이 리듬처럼 반복돼 잠자리 영어책으로 오래 사랑받아요. Lexile AD360L로 부모가 읽어 주기 좋아요.</dd></div><div><dt>팁</dt><dd>잠들기 전 조명을 낮추고 ‘Goodnight ...’ 문장을 아이가 따라 말하게 해 주세요.</dd></div></dl>
+              <p class="gf-src"><span>공식·찾아보기</span> <a href="https://www.harpercollins.com/products/goodnight-moon-margaret-wise-brown" target="_blank" rel="noopener noreferrer nofollow">HarperCollins 공식</a> · <a href="https://search.kyobobook.co.kr/search?keyword=Goodnight+Moon" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=Goodnight+Moon" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=Goodnight+Moon" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
+            </div>
+          </article>
+          <article class="gf-card eb-bk-card" id="eb-29" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Where&#x27;s Spot? 상세 보기" data-step="step1" data-tint="creative">
+            <div class="gf-thumb gf-thumb-creative">
+              <img class="gf-thumb-img" src="assets/img/books/book-86.webp" alt="Where&#x27;s Spot?" width="400" height="400" loading="lazy">
+              <span class="gf-badges"><span class="gf-badge gf-badge-en">영어</span></span>
+            </div>
+            <div class="gf-card-body">
+              <p class="gf-brand">Where's Spot? · 플랩 그림책 <span aria-hidden="true">›</span></p>
+              <h3 class="gf-name">Where's Spot?</h3>
+              <p class="gf-price"><b>Lexile 160L</b></p>
+              <p class="gf-price-note">약 2~5세</p>
+              <div class="gf-tags"><span class="gf-tag gf-tag-age">Step 1</span><span class="gf-tag gf-tag-area">플랩 그림책</span></div>
+            </div>
+            <div class="gf-detail" hidden>
+              <p class="gf-detail-sub">Step 1 · Where's Spot? · 플랩 그림책</p>
+              <p class="gf-detail-note">Lexile 160L · 약 2~5세</p>
+              <dl class="gf-meta"><div><dt>특징</dt><dd>Eric Hill의 첫 플랩북이에요. 엄마 개 Sally가 저녁을 안 먹는 강아지 Spot을 찾아 집 안 곳곳을 열어 봐요.</dd></div><div><dt>추천 이유</dt><dd>플랩을 열며 ‘Is he under the bed?’ 같은 질문 문장을 놀이처럼 익혀요. Lexile 160L로 첫 영어책에 좋아요.</dd></div><div><dt>팁</dt><dd>문장을 읽고 아이가 플랩을 열기 전에 ‘Where’s Spot?’을 함께 외쳐 보세요.</dd></div></dl>
+              <p class="gf-src"><span>공식·찾아보기</span> <a href="https://www.penguinrandomhouse.com/books/336349/wheres-spot-color-by-eric-hill-illustrated-by-eric-hill/" target="_blank" rel="noopener noreferrer nofollow">Penguin Random House 공식</a> · <a href="https://search.kyobobook.co.kr/search?keyword=Where%27s+Spot%3F+Eric+Hill" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=Where%27s+Spot%3F+Eric+Hill" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=Where%27s+Spot%3F+Eric+Hill" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
+            </div>
+          </article>
+          <article class="gf-card eb-bk-card" id="eb-30" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Dear Zoo 상세 보기" data-step="step1" data-tint="math">
+            <div class="gf-thumb gf-thumb-math">
+              <img class="gf-thumb-img" src="assets/img/books/book-87.webp" alt="Dear Zoo" width="400" height="400" loading="lazy">
+              <span class="gf-badges"><span class="gf-badge gf-badge-en">영어</span></span>
+            </div>
+            <div class="gf-card-body">
+              <p class="gf-brand">디어 주 · 플랩 그림책 <span aria-hidden="true">›</span></p>
+              <h3 class="gf-name">Dear Zoo</h3>
+              <p class="gf-price"><b>Lexile BR150L</b></p>
+              <p class="gf-price-note">약 1~4세</p>
+              <div class="gf-tags"><span class="gf-tag gf-tag-age">Step 1</span><span class="gf-tag gf-tag-area">플랩 그림책</span></div>
+            </div>
+            <div class="gf-detail" hidden>
+              <p class="gf-detail-sub">Step 1 · 디어 주 · 플랩 그림책</p>
+              <p class="gf-detail-note">Lexile BR150L · 약 1~4세</p>
+              <dl class="gf-meta"><div><dt>특징</dt><dd>Rod Campbell의 대표 플랩북이에요. 동물원에 편지를 보내 받은 동물들을 ‘너무 크다·작다’며 계속 돌려보내는 이야기예요.</dd></div><div><dt>추천 이유</dt><dd>동물 이름과 크기·형용사 표현이 반복되고 문장이 짧아, 아주 어린 아이도 끝까지 집중해요.</dd></div><div><dt>팁</dt><dd>플랩 속 동물을 맞혀 보게 하고 ‘Too big!’ 같은 반복 문구를 아이가 말하게 해 주세요.</dd></div></dl>
+              <p class="gf-src"><span>공식·찾아보기</span> <a href="https://search.kyobobook.co.kr/search?keyword=Dear+Zoo+Rod+Campbell" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=Dear+Zoo+Rod+Campbell" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=Dear+Zoo+Rod+Campbell" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
+            </div>
+          </article>
+          <article class="gf-card eb-bk-card" id="eb-31" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Pete the Cat: I Love My White Shoes 상세 보기" data-step="step1" data-tint="know">
+            <div class="gf-thumb gf-thumb-know">
+              <img class="gf-thumb-img" src="assets/img/books/book-88.webp" alt="Pete the Cat: I Love My White Shoes" width="400" height="400" loading="lazy">
+              <span class="gf-badges"><span class="gf-badge gf-badge-en">영어</span></span>
+            </div>
+            <div class="gf-card-body">
+              <p class="gf-brand">피트 더 캣 · 반복문 그림책 <span aria-hidden="true">›</span></p>
+              <h3 class="gf-name">Pete the Cat: I Love My White Shoes</h3>
+              <p class="gf-price"><b>AR 1.5</b></p>
+              <p class="gf-price-note">Lexile AD460L</p>
+              <div class="gf-tags"><span class="gf-tag gf-tag-age">Step 1</span><span class="gf-tag gf-tag-area">반복문 그림책</span></div>
+            </div>
+            <div class="gf-detail" hidden>
+              <p class="gf-detail-sub">Step 1 · 피트 더 캣 · 반복문 그림책</p>
+              <p class="gf-detail-note">AR 1.5 · Lexile AD460L</p>
+              <dl class="gf-meta"><div><dt>특징</dt><dd>Eric Litwin 글 · James Dean 그림. 새 흰 운동화를 신은 고양이 Pete가 딸기·블루베리·진흙탕을 밟아도 ‘I love my white shoes’를 노래해요.</dd></div><div><dt>추천 이유</dt><dd>노래처럼 반복되는 문장과 색·음식 낱말이 어우러져 아이가 금세 따라 불러요.</dd></div><div><dt>팁</dt><dd>노래 영상이나 오디오로 먼저 리듬을 익히고, 책에서는 색이 바뀌는 신발을 가리키며 함께 읽어 주세요.</dd></div></dl>
+              <p class="gf-src"><span>공식·찾아보기</span> <a href="https://www.petethecatbooks.com/" target="_blank" rel="noopener noreferrer nofollow">Pete the Cat 공식</a> · <a href="https://search.kyobobook.co.kr/search?keyword=Pete+the+Cat+I+Love+My+White+Shoes" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=Pete+the+Cat+I+Love+My+White+Shoes" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=Pete+the+Cat+I+Love+My+White+Shoes" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
+            </div>
+          </article>
+          <article class="gf-card eb-bk-card" id="eb-32" tabindex="0" role="button" aria-haspopup="dialog" aria-label="We&#x27;re Going on a Bear Hunt 상세 보기" data-step="step1" data-tint="lang">
+            <div class="gf-thumb gf-thumb-lang">
+              <img class="gf-thumb-img" src="assets/img/books/book-89.webp" alt="We&#x27;re Going on a Bear Hunt" width="400" height="400" loading="lazy">
+              <span class="gf-badges"><span class="gf-badge gf-badge-en">영어</span></span>
+            </div>
+            <div class="gf-card-body">
+              <p class="gf-brand">We're Going on a Bear Hunt · 반복문 그림책 <span aria-hidden="true">›</span></p>
+              <h3 class="gf-name">We're Going on a Bear Hunt</h3>
+              <p class="gf-price"><b>AR 1.3</b></p>
+              <p class="gf-price-note">Lexile 280L</p>
+              <div class="gf-tags"><span class="gf-tag gf-tag-age">Step 1</span><span class="gf-tag gf-tag-area">반복문 그림책</span></div>
+            </div>
+            <div class="gf-detail" hidden>
+              <p class="gf-detail-sub">Step 1 · We're Going on a Bear Hunt · 반복문 그림책</p>
+              <p class="gf-detail-note">AR 1.3 · Lexile 280L</p>
+              <dl class="gf-meta"><div><dt>특징</dt><dd>Michael Rosen 글 · Helen Oxenbury 그림. 가족이 곰을 찾아 풀밭·강·진흙탕·숲을 지나며 의성어와 반복 문장이 이어져요.</dd></div><div><dt>추천 이유</dt><dd>‘We’re going on a bear hunt’ 구절이 계속 반복되고, 장면마다 소리 내어 읽기 좋은 의성어가 풍부해요.</dd></div><div><dt>팁</dt><dd>장면마다 높은 풀·진흙탕 등을 몸으로 흉내 내며 함께 읽으면 말하기가 자연스러워져요.</dd></div></dl>
+              <p class="gf-src"><span>공식·찾아보기</span> <a href="https://www.michaelrosen.co.uk/" target="_blank" rel="noopener noreferrer nofollow">Michael Rosen 공식</a> · <a href="https://search.kyobobook.co.kr/search?keyword=We%27re+Going+on+a+Bear+Hunt" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=We%27re+Going+on+a+Bear+Hunt" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=We%27re+Going+on+a+Bear+Hunt" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
+            </div>
+          </article>
+          <article class="gf-card eb-bk-card" id="eb-33" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Chicka Chicka Boom Boom 상세 보기" data-step="step1" data-tint="creative">
+            <div class="gf-thumb gf-thumb-creative">
+              <img class="gf-thumb-img" src="assets/img/books/book-90.webp" alt="Chicka Chicka Boom Boom" width="400" height="400" loading="lazy">
+              <span class="gf-badges"><span class="gf-badge gf-badge-en">영어</span></span>
+            </div>
+            <div class="gf-card-body">
+              <p class="gf-brand">치카 치카 붐 붐 · 알파벳 그림책 <span aria-hidden="true">›</span></p>
+              <h3 class="gf-name">Chicka Chicka Boom Boom</h3>
+              <p class="gf-price"><b>AR 2.4</b></p>
+              <p class="gf-price-note">Lexile AD530L</p>
+              <div class="gf-tags"><span class="gf-tag gf-tag-age">Step 1</span><span class="gf-tag gf-tag-area">알파벳 그림책</span></div>
+            </div>
+            <div class="gf-detail" hidden>
+              <p class="gf-detail-sub">Step 1 · 치카 치카 붐 붐 · 알파벳 그림책</p>
+              <p class="gf-detail-note">AR 2.4 · Lexile AD530L</p>
+              <dl class="gf-meta"><div><dt>특징</dt><dd>Bill Martin Jr.·John Archambault 글, Lois Ehlert 그림. 알파벳 소문자들이 코코넛 나무에 오르며 부딪히는 이야기예요.</dd></div><div><dt>추천 이유</dt><dd>알파벳 26자의 이름과 모양을 리듬과 반복으로 익혀요. 알파벳 쓰기 학습지와 함께 보기 좋아요.</dd></div><div><dt>팁</dt><dd>노래 버전으로 먼저 듣고, 아이가 알파벳 글자 하나씩 찾아보게 해 주세요.</dd></div></dl>
+              <p class="gf-src"><span>공식·찾아보기</span> <a href="https://search.kyobobook.co.kr/search?keyword=Chicka+Chicka+Boom+Boom" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=Chicka+Chicka+Boom+Boom" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=Chicka+Chicka+Boom+Boom" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
+            </div>
+          </article>
         </div>
       </section>
       <section class="eb-step" data-step="step2" aria-labelledby="step2-title">
         <div class="eb-step-head">
           <span class="eb-badge">Step 2</span>
           <h2 id="step2-title">초기 리더스 · 4~7세</h2>
-          <span class="eb-count">5권</span>
+          <span class="eb-count">11권</span>
         </div>
         <div class="eb-step-meta">
-          <span class="eb-meta-chip"><b>권장 연령</b> 만 4~7세</span>          <span class="eb-meta-chip"><b>AR·Lexile 참고</b> AR 0.5~1.4 · Lexile 40L~330L</span>
+          <span class="eb-meta-chip"><b>권장 연령</b> 만 4~7세</span>          <span class="eb-meta-chip"><b>AR·Lexile 참고</b> AR 0.5~1.6 · Lexile 20L~530L</span>
         </div>
         <div class="gf-grid eb-grid">
           <article class="gf-card eb-bk-card" id="eb-6" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Oxford Reading Tree Stage 3~5 상세 보기" data-step="step2" data-tint="know">
@@ -498,13 +618,127 @@
               <p class="gf-src"><span>공식·찾아보기</span> <a href="https://mowillemsworkshop.com/" target="_blank" rel="noopener noreferrer nofollow">Mo Willems 공식</a> · <a href="https://search.kyobobook.co.kr/search?keyword=Elephant%20%26%20Piggie" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=Elephant%20%26%20Piggie" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=Elephant%20%26%20Piggie" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
             </div>
           </article>
+          <article class="gf-card eb-bk-card" id="eb-34" tabindex="0" role="button" aria-haspopup="dialog" aria-label="The Foot Book 상세 보기" data-step="step2" data-tint="math">
+            <div class="gf-thumb gf-thumb-math">
+              <img class="gf-thumb-img" src="assets/img/books/book-91.webp" alt="The Foot Book" width="400" height="400" loading="lazy">
+              <span class="gf-badges"><span class="gf-badge gf-badge-en">영어</span></span>
+            </div>
+            <div class="gf-card-body">
+              <p class="gf-brand">더 풋 북 · 반의어 리더스 <span aria-hidden="true">›</span></p>
+              <h3 class="gf-name">The Foot Book</h3>
+              <p class="gf-price"><b>AR 0.6</b></p>
+              <p class="gf-price-note">Lexile NP</p>
+              <div class="gf-tags"><span class="gf-tag gf-tag-age">Step 2</span><span class="gf-tag gf-tag-area">리더스(Beginner Books)</span></div>
+            </div>
+            <div class="gf-detail" hidden>
+              <p class="gf-detail-sub">Step 2 · 더 풋 북 · 반의어 리더스</p>
+              <p class="gf-detail-note">AR 0.6 · Lexile NP</p>
+              <dl class="gf-meta"><div><dt>특징</dt><dd>닥터수스의 초기 리더스예요. 왼발·오른발, 높은 발·낮은 발처럼 반대되는 말이 짧은 운율로 이어져요.</dd></div><div><dt>추천 이유</dt><dd>AR 0.6으로 아주 짧고, 반의어 표현을 리듬으로 익혀 초등 반의어 학습지와 연결하기 좋아요.</dd></div><div><dt>팁</dt><dd>아이 발과 엄마 발을 짚으며 ‘Left foot, right foot’을 번갈아 말해 보세요.</dd></div></dl>
+              <p class="gf-src"><span>공식·찾아보기</span> <a href="https://www.seussville.com/books/the-foot-book/" target="_blank" rel="noopener noreferrer nofollow">Seussville 공식</a> · <a href="https://search.kyobobook.co.kr/search?keyword=The+Foot+Book+Dr.+Seuss" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=The+Foot+Book+Dr.+Seuss" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=The+Foot+Book+Dr.+Seuss" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
+            </div>
+          </article>
+          <article class="gf-card eb-bk-card" id="eb-35" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Green Eggs and Ham 상세 보기" data-step="step2" data-tint="know">
+            <div class="gf-thumb gf-thumb-know">
+              <img class="gf-thumb-img" src="assets/img/books/book-92.webp" alt="Green Eggs and Ham" width="400" height="400" loading="lazy">
+              <span class="gf-badges"><span class="gf-badge gf-badge-en">영어</span></span>
+            </div>
+            <div class="gf-card-body">
+              <p class="gf-brand">그린 에그스 앤 햄 · 리더스(Beginner Books) <span aria-hidden="true">›</span></p>
+              <h3 class="gf-name">Green Eggs and Ham</h3>
+              <p class="gf-price"><b>AR 1.5</b></p>
+              <p class="gf-price-note">Lexile 210L</p>
+              <div class="gf-tags"><span class="gf-tag gf-tag-age">Step 2</span><span class="gf-tag gf-tag-area">리더스(Beginner Books)</span></div>
+            </div>
+            <div class="gf-detail" hidden>
+              <p class="gf-detail-sub">Step 2 · 그린 에그스 앤 햄 · 리더스(Beginner Books)</p>
+              <p class="gf-detail-note">AR 1.5 · Lexile 210L</p>
+              <dl class="gf-meta"><div><dt>특징</dt><dd>닥터수스의 대표 리더스예요. Sam-I-am이 ‘초록 달걀과 햄은 먹지 않겠다’고 고집하는 친구를 끈질기게 설득해요.</dd></div><div><dt>추천 이유</dt><dd>같은 문장이 조금씩 바뀌며 반복되는 구조라, 아이가 다음 문장을 예측하고 스스로 읽기 좋아요.</dd></div><div><dt>팁</dt><dd>‘I do not like them’ 부분은 아이가, 나머지는 부모가 번갈아 읽어 보세요.</dd></div></dl>
+              <p class="gf-src"><span>공식·찾아보기</span> <a href="https://www.seussville.com/books/green-eggs-and-ham/" target="_blank" rel="noopener noreferrer nofollow">Seussville 공식</a> · <a href="https://search.kyobobook.co.kr/search?keyword=Green+Eggs+and+Ham" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=Green+Eggs+and+Ham" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=Green+Eggs+and+Ham" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
+            </div>
+          </article>
+          <article class="gf-card eb-bk-card" id="eb-36" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Are You My Mother? 상세 보기" data-step="step2" data-tint="lang">
+            <div class="gf-thumb gf-thumb-lang">
+              <img class="gf-thumb-img" src="assets/img/books/book-93.webp" alt="Are You My Mother?" width="400" height="400" loading="lazy">
+              <span class="gf-badges"><span class="gf-badge gf-badge-en">영어</span></span>
+            </div>
+            <div class="gf-card-body">
+              <p class="gf-brand">아 유 마이 마더 · 리더스(Beginner Books) <span aria-hidden="true">›</span></p>
+              <h3 class="gf-name">Are You My Mother?</h3>
+              <p class="gf-price"><b>AR 1.6</b></p>
+              <p class="gf-price-note">Lexile 240L</p>
+              <div class="gf-tags"><span class="gf-tag gf-tag-age">Step 2</span><span class="gf-tag gf-tag-area">리더스(Beginner Books)</span></div>
+            </div>
+            <div class="gf-detail" hidden>
+              <p class="gf-detail-sub">Step 2 · 아 유 마이 마더 · 리더스(Beginner Books)</p>
+              <p class="gf-detail-note">AR 1.6 · Lexile 240L</p>
+              <dl class="gf-meta"><div><dt>특징</dt><dd>P.D. Eastman의 리더스예요. 알에서 깬 새가 엄마를 찾아 고양이·암탉·개·소·불도저에게 묻고 다니며 이야기가 이어져요.</dd></div><div><dt>추천 이유</dt><dd>‘Are you my mother?’ 질문이 반복돼 아이가 따라 읽기 쉬워요. Lexile 240L로 첫 리더스에 알맞아요.</dd></div><div><dt>팁</dt><dd>아이가 ‘No!’라고 답하게 하며 읽고, 마지막에 엄마를 만나는 장면을 함께 기뻐해 주세요.</dd></div></dl>
+              <p class="gf-src"><span>공식·찾아보기</span> <a href="https://search.kyobobook.co.kr/search?keyword=Are+You+My+Mother+P.D.+Eastman" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=Are+You+My+Mother+P.D.+Eastman" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=Are+You+My+Mother+P.D.+Eastman" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
+            </div>
+          </article>
+          <article class="gf-card eb-bk-card" id="eb-37" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Go, Dog. Go! 상세 보기" data-step="step2" data-tint="creative">
+            <div class="gf-thumb gf-thumb-creative">
+              <img class="gf-thumb-img" src="assets/img/books/book-94.webp" alt="Go, Dog. Go!" width="400" height="400" loading="lazy">
+              <span class="gf-badges"><span class="gf-badge gf-badge-en">영어</span></span>
+            </div>
+            <div class="gf-card-body">
+              <p class="gf-brand">고, 도그. 고! · 리더스(Beginner Books) <span aria-hidden="true">›</span></p>
+              <h3 class="gf-name">Go, Dog. Go!</h3>
+              <p class="gf-price"><b>AR 1.2</b></p>
+              <p class="gf-price-note">Lexile 240L</p>
+              <div class="gf-tags"><span class="gf-tag gf-tag-age">Step 2</span><span class="gf-tag gf-tag-area">리더스(Beginner Books)</span></div>
+            </div>
+            <div class="gf-detail" hidden>
+              <p class="gf-detail-sub">Step 2 · 고, 도그. 고! · 리더스(Beginner Books)</p>
+              <p class="gf-detail-note">AR 1.2 · Lexile 240L</p>
+              <dl class="gf-meta"><div><dt>특징</dt><dd>P.D. Eastman의 리더스예요. 자동차·모자·나무 위아래를 오르내리는 개들의 모습과 반대말이 계속 이어져요.</dd></div><div><dt>추천 이유</dt><dd>‘Do you like my hat?’처럼 반복되는 대화가 재미있고, 위치를 나타내는 표현을 함께 익혀요.</dd></div><div><dt>팁</dt><dd>아이와 ‘Do you like my hat?’ 대사를 역할처럼 나눠 말해 보세요.</dd></div></dl>
+              <p class="gf-src"><span>공식·찾아보기</span> <a href="https://search.kyobobook.co.kr/search?keyword=Go%2C+Dog.+Go%21+P.D.+Eastman" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=Go%2C+Dog.+Go%21+P.D.+Eastman" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=Go%2C+Dog.+Go%21+P.D.+Eastman" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
+            </div>
+          </article>
+          <article class="gf-card eb-bk-card" id="eb-38" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Don&#x27;t Let the Pigeon Drive the Bus! 상세 보기" data-step="step2" data-tint="math">
+            <div class="gf-thumb gf-thumb-math">
+              <img class="gf-thumb-img" src="assets/img/books/book-95.webp" alt="Don&#x27;t Let the Pigeon Drive the Bus!" width="400" height="400" loading="lazy">
+              <span class="gf-badges"><span class="gf-badge gf-badge-en">영어</span></span>
+            </div>
+            <div class="gf-card-body">
+              <p class="gf-brand">Don't Let the Pigeon Drive the Bus! · 리더스 <span aria-hidden="true">›</span></p>
+              <h3 class="gf-name">Don't Let the Pigeon Drive the Bus!</h3>
+              <p class="gf-price"><b>AR 0.9</b></p>
+              <p class="gf-price-note">Lexile AD280L</p>
+              <div class="gf-tags"><span class="gf-tag gf-tag-age">Step 2</span><span class="gf-tag gf-tag-area">리더스</span></div>
+            </div>
+            <div class="gf-detail" hidden>
+              <p class="gf-detail-sub">Step 2 · Don't Let the Pigeon Drive the Bus! · 리더스</p>
+              <p class="gf-detail-note">AR 0.9 · Lexile AD280L</p>
+              <dl class="gf-meta"><div><dt>특징</dt><dd>Mo Willems의 대표 리더스예요. 버스 기사가 잠깐 자리를 비운 사이 비둘기가 ‘운전하게 해 달라’고 조르는 이야기예요.</dd></div><div><dt>추천 이유</dt><dd>비둘기의 간절한 대사가 짧고 반복돼, 아이가 ‘No!’라고 소리치며 함께 읽는 대화형 책이에요.</dd></div><div><dt>팁</dt><dd>아이에게 ‘버스 기사’ 역할을 맡겨 비둘기의 부탁을 거절하게 해 주세요.</dd></div></dl>
+              <p class="gf-src"><span>공식·찾아보기</span> <a href="https://search.kyobobook.co.kr/search?keyword=Don%27t+Let+the+Pigeon+Drive+the+Bus" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=Don%27t+Let+the+Pigeon+Drive+the+Bus" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=Don%27t+Let+the+Pigeon+Drive+the+Bus" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
+            </div>
+          </article>
+          <article class="gf-card eb-bk-card" id="eb-39" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Clifford the Big Red Dog 상세 보기" data-step="step2" data-tint="know">
+            <div class="gf-thumb gf-thumb-know">
+              <img class="gf-thumb-img" src="assets/img/books/book-96.webp" alt="Clifford the Big Red Dog" width="400" height="400" loading="lazy">
+              <span class="gf-badges"><span class="gf-badge gf-badge-en">영어</span></span>
+            </div>
+            <div class="gf-card-body">
+              <p class="gf-brand">클리포드 · 그림책 <span aria-hidden="true">›</span></p>
+              <h3 class="gf-name">Clifford the Big Red Dog</h3>
+              <p class="gf-price"><b>AR 1.2</b></p>
+              <p class="gf-price-note">Lexile 360L~370L</p>
+              <div class="gf-tags"><span class="gf-tag gf-tag-age">Step 2</span><span class="gf-tag gf-tag-area">그림책 · 리더스</span></div>
+            </div>
+            <div class="gf-detail" hidden>
+              <p class="gf-detail-sub">Step 2 · 클리포드 · 그림책</p>
+              <p class="gf-detail-note">AR 1.2 · Lexile 360L~370L</p>
+              <dl class="gf-meta"><div><dt>특징</dt><dd>Norman Bridwell의 시리즈 1권이에요. 작은 강아지였던 Clifford가 엄청나게 커지고도 주인 Emily Elizabeth와 가까이 지내는 이야기예요.</dd></div><div><dt>추천 이유</dt><dd>‘Big Red Dog’처럼 크기·색 표현이 반복되고, AR 1.2로 아이가 혼자 읽기 시작하기 좋아요.</dd></div><div><dt>팁</dt><dd>책 속 Clifford를 떠올리며 big·small 같은 크기 낱말을 아이와 함께 말해 보세요.</dd></div></dl>
+              <p class="gf-src"><span>공식·찾아보기</span> <a href="https://www.scholastic.com/clifford/" target="_blank" rel="noopener noreferrer nofollow">Scholastic Clifford 공식</a> · <a href="https://search.kyobobook.co.kr/search?keyword=Clifford+the+Big+Red+Dog" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=Clifford+the+Big+Red+Dog" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=Clifford+the+Big+Red+Dog" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
+            </div>
+          </article>
         </div>
       </section>
       <section class="eb-step" data-step="step3" aria-labelledby="step3-title">
         <div class="eb-step-head">
           <span class="eb-badge">Step 3</span>
           <h2 id="step3-title">본격 리더스 · 6~8세</h2>
-          <span class="eb-count">5권</span>
+          <span class="eb-count">11권</span>
         </div>
         <div class="eb-step-meta">
           <span class="eb-meta-chip"><b>권장 연령</b> 만 6~8세</span>          <span class="eb-meta-chip"><b>AR·Lexile 참고</b> AR 2.0~3.2 · Lexile 130L~540L</span>
@@ -605,16 +839,130 @@
               <p class="gf-src"><span>공식·찾아보기</span> <a href="https://search.kyobobook.co.kr/search?keyword=Step%20into%20Reading" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=Step%20into%20Reading" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=Step%20into%20Reading" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
             </div>
           </article>
+          <article class="gf-card eb-bk-card" id="eb-40" tabindex="0" role="button" aria-haspopup="dialog" aria-label="The Cat in the Hat 상세 보기" data-step="step3" data-tint="lang">
+            <div class="gf-thumb gf-thumb-lang">
+              <img class="gf-thumb-img" src="assets/img/books/book-97.webp" alt="The Cat in the Hat" width="400" height="400" loading="lazy">
+              <span class="gf-badges"><span class="gf-badge gf-badge-en">영어</span></span>
+            </div>
+            <div class="gf-card-body">
+              <p class="gf-brand">캣 인 더 햇 · 리더스(Beginner Books) <span aria-hidden="true">›</span></p>
+              <h3 class="gf-name">The Cat in the Hat</h3>
+              <p class="gf-price"><b>AR 2.1</b></p>
+              <p class="gf-price-note">Lexile 430L</p>
+              <div class="gf-tags"><span class="gf-tag gf-tag-age">Step 3</span><span class="gf-tag gf-tag-area">리더스(Beginner Books)</span></div>
+            </div>
+            <div class="gf-detail" hidden>
+              <p class="gf-detail-sub">Step 3 · 캣 인 더 햇 · 리더스(Beginner Books)</p>
+              <p class="gf-detail-note">AR 2.1 · Lexile 430L</p>
+              <dl class="gf-meta"><div><dt>특징</dt><dd>닥터수스의 대표 리더스예요. 비 오는 날 집에 혼자 있던 남매 앞에 모자 쓴 고양이가 나타나 장난을 벌여요.</dd></div><div><dt>추천 이유</dt><dd>운율 있는 짧은 문장이 꼬리를 물고 이어져, 리더스에서 챕터북으로 넘어가기 전에 읽기 좋아요.</dd></div><div><dt>팁</dt><dd>‘Thing One and Thing Two’처럼 반복되는 이름과 라임을 찾으며 소리 내어 읽어 보세요.</dd></div></dl>
+              <p class="gf-src"><span>공식·찾아보기</span> <a href="https://www.seussville.com/books/the-cat-in-the-hat/" target="_blank" rel="noopener noreferrer nofollow">Seussville 공식</a> · <a href="https://search.kyobobook.co.kr/search?keyword=The+Cat+in+the+Hat+Dr.+Seuss" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=The+Cat+in+the+Hat+Dr.+Seuss" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=The+Cat+in+the+Hat+Dr.+Seuss" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
+            </div>
+          </article>
+          <article class="gf-card eb-bk-card" id="eb-41" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Amelia Bedelia 상세 보기" data-step="step3" data-tint="creative">
+            <div class="gf-thumb gf-thumb-creative">
+              <img class="gf-thumb-img" src="assets/img/books/book-98.webp" alt="Amelia Bedelia" width="400" height="400" loading="lazy">
+              <span class="gf-badges"><span class="gf-badge gf-badge-en">영어</span></span>
+            </div>
+            <div class="gf-card-body">
+              <p class="gf-brand">아멜리아 베델리아 · 리더스(I Can Read! 2) <span aria-hidden="true">›</span></p>
+              <h3 class="gf-name">Amelia Bedelia</h3>
+              <p class="gf-price"><b>AR 2.5</b></p>
+              <p class="gf-price-note">Lexile 340L~450L</p>
+              <div class="gf-tags"><span class="gf-tag gf-tag-age">Step 3</span><span class="gf-tag gf-tag-area">리더스(I Can Read! 2)</span></div>
+            </div>
+            <div class="gf-detail" hidden>
+              <p class="gf-detail-sub">Step 3 · 아멜리아 베델리아 · 리더스(I Can Read! 2)</p>
+              <p class="gf-detail-note">AR 2.5 · Lexile 340L~450L</p>
+              <dl class="gf-meta"><div><dt>특징</dt><dd>Peggy Parish의 I Can Read 레벨 2 책이에요. 말을 글자 그대로 알아듣는 가정부 Amelia가 심부름 지시 때문에 소동을 벌여요.</dd></div><div><dt>추천 이유</dt><dd>‘draw the curtains’처럼 두 가지 뜻이 있는 영어 표현을 웃으며 배울 수 있어요.</dd></div><div><dt>팁</dt><dd>우리말로 옮기면 왜 웃긴지 함께 이야기하고, 뜻이 다른 영어 표현을 찾아보게 해 주세요.</dd></div></dl>
+              <p class="gf-src"><span>공식·찾아보기</span> <a href="https://www.ameliabedeliabooks.com/" target="_blank" rel="noopener noreferrer nofollow">Amelia Bedelia 공식</a> · <a href="https://search.kyobobook.co.kr/search?keyword=Amelia+Bedelia+Peggy+Parish" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=Amelia+Bedelia+Peggy+Parish" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=Amelia+Bedelia+Peggy+Parish" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
+            </div>
+          </article>
+          <article class="gf-card eb-bk-card" id="eb-42" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Curious George 상세 보기" data-step="step3" data-tint="math">
+            <div class="gf-thumb gf-thumb-math">
+              <img class="gf-thumb-img" src="assets/img/books/book-99.webp" alt="Curious George" width="400" height="400" loading="lazy">
+              <span class="gf-badges"><span class="gf-badge gf-badge-en">영어</span></span>
+            </div>
+            <div class="gf-card-body">
+              <p class="gf-brand">큐리어스 조지 · 그림책 <span aria-hidden="true">›</span></p>
+              <h3 class="gf-name">Curious George</h3>
+              <p class="gf-price"><b>AR 2.6</b></p>
+              <p class="gf-price-note">Lexile 400L</p>
+              <div class="gf-tags"><span class="gf-tag gf-tag-age">Step 3</span><span class="gf-tag gf-tag-area">그림책</span></div>
+            </div>
+            <div class="gf-detail" hidden>
+              <p class="gf-detail-sub">Step 3 · 큐리어스 조지 · 그림책</p>
+              <p class="gf-detail-note">AR 2.6 · Lexile 400L</p>
+              <dl class="gf-meta"><div><dt>특징</dt><dd>H.A. Rey의 대표 그림책이에요. 호기심 많은 원숭이 George가 정글을 떠나 도시에서 겪는 소동을 그려요.</dd></div><div><dt>추천 이유</dt><dd>장면마다 궁금증과 사건이 이어져 아이가 끝까지 집중해요. 1941년에 나온 오래된 스테디셀러예요.</dd></div><div><dt>팁</dt><dd>페이지마다 ‘What is George doing?’을 물으며 아이가 장면을 설명하게 해 주세요.</dd></div></dl>
+              <p class="gf-src"><span>공식·찾아보기</span> <a href="https://www.curiousgeorge.com/" target="_blank" rel="noopener noreferrer nofollow">Curious George 공식</a> · <a href="https://search.kyobobook.co.kr/search?keyword=Curious+George+H.A.+Rey" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=Curious+George+H.A.+Rey" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=Curious+George+H.A.+Rey" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
+            </div>
+          </article>
+          <article class="gf-card eb-bk-card" id="eb-43" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Mouse Soup 상세 보기" data-step="step3" data-tint="know">
+            <div class="gf-thumb gf-thumb-know">
+              <img class="gf-thumb-img" src="assets/img/books/book-100.webp" alt="Mouse Soup" width="400" height="400" loading="lazy">
+              <span class="gf-badges"><span class="gf-badge gf-badge-en">영어</span></span>
+            </div>
+            <div class="gf-card-body">
+              <p class="gf-brand">마우스 수프 · 리더스(I Can Read! 2) <span aria-hidden="true">›</span></p>
+              <h3 class="gf-name">Mouse Soup</h3>
+              <p class="gf-price"><b>AR 2.4</b></p>
+              <p class="gf-price-note">Lexile 430L</p>
+              <div class="gf-tags"><span class="gf-tag gf-tag-age">Step 3</span><span class="gf-tag gf-tag-area">리더스(I Can Read! 2)</span></div>
+            </div>
+            <div class="gf-detail" hidden>
+              <p class="gf-detail-sub">Step 3 · 마우스 수프 · 리더스(I Can Read! 2)</p>
+              <p class="gf-detail-note">AR 2.4 · Lexile 430L</p>
+              <dl class="gf-meta"><div><dt>특징</dt><dd>Arnold Lobel의 I Can Read 레벨 2 책이에요. 수프에 들어갈 뻔한 생쥐가 족제비에게 네 가지 이야기를 들려주며 위기를 벗어나요.</dd></div><div><dt>추천 이유</dt><dd>짧은 이야기 네 편이 책 한 권에 들어 있어, 리더스에서 조금 긴 글 읽기로 넘어가기 좋아요.</dd></div><div><dt>팁</dt><dd>네 이야기 중 아이가 가장 좋아한 이야기를 골라 다시 읽어 보게 해 주세요.</dd></div></dl>
+              <p class="gf-src"><span>공식·찾아보기</span> <a href="https://www.harpercollins.com/products/mouse-soup-arnold-lobel" target="_blank" rel="noopener noreferrer nofollow">HarperCollins 공식</a> · <a href="https://search.kyobobook.co.kr/search?keyword=Mouse+Soup+Arnold+Lobel" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=Mouse+Soup+Arnold+Lobel" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=Mouse+Soup+Arnold+Lobel" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
+            </div>
+          </article>
+          <article class="gf-card eb-bk-card" id="eb-44" tabindex="0" role="button" aria-haspopup="dialog" aria-label="The Snowy Day 상세 보기" data-step="step3" data-tint="lang">
+            <div class="gf-thumb gf-thumb-lang">
+              <img class="gf-thumb-img" src="assets/img/books/book-101.webp" alt="The Snowy Day" width="400" height="400" loading="lazy">
+              <span class="gf-badges"><span class="gf-badge gf-badge-en">영어</span></span>
+            </div>
+            <div class="gf-card-body">
+              <p class="gf-brand">더 스노이 데이 · 그림책 <span aria-hidden="true">›</span></p>
+              <h3 class="gf-name">The Snowy Day</h3>
+              <p class="gf-price"><b>AR 2.5</b></p>
+              <p class="gf-price-note">Lexile AD500L</p>
+              <div class="gf-tags"><span class="gf-tag gf-tag-age">Step 3</span><span class="gf-tag gf-tag-area">그림책</span></div>
+            </div>
+            <div class="gf-detail" hidden>
+              <p class="gf-detail-sub">Step 3 · 더 스노이 데이 · 그림책</p>
+              <p class="gf-detail-note">AR 2.5 · Lexile AD500L</p>
+              <dl class="gf-meta"><div><dt>특징</dt><dd>Ezra Jack Keats의 칼데콧 수상작이에요. 눈 내린 아침 도시에서 소년 Peter가 눈을 밟고 눈사람을 만들며 하루를 보내요.</dd></div><div><dt>추천 이유</dt><dd>눈·겨울 놀이 낱말과 간단한 문장이 잔잔하게 이어져 계절 그림책으로 좋아요.</dd></div><div><dt>팁</dt><dd>첫눈이 오는 날 함께 읽고, Peter가 눈을 밟는 장면을 아이도 따라 해 보게 해 주세요.</dd></div></dl>
+              <p class="gf-src"><span>공식·찾아보기</span> <a href="https://www.ezra-jack-keats.org/" target="_blank" rel="noopener noreferrer nofollow">Ezra Jack Keats Foundation 공식</a> · <a href="https://search.kyobobook.co.kr/search?keyword=The+Snowy+Day+Ezra+Jack+Keats" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=The+Snowy+Day+Ezra+Jack+Keats" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=The+Snowy+Day+Ezra+Jack+Keats" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
+            </div>
+          </article>
+          <article class="gf-card eb-bk-card" id="eb-45" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Caps for Sale 상세 보기" data-step="step3" data-tint="creative">
+            <div class="gf-thumb gf-thumb-creative">
+              <img class="gf-thumb-img" src="assets/img/books/book-102.webp" alt="Caps for Sale" width="400" height="400" loading="lazy">
+              <span class="gf-badges"><span class="gf-badge gf-badge-en">영어</span></span>
+            </div>
+            <div class="gf-card-body">
+              <p class="gf-brand">캡스 포 세일 · 그림책 <span aria-hidden="true">›</span></p>
+              <h3 class="gf-name">Caps for Sale</h3>
+              <p class="gf-price"><b>AR 3.1</b></p>
+              <p class="gf-price-note">Lexile AD480L</p>
+              <div class="gf-tags"><span class="gf-tag gf-tag-age">Step 3</span><span class="gf-tag gf-tag-area">그림책 · 반복문</span></div>
+            </div>
+            <div class="gf-detail" hidden>
+              <p class="gf-detail-sub">Step 3 · 캡스 포 세일 · 그림책</p>
+              <p class="gf-detail-note">AR 3.1 · Lexile AD480L</p>
+              <dl class="gf-meta"><div><dt>특징</dt><dd>Esphyr Slobodkina의 고전 그림책이에요. 모자 장수가 나무 위 원숭이들에게 모자를 빼앗기고, 모자를 내려놓으며 원숭이들과 실랑이해요.</dd></div><div><dt>추천 이유</dt><dd>‘Caps! Caps for sale!’ 외침과 동작이 반복돼 아이가 이야기 흐름을 따라가기 쉬워요.</dd></div><div><dt>팁</dt><dd>모자 색을 세며 ‘red caps, blue caps’를 함께 말하고, 원숭이 흉내를 내며 읽어 보세요.</dd></div></dl>
+              <p class="gf-src"><span>공식·찾아보기</span> <a href="https://www.harpercollins.com/products/caps-for-sale-esphyr-slobodkina" target="_blank" rel="noopener noreferrer nofollow">HarperCollins 공식</a> · <a href="https://search.kyobobook.co.kr/search?keyword=Caps+for+Sale+Esphyr+Slobodkina" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=Caps+for+Sale+Esphyr+Slobodkina" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=Caps+for+Sale+Esphyr+Slobodkina" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
+            </div>
+          </article>
         </div>
       </section>
       <section class="eb-step" data-step="step4" aria-labelledby="step4-title">
         <div class="eb-step-head">
           <span class="eb-badge">Step 4</span>
-          <h2 id="step4-title">초기 챕터북 · AR 2점대</h2>
-          <span class="eb-count">4권</span>
+          <h2 id="step4-title">초기 챕터북 · AR 2~3점대</h2>
+          <span class="eb-count">11권</span>
         </div>
         <div class="eb-step-meta">
-          <span class="eb-meta-chip"><b>권장 연령</b> 만 7~9세</span>          <span class="eb-meta-chip"><b>AR·Lexile 참고</b> AR 2.6~3.5 · Lexile 380L~590L</span>
+          <span class="eb-meta-chip"><b>권장 연령</b> 만 7~9세</span>          <span class="eb-meta-chip"><b>AR·Lexile 참고</b> AR 1.8~3.5 · Lexile 340L~590L</span>
         </div>
         <div class="gf-grid eb-grid">
           <article class="gf-card eb-bk-card" id="eb-16" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Magic Tree House 상세 보기" data-step="step4" data-tint="creative">
@@ -693,16 +1041,149 @@
               <p class="gf-src"><span>공식·찾아보기</span> <a href="https://www.scholastic.com/site/branches/dragon-masters.html" target="_blank" rel="noopener noreferrer nofollow">Scholastic Dragon Masters 공식</a> · <a href="https://search.kyobobook.co.kr/search?keyword=Dragon%20Masters" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=Dragon%20Masters" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=Dragon%20Masters" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
             </div>
           </article>
+          <article class="gf-card eb-bk-card" id="eb-46" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Stink: The Incredible Shrinking Kid 상세 보기" data-step="step4" data-tint="math">
+            <div class="gf-thumb gf-thumb-math">
+              <img class="gf-thumb-img" src="assets/img/books/book-103.webp" alt="Stink: The Incredible Shrinking Kid" width="400" height="400" loading="lazy">
+              <span class="gf-badges"><span class="gf-badge gf-badge-en">영어</span></span>
+            </div>
+            <div class="gf-card-body">
+              <p class="gf-brand">스팅크 · 초기 챕터북 <span aria-hidden="true">›</span></p>
+              <h3 class="gf-name">Stink: The Incredible Shrinking Kid</h3>
+              <p class="gf-price"><b>AR 3.0</b></p>
+              <p class="gf-price-note">Lexile 540L</p>
+              <div class="gf-tags"><span class="gf-tag gf-tag-age">Step 4</span><span class="gf-tag gf-tag-area">초기 챕터북</span></div>
+            </div>
+            <div class="gf-detail" hidden>
+              <p class="gf-detail-sub">Step 4 · 스팅크 · 초기 챕터북</p>
+              <p class="gf-detail-note">AR 3.0 · Lexile 540L</p>
+              <dl class="gf-meta"><div><dt>특징</dt><dd>Megan McDonald의 챕터북이에요. Judy Moody의 남동생 Stink가 반에서 제일 작다는 놀림에 ‘줄어드는 병’인 줄 상상하며 벌이는 이야기예요.</dd></div><div><dt>추천 이유</dt><dd>그림이 많고 문장이 짧아 Judy Moody 시리즈를 좋아하는 아이가 이어 읽기 좋아요.</dd></div><div><dt>팁</dt><dd>아이 키를 함께 재 보고, Stink처럼 ‘가장 작은 아이’에 대한 생각을 말해 보게 해 주세요.</dd></div></dl>
+              <p class="gf-src"><span>공식·찾아보기</span> <a href="https://www.judymoody.com/" target="_blank" rel="noopener noreferrer nofollow">Judy Moody 공식</a> · <a href="https://search.kyobobook.co.kr/search?keyword=Stink+The+Incredible+Shrinking+Kid" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=Stink+The+Incredible+Shrinking+Kid" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=Stink+The+Incredible+Shrinking+Kid" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
+            </div>
+          </article>
+          <article class="gf-card eb-bk-card" id="eb-47" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Judy Moody Was in a Mood 상세 보기" data-step="step4" data-tint="know">
+            <div class="gf-thumb gf-thumb-know">
+              <img class="gf-thumb-img" src="assets/img/books/book-104.webp" alt="Judy Moody Was in a Mood" width="400" height="400" loading="lazy">
+              <span class="gf-badges"><span class="gf-badge gf-badge-en">영어</span></span>
+            </div>
+            <div class="gf-card-body">
+              <p class="gf-brand">주디 무디 · 초기 챕터북 <span aria-hidden="true">›</span></p>
+              <h3 class="gf-name">Judy Moody Was in a Mood</h3>
+              <p class="gf-price"><b>AR 3.5</b></p>
+              <p class="gf-price-note">Lexile 530L~560L</p>
+              <div class="gf-tags"><span class="gf-tag gf-tag-age">Step 4</span><span class="gf-tag gf-tag-area">초기 챕터북</span></div>
+            </div>
+            <div class="gf-detail" hidden>
+              <p class="gf-detail-sub">Step 4 · 주디 무디 · 초기 챕터북</p>
+              <p class="gf-detail-note">AR 3.5 · Lexile 530L~560L</p>
+              <dl class="gf-meta"><div><dt>특징</dt><dd>Megan McDonald의 챕터북 시리즈 1권이에요. 3학년을 시작한 Judy가 ‘기분 좋은 학기’를 만들려고 가족·학교 프로젝트로 소란을 피우는 이야기예요.</dd></div><div><dt>추천 이유</dt><dd>개성 강한 주인공의 말투와 그림이 흥미를 붙여, 챕터북을 한 권 온전히 읽는 경험을 주는 시리즈예요.</dd></div><div><dt>팁</dt><dd>Judy가 만든 ‘All About Me’ 콜라주처럼 아이도 좋아하는 것을 모아 붙여 보게 해 주세요.</dd></div></dl>
+              <p class="gf-src"><span>공식·찾아보기</span> <a href="https://www.judymoody.com/" target="_blank" rel="noopener noreferrer nofollow">Judy Moody 공식</a> · <a href="https://search.kyobobook.co.kr/search?keyword=Judy+Moody+Was+in+a+Mood" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=Judy+Moody+Was+in+a+Mood" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=Judy+Moody+Was+in+a+Mood" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
+            </div>
+          </article>
+          <article class="gf-card eb-bk-card" id="eb-48" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Horrible Harry in Room 2B 상세 보기" data-step="step4" data-tint="lang">
+            <div class="gf-thumb gf-thumb-lang">
+              <img class="gf-thumb-img" src="assets/img/books/book-105.webp" alt="Horrible Harry in Room 2B" width="400" height="400" loading="lazy">
+              <span class="gf-badges"><span class="gf-badge gf-badge-en">영어</span></span>
+            </div>
+            <div class="gf-card-body">
+              <p class="gf-brand">호러블 해리 · 초기 챕터북 <span aria-hidden="true">›</span></p>
+              <h3 class="gf-name">Horrible Harry in Room 2B</h3>
+              <p class="gf-price"><b>AR 3.2</b></p>
+              <p class="gf-price-note">Lexile 480L</p>
+              <div class="gf-tags"><span class="gf-tag gf-tag-age">Step 4</span><span class="gf-tag gf-tag-area">초기 챕터북</span></div>
+            </div>
+            <div class="gf-detail" hidden>
+              <p class="gf-detail-sub">Step 4 · 호러블 해리 · 초기 챕터북</p>
+              <p class="gf-detail-note">AR 3.2 · Lexile 480L</p>
+              <dl class="gf-meta"><div><dt>특징</dt><dd>Suzy Kline의 시리즈 1권이에요. 2학년 교실 친구 Harry가 장난을 치고 사건을 벌이며 성장하는 짧은 에피소드예요.</dd></div><div><dt>추천 이유</dt><dd>한 권에 짧은 장이 여럿이고 글과 그림의 비중이 좋아, 첫 챕터북으로 부담이 적어요.</dd></div><div><dt>팁</dt><dd>학교에서 겪을 법한 이야기라, 읽고 나서 ‘우리 반 친구’에 대해 이야기 나누기 좋아요.</dd></div></dl>
+              <p class="gf-src"><span>공식·찾아보기</span> <a href="https://www.suzykline.com/" target="_blank" rel="noopener noreferrer nofollow">Suzy Kline 공식</a> · <a href="https://search.kyobobook.co.kr/search?keyword=Horrible+Harry+in+Room+2B" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=Horrible+Harry+in+Room+2B" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=Horrible+Harry+in+Room+2B" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
+            </div>
+          </article>
+          <article class="gf-card eb-bk-card" id="eb-49" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Cam Jansen and the Mystery of the Stolen Diamonds 상세 보기" data-step="step4" data-tint="creative">
+            <div class="gf-thumb gf-thumb-creative">
+              <img class="gf-thumb-img" src="assets/img/books/book-106.webp" alt="Cam Jansen and the Mystery of the Stolen Diamonds" width="400" height="400" loading="lazy">
+              <span class="gf-badges"><span class="gf-badge gf-badge-en">영어</span></span>
+            </div>
+            <div class="gf-card-body">
+              <p class="gf-brand">캠 젠슨 · 추리 챕터북 <span aria-hidden="true">›</span></p>
+              <h3 class="gf-name">Cam Jansen and the Mystery of the Stolen Diamonds</h3>
+              <p class="gf-price"><b>AR 3.2</b></p>
+              <p class="gf-price-note">Lexile 590L</p>
+              <div class="gf-tags"><span class="gf-tag gf-tag-age">Step 4</span><span class="gf-tag gf-tag-area">추리 챕터북</span></div>
+            </div>
+            <div class="gf-detail" hidden>
+              <p class="gf-detail-sub">Step 4 · 캠 젠슨 · 추리 챕터북</p>
+              <p class="gf-detail-note">AR 3.2 · Lexile 590L</p>
+              <dl class="gf-meta"><div><dt>특징</dt><dd>David Adler의 추리 시리즈 1권이에요. 사진처럼 장면을 기억하는 기억력 ‘Cam’이 보석 가게 도둑을 추리해요.</dd></div><div><dt>추천 이유</dt><dd>사건의 단서를 따라가는 구성이라, 추리 이야기를 좋아하는 아이가 성공적으로 읽어 낼 수 있어요.</dd></div><div><dt>팁</dt><dd>진범이 누구인지 읽기 전에 추측해 보게 하고, 단서를 찾아가며 함께 확인해 보세요.</dd></div></dl>
+              <p class="gf-src"><span>공식·찾아보기</span> <a href="https://www.penguinrandomhouse.com/books/292899/cam-jansen-the-mystery-of-the-stolen-diamonds-1-by-david-a-adler-illustrated-by-susanna-natti/" target="_blank" rel="noopener noreferrer nofollow">Penguin Random House 공식</a> · <a href="https://search.kyobobook.co.kr/search?keyword=Cam+Jansen+Mystery+of+the+Stolen+Diamonds" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=Cam+Jansen+Mystery+of+the+Stolen+Diamonds" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=Cam+Jansen+Mystery+of+the+Stolen+Diamonds" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
+            </div>
+          </article>
+          <article class="gf-card eb-bk-card" id="eb-50" tabindex="0" role="button" aria-haspopup="dialog" aria-label="A to Z Mysteries: The Absent Author 상세 보기" data-step="step4" data-tint="math">
+            <div class="gf-thumb gf-thumb-math">
+              <img class="gf-thumb-img" src="assets/img/books/book-107.webp" alt="A to Z Mysteries: The Absent Author" width="400" height="400" loading="lazy">
+              <span class="gf-badges"><span class="gf-badge gf-badge-en">영어</span></span>
+            </div>
+            <div class="gf-card-body">
+              <p class="gf-brand">A to Z 미스터리 · 추리 챕터북 <span aria-hidden="true">›</span></p>
+              <h3 class="gf-name">A to Z Mysteries: The Absent Author</h3>
+              <p class="gf-price"><b>AR 3.4</b></p>
+              <p class="gf-price-note">Lexile 510L</p>
+              <div class="gf-tags"><span class="gf-tag gf-tag-age">Step 4</span><span class="gf-tag gf-tag-area">추리 챕터북</span></div>
+            </div>
+            <div class="gf-detail" hidden>
+              <p class="gf-detail-sub">Step 4 · A to Z 미스터리 · 추리 챕터북</p>
+              <p class="gf-detail-note">AR 3.4 · Lexile 510L</p>
+              <dl class="gf-meta"><div><dt>특징</dt><dd>Ron Roy의 추리 시리즈 1권이에요. 인기 작가 Wallis Wallace를 기다리던 아이들이 작가가 사라진 사건을 조사해요.</dd></div><div><dt>추천 이유</dt><dd>시리즈 26권이 A부터 Z까지 이어져, 마음에 들면 다음 권을 이어 읽기 좋아요.</dd></div><div><dt>팁</dt><dd>아이가 먼저 범인과 이유를 맞혀 보게 하고, 읽고 나서 함께 확인해 보세요.</dd></div></dl>
+              <p class="gf-src"><span>공식·찾아보기</span> <a href="https://www.ronroy.com/" target="_blank" rel="noopener noreferrer nofollow">Ron Roy 공식</a> · <a href="https://search.kyobobook.co.kr/search?keyword=A+to+Z+Mysteries+The+Absent+Author" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=A+to+Z+Mysteries+The+Absent+Author" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=A+to+Z+Mysteries+The+Absent+Author" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
+            </div>
+          </article>
+          <article class="gf-card eb-bk-card" id="eb-51" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ivy + Bean 상세 보기" data-step="step4" data-tint="know">
+            <div class="gf-thumb gf-thumb-know">
+              <img class="gf-thumb-img" src="assets/img/books/book-108.webp" alt="Ivy + Bean" width="400" height="400" loading="lazy">
+              <span class="gf-badges"><span class="gf-badge gf-badge-en">영어</span></span>
+            </div>
+            <div class="gf-card-body">
+              <p class="gf-brand">아이비 앤 빈 · 초기 챕터북 <span aria-hidden="true">›</span></p>
+              <h3 class="gf-name">Ivy + Bean</h3>
+              <p class="gf-price"><b>AR 3.2</b></p>
+              <p class="gf-price-note">Lexile 580L</p>
+              <div class="gf-tags"><span class="gf-tag gf-tag-age">Step 4</span><span class="gf-tag gf-tag-area">초기 챕터북</span></div>
+            </div>
+            <div class="gf-detail" hidden>
+              <p class="gf-detail-sub">Step 4 · 아이비 앤 빈 · 초기 챕터북</p>
+              <p class="gf-detail-note">AR 3.2 · Lexile 580L</p>
+              <dl class="gf-meta"><div><dt>특징</dt><dd>Annie Barrows 글, Sophie Blackall 그림. 정반대 성격의 Ivy와 Bean이 장난 끝에 친구가 되며 벌이는 이야기예요.</dd></div><div><dt>추천 이유</dt><dd>유머와 그림이 많아 아이가 친구 관계를 떠올리며 즐겁게 읽어요.</dd></div><div><dt>팁</dt><dd>두 친구의 성격을 비교하며 ‘누가 나와 더 비슷한가요?’를 물어보세요.</dd></div></dl>
+              <p class="gf-src"><span>공식·찾아보기</span> <a href="https://search.kyobobook.co.kr/search?keyword=Ivy+and+Bean+Annie+Barrows" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=Ivy+and+Bean+Annie+Barrows" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=Ivy+and+Bean+Annie+Barrows" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
+            </div>
+          </article>
+          <article class="gf-card eb-bk-card" id="eb-52" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ricky Ricotta&#x27;s Mighty Robot 상세 보기" data-step="step4" data-tint="lang">
+            <div class="gf-thumb gf-thumb-lang">
+              <img class="gf-thumb-img" src="assets/img/books/book-109.webp" alt="Ricky Ricotta&#x27;s Mighty Robot" width="400" height="400" loading="lazy">
+              <span class="gf-badges"><span class="gf-badge gf-badge-en">영어</span></span>
+            </div>
+            <div class="gf-card-body">
+              <p class="gf-brand">Ricky Ricotta's Mighty Robot · 초기 챕터북 <span aria-hidden="true">›</span></p>
+              <h3 class="gf-name">Ricky Ricotta's Mighty Robot</h3>
+              <p class="gf-price"><b>AR 2.9</b></p>
+              <p class="gf-price-note">Lexile 520L</p>
+              <div class="gf-tags"><span class="gf-tag gf-tag-age">Step 4</span><span class="gf-tag gf-tag-area">초기 챕터북</span></div>
+            </div>
+            <div class="gf-detail" hidden>
+              <p class="gf-detail-sub">Step 4 · Ricky Ricotta's Mighty Robot · 초기 챕터북</p>
+              <p class="gf-detail-note">AR 2.9 · Lexile 520L</p>
+              <dl class="gf-meta"><div><dt>특징</dt><dd>Dav Pilkey 글, Dan Santat 그림. 작은 생쥐 Ricky가 로봇 친구와 함께 학교 불량배와 악당 박사에 맞서는 이야기예요.</dd></div><div><dt>추천 이유</dt><dd>액션과 유머, 컬러 일러스트가 어우러져 만화를 좋아하는 아이도 책을 끝까지 읽어요.</dd></div><div><dt>팁</dt><dd>아이가 《Dog Man》처럼 같은 작가 Dav Pilkey의 다른 시리즈를 좋아한다면 이어 읽기 좋아요.</dd></div></dl>
+              <p class="gf-src"><span>공식·찾아보기</span> <a href="https://www.pilkey.com/" target="_blank" rel="noopener noreferrer nofollow">Dav Pilkey 공식</a> · <a href="https://search.kyobobook.co.kr/search?keyword=Ricky+Ricotta%27s+Mighty+Robot" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=Ricky+Ricotta%27s+Mighty+Robot" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=Ricky+Ricotta%27s+Mighty+Robot" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
+            </div>
+          </article>
         </div>
       </section>
       <section class="eb-step" data-step="step5" aria-labelledby="step5-title">
         <div class="eb-step-head">
           <span class="eb-badge">Step 5</span>
-          <h2 id="step5-title">본격 챕터북 · AR 3~4점대</h2>
-          <span class="eb-count">4권</span>
+          <h2 id="step5-title">본격 챕터북 · AR 3~5점대</h2>
+          <span class="eb-count">11권</span>
         </div>
         <div class="eb-step-meta">
-          <span class="eb-meta-chip"><b>권장 연령</b> 만 8~11세</span>          <span class="eb-meta-chip"><b>AR·Lexile 참고</b> AR 3.3~5.7 · Lexile 560L~1020L</span>
+          <span class="eb-meta-chip"><b>권장 연령</b> 만 8~11세</span>          <span class="eb-meta-chip"><b>AR·Lexile 참고</b> AR 3.3~6.7 · Lexile 490L~1020L</span>
         </div>
         <div class="gf-grid eb-grid">
           <article class="gf-card eb-bk-card" id="eb-20" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Roald Dahl (Charlie and the Chocolate Factory 등) 상세 보기" data-step="step5" data-tint="creative">
@@ -781,16 +1262,149 @@
               <p class="gf-src"><span>공식·찾아보기</span> <a href="https://search.kyobobook.co.kr/search?keyword=Charlotte%27s%20Web" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=Charlotte%27s%20Web" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=Charlotte%27s%20Web" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
             </div>
           </article>
+          <article class="gf-card eb-bk-card" id="eb-53" tabindex="0" role="button" aria-haspopup="dialog" aria-label="The Boxcar Children #1 상세 보기" data-step="step5" data-tint="creative">
+            <div class="gf-thumb gf-thumb-creative">
+              <img class="gf-thumb-img" src="assets/img/books/book-110.webp" alt="The Boxcar Children #1" width="400" height="400" loading="lazy">
+              <span class="gf-badges"><span class="gf-badge gf-badge-en">영어</span></span>
+            </div>
+            <div class="gf-card-body">
+              <p class="gf-brand">박스카 칠드런 · 본격 챕터북 <span aria-hidden="true">›</span></p>
+              <h3 class="gf-name">The Boxcar Children #1</h3>
+              <p class="gf-price"><b>AR 3.9</b></p>
+              <p class="gf-price-note">Lexile 490L~590L</p>
+              <div class="gf-tags"><span class="gf-tag gf-tag-age">Step 5</span><span class="gf-tag gf-tag-area">미스터리 챕터북</span></div>
+            </div>
+            <div class="gf-detail" hidden>
+              <p class="gf-detail-sub">Step 5 · 박스카 칠드런 · 본격 챕터북</p>
+              <p class="gf-detail-note">AR 3.9 · Lexile 490L~590L</p>
+              <dl class="gf-meta"><div><dt>특징</dt><dd>Gertrude Chandler Warner의 시리즈 1권이에요. 부모를 잃은 네 남매가 버려진 화물 열차 칸에서 힘을 합쳐 살아가는 이야기예요.</dd></div><div><dt>추천 이유</dt><dd>1924년에 나온 고전으로, 장이 짧고 모험과 가족애가 담겨 챕터북을 길게 읽는 힘을 길러요.</dd></div><div><dt>팁</dt><dd>1권 이후로도 시리즈가 길게 이어져, 아이가 재미있어하면 다음 권으로 이어 읽게 해 주세요.</dd></div></dl>
+              <p class="gf-src"><span>공식·찾아보기</span> <a href="https://www.boxcarchildren.com/" target="_blank" rel="noopener noreferrer nofollow">Boxcar Children 공식</a> · <a href="https://search.kyobobook.co.kr/search?keyword=The+Boxcar+Children+Gertrude+Chandler+Warner" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=The+Boxcar+Children+Gertrude+Chandler+Warner" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=The+Boxcar+Children+Gertrude+Chandler+Warner" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
+            </div>
+          </article>
+          <article class="gf-card eb-bk-card" id="eb-54" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Geronimo Stilton #1: Lost Treasure of the Emerald Eye 상세 보기" data-step="step5" data-tint="know">
+            <div class="gf-thumb gf-thumb-know">
+              <img class="gf-thumb-img" src="assets/img/books/book-111.webp" alt="Geronimo Stilton #1: Lost Treasure of the Emerald Eye" width="400" height="400" loading="lazy">
+              <span class="gf-badges"><span class="gf-badge gf-badge-en">영어</span></span>
+            </div>
+            <div class="gf-card-body">
+              <p class="gf-brand">제로니모 스틸턴 · 본격 챕터북 <span aria-hidden="true">›</span></p>
+              <h3 class="gf-name">Geronimo Stilton #1: Lost Treasure of the Emerald Eye</h3>
+              <p class="gf-price"><b>AR 3.7</b></p>
+              <p class="gf-price-note">Lexile 530L</p>
+              <div class="gf-tags"><span class="gf-tag gf-tag-age">Step 5</span><span class="gf-tag gf-tag-area">어드벤처 챕터북</span></div>
+            </div>
+            <div class="gf-detail" hidden>
+              <p class="gf-detail-sub">Step 5 · 제로니모 스틸턴 · 본격 챕터북</p>
+              <p class="gf-detail-note">AR 3.7 · Lexile 530L</p>
+              <dl class="gf-meta"><div><dt>특징</dt><dd>제로니모 스틸턴 시리즈 1권이에요. 겁 많은 신문 기자 생쥐 Geronimo가 여동생 Thea와 에메랄드 눈 보물을 찾아 바다로 떠나요.</dd></div><div><dt>추천 이유</dt><dd>컬러 그림과 큰 활자, 재미있는 글씨가 많아 글 읽기 부담을 덜어요. 시리즈도 길게 이어져요.</dd></div><div><dt>팁</dt><dd>‘Geronimo!’ 같은 강조 글씨를 아이가 크게 읽어 보게 하면 읽기 리듬이 살아나요.</dd></div></dl>
+              <p class="gf-src"><span>공식·찾아보기</span> <a href="https://geronimostilton.com/" target="_blank" rel="noopener noreferrer nofollow">Geronimo Stilton 공식</a> · <a href="https://search.kyobobook.co.kr/search?keyword=Geronimo+Stilton+Lost+Treasure+of+the+Emerald+Eye" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=Geronimo+Stilton+Lost+Treasure+of+the+Emerald+Eye" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=Geronimo+Stilton+Lost+Treasure+of+the+Emerald+Eye" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
+            </div>
+          </article>
+          <article class="gf-card eb-bk-card" id="eb-55" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Because of Winn-Dixie 상세 보기" data-step="step5" data-tint="lang">
+            <div class="gf-thumb gf-thumb-lang">
+              <img class="gf-thumb-img" src="assets/img/books/book-112.webp" alt="Because of Winn-Dixie" width="400" height="400" loading="lazy">
+              <span class="gf-badges"><span class="gf-badge gf-badge-en">영어</span></span>
+            </div>
+            <div class="gf-card-body">
+              <p class="gf-brand">비커즈 오브 윈-딕시 · 본격 챕터북 <span aria-hidden="true">›</span></p>
+              <h3 class="gf-name">Because of Winn-Dixie</h3>
+              <p class="gf-price"><b>AR 3.9</b></p>
+              <p class="gf-price-note">Lexile 610L</p>
+              <div class="gf-tags"><span class="gf-tag gf-tag-age">Step 5</span><span class="gf-tag gf-tag-area">감동·성장 챕터북</span></div>
+            </div>
+            <div class="gf-detail" hidden>
+              <p class="gf-detail-sub">Step 5 · 비커즈 오브 윈-딕시 · 본격 챕터북</p>
+              <p class="gf-detail-note">AR 3.9 · Lexile 610L</p>
+              <dl class="gf-meta"><div><dt>특징</dt><dd>Kate DiCamillo의 뉴베리 아너 작품이에요. 새 도시로 이사 온 소녀 Opal이 떠돌이 개 Winn-Dixie를 만나 이웃들과 친해지는 이야기예요.</dd></div><div><dt>추천 이유</dt><dd>짧은 장으로 나뉘어 있고 따뜻한 이야기라, 긴 글을 읽기 시작한 아이에게 자신감을 줘요.</dd></div><div><dt>팁</dt><dd>Opal이 엄마에 대해 적은 ‘열 가지’처럼 아이도 소개하고 싶은 목록을 만들어 보게 해 주세요.</dd></div></dl>
+              <p class="gf-src"><span>공식·찾아보기</span> <a href="https://www.katedicamillo.com/" target="_blank" rel="noopener noreferrer nofollow">Kate DiCamillo 공식</a> · <a href="https://search.kyobobook.co.kr/search?keyword=Because+of+Winn-Dixie" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=Because+of+Winn-Dixie" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=Because+of+Winn-Dixie" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
+            </div>
+          </article>
+          <article class="gf-card eb-bk-card" id="eb-56" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Frindle 상세 보기" data-step="step5" data-tint="math">
+            <div class="gf-thumb gf-thumb-math">
+              <img class="gf-thumb-img" src="assets/img/books/book-113.webp" alt="Frindle" width="400" height="400" loading="lazy">
+              <span class="gf-badges"><span class="gf-badge gf-badge-en">영어</span></span>
+            </div>
+            <div class="gf-card-body">
+              <p class="gf-brand">프린들 · 본격 챕터북 <span aria-hidden="true">›</span></p>
+              <h3 class="gf-name">Frindle</h3>
+              <p class="gf-price"><b>AR 5.4</b></p>
+              <p class="gf-price-note">Lexile 830L</p>
+              <div class="gf-tags"><span class="gf-tag gf-tag-age">Step 5</span><span class="gf-tag gf-tag-area">학교 이야기 챕터북</span></div>
+            </div>
+            <div class="gf-detail" hidden>
+              <p class="gf-detail-sub">Step 5 · 프린들 · 본격 챕터북</p>
+              <p class="gf-detail-note">AR 5.4 · Lexile 830L</p>
+              <dl class="gf-meta"><div><dt>특징</dt><dd>Andrew Clements의 대표작이에요. 펜을 ‘frindle’이라고 새로 부르자며 시작된 학생 Nick의 아이디어가 학교 전체를 바꿔요.</dd></div><div><dt>추천 이유</dt><dd>단어가 어떻게 생기고 퍼지는지 유쾌하게 보여 줘, 어휘와 언어 감각을 키우기 좋아요.</dd></div><div><dt>팁</dt><dd>AR 5.4라 문장이 조금 길 수 있어요. 아이가 만든 신조어를 하나 정해 뜻을 써 보게 해 주세요.</dd></div></dl>
+              <p class="gf-src"><span>공식·찾아보기</span> <a href="https://www.andrewclements.com/" target="_blank" rel="noopener noreferrer nofollow">Andrew Clements 공식</a> · <a href="https://search.kyobobook.co.kr/search?keyword=Frindle+Andrew+Clements" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=Frindle+Andrew+Clements" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=Frindle+Andrew+Clements" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
+            </div>
+          </article>
+          <article class="gf-card eb-bk-card" id="eb-57" tabindex="0" role="button" aria-haspopup="dialog" aria-label="The Wild Robot 상세 보기" data-step="step5" data-tint="know">
+            <div class="gf-thumb gf-thumb-know">
+              <img class="gf-thumb-img" src="assets/img/books/book-114.webp" alt="The Wild Robot" width="400" height="400" loading="lazy">
+              <span class="gf-badges"><span class="gf-badge gf-badge-en">영어</span></span>
+            </div>
+            <div class="gf-card-body">
+              <p class="gf-brand">더 와일드 로봇 · 본격 챕터북 <span aria-hidden="true">›</span></p>
+              <h3 class="gf-name">The Wild Robot</h3>
+              <p class="gf-price"><b>AR 5.1</b></p>
+              <p class="gf-price-note">Lexile 740L</p>
+              <div class="gf-tags"><span class="gf-tag gf-tag-age">Step 5</span><span class="gf-tag gf-tag-area">SF·모험 챕터북</span></div>
+            </div>
+            <div class="gf-detail" hidden>
+              <p class="gf-detail-sub">Step 5 · 더 와일드 로봇 · 본격 챕터북</p>
+              <p class="gf-detail-note">AR 5.1 · Lexile 740L</p>
+              <dl class="gf-meta"><div><dt>특징</dt><dd>Peter Brown의 SF 챕터북이에요. 무인도에 떠밀려 온 로봇 Roz가 동물들에게 둘러싸여 살아가는 법을 배우고 아기 기러기 엄마가 돼요.</dd></div><div><dt>추천 이유</dt><dd>짧은 장과 흑백 삽화가 어우러져, SF를 처음 접하는 초등 고학년에게 좋아요.</dd></div><div><dt>팁</dt><dd>‘로봇이 감정을 배운다면?’ 같은 질문을 던지며 읽은 뒤 아이의 생각을 들어 보세요.</dd></div></dl>
+              <p class="gf-src"><span>공식·찾아보기</span> <a href="https://www.peterbrownstudio.com/" target="_blank" rel="noopener noreferrer nofollow">Peter Brown 공식</a> · <a href="https://search.kyobobook.co.kr/search?keyword=The+Wild+Robot+Peter+Brown" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=The+Wild+Robot+Peter+Brown" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=The+Wild+Robot+Peter+Brown" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
+            </div>
+          </article>
+          <article class="gf-card eb-bk-card" id="eb-58" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Out of My Mind 상세 보기" data-step="step5" data-tint="lang">
+            <div class="gf-thumb gf-thumb-lang">
+              <img class="gf-thumb-img" src="assets/img/books/book-115.webp" alt="Out of My Mind" width="400" height="400" loading="lazy">
+              <span class="gf-badges"><span class="gf-badge gf-badge-en">영어</span></span>
+            </div>
+            <div class="gf-card-body">
+              <p class="gf-brand">아웃 오브 마이 마인드 · 본격 챕터북 <span aria-hidden="true">›</span></p>
+              <h3 class="gf-name">Out of My Mind</h3>
+              <p class="gf-price"><b>AR 4.3</b></p>
+              <p class="gf-price-note">Lexile 700L</p>
+              <div class="gf-tags"><span class="gf-tag gf-tag-age">Step 5</span><span class="gf-tag gf-tag-area">감동·성장 소설</span></div>
+            </div>
+            <div class="gf-detail" hidden>
+              <p class="gf-detail-sub">Step 5 · 아웃 오브 마이 마인드 · 본격 챕터북</p>
+              <p class="gf-detail-note">AR 4.3 · Lexile 700L</p>
+              <dl class="gf-meta"><div><dt>특징</dt><dd>Sharon Draper의 소설이에요. 뇌성마비로 말하지 못하지만 머릿속에 모든 것을 기억하는 Melody가 자신을 세상에 알리려 해요.</dd></div><div><dt>추천 이유</dt><dd>다름과 존중을 다뤄 아이와 이야기 나누기 좋고, 1인칭 시점이라 몰입감이 높아요.</dd></div><div><dt>팁</dt><dd>말하고 싶은데 말할 수 없다면 어떤 기분일지 아이와 짧게 이야기 나눠 보세요.</dd></div></dl>
+              <p class="gf-src"><span>공식·찾아보기</span> <a href="https://www.sharonmdraper.com/" target="_blank" rel="noopener noreferrer nofollow">Sharon M. Draper 공식</a> · <a href="https://search.kyobobook.co.kr/search?keyword=Out+of+My+Mind+Sharon+Draper" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=Out+of+My+Mind+Sharon+Draper" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=Out+of+My+Mind+Sharon+Draper" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
+            </div>
+          </article>
+          <article class="gf-card eb-bk-card" id="eb-59" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Sarah, Plain and Tall 상세 보기" data-step="step5" data-tint="creative">
+            <div class="gf-thumb gf-thumb-creative">
+              <img class="gf-thumb-img" src="assets/img/books/book-116.webp" alt="Sarah, Plain and Tall" width="400" height="400" loading="lazy">
+              <span class="gf-badges"><span class="gf-badge gf-badge-en">영어</span></span>
+            </div>
+            <div class="gf-card-body">
+              <p class="gf-brand">사라, 플레인 앤드 톨 · 본격 챕터북 <span aria-hidden="true">›</span></p>
+              <h3 class="gf-name">Sarah, Plain and Tall</h3>
+              <p class="gf-price"><b>AR 3.4</b></p>
+              <p class="gf-price-note">Lexile 650L</p>
+              <div class="gf-tags"><span class="gf-tag gf-tag-age">Step 5</span><span class="gf-tag gf-tag-area">역사·가족 챕터북</span></div>
+            </div>
+            <div class="gf-detail" hidden>
+              <p class="gf-detail-sub">Step 5 · 사라, 플레인 앤드 톨 · 본격 챕터북</p>
+              <p class="gf-detail-note">AR 3.4 · Lexile 650L</p>
+              <dl class="gf-meta"><div><dt>특징</dt><dd>Patricia MacLachlan의 뉴베리 수상작이에요. 초원 농장의 남매 Caleb·Anna에게 아버지가 신문 광고로 만난 Sarah를 초대해요.</dd></div><div><dt>추천 이유</dt><dd>문장이 잔잔하고 분량이 100쪽 내외라, 긴 글의 감정선을 처음 느껴 보기에 좋아요.</dd></div><div><dt>팁</dt><dd>Sarah가 농장에 온 뒤 달라지는 것을 아이와 함께 찾아보며 읽어 보세요.</dd></div></dl>
+              <p class="gf-src"><span>공식·찾아보기</span> <a href="https://www.harpercollins.com/products/sarah-plain-and-tall-patricia-maclachlan" target="_blank" rel="noopener noreferrer nofollow">HarperCollins 공식</a> · <a href="https://search.kyobobook.co.kr/search?keyword=Sarah%2C+Plain+and+Tall+Patricia+MacLachlan" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=Sarah%2C+Plain+and+Tall+Patricia+MacLachlan" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=Sarah%2C+Plain+and+Tall+Patricia+MacLachlan" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
+            </div>
+          </article>
         </div>
       </section>
       <section class="eb-step" data-step="step6" aria-labelledby="step6-title">
         <div class="eb-step-head">
           <span class="eb-badge">Step 6</span>
           <h2 id="step6-title">청소년 · 원서 입문</h2>
-          <span class="eb-count">4권</span>
+          <span class="eb-count">11권</span>
         </div>
         <div class="eb-step-meta">
-          <span class="eb-meta-chip"><b>권장 연령</b> 만 11세+ (초등 고학년~중등)</span>          <span class="eb-meta-chip"><b>AR·Lexile 참고</b> AR 4.6~6.0+ · Lexile 660L~880L+</span>
+          <span class="eb-meta-chip"><b>권장 연령</b> 만 11세+ (초등 고학년~중등)</span>          <span class="eb-meta-chip"><b>AR·Lexile 참고</b> AR 4.5~6.0 · Lexile 660L~940L</span>
         </div>
         <div class="gf-grid eb-grid">
           <article class="gf-card eb-bk-card" id="eb-24" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Wonder 상세 보기" data-step="step6" data-tint="lang">
@@ -869,6 +1483,139 @@
               <p class="gf-src"><span>공식·찾아보기</span> <a href="https://rickriordan.com/series/percy-jackson-and-the-olympians/" target="_blank" rel="noopener noreferrer nofollow">Rick Riordan 공식</a> · <a href="https://search.kyobobook.co.kr/search?keyword=Percy%20Jackson%20The%20Lightning%20Thief" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=Percy%20Jackson%20The%20Lightning%20Thief" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=Percy%20Jackson%20The%20Lightning%20Thief" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
             </div>
           </article>
+          <article class="gf-card eb-bk-card" id="eb-60" tabindex="0" role="button" aria-haspopup="dialog" aria-label="The Giver 상세 보기" data-step="step6" data-tint="creative">
+            <div class="gf-thumb gf-thumb-creative">
+              <img class="gf-thumb-img" src="assets/img/books/book-117.webp" alt="The Giver" width="400" height="400" loading="lazy">
+              <span class="gf-badges"><span class="gf-badge gf-badge-en">영어</span></span>
+            </div>
+            <div class="gf-card-body">
+              <p class="gf-brand">더 기버 · 청소년 SF <span aria-hidden="true">›</span></p>
+              <h3 class="gf-name">The Giver</h3>
+              <p class="gf-price"><b>AR 5.7</b></p>
+              <p class="gf-price-note">Lexile 760L</p>
+              <div class="gf-tags"><span class="gf-tag gf-tag-age">Step 6</span><span class="gf-tag gf-tag-area">청소년 SF</span></div>
+            </div>
+            <div class="gf-detail" hidden>
+              <p class="gf-detail-sub">Step 6 · 더 기버 · 청소년 SF</p>
+              <p class="gf-detail-note">AR 5.7 · Lexile 760L</p>
+              <dl class="gf-meta"><div><dt>특징</dt><dd>Lois Lowry의 뉴베리 수상작이에요. ‘평등’을 위해 기억까지 통제하는 미래 사회에서 Jonas가 첫 ‘기억을 받는 사람’이 되며 진실을 알게 돼요.</dd></div><div><dt>추천 이유</dt><dd>유토피아처럼 보이는 사회의 이면을 탐구해, 청소년 원서로 오랫동안 사랑받는 책이에요.</dd></div><div><dt>팁</dt><dd>어려운 어휘가 나와도 흐름을 끊지 말고 넘어가고, 읽은 뒤 ‘기억하지 못하는 것’과 ‘느끼지 못하는 것’을 이야기해 보세요.</dd></div></dl>
+              <p class="gf-src"><span>공식·찾아보기</span> <a href="https://www.loislowry.com/" target="_blank" rel="noopener noreferrer nofollow">Lois Lowry 공식</a> · <a href="https://search.kyobobook.co.kr/search?keyword=The+Giver+Lois+Lowry" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=The+Giver+Lois+Lowry" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=The+Giver+Lois+Lowry" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
+            </div>
+          </article>
+          <article class="gf-card eb-bk-card" id="eb-61" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Number the Stars 상세 보기" data-step="step6" data-tint="know">
+            <div class="gf-thumb gf-thumb-know">
+              <img class="gf-thumb-img" src="assets/img/books/book-118.webp" alt="Number the Stars" width="400" height="400" loading="lazy">
+              <span class="gf-badges"><span class="gf-badge gf-badge-en">영어</span></span>
+            </div>
+            <div class="gf-card-body">
+              <p class="gf-brand">넘버 더 스타스 · 청소년 역사 소설 <span aria-hidden="true">›</span></p>
+              <h3 class="gf-name">Number the Stars</h3>
+              <p class="gf-price"><b>AR 4.5</b></p>
+              <p class="gf-price-note">Lexile 670L</p>
+              <div class="gf-tags"><span class="gf-tag gf-tag-age">Step 6</span><span class="gf-tag gf-tag-area">청소년 역사 소설</span></div>
+            </div>
+            <div class="gf-detail" hidden>
+              <p class="gf-detail-sub">Step 6 · 넘버 더 스타스 · 청소년 역사 소설</p>
+              <p class="gf-detail-note">AR 4.5 · Lexile 670L</p>
+              <dl class="gf-meta"><div><dt>특징</dt><dd>Lois Lowry의 뉴베리 수상작이에요. 2차 세계대전 덴마크에서 친구 Ellen을 숨기며 나치의 탄압을 피하는 소녀 Annemarie의 이야기예요.</dd></div><div><dt>추천 이유</dt><dd>역사적 배경과 우정·용기를 담아 중학년 이상 아이가 읽기 좋은 책이에요.</dd></div><div><dt>팁</dt><dd>덴마크·나치 등 배경 용어를 한국어로 먼저 짚어 주고 읽게 해 주세요.</dd></div></dl>
+              <p class="gf-src"><span>공식·찾아보기</span> <a href="https://www.loislowry.com/" target="_blank" rel="noopener noreferrer nofollow">Lois Lowry 공식</a> · <a href="https://search.kyobobook.co.kr/search?keyword=Number+the+Stars+Lois+Lowry" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=Number+the+Stars+Lois+Lowry" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=Number+the+Stars+Lois+Lowry" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
+            </div>
+          </article>
+          <article class="gf-card eb-bk-card" id="eb-62" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Bridge to Terabithia 상세 보기" data-step="step6" data-tint="lang">
+            <div class="gf-thumb gf-thumb-lang">
+              <img class="gf-thumb-img" src="assets/img/books/book-119.webp" alt="Bridge to Terabithia" width="400" height="400" loading="lazy">
+              <span class="gf-badges"><span class="gf-badge gf-badge-en">영어</span></span>
+            </div>
+            <div class="gf-card-body">
+              <p class="gf-brand">브리지 투 테라비시아 · 청소년 소설 <span aria-hidden="true">›</span></p>
+              <h3 class="gf-name">Bridge to Terabithia</h3>
+              <p class="gf-price"><b>AR 4.6</b></p>
+              <p class="gf-price-note">Lexile 810L</p>
+              <div class="gf-tags"><span class="gf-tag gf-tag-age">Step 6</span><span class="gf-tag gf-tag-area">청소년 소설</span></div>
+            </div>
+            <div class="gf-detail" hidden>
+              <p class="gf-detail-sub">Step 6 · 브리지 투 테라비시아 · 청소년 소설</p>
+              <p class="gf-detail-note">AR 4.6 · Lexile 810L</p>
+              <dl class="gf-meta"><div><dt>특징</dt><dd>Katherine Paterson의 뉴베리 수상작이에요. 농촌에 사는 Jess와 Leslie가 숲속에 ‘테라비시아’라는 상상의 나라를 세우며 가까워져요.</dd></div><div><dt>추천 이유</dt><dd>우정과 상실을 다뤄 아이와 깊이 있는 이야기를 나누기 좋아요.</dd></div><div><dt>팁</dt><dd>후반부의 갑작스러운 사건을 대비해, 읽는 동안 아이가 느낀 감정을 자주 물어보며 읽어 주세요.</dd></div></dl>
+              <p class="gf-src"><span>공식·찾아보기</span> <a href="https://www.katherinepaterson.com/" target="_blank" rel="noopener noreferrer nofollow">Katherine Paterson 공식</a> · <a href="https://search.kyobobook.co.kr/search?keyword=Bridge+to+Terabithia" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=Bridge+to+Terabithia" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=Bridge+to+Terabithia" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
+            </div>
+          </article>
+          <article class="gf-card eb-bk-card" id="eb-63" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Tuck Everlasting 상세 보기" data-step="step6" data-tint="math">
+            <div class="gf-thumb gf-thumb-math">
+              <img class="gf-thumb-img" src="assets/img/books/book-120.webp" alt="Tuck Everlasting" width="400" height="400" loading="lazy">
+              <span class="gf-badges"><span class="gf-badge gf-badge-en">영어</span></span>
+            </div>
+            <div class="gf-card-body">
+              <p class="gf-brand">터크 에버라스팅 · 청소년 소설 <span aria-hidden="true">›</span></p>
+              <h3 class="gf-name">Tuck Everlasting</h3>
+              <p class="gf-price"><b>AR 5.0</b></p>
+              <p class="gf-price-note">Lexile 770L</p>
+              <div class="gf-tags"><span class="gf-tag gf-tag-age">Step 6</span><span class="gf-tag gf-tag-area">환상·철학 소설</span></div>
+            </div>
+            <div class="gf-detail" hidden>
+              <p class="gf-detail-sub">Step 6 · 터크 에버라스팅 · 청소년 소설</p>
+              <p class="gf-detail-note">AR 5.0 · Lexile 770L</p>
+              <dl class="gf-meta"><div><dt>특징</dt><dd>Natalie Babbitt의 소설이에요. 숲속 샘물을 마시면 영원히 늙지 않는 Tuck 가족과 소녀 Winnie의 만남을 그려요.</dd></div><div><dt>추천 이유</dt><dd>‘영원히 사는 것’이 정말 좋은지 생각해 보게 하는 고전으로, 문장이 시처럼 아름다워요.</dd></div><div><dt>팁</dt><dd>‘영원히 산다면 무엇을 하지 못할까?’ 질문을 던지며 읽어 보세요.</dd></div></dl>
+              <p class="gf-src"><span>공식·찾아보기</span> <a href="https://us.macmillan.com/books/9780312369811/tuckeverlasting" target="_blank" rel="noopener noreferrer nofollow">Macmillan 공식</a> · <a href="https://search.kyobobook.co.kr/search?keyword=Tuck+Everlasting+Natalie+Babbitt" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=Tuck+Everlasting+Natalie+Babbitt" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=Tuck+Everlasting+Natalie+Babbitt" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
+            </div>
+          </article>
+          <article class="gf-card eb-bk-card" id="eb-64" tabindex="0" role="button" aria-haspopup="dialog" aria-label="The Outsiders 상세 보기" data-step="step6" data-tint="creative">
+            <div class="gf-thumb gf-thumb-creative">
+              <img class="gf-thumb-img" src="assets/img/books/book-121.webp" alt="The Outsiders" width="400" height="400" loading="lazy">
+              <span class="gf-badges"><span class="gf-badge gf-badge-en">영어</span></span>
+            </div>
+            <div class="gf-card-body">
+              <p class="gf-brand">더 아웃사이더스 · 청소년 성장 소설 <span aria-hidden="true">›</span></p>
+              <h3 class="gf-name">The Outsiders</h3>
+              <p class="gf-price"><b>AR 4.7</b></p>
+              <p class="gf-price-note">Lexile 750L</p>
+              <div class="gf-tags"><span class="gf-tag gf-tag-age">Step 6</span><span class="gf-tag gf-tag-area">청소년 성장 소설</span></div>
+            </div>
+            <div class="gf-detail" hidden>
+              <p class="gf-detail-sub">Step 6 · 더 아웃사이더스 · 청소년 성장 소설</p>
+              <p class="gf-detail-note">AR 4.7 · Lexile 750L</p>
+              <dl class="gf-meta"><div><dt>특징</dt><dd>S.E. Hinton이 10대 때 쓴 청소년 고전이에요. 1960년대 오클라호마에서 빈민가 소년 Ponyboy와 친구들이 맞서는 편 가르기와 우정을 그려요.</dd></div><div><dt>추천 이유</dt><dd>청소년의 목소리로 쓴 1인칭 시점이 생생하고, ‘Stay gold’ 같은 문장이 오래 기억에 남아요.</dd></div><div><dt>팁</dt><dd>폭력·음주 장면이 있으니 연령을 확인하고, 읽은 뒤 ‘왜 그랬을까’를 함께 이야기해 보세요.</dd></div></dl>
+              <p class="gf-src"><span>공식·찾아보기</span> <a href="https://search.kyobobook.co.kr/search?keyword=The+Outsiders+S.E.+Hinton" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=The+Outsiders+S.E.+Hinton" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=The+Outsiders+S.E.+Hinton" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
+            </div>
+          </article>
+          <article class="gf-card eb-bk-card" id="eb-65" tabindex="0" role="button" aria-haspopup="dialog" aria-label="The Hunger Games 상세 보기" data-step="step6" data-tint="know">
+            <div class="gf-thumb gf-thumb-know">
+              <img class="gf-thumb-img" src="assets/img/books/book-122.webp" alt="The Hunger Games" width="400" height="400" loading="lazy">
+              <span class="gf-badges"><span class="gf-badge gf-badge-en">영어</span></span>
+            </div>
+            <div class="gf-card-body">
+              <p class="gf-brand">헝거 게임 · 청소년 디스토피아 <span aria-hidden="true">›</span></p>
+              <h3 class="gf-name">The Hunger Games</h3>
+              <p class="gf-price"><b>AR 5.3</b></p>
+              <p class="gf-price-note">Lexile 810L</p>
+              <div class="gf-tags"><span class="gf-tag gf-tag-age">Step 6</span><span class="gf-tag gf-tag-area">청소년 디스토피아</span></div>
+            </div>
+            <div class="gf-detail" hidden>
+              <p class="gf-detail-sub">Step 6 · 헝거 게임 · 청소년 디스토피아</p>
+              <p class="gf-detail-note">AR 5.3 · Lexile 810L</p>
+              <dl class="gf-meta"><div><dt>특징</dt><dd>Suzanne Collins의 소설이에요. 권력을 쥔 수도의 ‘헝거 게임’으로 열여섯 살 Katniss가 생존 경쟁에 나서는 이야기예요.</dd></div><div><dt>추천 이유</dt><dd>긴장감과 행동 묘사가 빨라 분량이 많아도 술술 읽혀요.</dd></div><div><dt>팁</dt><dd>헝거 게임의 규칙이 복잡하니 1장에서 등장인물과 규칙을 메모하며 읽게 해 주세요.</dd></div></dl>
+              <p class="gf-src"><span>공식·찾아보기</span> <a href="https://search.kyobobook.co.kr/search?keyword=The+Hunger+Games+Suzanne+Collins" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=The+Hunger+Games+Suzanne+Collins" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=The+Hunger+Games+Suzanne+Collins" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
+            </div>
+          </article>
+          <article class="gf-card eb-bk-card" id="eb-66" tabindex="0" role="button" aria-haspopup="dialog" aria-label="The Lion, the Witch and the Wardrobe 상세 보기" data-step="step6" data-tint="lang">
+            <div class="gf-thumb gf-thumb-lang">
+              <img class="gf-thumb-img" src="assets/img/books/book-123.webp" alt="The Lion, the Witch and the Wardrobe" width="400" height="400" loading="lazy">
+              <span class="gf-badges"><span class="gf-badge gf-badge-en">영어</span></span>
+            </div>
+            <div class="gf-card-body">
+              <p class="gf-brand">나니아 연대기 · 청소년 판타지 <span aria-hidden="true">›</span></p>
+              <h3 class="gf-name">The Lion, the Witch and the Wardrobe</h3>
+              <p class="gf-price"><b>AR 5.7</b></p>
+              <p class="gf-price-note">Lexile 940L</p>
+              <div class="gf-tags"><span class="gf-tag gf-tag-age">Step 6</span><span class="gf-tag gf-tag-area">청소년 판타지</span></div>
+            </div>
+            <div class="gf-detail" hidden>
+              <p class="gf-detail-sub">Step 6 · 나니아 연대기 · 청소년 판타지</p>
+              <p class="gf-detail-note">AR 5.7 · Lexile 940L</p>
+              <dl class="gf-meta"><div><dt>특징</dt><dd>C.S. Lewis의 판타지 고전이에요. 옷장 속 나니아 나라에 들어간 남매가 마녀의 겨울을 끝내려 하얀 사자 Aslan을 만나요.</dd></div><div><dt>추천 이유</dt><dd>영국 판타지 문학의 대표작으로, 판타지에 흥미를 붙인 아이에게 좋아요.</dd></div><div><dt>팁</dt><dd>한국어 판과 비교하거나 오디오북을 들으며 어려운 고유명사를 함께 익혀 보세요.</dd></div></dl>
+              <p class="gf-src"><span>공식·찾아보기</span> <a href="https://www.narnia.com/" target="_blank" rel="noopener noreferrer nofollow">Narnia 공식</a> · <a href="https://search.kyobobook.co.kr/search?keyword=The+Lion+the+Witch+and+the+Wardrobe" target="_blank" rel="noopener noreferrer nofollow">교보문고 검색</a> · <a href="https://www.yes24.com/Product/Search?domain=ALL&amp;query=The+Lion+the+Witch+and+the+Wardrobe" target="_blank" rel="noopener noreferrer nofollow">예스24 검색</a> · <a href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&amp;SearchWord=The+Lion+the+Witch+and+the+Wardrobe" target="_blank" rel="noopener noreferrer nofollow">알라딘 검색</a></p>
+            </div>
+          </article>
         </div>
       </section>
     </div>
@@ -939,7 +1686,7 @@
     <p class="gf-modal-sub" id="ebModalSub"></p>
     <p class="gf-modal-note" id="ebModalNote"></p>
     <dl class="gf-meta gf-modal-meta" id="ebModalMeta"></dl>
-    <div class="gf-modal-src" id="ebModalSrc"></div>
+    <div class="eb-buy" id="ebModalSrc"></div>
     <div class="gf-modal-foot">
       <button type="button" class="btn btn-primary gg-modal-close" id="ebModalCloseBtn">닫기</button>
     </div>
@@ -991,7 +1738,17 @@
     modalNote.innerHTML = (window.MF && MF.brText) ? MF.brText(detail.querySelector('.gf-detail-note') ? detail.querySelector('.gf-detail-note').textContent : '') : '';
     modalMeta.innerHTML = detail.querySelector('.gf-meta') ? detail.querySelector('.gf-meta').innerHTML : '';
     if (window.MF && MF.brNodes) MF.brNodes(modalMeta);
-    modalSrc.innerHTML = detail.querySelector('.gf-src') ? detail.querySelector('.gf-src').innerHTML : '';
+    (function () {
+      var srcEl = detail.querySelector('.gf-src');
+      if (!srcEl) { modalSrc.innerHTML = ''; return; }
+      var out = [];
+      srcEl.querySelectorAll('a').forEach(function (a) {
+        var label = a.textContent.trim();
+        var isOfficial = /공식$/.test(label);
+        out.push('<a href="' + a.getAttribute('href') + '" target="_blank" rel="noopener noreferrer nofollow"' + (isOfficial ? ' class="is-official"' : '') + '>' + label.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</a>');
+      });
+      modalSrc.innerHTML = out.join('');
+    })();
     modal.hidden = false;
     if (wasHidden) { try { history.pushState({ momformModal: true }, '', location.href); } catch (e) {} }
     var mBox = modal.querySelector('.gg-modal');

@@ -191,10 +191,10 @@ EN_TABS = {
      '초등 반의어, 반의어 200쌍, 반대말, 반의어 단어장, 반의어 학습지, big small, give take, lock unlock'),
     'english-videos.html': ('영어 영상 추천 · 워크지', '연령별 영어 영상 36편 · 작품별 워크지 37작품 105장 (알파블록스 26편 포함)',
      '영어 영상 추천, 연령별 영어 영상, 유아 영어 영상, 알파블록스, 알파블록스 워크지, 영어 영상 연계 워크지, 작품별 워크지, 코코멜론 워크지, 핑크퐁 워크지, 블루이 학습지, 페파피그 워크지, 넘버블록스 워크지'),
-    'english-books.html': ('영어 원서 추천', 'Step 1~6 로드맵 27권 · ORT·AR·Lexile',
-     '영어 원서 추천, 영어 원서, 단계별 원서, ORT, AR 지수, Lexile, 유아 영어 원서, 초등 영어 원서'),
-    'english-reading-log.html': ('원서 독서 체크리스트', 'Step 1~6 27권 · 읽은 날짜·별점·낱말·감상',
-     '원서 독서 체크리스트, 영어 원서 독서 기록장, 영어 독서 체크리스트, 원서 독서록, 영어 독서록 양식, A4 독서 기록장'),
+    'english-books.html': ('영어 원서 추천', 'Step 1~6 로드맵 66권 · ORT·AR·Lexile',
+     '영어 원서 추천, 영어 원서, 단계별 원서, ORT, AR 지수, Lexile, 유아 영어 원서, 초등 영어 원서, Goodnight Moon, Where’s Spot, Dear Zoo, Pete the Cat, Green Eggs and Ham, The Cat in the Hat, Amelia Bedelia, Curious George, Cam Jansen, A to Z Mysteries, Ivy and Bean, The Boxcar Children, Geronimo Stilton, Because of Winn-Dixie, Frindle, The Wild Robot, The Giver, Number the Stars, Bridge to Terabithia, The Outsiders, The Hunger Games, The Lion the Witch and the Wardrobe'),
+    'english-reading-log.html': ('원서 독서 체크리스트', 'Step 1~6 66권 · 읽은 날짜·별점·낱말·감상',
+     '원서 독서 체크리스트, 영어 원서 독서 기록장, 영어 독서 체크리스트, 원서 독서록, 영어 독서록 양식, A4 독서 기록장, 영어 원서 66권'),
 }
 EN_ORDER = [
     'alphabet.html?tab=alpha',

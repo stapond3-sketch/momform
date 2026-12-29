@@ -436,9 +436,8 @@
 .ggm-actions { display: flex; gap: 8px; margin: 14px 0 0; }
 .ggm-actions .btn { flex: 1 1 0; min-width: 0; padding: 12px 8px; font-size: 14px; border-radius: 10px; white-space: nowrap; }
 .ggm-actions .btn.ggm-ig { flex: 1.25 1 0; }
-.ggm-actions .btn[hidden], .ggm-ics[hidden] { display: none !important; }
+.ggm-actions .btn[hidden] { display: none !important; }
 .ggm-actions .ig-ico { flex: 0 0 auto; display: block; width: 15px; height: 15px; }
-.ggm-ics { width: 100%; margin-top: 8px; }
 .ggm .ggm-close-btn { width: 100%; margin-top: 8px; }
 </style>
 </head>
@@ -683,7 +682,6 @@
       <a class="btn btn-primary ggm-ig" id="ggModalIg" href="#" target="_blank" rel="noopener noreferrer nofollow"><svg class="ig-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>인스타 보기</a>
       <a class="btn ggm-cal" id="ggModalCal" href="#" target="_blank" rel="noopener noreferrer nofollow">📅 캘린더 추가</a>
     </div>
-    <button type="button" class="btn btn-sm ggm-ics" id="ggModalIcs">⬇ ICS 파일 다운로드</button>
     <button type="button" class="btn btn-sm gg-modal-close ggm-close-btn" id="ggModalCloseBtn">닫기</button>
   </div>
 </div>
@@ -845,7 +843,7 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-29", "title": "인스타 공�
     });
   }
 
-  /* ---------- 구글 캘린더 / ICS ---------- */
+  /* ---------- 구글 캘린더 ---------- */
   function gcalUrl(it) {
     var start = it.open || it.close;
     if (!start) return '';
@@ -870,74 +868,6 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-29", "title": "인스타 공�
       '&dates=' + ymd(start) + '/' + ymd(end) +
       '&details=' + encodeURIComponent(lines.join('\n')) +
       '&ctz=Asia%2FSeoul';
-  }
-
-  function icsEsc(s) {
-    return String(s == null ? '' : s)
-      .replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,')
-      .replace(/\r?\n/g, '\\n');
-  }
-  function icsFold(line) {
-    if (line.length <= 70) return line;
-    var enc = new TextEncoder();
-    if (enc.encode(line).length <= 75) return line;
-    var out = [], cur = '', curBytes = 0;
-    for (var i = 0; i < line.length; i++) {
-      var ch = line[i];
-      var b = enc.encode(ch).length;
-      var limit = out.length ? 74 : 75;
-      if (curBytes + b > limit) { out.push(cur); cur = ''; curBytes = 0; }
-      cur += ch; curBytes += b;
-    }
-    if (cur) out.push(cur);
-    return out.join('\r\n ');
-  }
-  function icsFor(it) {
-    var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//MOMFORM//Insta Gonggu Calendar//KO', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
-    var stamp = '20261221T030000Z';
-    function ev(kind, date) {
-      var prefix = kind === 'open' ? '🛍️ 인스타 공구 오픈: ' : '⏰ 인스타 공구 마감: ';
-      var summary = prefix + it.item + ' — ' + it.name;
-      var desc = [
-        '인스타 공구 ' + (kind === 'open' ? '오픈일' : '마감일'),
-        '인플루언서: ' + it.name + ' (@' + it.handle + ')',
-        '품목: ' + it.item,
-        '오픈: ' + (it.open || '미확인') + ' / 마감: ' + (it.close || '미확인')
-      ];
-      if (it.price_text) desc.push('가격: ' + it.price_text);
-      if (it.note) desc.push('메모: ' + it.note);
-      desc.push('인스타: https://www.instagram.com/' + it.handle + '/');
-      desc.push('※ ' + BASE + ' 확인 기준 · 결제 전 인스타 원문에서 최종 확인하세요. (맘폼 인스타 공구 캘린더)');
-      lines.push('BEGIN:VEVENT');
-      lines.push('UID:gonggu-' + it.idx + '-' + kind + '@momform.pages.dev');
-      lines.push('DTSTAMP:' + stamp);
-      lines.push('DTSTART;VALUE=DATE:' + ymd(date));
-      lines.push('DTEND;VALUE=DATE:' + ymd(addDay(date)));
-      lines.push('SUMMARY:' + icsEsc(summary));
-      lines.push('DESCRIPTION:' + icsEsc(desc.join('\n')));
-      lines.push('URL:https://www.instagram.com/' + it.handle + '/');
-      lines.push('BEGIN:VALARM');
-      lines.push('ACTION:DISPLAY');
-      lines.push('DESCRIPTION:' + icsEsc(summary));
-      lines.push('TRIGGER:PT9H');
-      lines.push('END:VALARM');
-      lines.push('END:VEVENT');
-    }
-    if (it.open) ev('open', it.open);
-    if (it.close) ev('close', it.close);
-    lines.push('END:VCALENDAR');
-    return lines.map(icsFold).join('\r\n') + '\r\n';
-  }
-  function downloadIcs(it) {
-    var blob = new Blob(['\ufeff' + icsFor(it)], { type: 'text/calendar;charset=utf-8' });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url;
-    a.download = 'momform-gonggu-' + it.handle.replace(/[^a-z0-9._-]/gi, '_') + '-' + it.idx + '.ics';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
   }
 
   /* ---------- 카드 ---------- */
@@ -1303,14 +1233,6 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-29", "title": "인스타 공�
     render();
   });
 
-  grid.addEventListener('click', function (e) {
-    var b = e.target.closest ? e.target.closest('[data-gg-ics]') : null;
-    if (!b) return;
-    var idx = Number(b.getAttribute('data-gg-ics'));
-    var it = ITEMS[idx];
-    if (it) downloadIcs(it);
-  });
-
   /* ---------- URL 진입 연결 — ?q= 검색(예전 링크 호환) / #gg-N 특정 공구 카드(gifts.html 모달 →) ---------- */
   var qnoteEl = $('ggQNote');
   var focusIdx = null;
@@ -1433,15 +1355,13 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-29", "title": "인스타 공�
     $('ggModalMeta').innerHTML = rows;
     $('ggModalIg').setAttribute('href', profileUrl(it));
     var hasDate = !!(it.open || it.close);
-    var cal = $('ggModalCal'), nd = $('ggModalNodate'), icsBtn = $('ggModalIcs');
+    var cal = $('ggModalCal'), nd = $('ggModalNodate');
     if (hasDate) {
       cal.setAttribute('href', gcalUrl(it)); cal.hidden = false;
       if (nd) nd.hidden = true;
-      if (icsBtn) icsBtn.hidden = false;
     } else {
       cal.hidden = true;
       if (nd) nd.hidden = false;
-      if (icsBtn) icsBtn.hidden = true;
     }
     gModal.hidden = false;
     if (wasHidden) { try { history.pushState({ momformModal: true }, '', location.href); } catch (e) {} }
@@ -1484,10 +1404,6 @@ window.GG_DATA = {"meta": {"as_of_date": "2026-12-29", "title": "인스타 공�
     if (gcx) gcx.addEventListener('click', function () { closeCardModal(); });
     if (gcb) gcb.addEventListener('click', function () { closeCardModal(); });
     gModal.addEventListener('click', function (e) { if (e.target === gModal) closeCardModal(); });
-    var gics = $('ggModalIcs');
-    if (gics) gics.addEventListener('click', function () {
-      if (gOpenIdx != null && ITEMS[gOpenIdx]) downloadIcs(ITEMS[gOpenIdx]);
-    });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !gModal.hidden) closeCardModal(); });
   }
 })();
