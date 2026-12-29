@@ -3225,7 +3225,7 @@ textarea { min-height: 96px; }
    · 모바일 동적 뷰포트(dvh) 기준 max-height로 주소창이 떠 있어도 사진·제목이 화면 위로 넘치지 않음
    ========================================================= */
 .gg-modal-backdrop { align-items: flex-start; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
-.gg-modal { max-height: calc(100vh - 36px); max-height: calc(100dvh - 36px); margin: auto 0; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.gg-modal { max-height: calc(100vh - 36px); max-height: calc(100dvh - 36px); max-height: calc(100svh - 36px); margin: auto 0; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 .gf-modal-sub { font-size: 13px; }
 .gf-modal-note { font-size: 13.2px; color: var(--ink-2); line-height: 1.66; }
 .gf-modal-meta { margin-top: 14px; padding-top: 12px; }
@@ -3237,7 +3237,7 @@ textarea { min-height: 96px; }
 
 @media (max-width: 640px) {
   .gg-modal-backdrop { padding: 12px; }
-  .gg-modal { max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); padding: 16px 14px 14px; }
+  .gg-modal { max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); max-height: calc(100svh - 24px); padding: 16px 14px 14px; }
   .gf-modal-x { top: 10px; right: 10px; }
   .gf-modal-head { gap: 10px; }
   .gf-modal-thumb { width: 68px; height: 68px; font-size: 32px; }
@@ -3383,7 +3383,7 @@ textarea { min-height: 96px; }
 .pc-links a.pc-kakao-map { color: #3A2E00; border-color: #F0DA75; background: #FFFBEA; }
 .pc-links a.pc-kakao-map:hover { border-color: #F5D43C; background: #FFF6C9; }
 .pc-map-ico { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; flex: 0 0 16px; border-radius: 4px; overflow: hidden; }
-.pc-map-ico svg { display: block; width: 16px; height: 16px; }
+.pc-map-ico svg { display: block; width: 15px; height: 15px; }
 .pc-map-label { display: inline-block; }
 .pc-ext { font-size: 10.5px; opacity: .65; margin-left: -2px; }
 @media (max-width: 480px) {
