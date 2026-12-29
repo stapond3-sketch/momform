@@ -210,6 +210,27 @@ for u, (t, d, k) in EN_TABS.items():
 
 if os.path.exists('antonyms.html'):
     add_page('antonyms.html', '영단어 반의어 — 9레벨 × 200쌍', '학습지·색칠')
+    for u, t, d, k in [
+        ('antonyms.html?level=preschool&tab=sheet', '유아 기초 반의어 200쌍 인쇄', '쉬운 일상어 반대말 200쌍 · 세로선 단어장 8장 · 듣기 카드',
+         '유아 반의어, 유아 기초 반의어, 반대말 학습지, 유아 영단어, big small, hot cold, up down'),
+        ('antonyms.html?level=elementary&tab=sheet', '초등 반의어 200쌍 인쇄', '초등 필수 반의어 200쌍 · 세로선 단어장 8장 · 듣기 카드',
+         '초등 반의어, 초등 반대말, 반의어 200쌍, 초등 영단어, 반의어 단어장, 반의어 학습지'),
+        ('antonyms.html?level=middle&tab=sheet', '중등 반의어 200쌍 인쇄', '중등 필수 반의어 200쌍 · 세로선 단어장 8장 · 듣기 카드',
+         '중등 반의어, 중등 반대말, 중학 영단어, 중등 영어 단어, 중등 어휘'),
+        ('antonyms.html?level=high&tab=sheet', '고등(수능) 반의어 200쌍 인쇄', '수능 빈출 반의어 200쌍 · 세로선 단어장 8장 · 듣기 카드',
+         '고등 반의어, 수능 반의어, 수능 영단어, 고등 영단어, 수능 어휘, 수능 영어 단어'),
+        ('antonyms.html?level=toeic&tab=sheet', '토익(TOEIC) 반의어 200쌍 인쇄', '토익 빈출 비즈니스 반의어 200쌍 · 세로선 단어장 8장 · 듣기 카드',
+         '토익 반의어, 토익 영단어, 토익 어휘, TOEIC 단어, 비즈니스 영어 단어'),
+        ('antonyms.html?level=toefl&tab=sheet', '토플(TOEFL) 반의어 200쌍 인쇄', '토플 학술 어휘 반의어 200쌍 · 세로선 단어장 8장 · 듣기 카드',
+         '토플 반의어, 토플 어휘, TOEFL 단어, 토플 영단어, 학술 영어'),
+        ('antonyms.html?level=ielts&tab=sheet', '아이엘츠(IELTS) 반의어 200쌍 인쇄', '아이엘츠 주제별 반의어 200쌍 · 세로선 단어장 8장 · 듣기 카드',
+         '아이엘츠 반의어, IELTS 단어, 아이엘츠 어휘, 아이엘츠 영단어'),
+        ('antonyms.html?level=teps&tab=sheet', '텝스(TEPS) 반의어 200쌍 인쇄', '텝스 고난도 어휘 반의어 200쌍 · 세로선 단어장 8장 · 듣기 카드',
+         '텝스 반의어, 텝스 어휘, TEPS 단어, 텝스 영단어'),
+        ('antonyms.html?level=civil&tab=sheet', '공무원 영어 반의어 200쌍 인쇄', '공무원 시험 어휘 반의어 200쌍 · 세로선 단어장 8장 · 듣기 카드',
+         '공무원 영어, 공무원 반의어, 공무원 어휘, 9급 영어 단어, 공무원 영단어'),
+    ]:
+        add(t, '학습지·색칠', u, d, k)
 for fn, title in [('english-videos.html', '영어 영상 추천 · 워크지'), ('english-books.html', '영어 원서 추천'), ('english-reading-log.html', '원서 독서 체크리스트')]:
     if os.path.exists(fn):
         add_page(fn, title, '학습지·색칠')
