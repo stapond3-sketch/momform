@@ -2845,6 +2845,10 @@ body.v1-on .vid-card .vid-desc { font-size: 10.6px; line-height: 1.45; }
   var initWork = 'supersimple', initSheet = 'sss-count';
   try {
     var sp = new URLSearchParams(location.search);
+    /* 2026-12-29: 바깥 링크 별칭(work=peppapig 등)도 실제 작품 키로 이어 준다 */
+    var WORK_ALIAS = { peppapig: 'peppa', peppa_pig: 'peppa' };
+    var qWork = sp.get('work');
+    if (qWork && !WORK_SHEETS[qWork] && WORK_ALIAS[qWork]) { try { sp.set('work', WORK_ALIAS[qWork]); } catch (e) {} }
     if (!sp.get('work') && !sp.get('sheet') && sp.get('tab') === 'alphablocks') {
       initWork = 'alphablocks';
       initSheet = WORK_SHEETS['alphablocks'][0];
