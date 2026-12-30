@@ -143,6 +143,18 @@
         { sel: 'button[data-ew-set]', label: '세트', hideSel: ['#ewSetBtns'] }
       ]
     },
+    'korean-words.html': {
+      filters: [
+        { sel: 'button[data-kw-level]', label: '단계', hideSel: ['#kwLevelBtns'] },
+        { sel: 'button[data-kw-set]', label: '세트', hideSel: ['#kwSetBtns'] }
+      ]
+    },
+    'korean-sentences.html': {
+      filters: [
+        { sel: 'button[data-ks-level]', label: '단계', hideSel: ['#ksLevelBtns'] },
+        { sel: 'button[data-ks-set]', label: '세트', hideSel: ['#ksSetBtns'] }
+      ]
+    },
     'alphablocks.html': {
       page: { sel: '#epGrid' }
     }

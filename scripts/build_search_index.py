@@ -162,11 +162,14 @@ KO_TABS = {
      '독서록, 독서기록장, 독서록 양식, 초등 독서록, 별점, 감상 쓰기'),
 }
 KO_ORDER = [
+    'korean-roadmap.html',
     'hangul.html?tab=cons',
     'hangul.html?tab=vowel',
     'hangul.html?tab=words',
     'hangul.html?tab=name',
     'hangul.html?tab=act',
+    'korean-words.html',
+    'korean-sentences.html',
     'diary-dictation.html?tab=dict',
     'diary-dictation.html?tab=diary',
     'diary-dictation.html?tab=think',
@@ -174,6 +177,7 @@ KO_ORDER = [
     'proverbs.html',
     'kids-news.html',
     'kids-news.html?tab=quiz',
+    'korean-vocab.html',
     'diary-dictation.html?tab=book',
 ]
 for u in KO_ORDER:
@@ -190,7 +194,71 @@ for u in KO_ORDER:
     elif u == 'kids-news.html?tab=quiz':
         add('문해력 읽기 · 퀴즈', '학습지·색칠', u, '배경지식 기사 8편 · 문해력 퀴즈 16문항 · A4 문제지',
             '문해력 읽기, 문해력 퀴즈, 배경지식 기사, 어린이 뉴스 퀴즈, 독해력 문제, 초등 문해력, 어린이 생각 신문지')
-
+    elif u == 'korean-roadmap.html':
+        add_page(u, '국어 로드맵 (유아~수능) — 유아·초등·중등·고등·수능 국어 학습 순서와 단계별 루틴·학습지', '학습지·색칠')
+        add('수능 국어 출제 범위 · 영역별 가이드 — 화법과 언어·독서와 작문·문학 (2028학년도)', '학습지·색칠', 'korean-roadmap.html#suneung',
+            '2028학년도 수능부터 국어 선택 과목 폐지 · 화법과 언어, 독서와 작문, 문학 공통 응시 · 45문항·80분 · 하루 루틴 75분',
+            '수능 국어 범위, 2028 수능 국어, 화법과 언어, 독서와 작문, 문학, 수능 국어 공부법')
+    elif u == 'korean-words.html':
+        if os.path.exists('korean-words.html'):
+            kwsrc = open('korean-words.html', encoding='utf-8').read()
+            km = re.search(r'window\.KW800 = (\{.*?\});\n</script>', kwsrc, re.S)
+            if km:
+                kwd = json.loads(km.group(1))
+                add('한글 낱말 따라쓰기 800 — 10칸 점선 따라쓰기·듣기 4지선다 퀴즈·전체 800낱말', '학습지·색칠', 'korean-words.html',
+                    '8단계 80세트 × 10낱말 = 800낱말 · A4 2장 10칸 큰 네모 점선 따라쓰기 · 한국어 듣기 퀴즈 · 단계·검색·아는 낱말 체크',
+                    '한글 낱말 따라쓰기 800, 한글 낱말 800, 한글 낱말 쓰기, 10칸 따라쓰기, 큰 네모 칸, 받침 낱말, 유아 한글 낱말, 초등 국어 낱말, 낱말 퀴즈, 듣기 퀴즈, 4지선다')
+                for st in kwd['sets']:
+                    no = st['no']
+                    wl = ', '.join(w['w'] for w in st['words'])
+                    add('%02d %s — 한글 낱말 따라쓰기 800 (A4 2장)' % (no, st['title']), '학습지·색칠', 'korean-words.html?set=%d' % no,
+                        '%s · %d단계 %s · 10낱말 %s — 10칸 점선 따라쓰기·한 번 더 쓰기' % (st['stage'], st['level'], st['title'], wl),
+                        ', '.join([st['title'], '한글 낱말 800', '한글 낱말 따라쓰기', '10칸 따라쓰기', st['stage']] + [w['w'] for w in st['words']]))
+                    add('%02d %s — 낱말 듣기 4지선다 퀴즈' % (no, st['title']), '학습지·색칠', 'korean-words.html?set=%d&tab=quiz' % no,
+                        '10낱말 낱말→뜻 / 듣기→낱말 4지선다 · 한국어 TTS 1.0x/0.8x · 틀린 낱말 다시 풀기',
+                        ', '.join([st['title'], '한글 낱말 퀴즈', '듣기 퀴즈', '4지선다', '한글 낱말 800'] + [w['w'] for w in st['words'][:3]]))
+                    for w in st['words']:
+                        add('%s — %s (한글 낱말 800)' % (w['w'], w['hint']), '학습지·색칠',
+                            'korean-words.html?tab=all&q=' + urllib.parse.quote(w['w']),
+                            '%s · %d단계 %s 세트' % (w['hint'], st['level'], st['title']),
+                            '%s, %s, 한글 낱말 800, %s' % (w['w'], w['hint'], st['title']))
+    elif u == 'korean-sentences.html':
+        if os.path.exists('korean-sentences.html'):
+            kssrc = open('korean-sentences.html', encoding='utf-8').read()
+            ksm = re.search(r'window\.KS200 = (\{.*?\});\n</script>', kssrc, re.S)
+            if ksm:
+                ksd = json.loads(ksm.group(1))
+                LN = {l['no']: l['name'] for l in ksd['levels']}
+                add('짧은 문장 따라쓰기 200 — 원고지 칸 점선 따라쓰기·10문장 듣기', '학습지·색칠', 'korean-sentences.html',
+                    '4단계 20세트 × 10문장 = 200문장 · A4 2장 원고지 칸 점선 따라쓰기 + 빈 칸 한 번 더 쓰기 · 한국어 10문장 전체 듣기',
+                    '짧은 문장 따라쓰기, 문장 따라쓰기 200, 원고지 따라쓰기, 칸 점선 따라쓰기, 2어절 문장, 3어절 문장, 유아 문장 쓰기, 초등 문장 쓰기, 문장 듣기')
+                for st in ksd['sets']:
+                    no = st['no']
+                    add('%02d %s — 짧은 문장 따라쓰기 200 (A4 2장)' % (no, st['title']), '학습지·색칠', 'korean-sentences.html?set=%d' % no,
+                        '%s · %d단계 %s · 10문장 — 원고지 칸 점선 따라쓰기·한 번 더 쓰기' % (st['stage'], st['level'], LN.get(st['level'], ''), ),
+                        ', '.join([st['title'], '짧은 문장 따라쓰기', '원고지 따라쓰기', '문장 듣기'] + [x.replace('.', '').strip() for x in st['sentences'][:3]]))
+    elif u == 'korean-vocab.html':
+        if os.path.exists('korean-vocab.html'):
+            kvsrc = open('korean-vocab.html', encoding='utf-8').read()
+            kvm = re.search(r'window\.KV1000 = (\{.*?\});\n</script>', kvsrc, re.S)
+            if kvm:
+                kvd = json.loads(kvm.group(1))
+                add('국어 어휘 1,000 — 반대말·비슷한말·높임말·흉내내는 말·헷갈리는 말 세로선 단어장·듣기 카드', '학습지·색칠', 'korean-vocab.html',
+                    '5갈래 × 200 = 1,000항목 · 초등 80·중등 70·고등 50 · 한국어 듣기 카드·예문 보기·아는 단어 체크 · A4 세로선 단어장',
+                    '국어 어휘 1,000, 국어 어휘, 반대말, 비슷한말, 높임말, 낮춤말, 흉내내는 말, 의성어, 의태어, 헷갈리는 말, 헷갈리는 맞춤법, 초등 어휘, 중등 어휘, 고등 어휘, 세로선 단어장')
+                for c in kvd['cats']:
+                    cid = c['id']
+                    cnt = '%d%s' % (len(c['items']), c['unit'])
+                    add('%s 200 — 국어 어휘 1,000 듣기 카드·세로선 단어장' % c['name'], '학습지·색칠',
+                        'korean-vocab.html?cat=' + cid,
+                        '%s · 초등·중등·고등 탭 · 한국어 듣기 카드 · 예문 보기 · A4 세로선 단어장' % c['title'],
+                        ', '.join([c['name'], c['title'], '국어 어휘 1,000', '국어 어휘', '세로선 단어장']))
+                    for stage in ('초등', '중등', '고등'):
+                        n = sum(1 for it in c['items'] if it[3 if cid == 'mimetics' else 2] == stage)
+                        add('%s · %s %d — 국어 어휘 1,000' % (c['name'], stage, n), '학습지·색칠',
+                            'korean-vocab.html?cat=%s&stage=%s' % (cid, urllib.parse.quote(stage)),
+                            '%s 중 %s %d항목 · 듣기 카드·세로선 단어장' % (c['title'], stage, n),
+                            '%s, %s %s, 국어 어휘 1,000, %s' % (c['name'], stage, c['name'], stage))
     else:
         t, d, k = KO_TABS[u]
         add(t, '학습지·색칠', u, d, k)

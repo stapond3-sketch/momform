@@ -3321,6 +3321,8 @@ textarea { min-height: 96px; }
   .nav-sub.nav-mega { left: 50%; transform: translateX(-50%); top: calc(100% + 6px); }
 }
 .nav-sub.nav-mega-learn { width: 880px; max-width: calc(100vw - 24px); }
+/* 2026-12-30: 국어 컬럼 3뎁스 정리로 메가 메뉴가 길어져 — 뷰포트보다 길면 드롭다운 안에서 스크롤 */
+@media (min-width: 769px) { .nav-sub.nav-mega-learn { max-height: calc(100vh - 72px); overflow-y: auto; } }
 .nav-group.open .nav-sub.nav-mega-learn { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .nav-sub.nav-mega-calc { width: 260px; max-width: calc(100vw - 24px); }
 .nav-group.open .nav-sub.nav-mega-calc { grid-template-columns: 1fr; }
