@@ -799,9 +799,22 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
         var v = b.getAttribute('data-level');
         state.tab = 'dict';
         state.level = (v === 'blank' || v === 'all') ? v : +v;
+        syncLevelUrl();
         render();
       });
     });
+  }
+
+  /* 현재 급수 선택을 주소(?level=)에 반영 — 앱 안 브라우저에서 '크롬으로 바로 열기(?print=1)'로 넘어가도
+     같은 선택(전체 1~10급 20장 포함)이 그대로 인쇄되게 한다 */
+  function syncLevelUrl(){
+    try {
+      var u = new URL(location.href);
+      if (state.level === 'all' || state.level === 'blank') u.searchParams.set('level', state.level);
+      else if (state.level !== 1) u.searchParams.set('level', String(state.level));
+      else u.searchParams.delete('level');
+      history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+    } catch (e) {}
   }
 
   function allDictKeys(){
@@ -1077,8 +1090,14 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
   /* ---------- ?tab= 딥링크: 해당 학습지만 단독 페이지처럼 ---------- */
   var TAB_NAMES = { dict: '초등 10칸 받아쓰기 (1~10급)', diary: '그림일기장 (유치·초등 저학년)', think: '3칸 생각 정리 일기 (초등 저학년)', today: '오늘의 일기 (초등 고학년)', book: '독서기록장' };
   function applyDeepLink(){
-    var key = '';
-    try { key = String(new URLSearchParams(location.search).get('tab') || '').toLowerCase(); } catch (e) {}
+    var key = '', lv = '';
+    try {
+      var sp = new URLSearchParams(location.search);
+      key = String(sp.get('tab') || '').toLowerCase();
+      lv = String(sp.get('level') || '').toLowerCase();
+    } catch (e) {}
+    if (lv === 'all' || lv === 'blank') state.level = lv;
+    else if (/^(10|[1-9])$/.test(lv)) state.level = +lv;
     if (key === 'free') key = 'today';
     if (!Object.prototype.hasOwnProperty.call(TAB_NAMES, key)) return;
     state.tab = key;
