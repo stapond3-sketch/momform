@@ -137,6 +137,12 @@
       filters: [{ sel: 'button[data-sq-cat]', label: '영역', hideSel: ['.sq-cat-tabs'] }],
       page: { sel: '#qaGrid', item: '.qa-card' }
     },
+    'english-words-800.html': {
+      filters: [
+        { sel: 'button[data-ew-topic]', label: '주제', hideSel: ['#ewTopicBtns'] },
+        { sel: 'button[data-ew-set]', label: '세트', hideSel: ['#ewSetBtns'] }
+      ]
+    },
     'alphablocks.html': {
       page: { sel: '#epGrid' }
     }

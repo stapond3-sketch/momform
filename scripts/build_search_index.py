@@ -4,7 +4,7 @@
 #              나들이·키즈카페 77(+ 전국 공공 키즈카페 안내), 계산기·세금 하위 계산기
 #   각 항목: {t:제목, c:카테고리, u:링크, d:설명, k:키워드, ch:제목 초성, kh:키워드 초성}
 #   사용: python3 scripts/build_search_index.py  (저장소 루트에서 실행)
-import os, re, json, html, glob
+import os, re, json, html, glob, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
@@ -226,6 +226,32 @@ EN_TABS = {
 }
 for u, (t, d, k) in EN_TABS.items():
     add(t, '학습지·색칠', u, d, k)
+
+# ---------- 1-c2) 초등 필수 영단어 800 (2026-12-30) ----------
+if os.path.exists('english-words-800.html'):
+    ewsrc = open('english-words-800.html', encoding='utf-8').read()
+    em = re.search(r'window\.EW800 = (\{.*?\});\n</script>', ewsrc, re.S)
+    if em:
+        ewd = json.loads(em.group(1))
+        EWPOS = {'N': '명사', 'V': '동사', 'Adj': '형용사', 'Adv': '부사', 'Prep': '전치사', 'Num': '수사',
+                 'Pron': '대명사', 'Det': '한정사', 'Conj': '접속사', 'Aux': '조동사', 'Art': '관사', 'Interj': '감탄사'}
+        add('초등 필수 영단어 800 — 네 줄 노트 쓰기·듣기 4지선다 퀴즈·전체 800단어장', '학습지·색칠', 'english-words-800.html',
+            '교육부 2022 개정 교육과정 초등 필수 어휘 800개 · 80세트 × 10단어 · A4 2장 네 줄 노트 따라쓰기 · 듣기 퀴즈 · A~Z 800단어장',
+            '초등 필수 영단어 800, 초등 필수 영단어, 교육부 2022 개정 교육과정, 초등 필수 어휘 800, 영단어 쓰기, 네 줄 노트, 영단어 따라쓰기, 영단어 퀴즈, 듣기 퀴즈, 4지선다 퀴즈, 초등 영어 단어, 영단어 단어장')
+        for st in ewd['sets']:
+            no = st['no']
+            wl = ', '.join(w['w'] for w in st['words'])
+            add('%02d %s — 초등 필수 영단어 800 쓰기 (A4 2장)' % (no, st['title']), '학습지·색칠', 'english-words-800.html?set=%d' % no,
+                '%s · 10단어 %s — 네 줄 노트 점선 따라쓰기·한 번 더 쓰기' % (st['sub'], wl),
+                ', '.join([st['title'], st['sub'], '초등 필수 영단어 800', '네 줄 노트', '영단어 따라쓰기', '영단어 쓰기'] + [w['w'] for w in st['words']]))
+            add('%02d %s — 듣기 4지선다 퀴즈' % (no, st['title']), '학습지·색칠', 'english-words-800.html?set=%d&tab=quiz' % no,
+                '10단어 영어→뜻 / 뜻→영어 4지선다 · 미국·영국 발음 · 1.0x/0.8x · 틀린 단어 다시 풀기',
+                ', '.join([st['title'], '영단어 퀴즈', '듣기 퀴즈', '4지선다', '초등 필수 영단어 800'] + [w['w'] for w in st['words'][:3]]))
+            for w in st['words']:
+                add('%s — %s (초등 필수 영단어 800)' % (w['w'], w['k']), '학습지·색칠',
+                    'english-words-800.html?tab=all&q=' + urllib.parse.quote(w['w']),
+                    '%s · %s · %02d %s 세트' % (EWPOS.get(w['p'], w['p']), w['k'], no, st['title']),
+                    '%s, %s, 초등 필수 영단어 800, 초등 영단어, %s' % (w['w'], w['k'], st['title']))
 
 if os.path.exists('antonyms.html'):
     add_page('antonyms.html', '영단어 반의어 — 9레벨 × 200쌍', '학습지·색칠')
