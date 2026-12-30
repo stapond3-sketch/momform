@@ -117,6 +117,10 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
 .dt-level:hover { border-color: var(--line-2); }
 .dt-level[aria-pressed="true"] { border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand-soft); }
 .dt-level[aria-pressed="true"] b { color: var(--brand); }
+.dt-level-all { border-color: var(--brand); background: var(--brand-soft); }
+.dt-level-all b { color: var(--brand); }
+.dt-level-all[aria-pressed="true"] { background: var(--brand); }
+.dt-level-all[aria-pressed="true"] b, .dt-level-all[aria-pressed="true"] small { color: #fff; }
 .dt-chips { display: flex; flex-wrap: wrap; gap: 5px; }
 .dt-chips .pick-chip { padding: 5px 9px; font-size: 12.8px; }
 .dt-chips .pick-chip[aria-pressed="true"]::before { content: none; }
@@ -789,15 +793,22 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
       return '<button class="dt-level" type="button" data-level-filter="' + L.level + '" data-level="' + L.level + '" aria-pressed="' + (L.level === state.level ? 'true' : 'false') + '"><b>' + L.level + '급</b><small>' + esc(L.desc) + '</small></button>';
     }).join('');
     html += '<button class="dt-level" type="button" data-filter="dt-blank" data-level="blank" aria-pressed="false"><b>빈 10칸 공책</b><small>8줄씩 2장 · 큰 정사각형 칸</small></button>';
+    html += '<button class="dt-level dt-level-all" type="button" data-level-filter="all" data-level="all" aria-pressed="false"><b>전체 (1~10급)</b><small>1~10급 한 번에 인쇄 · A4 20장</small></button>';
     $('dtLevels').innerHTML = html;
     $('dtLevels').querySelectorAll('[data-level]').forEach(function(b){
       b.addEventListener('click', function(){
         var v = b.getAttribute('data-level');
         state.tab = 'dict';
-        state.level = v === 'blank' ? 'blank' : +v;
+        state.level = (v === 'blank' || v === 'all') ? v : +v;
         render();
       });
     });
+  }
+
+  function allDictKeys(){
+    var keys = [];
+    DICT.forEach(function(L){ for (var p = 0; p < partCount(L); p++) keys.push('dict-' + L.level + '-' + p); });
+    return keys;
   }
 
   function currentDictLevel(){
@@ -811,6 +822,10 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
   }
 
   function updateDictTexts(){
+    if (state.level === 'all'){
+      $('currentName').textContent = '1~10급 전체 받아쓰기 · A4 ' + allDictKeys().length + '장 미리보기';
+      return;
+    }
     var L = currentDictLevel();
     if (!L){
       $('currentName').textContent = '빈 10칸 받아쓰기 공책 1~' + (BLANK_PER_PAGE * 2) + '번 · A4 2장 미리보기';
@@ -836,7 +851,10 @@ body.dt-single .dt-tabs, body.dt-single .panel > h2 { display: none !important; 
         b.setAttribute('aria-pressed', String(v) === String(state.level) ? 'true' : 'false');
       });
       var L = currentDictLevel();
-      var keys = L ? ['dict-' + L.level + '-0', 'dict-' + L.level + '-1'] : ['dict-blank-0', 'dict-blank-1'];
+      var keys;
+      if (state.level === 'all') keys = allDictKeys();
+      else if (L) keys = ['dict-' + L.level + '-0', 'dict-' + L.level + '-1'];
+      else keys = ['dict-blank-0', 'dict-blank-1'];
       showOnly(keys);
       updateDictTexts();
     } else if (tab === 'diary'){
