@@ -79,6 +79,7 @@ PAGES = [
  ('math-fractions.html', '분수·도형·단위 — 분수·소수·도형 둘레·넓이·화폐·단위', '학습지·색칠'),
  ('maze.html', '미로찾기', '학습지·색칠'),
  ('line-tracing.html', '유아 선긋기 워크지 — 8단계 19장 (가로·세로 직선·대각선·지그재그·물결·소용돌이·도형·한글 기초 획)', '학습지·색칠'),
+ ('supersimple-songs.html', '슈퍼심플송 전곡 워크지 — 고유 405곡 (영단어 따라쓰기·한글 뜻 선잇기·곡 활동·공식 영상)', '학습지·색칠'),
  ('thinking.html', '시지각·사고력 퍼즐 12종 — 같은 그림·규칙·미로 길·그림자·틀린 그림·대칭·점 잇기', '학습지·색칠'),
  ('hanja8.html', '한자 전 급수', '학습지·색칠'),
  ('cert-roadmap.html', '유아·초등 자격증 로드맵 — 5~7세·초등 저학년·고학년 자격·인증 기준표 2장', '육아·건강'),
@@ -711,6 +712,17 @@ if os.path.exists('line-tracing.html'):
                 'line-tracing.html?page=%d' % pg['no'],
                 '%s · %s · %s' % (th['name'], th['age'], pg['hint']),
                 ', '.join([pg['chip'], pg['title'], th['name'], '선긋기', '유아 선긋기', '선긋기 워크지', '선긋기 학습지', '점선 따라 긋기', '연필 잡기', 'A4 인쇄']))
+
+# ---------- 16) 슈퍼심플송 전곡 워크지 405곡 (supersimple-songs.html#sss-N, 2026-12-31) ----------
+ss_path = 'assets/data/supersimple-songs.json'
+if os.path.exists(ss_path):
+    ss = json.load(open(ss_path, encoding='utf-8'))
+    for sg in ss['songs']:
+        w = ', '.join('%s %s' % (x[0], x[1]) for x in sg['w'])
+        add('슈퍼심플송 #%d %s — 영어 동요 워크지' % (sg['i'], sg['t']), '학습지·색칠',
+            'supersimple-songs.html#sss-%d' % sg['i'],
+            '%s · 권장 %s · %s' % (sg['cat'], sg['age'], w),
+            ', '.join(['슈퍼심플송', 'Super Simple Songs', sg['t'], sg['cat'], sg['age']] + [x[0] for x in sg['w']]))
 
 # ---------- 저장 ----------
 os.makedirs('assets/data', exist_ok=True)
