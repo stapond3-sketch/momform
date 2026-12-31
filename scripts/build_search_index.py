@@ -178,6 +178,8 @@ KO_ORDER = [
     'kids-news.html',
     'kids-news.html?tab=quiz',
     'korean-vocab.html',
+    'korean-high-lit.html',
+    'korean-high-reading.html',
     'diary-dictation.html?tab=book',
 ]
 for u in KO_ORDER:
@@ -244,7 +246,7 @@ for u in KO_ORDER:
             if kvm:
                 kvd = json.loads(kvm.group(1))
                 add('국어 어휘 1,000 — 반대말·비슷한말·높임말·흉내내는 말·헷갈리는 말 세로선 단어장·듣기 카드', '학습지·색칠', 'korean-vocab.html',
-                    '5갈래 × 200 = 1,000항목 · 초등 80·중등 70·고등 50 · 한국어 듣기 카드·예문 보기·아는 단어 체크 · A4 세로선 단어장',
+                    '5갈래 × 200 = 1,000항목 · 실력에 맞게 재분류한 초등·중등·고등 · 한국어 듣기 카드·예문 보기·아는 단어 체크 · A4 세로선 단어장',
                     '국어 어휘 1,000, 국어 어휘, 반대말, 비슷한말, 높임말, 낮춤말, 흉내내는 말, 의성어, 의태어, 헷갈리는 말, 헷갈리는 맞춤법, 초등 어휘, 중등 어휘, 고등 어휘, 세로선 단어장')
                 for c in kvd['cats']:
                     cid = c['id']
@@ -253,12 +255,22 @@ for u in KO_ORDER:
                         'korean-vocab.html?cat=' + cid,
                         '%s · 초등·중등·고등 탭 · 한국어 듣기 카드 · 예문 보기 · A4 세로선 단어장' % c['title'],
                         ', '.join([c['name'], c['title'], '국어 어휘 1,000', '국어 어휘', '세로선 단어장']))
-                    for stage in ('초등', '중등', '고등'):
+                    for param, stage in (('elem', '초등'), ('mid', '중등'), ('high', '고등')):
                         n = sum(1 for it in c['items'] if it[3 if cid == 'mimetics' else 2] == stage)
                         add('%s · %s %d — 국어 어휘 1,000' % (c['name'], stage, n), '학습지·색칠',
-                            'korean-vocab.html?cat=%s&stage=%s' % (cid, urllib.parse.quote(stage)),
+                            'korean-vocab.html?cat=%s&stage=%s' % (cid, param),
                             '%s 중 %s %d항목 · 듣기 카드·세로선 단어장' % (c['title'], stage, n),
                             '%s, %s %s, 국어 어휘 1,000, %s' % (c['name'], stage, c['name'], stage))
+    elif u == 'korean-high-lit.html':
+        add_page(u, '고등·수능 문학 개념어 100선·고전 필수 고어 80선', '학습지·색칠')
+        add('고전 시가·산문 필수 고어 80선 — 고등·수능 국어', '학습지·색칠', 'korean-high-lit.html?tab=goeo',
+            '감정·태도·자연·공간·행동·상태·시간·삶 고어 80 · 뜻과 예시 · A4 인쇄·PDF·PNG',
+            '고전 고어, 고전 시가 어휘, 고전 산문 어휘, 어여쁘다, 괴다, 니르다, 설워, 님, 수능 문학 어휘')
+    elif u == 'korean-high-reading.html':
+        add_page(u, '고등·수능 독서 어휘 120선·국어 문법 핵심 정리', '학습지·색칠')
+        add('수능 국어 문법·어법 핵심 정리 — 음운 변동·품사·문장 성분·높임법·시제·피동사동', '학습지·색칠', 'korean-high-reading.html?tab=grammar',
+            '음운 변동 4대 유형·품사 9분류·문장 성분·높임법 3종·시제·피동과 사동·헷갈리는 예문',
+            '수능 국어 문법, 음운 변동, 품사 9분류, 문장 성분, 높임법 3종, 시제, 피동 사동, 이중 피동')
     else:
         t, d, k = KO_TABS[u]
         add(t, '학습지·색칠', u, d, k)
