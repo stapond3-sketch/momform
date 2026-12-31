@@ -130,6 +130,19 @@ a { color: #0A0A0A; }
 .v1b svg { flex: none; }
 .v1bar-hide-src { display: none !important; }
 
+/* ---------- 상단 필터 칩 (2027-01-01: 네이티브 select → 맘폼 흑백 라운드 칩·가로 스크롤 1줄) ---------- */
+.v1bar-row.v1bar-sel-chips { flex-direction: column; align-items: stretch; gap: 5px; }
+.v1-chiprow { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.v1-chiprow .k { flex: none; width: 26px; font-size: 11px; font-weight: 700; color: #8C8C8C; white-space: nowrap; letter-spacing: -.02em; }
+.v1-chiplist { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 5px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 1px 0; }
+.v1-chiplist::-webkit-scrollbar { display: none; }
+.v1-chip { flex: none; display: inline-flex; align-items: center; gap: 3px; height: 30px; padding: 0 11px; border: 1.5px solid #D4D4D4; border-radius: 999px; background: #fff; color: #333; font: inherit; font-size: 12px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; cursor: pointer; }
+.v1-chip:hover { border-color: #0A0A0A; }
+.v1-chip:focus-visible { outline: 2px solid #0A0A0A; outline-offset: 1px; }
+.v1-chip[aria-pressed="true"] { border-color: #0A0A0A; background: #0A0A0A; color: #fff; }
+.v1-chip[aria-pressed="true"]::before { content: "\2713"; font-size: 10px; font-weight: 800; line-height: 1; }
+.v1-chip[hidden] { display: none !important; }
+
 /* ---------- 기본 타이포 · 여백 ---------- */
 .tool { padding: 12px 0 48px; }
 .tool-head { margin-bottom: 10px; }

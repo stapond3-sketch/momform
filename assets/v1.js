@@ -1,6 +1,6 @@
 /* =========================================================
    맘폼 — 시안 1안 「컴팩트 앱형」 공통 스크립트 (2026-12-22)
-   · 상단 컨트롤 바: 필터 칩 → 드롭다운(select) + 인쇄·저장 버튼
+   · 상단 컨트롤 바: 필터 칩(흑백 라운드·가로 스크롤) + 인쇄·저장 버튼
    · 목록 12개 단위 페이지네이션 (‹ 1 2 3 ›)
    · 가이드 페이지 아코디언 (첫 줄 펼침)
    ※ 기존 페이지 스크립트·기능은 그대로 두고, 화면 부품만 v1 규격으로 바꿉니다.
@@ -189,11 +189,11 @@
     return bar;
   }
 
-  /* 필터 버튼 그룹을 <select>로 바꾼다 (버튼은 숨기고, 바꿀 때 클릭) */
-  function makeSelect(group, row, allSels) {
+  /* 필터 버튼 그룹을 맘폼 흑백 라운드 칩(가로 스크롤 1줄)으로 바꾼다 (원래 버튼 줄은 숨기고, 칩을 누르면 원래 버튼을 클릭) */
+  function makeChips(group, row, allSels) {
     var btns = $$(group.sel).filter(function (b) { return !b.closest('.v1bar'); });
     if (!btns.length) return;
-    /* 같은 data 속성을 가진 버튼 중복(예: 크리스마스 for)이면 첫 번째 세트만 쓴다 */
+    /* 같은 data 속성을 가진 버튼 중복이면 첫 번째 세트만 쓴다 */
     if (group.dedupe) {
       var seen = {};
       btns = btns.filter(function (b) {
@@ -214,36 +214,55 @@
       if (wrap && wrap !== row) wrap.classList.add('v1bar-hide-src');
     }
 
-    var lab = document.createElement('label');
-    lab.className = 'v1-sel';
+    var g = document.createElement('div');
+    g.className = 'v1-chiprow';
     var k = document.createElement('span');
     k.className = 'k';
     k.textContent = group.label || '분류';
-    var sel = document.createElement('select');
-    sel.setAttribute('aria-label', (group.label || '분류') + ' 선택');
-    btns.forEach(function (b, idx) {
-      var o = document.createElement('option');
-      o.value = String(idx);
-      o.textContent = clean(b.textContent) || norm(b.textContent);
-      sel.appendChild(o);
-    });
-    function sync() {
-      for (var j = 0; j < btns.length; j++) { if (isOn(btns[j])) { sel.value = String(j); return; } }
+    var list = document.createElement('div');
+    list.className = 'v1-chiplist';
+    list.setAttribute('role', 'group');
+    list.setAttribute('aria-label', (group.label || '분류') + ' 선택');
+    var chips = [];
+    var lastActive = -2;
+    function reveal(chip) {
+      if (!list.clientWidth || list.scrollWidth <= list.clientWidth) return;
+      var cr = chip.getBoundingClientRect(), lr = list.getBoundingClientRect();
+      if (cr.left < lr.left + 6) list.scrollLeft -= (lr.left + 6 - cr.left);
+      else if (cr.right > lr.right - 6) list.scrollLeft += (cr.right - lr.right + 6);
     }
-    sel.addEventListener('change', function () {
-      var b = btns[+sel.value];
-      if (b) b.click();
-      setTimeout(sync, 0);
+    function sync() {
+      var active = -1;
+      for (var j = 0; j < btns.length; j++) {
+        var on = isOn(btns[j]);
+        var hid = btns[j].classList.contains('hidden') || btns[j].hidden;
+        chips[j].setAttribute('aria-pressed', on ? 'true' : 'false');
+        if (hid) chips[j].setAttribute('hidden', ''); else chips[j].removeAttribute('hidden');
+        if (on && !hid) active = j;
+      }
+      if (active >= 0 && active !== lastActive) reveal(chips[active]);
+      if (active >= 0) lastActive = active;
+    }
+    btns.forEach(function (b, idx) {
+      var c = document.createElement('button');
+      c.type = 'button';
+      c.className = 'v1-chip';
+      c.setAttribute('aria-pressed', 'false');
+      c.textContent = clean(b.textContent) || norm(b.textContent);
+      c.addEventListener('click', function () { b.click(); setTimeout(sync, 0); });
+      list.appendChild(c);
+      chips.push(c);
+      var mo = new MutationObserver(function () { sync(); });
+      mo.observe(b, { attributes: true, attributeFilter: ['aria-selected', 'aria-pressed', 'class', 'hidden'] });
     });
-    btns.forEach(function (b) {
-      var mo = new MutationObserver(function () { if (isOn(b)) sel.value = btns.indexOf(b); });
-      mo.observe(b, { attributes: true, attributeFilter: ['aria-selected', 'aria-pressed', 'class'] });
-    });
-    lab.appendChild(k);
-    lab.appendChild(sel);
-    row.appendChild(lab);
+    g.appendChild(k);
+    g.appendChild(list);
+    row.appendChild(g);
+    row.classList.add('v1bar-sel-chips');
     row.hidden = false;
     sync();
+    /* 글꼴·레이아웃 적용 뒤 활성 칩이 보이게 한 번 더 */
+    setTimeout(sync, 60);
   }
 
   function makeActions(row, page) {
@@ -513,7 +532,7 @@
       var actRow = $('.v1bar-act', bar);
       if (cfg.filters && cfg.filters.length) {
         var sels = cfg.filters.map(function (f) { return f.sel; });
-        cfg.filters.forEach(function (f) { makeSelect(f, selRow, sels); });
+        cfg.filters.forEach(function (f) { makeChips(f, selRow, sels); });
       }
       makeActions(actRow, page);
       /* 보여 줄 컨트롤이 없으면 바 자체를 뺀다 (빈 줄 방지) */

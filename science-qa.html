@@ -198,7 +198,12 @@ body.sq-tab-lab #v1bar { display:none !important; }
 }
 /* A4 활동지 탭 */
 .sq-pick { display:flex; align-items:center; gap:6px; margin:0 0 8px; }
-.sq-pick select { flex:1 1 auto; min-width:0; font-size:13px; font-weight:700; padding:8px 10px; border-radius:8px; }
+.sq-topic-chips { flex:1 1 auto; min-width:0; display:flex; align-items:center; gap:5px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; padding:1px 0; }
+.sq-topic-chips::-webkit-scrollbar { display:none; }
+.sq-topic-chip { flex:none; display:inline-flex; align-items:center; gap:3px; height:30px; padding:0 11px; border:1.5px solid #D4D4D4; border-radius:999px; background:#fff; color:#333; font:inherit; font-size:12px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; cursor:pointer; }
+.sq-topic-chip:hover { border-color:#0A0A0A; }
+.sq-topic-chip[aria-pressed="true"] { border-color:#0A0A0A; background:#0A0A0A; color:#fff; }
+.sq-topic-chip[aria-pressed="true"]::before { content:"\2713"; font-size:10px; font-weight:800; line-height:1; }
 .sq-pick .btn { flex:none; padding:8px 11px; font-size:15px; font-weight:700; line-height:1; }
 .sq-ansline { margin:10px 0 0; font-size:11px; color:var(--muted); line-height:1.55; word-break:keep-all; }
 /* A4 시트 (화면 미리보기 + 인쇄 공용) */
@@ -1235,42 +1240,7 @@ body.sq-tab-lab #v1bar { display:none !important; }
     <section class="sq-panel" data-sq-panel="sheet" hidden aria-label="A4 활동지 34">
       <div class="sq-pick no-print">
         <button class="btn" type="button" id="sqPrev" aria-label="이전 주제">‹</button>
-        <select id="sqTopicSel" aria-label="활동지 주제 고르기">
-        <option value="blood">01. 피는 왜 빨개요?</option>
-        <option value="fart">02. 방귀는 왜 나와요?</option>
-        <option value="cold">03. 감기는 왜 걸려요?</option>
-        <option value="teeth">04. 이빨은 왜 닦아야 해요?</option>
-        <option value="tears">05. 눈물은 왜 나요?</option>
-        <option value="yawn">06. 하품은 왜 나와요?</option>
-        <option value="sleep">07. 잠은 왜 자야 해요?</option>
-        <option value="poop">08. 똥은 왜 나와요?</option>
-        <option value="pee">09. 오줌은 왜 나와요?</option>
-        <option value="sweat">10. 땀은 왜 나요?</option>
-        <option value="hiccup">11. 딸꾹질은 왜 나요?</option>
-        <option value="sneeze">12. 재채기는 왜 나요?</option>
-        <option value="bones">13. 뼈는 무슨 일을 해요?</option>
-        <option value="heart">14. 심장은 왜 쿵쿵 뛰어요?</option>
-        <option value="bellybutton">15. 배꼽은 왜 있어요?</option>
-        <option value="height">16. 키는 어떻게 커요?</option>
-        <option value="breath">17. 달리면 왜 숨이 차요?</option>
-        <option value="rainbow">18. 무지개는 왜 떠요?</option>
-        <option value="cloud">19. 구름은 왜 안 떨어져요?</option>
-        <option value="thunder">20. 천둥번개는 왜 쳐요?</option>
-        <option value="dinosaur">21. 공룡은 왜 사라졌어요?</option>
-        <option value="ant">22. 개미는 왜 줄 서서 걸어요?</option>
-        <option value="butterfly">23. 나비는 어떻게 생겨나요?</option>
-        <option value="fish">24. 물고기는 물속에서 어떻게 숨 쉬어요?</option>
-        <option value="ice">25. 얼음은 왜 물에 떠요?</option>
-        <option value="sky">26. 하늘은 왜 파래요?</option>
-        <option value="moon">27. 달 모양은 왜 바뀌어요?</option>
-        <option value="shadow">28. 그림자는 왜 생겨요?</option>
-        <option value="prune">29. 손가락은 왜 물에 오래 있으면 쪼글쪼글해져요?</option>
-        <option value="mosquito">30. 모기에 물리면 왜 가려워요?</option>
-        <option value="sound">31. 소리는 어떻게 들려요?</option>
-        <option value="magnet">32. 자석은 왜 붙어요?</option>
-        <option value="monsoon">33. 장마는 왜 오나요?</option>
-        <option value="hair">34. 머리카락은 왜 자라요?</option>
-        </select>
+        <div class="sq-topic-chips" id="sqTopicChips" role="group" aria-label="활동지 주제 고르기"></div>
         <button class="btn" type="button" id="sqNext" aria-label="다음 주제">›</button>
       </div>
       <div class="preview-bar no-print">
@@ -1405,7 +1375,7 @@ body.sq-tab-lab #v1bar { display:none !important; }
   var panels = Array.prototype.slice.call(document.querySelectorAll('[data-sq-panel]'));
   var catBtns = Array.prototype.slice.call(document.querySelectorAll('button[data-sq-cat]'));
   var gridCards = Array.prototype.slice.call(document.querySelectorAll('#qaGrid .qa-card'));
-  var sel = $('sqTopicSel');
+  var topicChips = $('sqTopicChips');
   var printArea = $('printArea');
   var curName = $('currentName');
   var ansLine = $('sqAnsLine');
@@ -1481,7 +1451,27 @@ body.sq-tab-lab #v1bar { display:none !important; }
     printArea.innerHTML = sheetHtml(t);
     if (curName) curName.textContent = t.worksheet.title + ' · A4 1장 미리보기';
     if (ansLine) ansLine.textContent = buildAnsLine(t);
-    if (sel) sel.value = t.id;
+    syncTopicChips(t.id);
+  }
+  function syncTopicChips(id){
+    if (!topicChips) return;
+    Array.prototype.forEach.call(topicChips.querySelectorAll('.sq-topic-chip'), function(b){
+      var on = b.getAttribute('data-sq-topic') === id;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on && topicChips.clientWidth && topicChips.scrollWidth > topicChips.clientWidth) {
+        var cr = b.getBoundingClientRect(), lr = topicChips.getBoundingClientRect();
+        if (cr.left < lr.left + 6) topicChips.scrollLeft -= (lr.left + 6 - cr.left);
+        else if (cr.right > lr.right - 6) topicChips.scrollLeft += (cr.right - lr.right + 6);
+      }
+    });
+  }
+  function buildTopicChips(){
+    if (!topicChips) return;
+    var h = '';
+    DATA.forEach(function(t, i){
+      h += '<button type="button" class="sq-topic-chip" data-sq-topic="' + esc(t.id) + '" aria-pressed="false">' + (i + 1 < 10 ? '0' : '') + (i + 1) + '. ' + esc(t.question) + '</button>';
+    });
+    topicChips.innerHTML = h;
   }
 
   /* ---------- 탭 ---------- */
@@ -1512,8 +1502,13 @@ body.sq-tab-lab #v1bar { display:none !important; }
   });
 
   /* ---------- 주제 고르기 ---------- */
-  if (sel) {
-    sel.addEventListener('change', function(){ state.topic = sel.value; renderSheet(); });
+  if (topicChips) {
+    topicChips.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('.sq-topic-chip') : null;
+      if (!b) return;
+      state.topic = b.getAttribute('data-sq-topic');
+      renderSheet();
+    });
   }
   $('sqPrev').addEventListener('click', function(){
     var i = DATA.findIndex(function(t){ return t.id === state.topic; });
@@ -1624,6 +1619,7 @@ body.sq-tab-lab #v1bar { display:none !important; }
   }
 
   /* ---------- 초기 상태 · 딥링크 ---------- */
+  buildTopicChips();
   renderSheet();
   applyCat('all');
   var initTab = 'qa', initTopic = null;
@@ -1634,7 +1630,7 @@ body.sq-tab-lab #v1bar { display:none !important; }
   } catch (e) {}
   if (initTopic && byId[initTopic]) {
     state.topic = initTopic;
-    if (sel) sel.value = initTopic;
+    syncTopicChips(initTopic);
     if (initTab === 'sheet') {
       setTab('sheet'); renderSheet();
     } else {

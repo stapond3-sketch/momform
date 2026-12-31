@@ -100,8 +100,17 @@
 .ss-total-badge{display:inline-block;vertical-align:middle;margin-left:8px;padding:3px 11px;border-radius:999px;background:var(--brand-soft);color:var(--brand);font-size:14px;font-weight:800;letter-spacing:0}
 .ss-search-field{margin-bottom:8px}
 .ss-search-field input{width:100%}
-.ss-frow{display:flex;gap:8px;margin-bottom:8px}
-.ss-frow select{flex:1 1 0;min-width:0;height:40px;padding:0 8px;border:1.5px solid var(--line-2);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px;font-weight:700}
+.ss-chips{margin-bottom:8px}
+.ss-chiprow{display:flex;align-items:center;gap:6px;min-width:0}
+.ss-chiprow + .ss-chiprow{margin-top:5px}
+.ss-lab{flex:none;width:26px;font-size:11px;font-weight:700;color:#8C8C8C;white-space:nowrap}
+.ss-chiplist{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:1px 0}
+.ss-chiplist::-webkit-scrollbar{display:none}
+.ss-chip{flex:none;display:inline-flex;align-items:center;gap:3px;height:30px;padding:0 11px;border:1.5px solid #D4D4D4;border-radius:999px;background:#fff;color:#333;font:inherit;font-size:12px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;cursor:pointer}
+.ss-chip:hover{border-color:#0A0A0A}
+.ss-chip:focus-visible{outline:2px solid #0A0A0A;outline-offset:1px}
+.ss-chip[aria-pressed="true"]{border-color:#0A0A0A;background:#0A0A0A;color:#fff}
+.ss-chip[aria-pressed="true"]::before{content:"\2713";font-size:10px;font-weight:800;line-height:1}
 .ss-stateline{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--muted);margin:0 0 6px}
 .ss-linkbtn{border:0;background:none;padding:0;color:var(--brand);font:inherit;font-weight:800;cursor:pointer;text-decoration:underline}
 .ss-linkbtn[hidden]{display:none !important}
@@ -433,14 +442,14 @@
             <label for="ssSearch" class="sr-only">곡 제목·영단어·한글 뜻 검색</label>
             <input type="search" id="ssSearch" placeholder="🔍 곡 제목·영어 단어·한글 뜻 검색" autocomplete="off" enterkeyhint="search">
           </div>
-          <div class="ss-frow">
-            <select id="ssCat" aria-label="카테고리 필터"></select>
-            <select id="ssAge" aria-label="권장 연령 필터">
-              <option value="">전체 연령</option>
-              <option value="0~3세">0~3세 · 자장가</option>
-              <option value="2~4세">2~4세 · 입문</option>
-              <option value="3~5세">3~5세 · 확장</option>
-            </select>
+          <div class="ss-chips">
+            <div class="ss-chiprow"><span class="ss-lab">주제</span><div class="ss-chiplist" id="ssCatChips" role="group" aria-label="카테고리 필터"></div></div>
+            <div class="ss-chiprow"><span class="ss-lab">연령</span><div class="ss-chiplist" id="ssAgeChips" role="group" aria-label="권장 연령 필터">
+              <button type="button" class="ss-chip" data-ss-age="" aria-pressed="true">전체 연령</button>
+              <button type="button" class="ss-chip" data-ss-age="0~3세" aria-pressed="false">0~3세 · 자장가</button>
+              <button type="button" class="ss-chip" data-ss-age="2~4세" aria-pressed="false">2~4세 · 입문</button>
+              <button type="button" class="ss-chip" data-ss-age="3~5세" aria-pressed="false">3~5세 · 확장</button>
+            </div></div>
           </div>
           <div class="ss-stateline"><span id="ssCount">전체 405곡</span><button class="ss-linkbtn" type="button" id="ssReset" hidden>필터 초기화</button></div>
           <div class="ss-list" id="ssList" role="list" aria-label="곡 목록"></div>
@@ -760,14 +769,33 @@
       return true;
     });
   }
-  function buildSelects() {
-    var sel = $('ssCat'), cnt = {};
+  function buildCatChips() {
+    var box = $('ssCatChips'), cnt = {};
     SONGS.forEach(function (s) { cnt[s.cat] = (cnt[s.cat] || 0) + 1; });
-    var h = '<option value="">전체 카테고리 (' + SONGS.length + '곡)</option>';
+    var h = '<button type="button" class="ss-chip" data-ss-cat="" aria-pressed="true">전체 카테고리 (' + SONGS.length + '곡)</button>';
     DATA.categories.forEach(function (c) {
-      if (cnt[c]) h += '<option value="' + esc(c) + '">' + esc(c) + ' (' + cnt[c] + ')</option>';
+      if (cnt[c]) h += '<button type="button" class="ss-chip" data-ss-cat="' + esc(c) + '" aria-pressed="false">' + esc(c) + ' (' + cnt[c] + ')</button>';
     });
-    sel.innerHTML = h;
+    box.innerHTML = h;
+  }
+  function revealChip(list, chip) {
+    if (!list || !list.clientWidth || list.scrollWidth <= list.clientWidth) return;
+    var cr = chip.getBoundingClientRect(), lr = list.getBoundingClientRect();
+    if (cr.left < lr.left + 6) list.scrollLeft -= (lr.left + 6 - cr.left);
+    else if (cr.right > lr.right - 6) list.scrollLeft += (cr.right - lr.right + 6);
+  }
+  function syncFilterChips() {
+    var catBox = $('ssCatChips'), ageBox = $('ssAgeChips');
+    Array.prototype.forEach.call(catBox.querySelectorAll('.ss-chip'), function (b) {
+      var on = b.getAttribute('data-ss-cat') === state.cat;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) revealChip(catBox, b);
+    });
+    Array.prototype.forEach.call(ageBox.querySelectorAll('.ss-chip'), function (b) {
+      var on = b.getAttribute('data-ss-age') === state.age;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) revealChip(ageBox, b);
+    });
   }
   function syncV1Bar() {
     /* v1 공통 상단 바의 ‘인쇄·PDF’ 버튼에 선택 곡 수를 함께 보여 준다 */
@@ -854,11 +882,26 @@
 
   /* ---------- 이벤트 ---------- */
   $('ssSearch').addEventListener('input', function () { state.q = this.value || ''; state.shown = 20; renderList(); });
-  $('ssCat').addEventListener('change', function () { state.cat = this.value; state.shown = 20; renderList(); });
-  $('ssAge').addEventListener('change', function () { state.age = this.value; state.shown = 20; renderList(); });
+  $('ssCatChips').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.ss-chip') : null;
+    if (!b) return;
+    state.cat = b.getAttribute('data-ss-cat') || '';
+    state.shown = 20;
+    syncFilterChips();
+    renderList();
+  });
+  $('ssAgeChips').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.ss-chip') : null;
+    if (!b) return;
+    state.age = b.getAttribute('data-ss-age') || '';
+    state.shown = 20;
+    syncFilterChips();
+    renderList();
+  });
   $('ssReset').addEventListener('click', function () {
     state.q = ''; state.cat = ''; state.age = ''; state.shown = 20;
-    $('ssSearch').value = ''; $('ssCat').value = ''; $('ssAge').value = '';
+    $('ssSearch').value = '';
+    syncFilterChips();
     renderList();
   });
   $('ssMore').addEventListener('click', function () { state.shown += 20; renderList(); });
@@ -930,7 +973,8 @@
     });
     $('ssHeadBadge').textContent = data.unique + '곡';
     document.querySelectorAll('.ss-total-badge').forEach(function (el) { el.textContent = data.unique + '곡'; });
-    buildSelects();
+    buildCatChips();
+    syncFilterChips();
     var start = 0;
     try { var m = /^#sss-(\d+)$/.exec(location.hash || ''); if (m) start = +m[1]; } catch (e) {}
     state.cur = (start && byId[start]) ? start : SONGS[0].i;
