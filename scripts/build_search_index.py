@@ -78,6 +78,7 @@ PAGES = [
  ('math-clock.html', '시계 보기 — 시곗바늘 읽기 학습지·바늘 돌려보기', '학습지·색칠'),
  ('math-fractions.html', '분수·도형·단위 — 분수·소수·도형 둘레·넓이·화폐·단위', '학습지·색칠'),
  ('maze.html', '미로찾기', '학습지·색칠'),
+ ('line-tracing.html', '유아 선긋기 워크지 — 8단계 19장 (가로·세로 직선·대각선·지그재그·물결·소용돌이·도형·한글 기초 획)', '학습지·색칠'),
  ('thinking.html', '시지각·사고력 퍼즐 12종 — 같은 그림·규칙·미로 길·그림자·틀린 그림·대칭·점 잇기', '학습지·색칠'),
  ('hanja8.html', '한자 전 급수', '학습지·색칠'),
  ('cert-roadmap.html', '유아·초등 자격증 로드맵 — 5~7세·초등 저학년·고학년 자격·인증 기준표 2장', '육아·건강'),
@@ -696,6 +697,20 @@ if os.path.exists(fn):
                 '%s?g=type#unit-%s' % (fn, u['id']),
                 '%s · %s' % (u['sub'], ct),
                 ', '.join([u['title'], '독해 ' + u['no'] + '유형', '고등 영어', '수능 영어', '유형 공략'] + [c['t'] for c in u['concepts']]))
+
+# ---------- 15) 유아 선긋기 워크지 19장 (line-tracing.html?page=N, 2026-12-31) ----------
+if os.path.exists('line-tracing.html'):
+    ltsrc = open('line-tracing.html', encoding='utf-8').read()
+    lm = re.search(r'window\.LT_DATA = (\{.*?\});\n</script>', ltsrc, re.S)
+    if lm:
+        ltd = json.loads(lm.group(1))
+        thmap = {t['no']: t for t in ltd['themes']}
+        for pg in ltd['pages']:
+            th = thmap[pg['th']]
+            add('%s — 유아 선긋기 워크지 %d단계 (A4 1장)' % (pg['title'], th['no']), '학습지·색칠',
+                'line-tracing.html?page=%d' % pg['no'],
+                '%s · %s · %s' % (th['name'], th['age'], pg['hint']),
+                ', '.join([pg['chip'], pg['title'], th['name'], '선긋기', '유아 선긋기', '선긋기 워크지', '선긋기 학습지', '점선 따라 긋기', '연필 잡기', 'A4 인쇄']))
 
 # ---------- 저장 ----------
 os.makedirs('assets/data', exist_ok=True)
