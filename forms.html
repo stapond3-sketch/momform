@@ -364,7 +364,7 @@
         <span class="forms-total" id="hubTotal">10종</span>
       </div>
 <div class="cards tool-cards hub-grid" data-hub="ko" hidden>
-<a class="card hub-card hub-hero" href="#ko/roadmap" data-hub="ko" data-slug="roadmap">
+<a class="card hub-card hub-hero" href="korean-roadmap.html" data-hub="ko" data-slug="roadmap">
   <span class="card-icon" aria-hidden="true">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5l7 3 7-3v14l-7-3z"/><path d="M11 8v11"/></svg>
   </span>
@@ -421,7 +421,7 @@
 </a>
 </div>
 <div class="cards tool-cards hub-grid" data-hub="en" hidden>
-<a class="card hub-card hub-hero" href="#en/roadmap" data-hub="en" data-slug="roadmap">
+<a class="card hub-card hub-hero" href="english-roadmap.html" data-hub="en" data-slug="roadmap">
   <span class="card-icon" aria-hidden="true">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5l7 3 7-3v14l-7-3z"/><path d="M11 8v11"/></svg>
   </span>
@@ -478,7 +478,7 @@
 </a>
 </div>
 <div class="cards tool-cards hub-grid" data-hub="math" hidden>
-<a class="card hub-card hub-hero" href="#math/roadmap" data-hub="math" data-slug="roadmap">
+<a class="card hub-card hub-hero" href="math-roadmap.html" data-hub="math" data-slug="roadmap">
   <span class="card-icon" aria-hidden="true">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5l7 3 7-3v14l-7-3z"/><path d="M11 8v11"/></svg>
   </span>
@@ -511,7 +511,7 @@
     <span class="go">보러 가기</span>
   </span>
 </a>
-<a class="card hub-card" href="#math/mid" data-hub="math" data-slug="mid">
+<a class="card hub-card" href="math-mid.html" data-hub="math" data-slug="mid">
   <span class="card-icon" aria-hidden="true">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7z"/><path d="M12 7v12"/></svg>
   </span>
@@ -522,7 +522,7 @@
     <span class="go">보러 가기</span>
   </span>
 </a>
-<a class="card hub-card" href="#math/high" data-hub="math" data-slug="high">
+<a class="card hub-card" href="math-high.html" data-hub="math" data-slug="high">
   <span class="card-icon" aria-hidden="true">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c0 1.7 2.2 3 5 3s5-1.3 5-3v-4.5"/><path d="M21 9v5"/></svg>
   </span>
@@ -655,7 +655,7 @@
           <span class="card-body">
             <span class="card-cat">국어</span>
             <h3>한글 자음 따라쓰기 (ㄱ~ㅎ)</h3>
-            <p>ㄱ~ㅎ 14자 · 획순·따라쓰기</p>
+            <p>자음 19자 · 획순·따라쓰기</p>
             <span class="go">만들기</span>
           </span>
         </a>
@@ -666,7 +666,7 @@
           <span class="card-body">
             <span class="card-cat">국어</span>
             <h3>한글 모음 따라쓰기 (ㅏ~ㅣ)</h3>
-            <p>ㅏ~ㅣ 10자 · 획순·따라쓰기</p>
+            <p>모음 21자 · 획순·따라쓰기</p>
             <span class="go">만들기</span>
           </span>
         </a>
@@ -1230,6 +1230,14 @@
   var HUBS = ['ko', 'en', 'math'];
   var SLUGS = ['roadmap', 'toddler', 'elem', 'mid', 'high'];
   var ALIAS_SLUG = { secondary: 'mid' }; /* 옛 #en/secondary·#ko/secondary → mid 로 이동 */
+  /* 하위 항목이 1종뿐인 단계 허브(#ko/roadmap 등)는 중간 화면 없이 해당 페이지로 직행 (2027-01-01) */
+  var DIRECT = {
+    'ko/roadmap': 'korean-roadmap.html',
+    'en/roadmap': 'english-roadmap.html',
+    'math/roadmap': 'math-roadmap.html',
+    'math/mid': 'math-mid.html',
+    'math/high': 'math-high.html'
+  };
   var STAGE_TOKEN = { toddler: 'baby', elem: 'elem', mid: 'mid', high: 'high' }; /* 단계 → data-stages 토큰 */
   var QUERY_SLUG = { baby: 'toddler', elem: 'elem', mid: 'mid', high: 'high' };
   var BACK_LABEL = { ko: '국어로', en: '영어로', math: '수학으로' };
@@ -1324,6 +1332,10 @@
 
   function apply() {
     var r = parseHash();
+    if (r.cat && r.slug && DIRECT[r.cat + '/' + r.slug]) {
+      location.replace(DIRECT[r.cat + '/' + r.slug]);
+      return;
+    }
     if (!inited) {
       inited = true;
       if (r.cat && HUBS.indexOf(r.cat) >= 0 && !r.slug) {

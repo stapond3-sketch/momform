@@ -123,8 +123,12 @@
      · tool_card_click / nav_click / filter_click / print_form
      · fill_example / event_outbound_click / guide_toggle
      ========================================================= */
+  /* 2027-01-01: v1.js 자동 트래킹(filter_chip_click·print_pdf_click·png_save_click·outbound_click)이
+     같은 클릭을 맡으므로, 옛 이벤트를 함께 보내 1클릭 2이벤트가 되지 않게 막는다. */
+  var V1_OWNED_EVENTS = /^(filter_click|print_form|save_png|event_outbound_click)$/;
   function track(name, params) {
     if (typeof window.gtag !== 'function') return;
+    if (window.__mfV1Track && V1_OWNED_EVENTS.test(name)) return;
     try { window.gtag('event', name, params || {}); } catch (e) {}
   }
   function absUrl(a) {

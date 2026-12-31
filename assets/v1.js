@@ -528,6 +528,180 @@
   swapLogo();
 
   /* ---------------------------------------------------------
+     4) GA4 자동 이벤트 트래킹 (2027-01-01) — 전 페이지 공통 1곳 위임
+        · gtag가 없으면 조용히 넘어간다(콘솔 오류 0)
+        · 1클릭 1이벤트: 한 번의 클릭에서 가장 먼저 맞는 분류 하나만 전송
+        · 입력칸 값(이름·전화·주소 등 개인정보)은 절대 파라미터로 보내지 않는다
+     --------------------------------------------------------- */
+  function gaSend(name, params) {
+    if (typeof window.gtag !== 'function') return;
+    try { window.gtag('event', name, params || {}); } catch (e) {}
+  }
+  function gaPath() { return (location.pathname || '') + (location.search || ''); }
+  function gaTitle() { return norm(document.title || ''); }
+  function gaLabel(el, max) {
+    if (!el) return '';
+    var aria = el.getAttribute ? norm(el.getAttribute('aria-label') || '') : '';
+    var s = (el.getAttribute && el.getAttribute('data-track-label')) || '';
+    if (!s) s = norm(el.textContent || '');
+    /* 글자 없이 기호(×, ‹, ☰ 등)만 있는 버튼이나 카드형 role=button은 aria-label을 라벨로 */
+    if ((!s || /^[\s·‹›«»<>×✕✖←→▲▼▽△☰]+$/.test(s) || (el.tagName !== 'BUTTON' && el.getAttribute('role') === 'button')) && aria) s = aria;
+    if (max && s.length > max) s = s.slice(0, max);
+    return s;
+  }
+  function gaSelectedCount() {
+    try {
+      var chips = $$('#itemGrid .pick-chip[aria-pressed="true"]');
+      if (chips.length) return chips.length;
+      var sheets = $$('#printArea .paper.sheet').filter(function (s) { return !s.classList.contains('hidden'); });
+      if (sheets.length) return sheets.length;
+    } catch (e) {}
+    return 0;
+  }
+  function gaIsExternal(a) {
+    try {
+      var href = a.getAttribute('href') || '';
+      if (!/^(https?:)?\/\//i.test(href)) return false;
+      var host = new URL(a.href, location.href).hostname.replace(/^www\./i, '');
+      var here = (location.hostname || '').replace(/^www\./i, '');
+      return host !== here;
+    } catch (e) { return false; }
+  }
+  var GA_FILTER_ATTRS = ['data-filter', 'data-cat-filter', 'data-view', 'data-age-filter', 'data-level-filter', 'data-course-tab', 'data-book-filter', 'data-cont-filter', 'data-region-filter', 'data-type-filter', 'data-hg-kind', 'data-hg-name-tab', 'data-ab-kind', 'data-ab-range', 'data-wfilter', 'data-gf-age', 'data-gf-area', 'data-gf-price', 'data-bk-age', 'data-bk-lang', 'data-bk-type', 'data-og-level', 'data-dc-filter', 'data-sq-cat', 'data-kv-age', 'data-kv-topic', 'data-cf-group', 'data-cf-for', 'data-verse-tab', 'data-sort-mode', 'data-ew-topic', 'data-ew-set', 'data-ss-filter'];
+  function gaIsFilter(btn) {
+    if (btn.matches('.v1-chip, .chip, .pick-chip, .tab')) return true;
+    for (var i = 0; i < GA_FILTER_ATTRS.length; i++) if (btn.hasAttribute(GA_FILTER_ATTRS[i])) return true;
+    if (btn.attributes) {
+      for (var j = 0; j < btn.attributes.length; j++) {
+        var n = btn.attributes[j].name;
+        if (/^data-./.test(n) && /(filter|chip|kind|tab)$/i.test(n) && n !== 'data-tab' && n !== 'data-tabs') return true;
+      }
+    }
+    return false;
+  }
+  function gaGroup(btn) {
+    var row = btn.closest('.v1-chiprow');
+    if (row) { var k = $('.k', row); if (k && norm(k.textContent)) return norm(k.textContent); }
+    var sib = btn.previousElementSibling;
+    while (sib) {
+      if (sib.classList && sib.classList.contains('wg-label')) return norm(sib.textContent).replace(/\s*\(.*$/, '');
+      sib = sib.previousElementSibling;
+    }
+    var g = btn.parentNode;
+    for (var i = 0; g && i < 3; i++, g = g.parentNode) {
+      var al = g.getAttribute && g.getAttribute('aria-label');
+      if (al) return norm(al);
+    }
+    var panel = btn.closest('.panel, section');
+    if (panel) { var h = $('h2', panel); if (h && norm(h.textContent)) return norm(h.textContent); }
+    return '';
+  }
+  function gaIsSearchInput(el) {
+    if (!el || el.tagName !== 'INPUT') return false;
+    /* 이름·전화·주소 등 개인정보 입력칸은 검색으로 절대 보지 않는다 */
+    var meta = (el.id || '') + ' ' + (el.name || '') + ' ' + (el.getAttribute('autocomplete') || '');
+    if (/(name|phone|tel|birth|addr|email|rrn|resident|trace)/i.test(meta)) return false;
+    var type = (el.getAttribute('type') || '').toLowerCase();
+    if (type === 'search') return true;
+    var ph = el.getAttribute('placeholder') || '';
+    return /검색/.test(ph) && (type === '' || type === 'text');
+  }
+  function setupGaSearch() {
+    if (window.__mfGaSearchBound) return;
+    window.__mfGaSearchBound = true;
+    var timers = typeof WeakMap === 'function' ? new WeakMap() : null;
+    var last = typeof WeakMap === 'function' ? new WeakMap() : null;
+    function fire(el, evName) {
+      var val = (el.value || '').trim();
+      if (!val) return; /* 빈 문자열 제외 */
+      var prev = last ? last.get(el) : null;
+      if (evName === 'search_used' && prev === val) return;
+      if (last) last.set(el, val);
+      gaSend(evName, { page_path: gaPath(), page_title: gaTitle(), query_length: val.length });
+    }
+    document.addEventListener('input', function (e) {
+      var el = e.target;
+      if (!gaIsSearchInput(el) || !timers) return;
+      var t = timers.get(el);
+      if (t) clearTimeout(t);
+      timers.set(el, setTimeout(function () { timers.delete(el); fire(el, 'search_used'); }, 1200));
+    }, true);
+    document.addEventListener('keydown', function (e) {
+      var el = e.target;
+      if (!gaIsSearchInput(el)) return;
+      if (e.key === 'Enter' || e.keyCode === 13) {
+        if (timers) { var t = timers.get(el); if (t) { clearTimeout(t); timers.delete(el); } }
+        fire(el, 'search_submit');
+      }
+    }, true);
+  }
+  function setupGaClicks() {
+    if (window.__mfGaClicksBound) return;
+    window.__mfGaClicksBound = true;
+    window.__mfV1Track = true; /* app.js의 옛 중복 이벤트(filter_click·print_form·save_png 등)를 끈다 */
+    document.addEventListener('click', function (e) {
+      /* 칩 → 원본 버튼.click() 같은 스크립트 클릭은 세지 않는다 (1클릭 1이벤트) */
+      if (!e || e.isTrusted === false) return;
+      var t = e.target;
+      if (!t) return;
+      if (t.nodeType === 3) t = t.parentNode;
+      if (!t || !t.closest) return;
+      var path = gaPath(), title = gaTitle();
+
+      /* (3) 외부 도메인 링크 */
+      var a = t.closest('a[href]');
+      if (a && gaIsExternal(a)) {
+        var u = null;
+        try { u = new URL(a.href, location.href); } catch (err) {}
+        gaSend('outbound_click', {
+          page_path: path,
+          page_title: title,
+          link_url: a.href,
+          link_domain: u ? u.hostname.replace(/^www\./i, '') : '',
+          link_text: gaLabel(a, 60)
+        });
+        return;
+      }
+
+      var btn = t.closest('button, [role="button"], .btn, [data-print], [data-save-png]');
+      if (!btn) return;
+      if (btn.disabled || btn.getAttribute('aria-disabled') === 'true') return;
+      var label = gaLabel(btn, 60);
+      var aria = norm(btn.getAttribute('aria-label') || '');
+      var cls = (typeof btn.className === 'string' ? btn.className : '') + ' ' + (btn.id || '');
+      var textAll = label + ' ' + aria;
+
+      /* (1) 인쇄·PDF */
+      if (btn.hasAttribute('data-print') || /print/i.test(cls) || /(인쇄|PDF)/i.test(textAll)) {
+        var pp = { page_path: path, page_title: title, label: label || '인쇄·PDF' };
+        var sc = gaSelectedCount();
+        if (sc > 0) pp.selected_count = sc;
+        gaSend('print_pdf_click', pp);
+        return;
+      }
+      /* (2) PNG·이미지 저장 */
+      if (btn.hasAttribute('data-save-png') || /png/i.test(cls) || /PNG|이미지\s*저장/i.test(textAll)) {
+        gaSend('png_save_click', { page_path: path, page_title: title, label: label || 'PNG' });
+        return;
+      }
+      /* (5) 탭 버튼 — role="tab" · .tab-btn · [data-tab] */
+      if (btn.matches('[role="tab"], .tab-btn, [data-tab]')) {
+        gaSend('tab_click', { page_path: path, page_title: title, label: label });
+        return;
+      }
+      /* (4) 필터 칩·선택 칩 */
+      if (gaIsFilter(btn)) {
+        gaSend('filter_chip_click', { page_path: path, page_title: title, group: gaGroup(btn), label: label });
+        return;
+      }
+      /* (7) 일반 버튼 폴백 — 닫기(×) 버튼 등 노이즈는 뺀다 */
+      if (!label) return;
+      if (/^[×✕✖xX]$/.test(label) || /(닫기|close)/i.test(label + ' ' + aria) || /(^|\s)(close|btn-close|modal-close|pop-close)(\s|$)/i.test(cls)) return;
+      gaSend('button_click', { page_path: path, page_title: title, label: label });
+    }, true);
+  }
+
+  /* ---------------------------------------------------------
      초기화
      --------------------------------------------------------- */
   function init() {
@@ -535,6 +709,8 @@
     expireOld();
     seasonFrom();
     syncBarTop();
+    setupGaClicks();
+    setupGaSearch();
     window.addEventListener('resize', syncBarTop);
     var page = currentPage();
     var cfg = CFG[page] || {};
