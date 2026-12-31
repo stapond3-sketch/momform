@@ -663,6 +663,40 @@ for fn, label, extra_kw in [('korean-mid.html', '국어', ['중등 국어', '국
                 ', '.join([u['title'], g['label'] + ' ' + u['title'], label + ' 중등', label + ' 학습지', '단원별 학습지',
                            '핵심 개념', '연습문제', '정답과 해설', 'A4 인쇄'] + extra_kw + [c['t'] for c in u['concepts']]))
 
+# ---------- 14) 고등·수능 영어 구문·어법·18유형 학습지 (english-high-exam, 2026-12-31) ----------
+fn = 'english-high-exam.html'
+if os.path.exists(fn):
+    src = open(fn, encoding='utf-8').read()
+    mm = re.search(r'window\.MS_DATA = (\{.*?\});\n</script>', src, re.S)
+    if mm:
+        md = json.loads(mm.group(1).replace('<\\/', '</'))
+        g_syn, g_gram, g_type = md['groups'][0], md['groups'][1], md['groups'][2]
+        p_syn = sum(len(u['probs']) for u in g_syn['units'])
+        p_gram = sum(len(u['probs']) for u in g_gram['units'])
+        add_page(fn, '고등·수능 영어 구문·어법·18유형 — 핵심 구문 8·빈출 어법 8·독해 18유형 공식', '학습지·색칠')
+        for g, label, prob_txt in [(g_syn, '핵심 구문', '구문 공식·끊어 읽기·해석 %d문항' % p_syn),
+                                   (g_gram, '빈출 어법', '어법 포인트·어법 고르기 %d문항' % p_gram)]:
+            titles = ', '.join('%s %s' % (u['no'], u['title']) for u in g['units'])
+            add('고등·수능 영어 %s — %s (%s)' % (label, g['label'], prob_txt), '학습지·색칠', '%s?g=%s' % (fn, g['id']),
+                '%s — %s · 정답·해설 · A4 16장' % (g['label'], titles),
+                ', '.join(['고등 영어', '수능 영어', '2028 수능 영어', label, '구문 독해', '끊어 읽기', '어법', '단원별 학습지'] + [u['title'] for u in g['units']]))
+            for u in g['units']:
+                ct = ', '.join(c['t'] for c in u['concepts'])
+                add('고등·수능 영어 %s %s %s — %s (%d문항)' % (label, u['no'], u['title'], '구문' if g['id'] == 'syn' else '어법', len(u['probs'])), '학습지·색칠',
+                    '%s?g=%s#unit-%s' % (fn, g['id'], u['id']),
+                    '%s · %s · %d문항 · 정답·해설 · A4 2장' % (u['sub'], ct, len(u['probs'])),
+                    ', '.join([u['title'], '고등 영어', '수능 영어', label, '단원별 학습지', '정답 해설'] + [c['t'] for c in u['concepts']]))
+        titles = ', '.join('%s %s' % (u['no'], u['title']) for u in g_type['units'])
+        add('고등·수능 영어 독해 18유형 공식 — 올림포스 18유형 접근 전략·시그널·실전 팁', '학습지·색칠', '%s?g=type' % fn,
+            '독해 18유형 — %s · 핵심 접근 전략·시그널·실전 적용 팁 · A4 3장' % titles,
+            ', '.join(['고등 영어', '수능 영어', '독해 18유형', '올림포스 18유형', '빈칸 추론', '순서 배열', '문장 삽입', '요약문 완성', '무관한 문장', '어법 정확성', '어휘 적절성'] + [u['title'] for u in g_type['units']]))
+        for u in g_type['units']:
+            ct = ', '.join(c['t'] for c in u['concepts'])
+            add('고등·수능 영어 독해 %s유형 %s — 유형 공략' % (u['no'], u['title']), '학습지·색칠',
+                '%s?g=type#unit-%s' % (fn, u['id']),
+                '%s · %s' % (u['sub'], ct),
+                ', '.join([u['title'], '독해 ' + u['no'] + '유형', '고등 영어', '수능 영어', '유형 공략'] + [c['t'] for c in u['concepts']]))
+
 # ---------- 저장 ----------
 os.makedirs('assets/data', exist_ok=True)
 out = 'assets/data/search-index.json'

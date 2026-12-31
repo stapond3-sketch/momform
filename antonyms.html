@@ -252,6 +252,7 @@
             <span class="nav-mega-title">영어</span>
             <a href="english-roadmap.html">영어 로드맵 (유아~수능)</a>
             <a href="english-mid-grammar.html">중등 영문법 단원별 학습지</a>
+            <a href="english-high-exam.html">고등·수능 영어 구문·어법·18유형</a>
             <a href="english-exam.html">어학시험 스킬 — 토익·토플·아이엘츠·텝스</a>
             <a href="english-phonics.html">알파벳·파닉스</a>
             <a href="english-words.html">기초 영단어</a>
@@ -450,7 +451,9 @@ window.AN_AUDIO = ["abnormal","above","absent","accept","active","actor","add","
 
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return c === '&' ? '&amp;' : c === '<' ? '&lt;' : c === '>' ? '&gt;' : '&quot;'; }); }
-  function levelById(id) { for (var i = 0; i < LEVELS.length; i++) if (LEVELS[i].id === id) return LEVELS[i]; return LEVELS[0]; }
+  var LV_ALIAS = { toddler: 'preschool', baby: 'preschool', elem: 'elementary', mid: 'middle', high: 'high' }; /* forms 단계 슬러그 → 레벨 */
+  var OLD_LV = { middle: 1, high: 1, toeic: 1, toefl: 1, ielts: 1, teps: 1, civil: 1 }; /* 중등·고등·성인 레벨은 이름 칸을 쓰지 않는다 */
+  function levelById(id) { id = LV_ALIAS[id] || id; for (var i = 0; i < LEVELS.length; i++) if (LEVELS[i].id === id) return LEVELS[i]; return LEVELS[0]; }
   function track(name, params) { try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) {} }
 
   var elLevels = $('anLevels'), elCards = $('anCards'), elCardPanel = $('anCardPanel'), elSheetPanel = $('anSheetPanel');
@@ -591,7 +594,7 @@ window.AN_AUDIO = ["abnormal","above","absent","accept","active","actor","add","
     var cap = (idx + 1) + ' / ' + Math.ceil(arr.length / SHEET_PER) + '장 · ' + (start + 1) + '~' + end + '번';
     var h = '<article class="paper sheet an-sheet" data-tone="' + (lv.tone || '') + '" data-label="' + esc(lv.name + ' 반의어 세로선 단어장 ' + (idx + 1) + '장') + '" data-cap="' + esc(cap) + '">';
     h += '<div class="sheet-head"><div class="sh-title"><small>맘폼 · 영단어 반의어 세로선 단어장</small>' + esc(lv.name) + ' 반의어 200쌍</div>' +
-         '<div class="sh-meta">이름 <b class="sh-name">○○○</b><br>날짜 ____년 __월 __일</div></div>';
+         (OLD_LV[lv.id] ? '<div class="sh-meta">날짜 ____년 __월 __일</div></div>' : '<div class="sh-meta">이름 <b class="sh-name">○○○</b><br>날짜 ____년 __월 __일</div></div>');
     h += '<div class="an-sheet-sub"><span>' + (idx + 1) + '장 · ' + (start + 1) + '~' + end + '번</span><span>왼쪽 영어 ↔ 오른쪽 한국어 뜻</span></div>';
     h += '<div class="an-vlist">';
     for (var i = start; i < end; i++) {
@@ -609,6 +612,7 @@ window.AN_AUDIO = ["abnormal","above","absent","accept","active","actor","add","
     for (var i = 0; i < sheets; i++) html += sheetHTML(lv, i);
     elPrintArea.innerHTML = html;
     elCurName.textContent = lv.name + ' · 세로선 단어장 ' + sheets + '장 미리보기';
+    if (elName && elName.parentNode) elName.parentNode.style.display = OLD_LV[lv.id] ? 'none' : '';
     applyName();
   }
   function applyName() {

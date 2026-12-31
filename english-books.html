@@ -201,6 +201,7 @@
             <span class="nav-mega-title">영어</span>
             <a href="english-roadmap.html">영어 로드맵 (유아~수능)</a>
             <a href="english-mid-grammar.html">중등 영문법 단원별 학습지</a>
+            <a href="english-high-exam.html">고등·수능 영어 구문·어법·18유형</a>
             <a href="english-exam.html">어학시험 스킬 — 토익·토플·아이엘츠·텝스</a>
             <a href="english-phonics.html">알파벳·파닉스</a>
             <a href="english-words.html">기초 영단어</a>
@@ -1672,11 +1673,16 @@
   }
   document.querySelectorAll('[data-step-filter]').forEach(function (t) {
     t.addEventListener('click', function () {
-      apply(t.getAttribute('data-step-filter'));
-      if (window.gtag) { try { window.gtag('event', 'filter_click', { page_path: location.pathname, filter: t.getAttribute('data-step-filter') }); } catch (e) {} }
+      var st = t.getAttribute('data-step-filter');
+      apply(st);
+      try { var u = new URL(location.href); if (st === 'all') u.searchParams.delete('step'); else u.searchParams.set('step', st); history.replaceState(null, '', u.pathname + (u.search || '') + u.hash); } catch (e) {}
+      if (window.gtag) { try { window.gtag('event', 'filter_click', { page_path: location.pathname, filter: st }); } catch (e) {} }
     });
   });
-  apply('all');
+  /* forms 단계 직행: ?step=step6 */
+  var qs = ''; try { qs = new URLSearchParams(location.search).get('step') || ''; } catch (e) {}
+  var hasStep = qs && document.querySelector('#ebSteps .eb-step[data-step="' + qs + '"]');
+  apply(hasStep ? qs : 'all');
 })();
 </script>
 
