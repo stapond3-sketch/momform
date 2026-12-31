@@ -609,6 +609,32 @@ if os.path.exists('popups.html'):
             k = ', '.join(x for x in [it['title'], it.get('venue', ''), it.get('kind', ''), it.get('fee_short', ''), it.get('region_label', ''), '팝업', '전시', '특별전', '겨울방학', '나들이·산타'] if x)
             add(it['title'], '나들이·산타', 'popups.html#pu-' + str(it['id']), d, k)
 
+# ---------- 12) 중등·고등 수학 단원별 학습지 (math-mid · math-high, 2026-12-31) ----------
+for fn, label in [('math-mid.html', '중등'), ('math-high.html', '고등·수능')]:
+    if not os.path.exists(fn):
+        continue
+    src = open(fn, encoding='utf-8').read()
+    mm = re.search(r'window\.MS_DATA = (\{.*?\});\n</script>', src, re.S)
+    if not mm:
+        continue
+    md = json.loads(mm.group(1).replace('<\\/', '</'))
+    units_n = sum(len(g['units']) for g in md['groups'])
+    probs_n = sum(len(u['probs']) for g in md['groups'] for u in g['units'])
+    add_page(fn, '%s 수학 단원별 학습지 — %d단원 핵심 개념·연습문제 %d문항' % (label, units_n, probs_n), '학습지·색칠')
+    for g in md['groups']:
+        gu = len(g['units']); gp = sum(len(u['probs']) for u in g['units'])
+        titles = ', '.join('%s %s' % (u['no'], u['title']) for u in g['units'])
+        add('%s %s 수학 단원별 학습지 — %d단원 %d문항' % (label, g['label'], gu, gp), '학습지·색칠', '%s?g=%s' % (fn, g['id']),
+            '%s — %s · 핵심 개념·공식 정리 + 연습문제 %d문항 + 정답·풀이 · A4 %d장' % (g['label'], titles, gp, gu * 2),
+            ', '.join([label + ' 수학', g['label'] + ' 수학', '단원별 학습지', '핵심 개념', '연습문제', '정답 풀이'] + [u['title'] for u in g['units']]))
+        for u in g['units']:
+            ct = ', '.join(c['t'] for c in u['concepts'])
+            add('%s %s %s %s — 수학 단원별 학습지 (%d문항)' % (label, g['label'], u['no'], u['title'], len(u['probs'])), '학습지·색칠',
+                '%s?g=%s#unit-%s' % (fn, g['id'], u['id']),
+                '%s · %s · 연습문제 %d문항 · 정답·풀이 · A4 2장' % (u['sub'], ct, len(u['probs'])),
+                ', '.join([u['title'], g['label'] + ' ' + u['title'], label + ' 수학', label + ' 수학 학습지', '단원별 학습지',
+                           '핵심 개념', '연습문제', '정답과 풀이', 'A4 인쇄'] + [c['t'] for c in u['concepts']]))
+
 # ---------- 저장 ----------
 os.makedirs('assets/data', exist_ok=True)
 out = 'assets/data/search-index.json'
