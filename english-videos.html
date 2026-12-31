@@ -353,6 +353,9 @@
 .ev-tabs .tab .tab-n { font-size: 11px; font-weight: 800; background: var(--bg-soft); color: var(--muted); border-radius: 999px; padding: 1px 7px; }
 .ev-tabs .tab[aria-selected="true"] .tab-n { background: var(--brand-soft); color: var(--brand); }
 .ev-panel > .workspace { margin-top: 2px; }
+.ev-scope-back { margin: -4px 0 8px; text-align: right; font-size: 12px; font-weight: 700; }
+.ev-scope-back a { color: #555; text-decoration: underline; text-underline-offset: 2px; }
+.ev-scope-back[hidden] { display: none; }
 @media (max-width: 480px) {
   .ev-tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; }
   .ev-tabs .tab { justify-content: center; padding: 8px 4px; font-size: 12px; gap: 3px; }
@@ -648,6 +651,7 @@ body.v1-on .vid-card .vid-desc { font-size: 10.6px; line-height: 1.45; }
     <div class="tool-head no-print">
       <h1 id="evH1">영어 영상 추천 · 워크지</h1>
     </div>
+    <p class="ev-scope-back no-print" id="evScopeBack" hidden><a href="english-videos.html">전체 연령 보기 →</a></p>
 
     <div class="ev-tabs tabs" role="tablist" aria-label="영어 영상·워크지 보기">
       <button class="tab" type="button" role="tab" aria-selected="true" data-ev-tab="videos">연령별 영어 영상 <span class="tab-n">36</span></button>
@@ -1801,6 +1805,32 @@ body.v1-on .vid-card .vid-desc { font-size: 10.6px; line-height: 1.45; }
 <script>
 (function(){
   var cards = Array.prototype.slice.call(document.querySelectorAll('#vidGrid .vid-card'));
+  /* forms 단계 직행(?stage=toddler·elem) — 그 단계에 맞는 연령 탭만 보여 준다 */
+  var qStage = '';
+  try { qStage = (new URLSearchParams(location.search).get('stage') || '').toLowerCase(); } catch (e) {}
+  var STAGE_LEVELS = { toddler: ['intro', 'basic', 'mid'], elem: ['mid', 'elem'] };
+  var STAGE_ALLOWED = STAGE_LEVELS[qStage] || null;
+  if (STAGE_ALLOWED) {
+    [].slice.call(document.querySelectorAll('[data-level-filter]')).forEach(function (b) {
+      var lf = b.getAttribute('data-level-filter');
+      if (lf !== 'all' && STAGE_ALLOWED.indexOf(lf) < 0 && b.parentNode) b.parentNode.removeChild(b);
+    });
+    var evBack = document.getElementById('evScopeBack'); if (evBack) evBack.hidden = false;
+    /* 작품별 워크지 칩도 단계에 맞는 연령만 남긴다 (유아: 초등 리딩·교양 제외 / 초등: 입문 2~4세 제외) */
+    [].slice.call(document.querySelectorAll('.work-chip')).forEach(function (b) {
+      var tx = b.textContent || '';
+      if (qStage === 'toddler' && tx.indexOf('초등') >= 0) b.parentNode.removeChild(b);
+      else if (qStage === 'elem' && tx.indexOf('입문') >= 0) b.parentNode.removeChild(b);
+    });
+    /* 단계에 맞춘 실제 개수로 탭·드롭다운 숫자 갱신 */
+    var keptVid = cards.filter(function (c) { return STAGE_ALLOWED.indexOf(c.getAttribute('data-level')) >= 0; }).length;
+    var keptWorks = {};
+    [].slice.call(document.querySelectorAll('.work-chip')).forEach(function (b) { keptWorks[b.getAttribute('data-work')] = 1; });
+    var keptSheets = [].slice.call(document.querySelectorAll('.sheet-btn[data-work]:not(.sheet-btn-all)')).filter(function (b) { return keptWorks[b.getAttribute('data-work')]; }).length;
+    var setN = function (sel, n) { var e = document.querySelector(sel); if (e) e.textContent = n; };
+    setN('[data-ev-tab="videos"] .tab-n', keptVid);
+    setN('[data-level-filter="all"] .tab-n', keptVid);
+  }
   var tabs = document.querySelectorAll('[data-level-filter]');
   var empty = document.getElementById('vidEmpty');
   var modal = document.getElementById('vidModal');
@@ -1920,7 +1950,8 @@ body.v1-on .vid-card .vid-desc { font-size: 10.6px; line-height: 1.45; }
   function apply(level){
     var shown = 0;
     cards.forEach(function(c){
-      var on = level === 'all' || c.getAttribute('data-level') === level;
+      var cl = c.getAttribute('data-level');
+      var on = level === 'all' ? (!STAGE_ALLOWED || STAGE_ALLOWED.indexOf(cl) >= 0) : cl === level;
       c.classList.toggle('hidden', !on);
       if (on) shown++;
     });

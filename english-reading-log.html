@@ -117,6 +117,9 @@ table.chk.compact td.cdate, table.chk.compact td.cmemo { background: none; }
   #printArea .ebook-sheet + .ebook-sheet { break-before: page; page-break-before: always; }
 }
 
+.erl-scope-back { margin: -4px 0 8px; text-align: right; font-size: 12px; font-weight: 700; }
+.erl-scope-back a { color: #555; text-decoration: underline; text-underline-offset: 2px; }
+.erl-scope-back[hidden] { display: none; }
 </style>
 <link rel="stylesheet" href="assets/v1.css">
 </head>
@@ -282,6 +285,7 @@ table.chk.compact td.cdate, table.chk.compact td.cmemo { background: none; }
     <div class="tool-head no-print">
       <h1>원서 독서 체크리스트</h1>
     </div>
+    <p class="erl-scope-back no-print" id="erlScopeBack" hidden><a href="english-reading-log.html">전체 단계 보기 →</a></p>
 
     <div class="tabs level-tabs eb-tabs" role="tablist" aria-label="원서 단계 선택">
       <button class="tab" type="button" role="tab" aria-selected="true" data-step-filter="all">전체 <span class="tab-n">66</span></button>
@@ -426,9 +430,29 @@ table.chk.compact td.cdate, table.chk.compact td.cmemo { background: none; }
     });
   });
 
-  /* forms 단계 직행: ?step=step6 */
+  /* forms 단계 직행: ?step=step6(중등) · ?stage=elem(초등 Step 2~5) */
   var qs = ''; try { qs = new URLSearchParams(location.search).get('step') || ''; } catch (e) {}
-  apply(STEPS[qs] ? qs : 'all');
+  var qStageL = ''; try { qStageL = (new URLSearchParams(location.search).get('stage') || '').toLowerCase(); } catch (e) {}
+  var STAGE_STEPS = { elem: ['step2', 'step3', 'step4', 'step5'] };
+  var ALLOWED_STEPS = STAGE_STEPS[qStageL] || null;
+  if (ALLOWED_STEPS) {
+    document.querySelectorAll('[data-step-filter]').forEach(function (t) {
+      var fl = t.getAttribute('data-step-filter');
+      if (ALLOWED_STEPS.indexOf(fl) < 0 && t.parentNode) t.parentNode.removeChild(t);
+    });
+    var erlBack = document.getElementById('erlScopeBack'); if (erlBack) erlBack.hidden = false;
+  }
+  if (STEPS[qs] && (!ALLOWED_STEPS || ALLOWED_STEPS.indexOf(qs) >= 0)) {
+    /* forms 중등 직행(?step=step6) — 그 단계 탭만 남긴다 */
+    document.querySelectorAll('[data-step-filter]').forEach(function (t) {
+      if (t.getAttribute('data-step-filter') !== qs && t.parentNode) t.parentNode.removeChild(t);
+    });
+    apply(qs);
+  } else if (ALLOWED_STEPS) {
+    apply(ALLOWED_STEPS[0]);
+  } else {
+    apply('all');
+  }
 })();
 </script>
 

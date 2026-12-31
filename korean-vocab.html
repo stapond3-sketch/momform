@@ -104,6 +104,9 @@
 .kv-st small { display: block; font-size: 9.5px; font-weight: 700; color: var(--muted); }
 .kv-st[aria-pressed="true"] { background: #0A0A0A; border-color: #0A0A0A; color: #fff; }
 .kv-st[aria-pressed="true"] small { color: #cfcfcf; }
+.kv-scope-back { margin: -4px 0 8px; text-align: right; font-size: 12px; font-weight: 700; }
+.kv-scope-back a { color: #555; text-decoration: underline; text-underline-offset: 2px; }
+.kv-scope-back[hidden] { display: none; }
 .kv-modes { display: flex; width: 100%; margin: 0 0 12px; }
 .kv-modes .tab { flex: 1 1 0; justify-content: center; text-align: center; font-size: 14px; padding: 10px 6px; }
 .kv-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 2px 8px; }
@@ -361,6 +364,7 @@
     <div class="tool-head no-print">
       <h1 id="kvH1">국어 어휘 1,000</h1>
     </div>
+    <p class="kv-scope-back no-print" id="kvScopeBack" hidden><a href="korean-vocab.html">전체 단계 보기 →</a></p>
 
     <section class="panel kv-cats-panel no-print" aria-label="갈래와 단계 선택">
       <div class="kv-cats" role="tablist" aria-label="어휘 갈래" id="kvCats">
@@ -468,6 +472,13 @@ window.KV1000 = {"cats":[{"id":"antonyms","name":"반대말","chip":"반대말",
   var state = { cat: 'antonyms', stage: 'all', mode: 'card', page: 1 };
   var STAGE_PARAM = { elem: '초등', mid: '중등', high: '고등' };
   var STAGE_TO_PARAM = { '초등': 'elem', '중등': 'mid', '고등': 'high' };
+  /* forms 단계 직행(?stage=elem·mid·high) — 진입한 단계만 보여 준다 */
+  var SCOPED_STAGE = (function () {
+    try {
+      var raw = String(new URLSearchParams(location.search || '').get('stage') || '').trim();
+      return STAGE_PARAM[raw.toLowerCase()] || STAGE_TO_PARAM[raw] || '';
+    } catch (e) { return ''; }
+  })();
   var BASE_TITLE = document.title;
 
   function $(id) { return document.getElementById(id); }
@@ -679,8 +690,9 @@ window.KV1000 = {"cats":[{"id":"antonyms","name":"반대말","chip":"반대말",
     var sheets = Math.ceil(list.length / SHEET_PER);
     var cap = (idx + 1) + ' / ' + sheets + '장 · ' + (start + 1) + '~' + end + '번';
     var label = c.name + (state.stage === 'all' ? '' : ' ' + state.stage) + ' 세로선 단어장 ' + (idx + 1) + '장';
+    var shownTitle = state.stage === 'all' ? c.title : c.title.replace(/(\d[\d,]*)\s*(쌍|개)/, list.length + '$2');
     var h = '<article class="paper sheet kv-sheet" data-label="' + esc(label) + '" data-cap="' + esc(cap) + '">';
-    h += '<div class="sheet-head"><div class="sh-title"><small>맘폼 · 국어 어휘 1,000 · 세로선 단어장</small>' + esc(c.title) +
+    h += '<div class="sheet-head"><div class="sh-title"><small>맘폼 · 국어 어휘 1,000 · 세로선 단어장</small>' + esc(shownTitle) +
          (state.stage === 'all' ? '' : ' <span style="font-weight:700;color:#555">· ' + esc(state.stage) + '</span>') + '</div>' +
          '<div class="sh-meta">이름 <b class="sh-name">○○○</b><br>날짜 ____년 __월 __일</div></div>';
     h += '<div class="kv-sheet-sub"><span>' + (idx + 1) + '장 · ' + (start + 1) + '~' + end + '번</span><span>왼쪽 낱말 ↔ 오른쪽 뜻·짝</span></div>';
@@ -735,6 +747,9 @@ window.KV1000 = {"cats":[{"id":"antonyms","name":"반대말","chip":"반대말",
   function syncChips() {
     [].slice.call(elCats.querySelectorAll('[data-kv-cat]')).forEach(function (b) {
       b.setAttribute('aria-selected', b.getAttribute('data-kv-cat') === state.cat ? 'true' : 'false');
+      var cc = CATS_BY_ID[b.getAttribute('data-kv-cat')];
+      var sm = b.querySelector('small');
+      if (cc && sm) sm.textContent = state.stage === 'all' ? (cc.list.length + cc.unit) : ((cc.stageCount[state.stage] || 0) + cc.unit);
     });
     var c = catNow();
     [].slice.call(elStages.querySelectorAll('[data-kv-stage]')).forEach(function (b) {
@@ -826,6 +841,11 @@ window.KV1000 = {"cats":[{"id":"antonyms","name":"반대말","chip":"반대말",
     var mode = (q.get('tab') === 'sheet' || q.get('mode') === 'sheet') ? 'sheet' : 'card';
     var pg = parseInt(q.get('page') || '1', 10); if (!(pg >= 1)) pg = 1;
     state.page = pg;
+    if (SCOPED_STAGE) {
+      if (elStages) elStages.style.display = 'none';
+      var sb = document.getElementById('kvScopeBack');
+      if (sb) sb.hidden = false;
+    }
     syncChips();
     renderCards();
     renderSheets();

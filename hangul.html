@@ -97,7 +97,7 @@
 .hn-svg { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; z-index: 1; }
 .hn-svg text { font-family: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif; font-weight: 800; }
 .hn-svg .hn-solid { fill: #1b1b1b; stroke: none; }
-.hn-svg .hn-trace { fill: none; stroke: #a7aeb7; stroke-width: 2.6; stroke-dasharray: 7 6; stroke-linejoin: round; stroke-linecap: round; }
+.hn-svg .hn-trace { fill: none; stroke: #a7aeb7; stroke-width: 2.8; stroke-dasharray: 7 6; stroke-linejoin: round; stroke-linecap: round; font-weight: 400; font-synthesis: none; }
 .hn-svg .hn-guide { stroke: #e3d6c6; stroke-width: 1.1; stroke-dasharray: 4 5; }
 .hn-blank-tag { position: absolute; left: 2mm; top: 1.4mm; z-index: 2; font-size: 7pt; font-weight: 700; color: #b8ada0; letter-spacing: .02em; }
 .hn-foot { margin-top: 3mm; font-size: 8.6pt; color: #555; line-height: 1.5; }
@@ -141,7 +141,7 @@ body.hg-single .panel > .tabs, body.hg-single .panel > h2 { display:none !import
 .ca-svg{position:absolute;inset:0;width:100%;height:100%;z-index:1}
 .ca-svg text,.ca-word-trace text{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;font-weight:800}
 .ca-svg .c-sol{fill:#1b1b1b;stroke:none}
-.ca-svg .c-tra{fill:none;stroke:#a7aeb7;stroke-width:2.8;stroke-dasharray:7 6;stroke-linejoin:round;stroke-linecap:round}
+.ca-svg .c-tra{fill:none;stroke:#a7aeb7;stroke-width:2.8;stroke-dasharray:7 6;stroke-linejoin:round;stroke-linecap:round;font-weight:400;font-synthesis:none}
 .ca-sylls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.2mm}
 .ca-syll{display:flex;flex-direction:column;gap:.8mm;min-width:0}
 .ca-syll-tag{font-size:8.4pt;font-weight:800;color:#757575;letter-spacing:.02em;text-align:center;line-height:1.2;white-space:nowrap}
@@ -159,7 +159,7 @@ body.hg-single .panel > .tabs, body.hg-single .panel > h2 { display:none !import
 .ca-word-trace .wt-line{stroke:#bfbfbf;stroke-width:1.8}
 .ca-word-trace .wt-mid{stroke:#d6d6d6;stroke-width:1.2;stroke-dasharray:5 5}
 .ca-word-trace .wt-sol{fill:#111;stroke:none}
-.ca-word-trace .wt-tra{fill:none;stroke:#9da4ad;stroke-width:2.6;stroke-dasharray:7 6;stroke-linejoin:round;stroke-linecap:round}
+.ca-word-trace .wt-tra{fill:none;stroke:#9da4ad;stroke-width:2.6;stroke-dasharray:7 6;stroke-linejoin:round;stroke-linecap:round;font-weight:400;font-synthesis:none}
 .ca-mini{display:grid;grid-template-columns:repeat(8,1fr);row-gap:.8mm;border:1.4px solid #999;border-radius:3mm;background:#fff;padding:2.2mm 2.4mm;text-align:center}
 .ca-dot{font-size:20.5pt;font-weight:800;line-height:1.22;color:#1b1b1b}
 .ca-match{display:grid;grid-template-columns:1fr 1fr;gap:0 30mm;padding:0 4mm}
@@ -2246,7 +2246,7 @@ body.hg-single .panel > .tabs, body.hg-single .panel > h2 { display:none !import
   function cellSvg(ch, kind, size) {
     // kind: 'solid' | 'trace' | 'blank'
     var glyph = kind === 'blank' || !ch ? '' :
-      '<text class="' + (kind === 'solid' ? 'hn-solid' : 'hn-trace') + '" x="60" y="' + (size === 'small' ? 90 : 93) + '" text-anchor="middle" font-size="' + (size === 'small' ? 78 : 88) + '" textLength="' + (size === 'small' ? 74 : 84) + '" lengthAdjust="spacingAndGlyphs">' + esc(ch) + '</text>';
+      '<text class="' + (kind === 'solid' ? 'hn-solid' : 'hn-trace') + '" x="60" y="' + (size === 'small' ? 90 : 93) + '" text-anchor="middle" font-size="' + (size === 'small' ? 78 : 88) + '"' + (kind === 'solid' ? ' textLength="' + (size === 'small' ? 74 : 84) + '" lengthAdjust="spacingAndGlyphs"' : '') + '>' + esc(ch) + '</text>';
     return '<svg class="hg-trace hn-svg" viewBox="0 0 120 120" aria-hidden="true">' + glyph + '</svg>';
   }
   function renderName() {

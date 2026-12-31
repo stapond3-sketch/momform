@@ -90,6 +90,9 @@
 <style>
 /* ===== 파닉스 (시안 B: 교과서형 6단계 아코디언) · 단독 뷰 ===== */
 .single-view .course-tabs { display: none !important; }
+.ew-scope-back { margin: -4px 0 8px; text-align: right; font-size: 12px; font-weight: 700; }
+.ew-scope-back a { color: #555; text-decoration: underline; text-underline-offset: 2px; }
+.ew-scope-back[hidden] { display: none; }
 .single-view .course-head { display: none !important; }
 .ph-accs { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
 .course-block.ph-acc { padding: 0; margin-bottom: 0; overflow: hidden; }
@@ -330,6 +333,7 @@
     <div class="tool-head no-print">
       <h1 id="courseH1">기초 영단어</h1>
     </div>
+    <p class="ew-scope-back no-print" id="ewScopeBack" hidden><a href="english-words.html">전체 단계 보기 →</a></p>
 
     <p class="no-print" style="margin:0 0 12px"><a class="btn btn-sm" href="english-words-800.html">📘 초등 필수 영단어 800 — 네 줄 노트 쓰기·퀴즈 →</a></p>
 
@@ -979,12 +983,24 @@ window.PLAY_MAGIC = [{"a": "cap", "b": "cape", "koA": "모자", "koB": "망토"}
   var activeLevel = 'words';
   var NODICT = ["words"];
   var URL_TAB = (function(){ try { return new URLSearchParams(location.search).get('tab') || ''; } catch (e) { return ''; } })();
-  var SINGLE_VIEW = !!(URL_TAB && LEVELS[URL_TAB]);
+  /* forms 단계 직행(?stage=toddler·elem) — 그 단계에 맞는 탭만 보여 준다 */
+  var URL_STAGE = (function(){ try { return (new URLSearchParams(location.search).get('stage') || '').toLowerCase(); } catch (e) { return ''; } })();
+  var STAGE_TABS = { toddler: ['words'], elem: ['words', 'l3'] };
+  var SCOPE_TABS = STAGE_TABS[URL_STAGE] || null;
+  var START_TAB = (URL_TAB && LEVELS[URL_TAB] && (!SCOPE_TABS || SCOPE_TABS.indexOf(URL_TAB) >= 0)) ? URL_TAB : (SCOPE_TABS ? SCOPE_TABS[0] : 'words');
+  var SINGLE_VIEW = !SCOPE_TABS && !!(URL_TAB && LEVELS[URL_TAB]);
   var dictMode = false;
   var speed = 1.0;
   var lastTarget = '';
   var lastTargetBtn = null;
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-course-tab]'));
+  if (SCOPE_TABS) {
+    tabs.forEach(function (t) {
+      if (SCOPE_TABS.indexOf(t.getAttribute('data-course-tab')) < 0 && t.parentNode) t.parentNode.removeChild(t);
+    });
+    tabs = tabs.filter(function (t) { return SCOPE_TABS.indexOf(t.getAttribute('data-course-tab')) >= 0; });
+    var ewBack = $('ewScopeBack'); if (ewBack) ewBack.hidden = false;
+  }
   var panels = Array.prototype.slice.call(document.querySelectorAll('[data-course-panel]'));
   var sheets = Array.prototype.slice.call(document.querySelectorAll('#printArea .course-sheet'));
   var speedBtns = Array.prototype.slice.call(document.querySelectorAll('[data-speed]'));
@@ -1369,7 +1385,7 @@ window.PLAY_MAGIC = [{"a": "cap", "b": "cape", "koA": "모자", "koB": "망토"}
     document.querySelectorAll('.sh-name').forEach(function(el){ el.textContent = nm; });
   });
 
-  setLevel(SINGLE_VIEW ? URL_TAB : 'words');
+  setLevel(SINGLE_VIEW ? URL_TAB : START_TAB);
   updateSheets();
 })();
 </script>
