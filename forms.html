@@ -122,25 +122,6 @@
   .forms-hub-a { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   .forms-hub-a > .hc-a:last-child:nth-child(3n+1) { grid-column: span 2; }
 }
-/* 단계 칩 필터 · 단계별 소제목 (국어·영어·수학 허브) */
-.stage-chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 8px; }
-.stage-chips button {
-  height: 31px; padding: 0 11px; border: 1px solid #E4E4E4; border-radius: 6px;
-  background: #fff; font: inherit; font-size: 12.5px; font-weight: 800;
-  letter-spacing: -.02em; color: #555; cursor: pointer; line-height: 1;
-  -webkit-tap-highlight-color: transparent;
-  transition: background .12s ease, color .12s ease, border-color .12s ease;
-}
-.stage-chips button[aria-pressed="true"] { background: #0A0A0A; border-color: #0A0A0A; color: #fff; }
-.stage-chips button:focus-visible { outline: 2px solid #0A0A0A; outline-offset: 2px; }
-.stage-h {
-  grid-column: 1 / -1; display: flex; align-items: baseline; gap: 6px;
-  margin: 8px 2px 0; font-size: 13.5px; font-weight: 800; letter-spacing: -.02em;
-  line-height: 1.3; color: #0A0A0A;
-}
-.stage-h.is-first { margin-top: 1px; }
-.stage-h .stage-n { font-size: 11.5px; font-weight: 700; color: var(--v1-muted); letter-spacing: 0; }
-
 /* 7개 분야: 2열 모바일에서 마지막 카드가 홀로 남지 않게 전체 폭으로 */
 @media (max-width: 768px) {
   .forms-hub-a > .hc-a:last-child:nth-child(odd) { grid-column: 1 / -1; }
@@ -363,22 +344,154 @@
       </div>
     </section>
 
-    <!-- 2뎁스: 선택한 분야의 항목만 2열 그리드 -->
+    <!-- 2뎁스: 국어·수학·영어 단계 허브 (홈 index.html과 같은 2열 네모 카드) -->
+    <section id="depthStage" class="depth-view" aria-label="단계 선택" hidden>
+      <nav class="breadcrumb no-print" aria-label="위치"><a href="index.html">홈</a> <span aria-hidden="true">›</span> <a href="#">서식·학습지</a> <span aria-hidden="true">›</span> <span id="crumbHub">영어</span></nav>
+      <div class="depth-bar no-print">
+        <a class="depth-back" href="#"><span class="arr" aria-hidden="true">←</span> 전체 분야로</a>
+      </div>
+      <div class="tool-head no-print forms-head">
+        <h1 id="hubTitle">영어</h1>
+        <span class="forms-total" id="hubTotal">10종</span>
+      </div>
+<div class="cards tool-cards hub-grid" data-hub="ko" hidden>
+<a class="card hub-card" href="#ko/roadmap" data-hub="ko" data-slug="roadmap">
+  <span class="card-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5l7 3 7-3v14l-7-3z"/><path d="M11 8v11"/></svg>
+  </span>
+  <span class="card-body">
+    <span class="hub-n">0종</span>
+    <h3>국어 로드맵</h3>
+    <p>유아~수능 단계별 학습 로드맵</p>
+    <span class="go">보러 가기</span>
+  </span>
+</a>
+<a class="card hub-card" href="#ko/toddler" data-hub="ko" data-slug="toddler">
+  <span class="card-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2"/><path d="M9 9.5v.5M15 9.5v.5"/></svg>
+  </span>
+  <span class="card-body">
+    <span class="hub-n">0종</span>
+    <h3>유아</h3>
+    <p>자음·모음·기초 낱말·활동지·내 이름</p>
+    <span class="go">보러 가기</span>
+  </span>
+</a>
+<a class="card hub-card" href="#ko/elem" data-hub="ko" data-slug="elem">
+  <span class="card-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8V7a4 4 0 0 1 8 0v1"/><rect x="5" y="8" width="14" height="13" rx="3"/><path d="M9 13h6v4H9z"/></svg>
+  </span>
+  <span class="card-body">
+    <span class="hub-n">0종</span>
+    <h3>초등</h3>
+    <p>낱말 800·문장 200·받아쓰기·일기·독서록</p>
+    <span class="go">보러 가기</span>
+  </span>
+</a>
+<a class="card hub-card" href="#ko/secondary" data-hub="ko" data-slug="secondary">
+  <span class="card-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c0 1.7 2.2 3 5 3s5-1.3 5-3v-4.5"/><path d="M21 9v5"/></svg>
+  </span>
+  <span class="card-body">
+    <span class="hub-n">0종</span>
+    <h3>중등·고등·수능</h3>
+    <p>국어 어휘 1,000·속담·사자성어·맞춤법</p>
+    <span class="go">보러 가기</span>
+  </span>
+</a>
+</div>
+<div class="cards tool-cards hub-grid" data-hub="en" hidden>
+<a class="card hub-card" href="#en/roadmap" data-hub="en" data-slug="roadmap">
+  <span class="card-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5l7 3 7-3v14l-7-3z"/><path d="M11 8v11"/></svg>
+  </span>
+  <span class="card-body">
+    <span class="hub-n">0종</span>
+    <h3>로드맵·시험</h3>
+    <p>유아~수능 로드맵·토익/토플/아이엘츠/텝스</p>
+    <span class="go">보러 가기</span>
+  </span>
+</a>
+<a class="card hub-card" href="#en/toddler" data-hub="en" data-slug="toddler">
+  <span class="card-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2"/><path d="M9 9.5v.5M15 9.5v.5"/></svg>
+  </span>
+  <span class="card-body">
+    <span class="hub-n">0종</span>
+    <h3>유아</h3>
+    <p>알파벳·파닉스·영상·워크지</p>
+    <span class="go">보러 가기</span>
+  </span>
+</a>
+<a class="card hub-card" href="#en/elem" data-hub="en" data-slug="elem">
+  <span class="card-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8V7a4 4 0 0 1 8 0v1"/><rect x="5" y="8" width="14" height="13" rx="3"/><path d="M9 13h6v4H9z"/></svg>
+  </span>
+  <span class="card-body">
+    <span class="hub-n">0종</span>
+    <h3>초등</h3>
+    <p>기초 영단어·필수 800·원서 추천</p>
+    <span class="go">보러 가기</span>
+  </span>
+</a>
+<a class="card hub-card" href="#en/secondary" data-hub="en" data-slug="secondary">
+  <span class="card-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c0 1.7 2.2 3 5 3s5-1.3 5-3v-4.5"/><path d="M21 9v5"/></svg>
+  </span>
+  <span class="card-body">
+    <span class="hub-n">0종</span>
+    <h3>중등·고등·수능</h3>
+    <p>문장 패턴·리딩·반의어</p>
+    <span class="go">보러 가기</span>
+  </span>
+</a>
+</div>
+<div class="cards tool-cards hub-grid" data-hub="math" hidden>
+<a class="card hub-card hub-hero" href="#math/roadmap" data-hub="math" data-slug="roadmap">
+  <span class="card-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5l7 3 7-3v14l-7-3z"/><path d="M11 8v11"/></svg>
+  </span>
+  <span class="card-body">
+    <span class="hub-n">0종</span>
+    <h3>수학 로드맵</h3>
+    <p>유아~수능 단원별 학습 로드맵</p>
+    <span class="go">보러 가기</span>
+  </span>
+</a>
+<a class="card hub-card" href="#math/toddler" data-hub="math" data-slug="toddler">
+  <span class="card-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2"/><path d="M9 9.5v.5M15 9.5v.5"/></svg>
+  </span>
+  <span class="card-body">
+    <span class="hub-n">0종</span>
+    <h3>유아</h3>
+    <p>기초 연산·수세기·시계 보기</p>
+    <span class="go">보러 가기</span>
+  </span>
+</a>
+<a class="card hub-card" href="#math/elem" data-hub="math" data-slug="elem">
+  <span class="card-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8V7a4 4 0 0 1 8 0v1"/><rect x="5" y="8" width="14" height="13" rx="3"/><path d="M9 13h6v4H9z"/></svg>
+  </span>
+  <span class="card-body">
+    <span class="hub-n">0종</span>
+    <h3>초등</h3>
+    <p>구구단·분수·도형·단위</p>
+    <span class="go">보러 가기</span>
+  </span>
+</a>
+</div>
+    </section>
+
+    <!-- 3뎁스(또는 단일 분야): 해당 카드만 2열 그리드 -->
     <section id="depth2" class="depth-view" aria-label="분야별 서식·학습지" hidden>
-      <nav class="breadcrumb no-print" aria-label="위치"><a href="index.html">홈</a> <span aria-hidden="true">›</span> <a href="#" id="crumbUp">서식·학습지</a> <span aria-hidden="true">›</span> <span id="crumbCat">국어</span></nav>
+      <nav class="breadcrumb no-print" aria-label="위치"><a href="index.html">홈</a> <span aria-hidden="true">›</span> <a href="#" id="crumbUp">서식·학습지</a> <span aria-hidden="true">›</span> <span id="crumbCat">국어</span><span id="crumbSep2" aria-hidden="true" hidden>›</span><span id="crumbStage" hidden></span></nav>
       <div class="depth-bar no-print">
         <a class="depth-back" id="backLink" href="#"><span class="arr" aria-hidden="true">←</span> 전체 분야로</a>
       </div>
       <div class="tool-head no-print forms-head">
         <h1 id="catTitle">국어</h1>
         <span class="forms-total" id="catTotal">17종</span>
-      </div>
-      <div class="stage-chips no-print" id="stageChips" role="group" aria-label="단계 선택" hidden>
-        <button type="button" data-stage="all" aria-pressed="true">전체</button>
-        <button type="button" data-stage="baby" aria-pressed="false">유아</button>
-        <button type="button" data-stage="elem" aria-pressed="false">초등</button>
-        <button type="button" data-stage="mid" aria-pressed="false">중등</button>
-        <button type="button" data-stage="high" aria-pressed="false">고등·수능</button>
       </div>
 <div class="cards tool-cards" id="toolGrid">
 <a class="card card-compact card-half" href="exp.html" data-cat="forms" data-subgroup="form">
@@ -448,7 +561,6 @@
           </span>
         </a>
 
-<h2 class="stage-h" data-stage-h data-hub="ko" data-group="roadmap" hidden>🗺️ 로드맵<span class="stage-n"></span></h2>
 <a class="card card-compact card-half" href="korean-roadmap.html" data-cat="forms" data-subgroup="ko" data-group="roadmap" data-stages="baby,elem,mid,high">
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M6 16c0-6.5 12-2 12-8"/></svg>
@@ -461,7 +573,6 @@
           </span>
         </a>
 
-<h2 class="stage-h" data-stage-h data-hub="ko" data-group="baby" hidden>🧸 유아<span class="stage-n"></span></h2>
 <a class="card card-compact card-half" href="hangul.html?tab=cons" data-cat="forms" data-subgroup="ko" data-group="baby" data-stages="baby">
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L18 10l-4-4L4 16z"/><path d="m13 7 4 4"/><path d="M4 20h16"/></svg>
@@ -518,7 +629,6 @@
           </span>
         </a>
 
-<h2 class="stage-h" data-stage-h data-hub="ko" data-group="elem" hidden>🎒 초등<span class="stage-n"></span></h2>
 <a class="card card-compact card-half" href="korean-words.html" data-cat="forms" data-subgroup="ko" data-group="elem" data-stages="baby,elem">
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="6" height="6" rx="1.2"/><rect x="11" y="4" width="6" height="6" rx="1.2"/><rect x="3" y="12" width="6" height="6" rx="1.2"/><path d="M13.4 18l4.6-4.6 2.6 2.6-4.6 4.6-3.3.7z"/></svg>
@@ -619,7 +729,6 @@
           </span>
         </a>
 
-<h2 class="stage-h" data-stage-h data-hub="ko" data-group="midhigh" hidden>📚 중등·고등·수능<span class="stage-n"></span></h2>
 <a class="card card-compact card-half" href="korean-vocab.html" data-cat="forms" data-subgroup="ko" data-group="midhigh" data-stages="elem,mid,high">
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h12M12 4l4 4-4 4"/><path d="M20 16H8M12 12l-4 4 4 4"/></svg>
@@ -643,7 +752,6 @@
           </span>
         </a>
 
-<h2 class="stage-h" data-stage-h data-hub="en" data-group="roadmap" hidden>🗺️ 로드맵 &amp; 시험<span class="stage-n"></span></h2>
 <a class="card card-compact card-half" href="english-roadmap.html" data-cat="forms" data-subgroup="en" data-group="roadmap" data-stages="baby,elem,mid,high">
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5l7 3 7-3v14l-7-3z"/><path d="M11 8v11"/></svg>
@@ -667,7 +775,6 @@
           </span>
         </a>
 
-<h2 class="stage-h" data-stage-h data-hub="en" data-group="baby" hidden>🧸 유아<span class="stage-n"></span></h2>
 <a class="card card-compact card-half" href="english-phonics.html" data-cat="forms" data-subgroup="en" data-group="baby" data-stages="baby,elem">
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 12 5l7 14"/><path d="M8 14h8"/></svg>
@@ -691,7 +798,6 @@
           </span>
         </a>
 
-<h2 class="stage-h" data-stage-h data-hub="en" data-group="elem" hidden>🎒 초등<span class="stage-n"></span></h2>
 <a class="card card-compact card-half" href="english-words.html" data-cat="forms" data-subgroup="en" data-group="elem" data-stages="baby,elem,mid,high">
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7z"/><path d="M7 9h3M14 9h3"/></svg>
@@ -737,7 +843,6 @@
           </span>
         </a>
 
-<h2 class="stage-h" data-stage-h data-hub="en" data-group="midhigh" hidden>📚 중등·고등·수능<span class="stage-n"></span></h2>
 <a class="card card-compact card-half" href="english-reading.html" data-cat="forms" data-subgroup="en" data-group="midhigh" data-stages="elem,mid,high">
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-7l-4 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 9h8M8 12h5"/></svg>
@@ -761,7 +866,6 @@
           </span>
         </a>
 
-<h2 class="stage-h" data-stage-h data-hub="math" data-group="roadmap" hidden>🗺️ 로드맵<span class="stage-n"></span></h2>
 <a class="card card-compact card-half" href="math-roadmap.html" data-cat="forms" data-subgroup="math" data-group="roadmap" data-stages="baby,elem,mid,high">
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5l7 3 7-3v14l-7-3z"/><path d="M11 8v11"/></svg>
@@ -774,7 +878,6 @@
           </span>
         </a>
 
-<h2 class="stage-h" data-stage-h data-hub="math" data-group="baby" hidden>🧸 유아<span class="stage-n"></span></h2>
 <a class="card card-compact card-half" href="math-basic.html" data-cat="forms" data-subgroup="math" data-group="baby" data-stages="baby,elem">
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 7h8"/><path d="M8 11h2M14 11h2M8 15h2M14 15h2M8 19h2M14 19h2"/></svg>
@@ -798,7 +901,6 @@
           </span>
         </a>
 
-<h2 class="stage-h" data-stage-h data-hub="math" data-group="elem" hidden>🎒 초등<span class="stage-n"></span></h2>
 <a class="card card-compact card-half" href="math-times.html" data-cat="forms" data-subgroup="math" data-group="elem" data-stages="elem">
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.6"/><rect x="13" y="3" width="8" height="8" rx="1.6"/><rect x="3" y="13" width="8" height="8" rx="1.6"/><path d="M17 13v8M13 17h8"/></svg>
@@ -972,24 +1074,29 @@
   var CATS = ['form', 'ko', 'en', 'math', 'think', 'science', 'color'];
   var TITLES = { form: '생활 서식', ko: '국어', en: '영어', math: '수학', think: '한자·사고력', science: '과학·영상', color: '색칠·종이접기' };
   var HUBS = ['ko', 'en', 'math'];
-  var STAGES = ['all', 'baby', 'elem', 'mid', 'high'];
+  var SLUGS = ['roadmap', 'toddler', 'elem', 'secondary'];
+  var SLUG_GROUP = { roadmap: 'roadmap', toddler: 'baby', elem: 'elem', secondary: 'midhigh' };
+  var QUERY_SLUG = { baby: 'toddler', elem: 'elem', mid: 'secondary', high: 'secondary' };
+  var BACK_LABEL = { ko: '국어로', en: '영어로', math: '수학으로' };
+
   var d1 = document.getElementById('depth1');
+  var dStage = document.getElementById('depthStage');
   var d2 = document.getElementById('depth2');
   var grid = document.getElementById('toolGrid');
   var cards = Array.prototype.slice.call(grid.querySelectorAll('.card-compact'));
-  var heads = Array.prototype.slice.call(grid.querySelectorAll('.stage-h'));
-  var chipsBar = document.getElementById('stageChips');
-  var chipBtns = chipsBar ? Array.prototype.slice.call(chipsBar.querySelectorAll('button[data-stage]')) : [];
+  var stageCards = Array.prototype.slice.call(document.querySelectorAll('#depthStage .hub-card'));
+  var hubGrids = Array.prototype.slice.call(document.querySelectorAll('#depthStage .hub-grid'));
   var baseTitle = document.title;
-  var last = null;
   var inited = false;
-  var stage = 'all';
+  var lastView = null;
 
   /* 개수 pill · 총계(49종)는 실제 카드 수에서 계산한다 */
-  var counts = {};
+  var counts = {}, gcounts = {};
   cards.forEach(function (c) {
     var k = c.getAttribute('data-subgroup');
+    var g = c.getAttribute('data-group');
     if (k) counts[k] = (counts[k] || 0) + 1;
+    if (k && g) gcounts[k + '/' + g] = (gcounts[k + '/' + g] || 0) + 1;
   });
   var total = cards.length;
   var totalEl = document.getElementById('formsTotal');
@@ -1001,93 +1108,114 @@
   baseTitle = baseTitle.replace(/\d+종/, total + '종');
   document.title = baseTitle;
 
-  function stageFromURL() {
-    try {
-      var s = new URLSearchParams(location.search).get('stage');
-      return STAGES.indexOf(s) >= 0 ? s : 'all';
-    } catch (e) { return 'all'; }
+  /* 단계 허브 카드의 N종 배지 = 실제 하위 화면에 나오는 카드 수 */
+  stageCards.forEach(function (a) {
+    var hub = a.getAttribute('data-hub');
+    var slug = a.getAttribute('data-slug');
+    var n = gcounts[hub + '/' + SLUG_GROUP[slug]] || 0;
+    var pill = a.querySelector('.hub-n');
+    if (pill) pill.textContent = n + '종';
+  });
+
+  function parseHash() {
+    var key = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+    var parts = key.split('/');
+    var cat = CATS.indexOf(parts[0]) >= 0 ? parts[0] : '';
+    var slug = '';
+    if (cat && HUBS.indexOf(cat) >= 0 && parts[1] && SLUGS.indexOf(parts[1]) >= 0) {
+      if (gcounts[cat + '/' + SLUG_GROUP[parts[1]]]) slug = parts[1];
+    }
+    return { cat: cat, slug: slug };
   }
-  function writeStageURL() {
-    if (!window.history || !history.replaceState) return;
-    var q = stage !== 'all' ? '?stage=' + stage : '';
-    var h = location.hash && location.hash !== '#' ? location.hash : '';
-    try { history.replaceState(null, '', location.pathname + q + h); } catch (e) {}
+  function stageLabel(cat, slug) {
+    for (var i = 0; i < stageCards.length; i++) {
+      var a = stageCards[i];
+      if (a.getAttribute('data-hub') === cat && a.getAttribute('data-slug') === slug) {
+        var h = a.querySelector('h3');
+        return h ? h.textContent : '';
+      }
+    }
+    return '';
   }
-  function setChips() {
-    chipBtns.forEach(function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-stage') === stage ? 'true' : 'false');
-    });
+  function setBack(label) {
+    var b = document.getElementById('backLink');
+    if (b) b.innerHTML = '<span class="arr" aria-hidden="true">←</span> ' + label;
+  }
+  function show(which) {
+    d1.hidden = which !== 'd1';
+    dStage.hidden = which !== 'hub';
+    d2.hidden = which !== 'list';
   }
 
   function apply() {
-    var key = decodeURIComponent((location.hash || '').replace(/^#/, ''));
-    var cat = CATS.indexOf(key) >= 0 ? key : '';
-    var catChanged = cat !== last;
+    var r = parseHash();
     if (!inited) {
       inited = true;
-      stage = stageFromURL();
-      last = cat;
-      catChanged = false;
-    } else if (catChanged) {
-      last = cat;
-      stage = 'all';
-      if (stageFromURL() !== 'all') writeStageURL();
+      if (r.cat && HUBS.indexOf(r.cat) >= 0 && !r.slug) {
+        var q = '';
+        try { q = new URLSearchParams(location.search).get('stage') || ''; } catch (e) {}
+        var qs = QUERY_SLUG[q] || '';
+        if (qs && gcounts[r.cat + '/' + SLUG_GROUP[qs]]) {
+          try { history.replaceState(null, '', location.pathname + '#' + r.cat + '/' + qs); } catch (e) {}
+          r = parseHash();
+        }
+      }
+      if (location.search && r.cat && HUBS.indexOf(r.cat) >= 0) {
+        try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+      }
     }
+    var cat = r.cat, slug = r.slug;
+    var viewKey = cat + '/' + slug;
+    var hubView = cat && HUBS.indexOf(cat) >= 0;
+
     if (!cat) {
-      d2.hidden = true; d1.hidden = false;
-      if (chipsBar) chipsBar.hidden = true;
-      heads.forEach(function (h) { h.hidden = true; });
+      show('d1');
       document.title = baseTitle;
-      return;
+    } else if (hubView && !slug) {
+      show('hub');
+      hubGrids.forEach(function (g) { g.hidden = g.getAttribute('data-hub') !== cat; });
+      document.getElementById('hubTitle').textContent = TITLES[cat];
+      document.getElementById('hubTotal').textContent = (counts[cat] || 0) + '종';
+      document.getElementById('crumbHub').textContent = TITLES[cat];
+      document.title = TITLES[cat] + ' (' + (counts[cat] || 0) + '종) — 서식·학습지 | 맘폼';
+    } else {
+      show('list');
+      var group = hubView ? SLUG_GROUP[slug] : '';
+      var n = 0;
+      cards.forEach(function (c) {
+        var on = c.getAttribute('data-subgroup') === cat && (!group || c.getAttribute('data-group') === group);
+        c.classList.toggle('hidden', !on);
+        if (on) n++;
+      });
+      document.getElementById('catTotal').textContent = n + '종';
+      document.getElementById('crumbCat').textContent = TITLES[cat];
+      var sep = document.getElementById('crumbSep2');
+      var cr = document.getElementById('crumbStage');
+      var back = document.getElementById('backLink');
+      if (hubView) {
+        var label = stageLabel(cat, slug);
+        sep.hidden = false; cr.hidden = false; cr.textContent = label;
+        document.getElementById('catTitle').textContent = TITLES[cat] + ' · ' + label;
+        back.setAttribute('href', '#' + cat);
+        setBack(BACK_LABEL[cat] || (TITLES[cat] + '로'));
+        document.title = TITLES[cat] + ' ' + label + ' (' + n + '종) — 서식·학습지 | 맘폼';
+      } else {
+        sep.hidden = true; cr.hidden = true; cr.textContent = '';
+        document.getElementById('catTitle').textContent = TITLES[cat];
+        back.setAttribute('href', '#');
+        setBack('전체 분야로');
+        document.title = TITLES[cat] + ' (' + n + '종) — 서식·학습지 | 맘폼';
+      }
     }
-    var isHub = HUBS.indexOf(cat) >= 0;
-    var n = 0;
-    var visGroup = {};
-    cards.forEach(function (c) {
-      var inCat = c.getAttribute('data-subgroup') === cat;
-      var on = inCat;
-      if (inCat) n++;
-      if (inCat && isHub && stage !== 'all') {
-        on = (c.getAttribute('data-stages') || '').split(',').indexOf(stage) >= 0;
-      }
-      c.classList.toggle('hidden', !on);
-      if (on && isHub) {
-        var g = c.getAttribute('data-group');
-        if (g) visGroup[g] = (visGroup[g] || 0) + 1;
-      }
-    });
-    if (chipsBar) chipsBar.hidden = !isHub;
-    var firstHead = true;
-    heads.forEach(function (h) {
-      var cnt = (h.getAttribute('data-hub') === cat && visGroup[h.getAttribute('data-group')]) || 0;
-      h.hidden = !cnt;
-      if (cnt) {
-        var nn = h.querySelector('.stage-n');
-        if (nn) nn.textContent = cnt;
-        h.classList.toggle('is-first', firstHead);
-        firstHead = false;
-      }
-    });
-    setChips();
-    document.getElementById('catTitle').textContent = TITLES[cat];
-    document.getElementById('catTotal').textContent = n + '종';
-    document.getElementById('crumbCat').textContent = TITLES[cat];
-    d1.hidden = true; d2.hidden = false;
-    document.title = TITLES[cat] + ' (' + n + '종) — 서식·학습지 | 맘폼';
-    if (catChanged && window.scrollY) window.scrollTo(0, 0);
+    if (viewKey !== lastView) {
+      if (lastView !== null && window.scrollY) window.scrollTo(0, 0);
+      lastView = viewKey;
+    }
   }
-  chipBtns.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var s = b.getAttribute('data-stage');
-      if (STAGES.indexOf(s) < 0 || s === stage) return;
-      stage = s;
-      writeStageURL();
-      apply();
-    });
-  });
   window.addEventListener('hashchange', apply);
   apply();
 })();
 </script>
+
 </body>
 </html>
