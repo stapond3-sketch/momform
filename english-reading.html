@@ -563,6 +563,12 @@
     dictBtn.setAttribute('aria-pressed', 'false');
     dictBtn.classList.toggle('hidden', NODICT.indexOf(lv) >= 0);
     tabs.forEach(function(t){ t.setAttribute('aria-selected', t.getAttribute('data-course-tab') === lv ? 'true' : 'false'); });
+    /* 단계 직행(?level=) 시 활성 탭이 가로 스크롤 안에 보이도록 가운데로 맞춘다 */
+    var actTab = tabs.filter(function(t){ return t.getAttribute('data-course-tab') === lv; })[0];
+    if (actTab && actTab.parentNode && actTab.parentNode.scrollWidth > actTab.parentNode.clientWidth + 1) {
+      var pr = actTab.parentNode.getBoundingClientRect(), ar = actTab.getBoundingClientRect();
+      actTab.parentNode.scrollLeft += (ar.left - pr.left) - (pr.width - ar.width) / 2;
+    }
     panels.forEach(function(p){ p.classList.toggle('hidden', p.getAttribute('data-course-panel') !== lv); });
     applySingleMeta(lv);
     if (SINGLE_VIEW && document.body) document.body.classList.add('single-view');
