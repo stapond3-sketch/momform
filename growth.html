@@ -190,6 +190,9 @@ a.gm-tab:hover{color:#0A0A0A;}
 button.gm-tab{cursor:pointer;}
 .gm-card,.gm-myth{cursor:pointer;}
 .gm-move-card .gm-badge{white-space:normal;line-height:1.25;}
+.gm-move-card{padding:8px 9px 7px;}
+.gm-thumb{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:9px;background:#F9F5F0;border:1px solid #F1EDE6;}
+.gm-modal .gm-move-img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:#F9F5F0;border:1px solid #F1EDE6;margin:8px 0 10px;}
 .gm-card:active,.gm-myth:active{background:#FAFAFA;}
 .gm-card.is-picked{border-color:#0A0A0A;box-shadow:inset 0 0 0 1px #0A0A0A;}
 .gm-card:focus-visible,.gm-myth:focus-visible,.gm-tab:focus-visible,.gm-chip:focus-visible{outline:2px solid #0A0A0A;outline-offset:2px;}
@@ -481,6 +484,7 @@ main.gm .gr-myths{grid-template-columns:repeat(2,minmax(0,1fr));}
       
       <div class="gm-grid" style="margin-top:10px">
 <article class="gm-card gm-move-card" data-gm-modal="move-1" role="button" tabindex="0" aria-haspopup="dialog" aria-label="기지개 쭉쭉 자세히 보기">
+        <img class="gm-thumb" src="assets/img/growth/growth_ex_1.webp" width="800" height="600" loading="lazy" decoding="async" alt="기지개 쭉쭉 일러스트">
         <p class="gm-cat">전신·척추·어깨</p>
         <h3 class="gm-name">1. 기지개 쭉쭉</h3>
         <div class="gm-badges"><span class="gm-badge">10초 유지 × 3회</span></div>
@@ -488,6 +492,7 @@ main.gm .gr-myths{grid-template-columns:repeat(2,minmax(0,1fr));}
         <span class="gm-more">자세히 보기<i>›</i></span>
       </article>
 <article class="gm-card gm-move-card" data-gm-modal="move-2" role="button" tabindex="0" aria-haspopup="dialog" aria-label="코브라 자세 자세히 보기">
+        <img class="gm-thumb" src="assets/img/growth/growth_ex_2.webp" width="800" height="600" loading="lazy" decoding="async" alt="코브라 자세 일러스트">
         <p class="gm-cat">등·복부·가슴</p>
         <h3 class="gm-name">2. 코브라 자세</h3>
         <div class="gm-badges"><span class="gm-badge">10~20초 유지 × 2~3회</span></div>
@@ -495,6 +500,7 @@ main.gm .gr-myths{grid-template-columns:repeat(2,minmax(0,1fr));}
         <span class="gm-more">자세히 보기<i>›</i></span>
       </article>
 <article class="gm-card gm-move-card" data-gm-modal="move-3" role="button" tabindex="0" aria-haspopup="dialog" aria-label="고양이 기지개 (고양이-소 자세) 자세히 보기">
+        <img class="gm-thumb" src="assets/img/growth/growth_ex_3.webp" width="800" height="600" loading="lazy" decoding="async" alt="고양이 기지개 (고양이-소 자세) 일러스트">
         <p class="gm-cat">척추·등·어깨</p>
         <h3 class="gm-name">3. 고양이 기지개 (고양이-소 자세)</h3>
         <div class="gm-badges"><span class="gm-badge">천천히 6~8회</span></div>
@@ -502,6 +508,7 @@ main.gm .gr-myths{grid-template-columns:repeat(2,minmax(0,1fr));}
         <span class="gm-more">자세히 보기<i>›</i></span>
       </article>
 <article class="gm-card gm-move-card" data-gm-modal="move-4" role="button" tabindex="0" aria-haspopup="dialog" aria-label="개구리 점프 자세히 보기">
+        <img class="gm-thumb" src="assets/img/growth/growth_ex_4.webp" width="800" height="600" loading="lazy" decoding="async" alt="개구리 점프 일러스트">
         <p class="gm-cat">다리·엉덩이·전신</p>
         <h3 class="gm-name">4. 개구리 점프</h3>
         <div class="gm-badges"><span class="gm-badge">3~5회 × 2세트</span></div>
@@ -509,6 +516,7 @@ main.gm .gr-myths{grid-template-columns:repeat(2,minmax(0,1fr));}
         <span class="gm-more">자세히 보기<i>›</i></span>
       </article>
 <article class="gm-card gm-move-card" data-gm-modal="move-5" role="button" tabindex="0" aria-haspopup="dialog" aria-label="제자리 줄넘기 (또는 제자리 뛰기) 자세히 보기">
+        <img class="gm-thumb" src="assets/img/growth/growth_ex_5.webp" width="800" height="600" loading="lazy" decoding="async" alt="제자리 줄넘기 (또는 제자리 뛰기) 일러스트">
         <p class="gm-cat">심폐·다리·발목</p>
         <h3 class="gm-name">5. 제자리 줄넘기 (또는 제자리 뛰기)</h3>
         <div class="gm-badges"><span class="gm-badge">10~15초 × 2~3회</span></div>
@@ -516,6 +524,7 @@ main.gm .gr-myths{grid-template-columns:repeat(2,minmax(0,1fr));}
         <span class="gm-more">자세히 보기<i>›</i></span>
       </article>
 <article class="gm-card gm-move-card" data-gm-modal="move-6" role="button" tabindex="0" aria-haspopup="dialog" aria-label="벽 밀기 (종아리 스트레칭) 자세히 보기">
+        <img class="gm-thumb" src="assets/img/growth/growth_ex_6.webp" width="800" height="600" loading="lazy" decoding="async" alt="벽 밀기 (종아리 스트레칭) 일러스트">
         <p class="gm-cat">종아리·아킬레스건</p>
         <h3 class="gm-name">6. 벽 밀기 (종아리 스트레칭)</h3>
         <div class="gm-badges"><span class="gm-badge">좌우 15~20초 × 2회</span></div>
@@ -523,6 +532,7 @@ main.gm .gr-myths{grid-template-columns:repeat(2,minmax(0,1fr));}
         <span class="gm-more">자세히 보기<i>›</i></span>
       </article>
 <article class="gm-card gm-move-card" data-gm-modal="move-7" role="button" tabindex="0" aria-haspopup="dialog" aria-label="철봉 매달리기 자세히 보기">
+        <img class="gm-thumb" src="assets/img/growth/growth_ex_7.webp" width="800" height="600" loading="lazy" decoding="async" alt="철봉 매달리기 일러스트">
         <p class="gm-cat">어깨·등·악력·척추</p>
         <h3 class="gm-name">7. 철봉 매달리기</h3>
         <div class="gm-badges"><span class="gm-badge">5~10초 × 2~3회</span></div>
@@ -530,6 +540,7 @@ main.gm .gr-myths{grid-template-columns:repeat(2,minmax(0,1fr));}
         <span class="gm-more">자세히 보기<i>›</i></span>
       </article>
 <article class="gm-card gm-move-card" data-gm-modal="move-8" role="button" tabindex="0" aria-haspopup="dialog" aria-label="발목·무릎 마사지 자세히 보기">
+        <img class="gm-thumb" src="assets/img/growth/growth_ex_8.webp" width="800" height="600" loading="lazy" decoding="async" alt="발목·무릎 마사지 일러스트">
         <p class="gm-cat">발목·종아리·무릎 주변</p>
         <h3 class="gm-name">8. 발목·무릎 마사지</h3>
         <div class="gm-badges"><span class="gm-badge">좌우 1~2분</span></div>
@@ -871,6 +882,7 @@ window.__GM__ = {"page": "growth", "kdris": {"12": {"label": "1~2세", "zinc": [
   function buildMove(mv) {
     var h = '<p class="gm-modal-cat">운동 · ' + esc(mv.part) + '</p>';
     h += '<h2 id="gmModalTitle">' + esc(mv.n) + '. ' + esc(mv.h3) + '</h2>';
+    h += '<img class="gm-move-img" src="assets/img/growth/growth_ex_' + esc(mv.n) + '.webp" width="800" height="600" loading="lazy" decoding="async" alt="' + esc(mv.h3) + ' 일러스트">';
     h += '<p class="gm-modal-price">⏱ ' + esc(mv.reps) + '</p>';
     h += '<p>' + esc(mv.how) + '</p>';
     h += '<div class="gm-factbox"><span class="gm-fact-k">⚠️ 주의</span><p>' + esc(mv.caution.replace(/^⚠️\s*/, '')) + '</p></div>';
