@@ -248,7 +248,7 @@ for u in KO_ORDER:
             if kvm:
                 kvd = json.loads(kvm.group(1))
                 add('국어 어휘 1,000 — 반대말·비슷한말·높임말·흉내내는 말·헷갈리는 말 세로선 단어장·듣기 카드', '학습지·색칠', 'korean-vocab.html',
-                    '5갈래 × 200 = 1,000항목 · 실력에 맞게 재분류한 초등·중등·고등 · 한국어 듣기 카드·예문 보기·아는 단어 체크 · A4 세로선 단어장',
+                    '5갈래 × 200 = 1,000항목 · 국립국어원 어휘 등급 기준 초등 846·중등 106·고등 48 · 한국어 듣기 카드·예문 보기·아는 단어 체크 · A4 세로선 단어장',
                     '국어 어휘 1,000, 국어 어휘, 반대말, 비슷한말, 높임말, 낮춤말, 흉내내는 말, 의성어, 의태어, 헷갈리는 말, 헷갈리는 맞춤법, 초등 어휘, 중등 어휘, 고등 어휘, 세로선 단어장')
                 for c in kvd['cats']:
                     cid = c['id']
@@ -259,6 +259,8 @@ for u in KO_ORDER:
                         ', '.join([c['name'], c['title'], '국어 어휘 1,000', '국어 어휘', '세로선 단어장']))
                     for param, stage in (('elem', '초등'), ('mid', '중등'), ('high', '고등')):
                         n = sum(1 for it in c['items'] if it[3 if cid == 'mimetics' else 2] == stage)
+                        if n == 0:
+                            continue
                         add('%s · %s %d — 국어 어휘 1,000' % (c['name'], stage, n), '학습지·색칠',
                             'korean-vocab.html?cat=%s&stage=%s' % (cid, param),
                             '%s 중 %s %d항목 · 듣기 카드·세로선 단어장' % (c['title'], stage, n),
