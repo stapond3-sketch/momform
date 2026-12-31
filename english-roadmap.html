@@ -152,6 +152,9 @@
 .rm-top { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 12.5px; }
 .rm-top label { flex: none; font-weight: 800; color: var(--v1-muted, #757575); white-space: nowrap; }
 .rm-top input { flex: 1 1 auto; max-width: 190px; min-width: 0; padding: 5px 9px; font-size: 13px; border-radius: 6px; }
+.ebs-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1.4mm 1.6mm; margin: 2.6mm 0 0; }
+.ebs-row-t { font-size: 8.6pt; font-weight: 800; color: #555; margin-right: .4mm; }
+.ebs-row a { display: inline-block; border: 1px solid #bdbdbd; border-radius: 999px; padding: .2mm 2.6mm; font-size: 8.6pt; font-weight: 700; color: #222; line-height: 1.55; text-decoration: none; background: #fff; }
 @media screen and (max-width: 640px) {
   .rm-top { margin-bottom: 8px; }
   .rm-top input { font-size: 16px; min-height: 36px; padding: 4px 9px; max-width: 168px; }
@@ -161,6 +164,9 @@
   .rm-tip { font-size: 10.5px; }
   .rm-sec h3 { font-size: 12.5px; }
   .rm-foot { font-size: 9.5px; }
+  .ebs-row { gap: 5px 6px; margin-top: 8px; }
+  .ebs-row-t { font-size: 10px; }
+  .ebs-row a { font-size: 10.5px; padding: 2px 9px; }
 }
 </style>
 </head>
@@ -340,15 +346,19 @@
 <div class="table-scroll"><table class="rd-table">
 <thead><tr><th>학년</th><th>이 시기에 배우는 것</th><th>맘폼 학습지</th></tr></thead>
 <tbody>
-<tr><td class="rd-age">유아<br>만 3~7세</td><td data-label="이 시기에 배우는 것">알파벳 대·소문자 모양과 이름, 알파벳 음가(파닉스 첫걸음) A~Z, 기초 낱말(apple·cat…), 짧은 인사·지시어 듣고 따라 말하기</td><td data-label="맘폼 학습지">알파벳·파닉스(알파벳 밀어서 듣기 · A~Z 쓰기 · 파닉스 1~2단계) · 기초 영단어 52개</td></tr>
-<tr><td class="rd-age">초1</td><td data-label="이 시기에 배우는 것">파닉스 단모음(CVC: cat·pen·pig·dog·sun), 사이트 워드(the·is·and…), 짧은 패턴 문장(I like ~ · This is a ~), 알파벳 쓰기</td><td data-label="맘폼 학습지">알파벳·파닉스(파닉스 2~3단계) · 기초 영단어(사이트 워드 50개)</td></tr>
-<tr><td class="rd-age">초2</td><td data-label="이 시기에 배우는 것">장모음(매직 e)·이중자음·이중모음·R모음, 사이트 워드, 패턴 문장 5종, 기초 회화(인사·소개·좋아하는 것)</td><td data-label="맘폼 학습지">알파벳·파닉스(파닉스 4~5단계) · 문장 패턴·리딩(4단계)</td></tr>
-<tr><td class="rd-age">초3</td><td data-label="이 시기에 배우는 것">파닉스 문장 읽기(84문장), 패턴 문장 따라쓰기·리딩 지문, be동사·일반동사 현재시제, 기초 어휘 확장</td><td data-label="맘폼 학습지">문장 패턴·리딩(4~5단계) · 영어 영상 추천·워크지</td></tr>
-<tr><td class="rd-age">초4</td><td data-label="이 시기에 배우는 것">기초 문법(be동사·시제·조동사), 짧은 독해 지문, 일상 회화 표현, 영어 영상·원서 읽기 시작</td><td data-label="맘폼 학습지">문장 패턴·리딩(5단계) · 영어 영상·워크지 · 영어 원서 추천 Step 1~2</td></tr>
-<tr><td class="rd-age">초5</td><td data-label="이 시기에 배우는 것">문법 다지기(문장 형식·to부정사·동명사), 리딩 지문 독해, 어휘·어원(접두사·어근), 원서 읽기</td><td data-label="맘폼 학습지">문장 패턴·리딩(5~6단계) · 기초 영단어(어원·단어짝) · 원서 독서 체크리스트</td></tr>
-<tr><td class="rd-age">초6</td><td data-label="이 시기에 배우는 것">중급 문법·독해(관계사·분사·수동태), 교양 지문, 영어 원서 66권 로드맵, 반의어·유의어 어휘</td><td data-label="맘폼 학습지">문장 패턴·리딩(6단계) · 영어 원서 추천 · 영단어 반의어</td></tr>
+<tr><td class="rd-age">유아<br>만 3~7세</td><td data-label="이 시기에 배우는 것">알파벳 대·소문자 모양과 이름, 알파벳 음가 A~Z(EBS Touch! 파닉스 — A,B → … → Y,Z, 모음 복습), 기초 낱말(apple·cat…), 짧은 인사·지시어 듣고 따라 말하기</td><td data-label="맘폼 학습지">알파벳·파닉스(알파벳 밀어서 듣기 · A~Z 쓰기 · 파닉스 1~2단계) · 기초 영단어 52개</td></tr>
+<tr><td class="rd-age">초1</td><td data-label="이 시기에 배우는 것">파닉스 — 헷갈리는 자음(F,P · L,R · D,T · B,V), 짧은 모음 word family(at·ap, an·ag, ad·ig, it·ip, og·op, ug·ut, un·up, en·et, ed·el, eg·ck), 사이트 워드(the·is·and…), 짧은 패턴 문장(I like ~ · This is a ~), 알파벳 쓰기</td><td data-label="맘폼 학습지">알파벳·파닉스(파닉스 2~3단계) · 기초 영단어(사이트 워드 50개)</td></tr>
+<tr><td class="rd-age">초2</td><td data-label="이 시기에 배우는 것">파닉스 — 자음군(st·sl, sm·sn, sp·sw, sk·sc, bl·cl, fl·gl, pl·br, cr·dr, gr·tr, fr·pr), digraph(ch·sh, wh·th), 어미(kn·es, ng·ft, lk·lt, mp·nd, nk·nt, ly, ed), 까다로운 발음 ①② / 장모음(매직 e)·이중모음·R모음(맘폼 파닉스 4~5단계), 사이트 워드, 패턴 문장 5종, 기초 회화(인사·소개·좋아하는 것)</td><td data-label="맘폼 학습지">알파벳·파닉스(파닉스 4~5단계) · 문장 패턴·리딩(4단계)</td></tr>
+<tr><td class="rd-age">초3</td><td data-label="이 시기에 배우는 것">EBS Step by Step LEVEL1(초3) — be동사 현재시제, 일반동사 현재시제, 부정문, 의문문, 주격·목적격·소유격 인칭대명사, 시간·위치·방향 전치사, 등위접속사, 이유·결과 접속사<br>파닉스 문장 읽기(84문장), 패턴 문장 따라쓰기·리딩 지문, 기초 어휘 확장</td><td data-label="맘폼 학습지">문장 패턴·리딩(4~5단계) · 영어 영상 추천·워크지</td></tr>
+<tr><td class="rd-age">초4</td><td data-label="이 시기에 배우는 것">EBS Step by Step LEVEL2(초4) — 과거시제(부정문·의문문), 미래시제, 조동사 can·may·should·must·have to, 시간·위치·주요 전치사, 부사절 접속사 ①②<br>짧은 독해 지문, 일상 회화 표현, 영어 영상·원서 읽기 시작</td><td data-label="맘폼 학습지">문장 패턴·리딩(5단계) · 영어 영상·워크지 · 영어 원서 추천 Step 1~2</td></tr>
+<tr><td class="rd-age">초5</td><td data-label="이 시기에 배우는 것">EBS Step by Step LEVEL3(초5) — 현재진행형, 과거진행형, 형용사, 수량형용사 ①②, 부사, 빈도부사, 비교급, 최상급, 명령문, 의문사 의문문 ①②③<br>리딩 지문 독해, 어휘·어원(접두사·어근), 원서 읽기</td><td data-label="맘폼 학습지">문장 패턴·리딩(5~6단계) · 기초 영단어(어원·단어짝) · 원서 독서 체크리스트</td></tr>
+<tr><td class="rd-age">초6</td><td data-label="이 시기에 배우는 것">EBS Step by Step LEVEL4(초6) — 지시대명사, 부정대명사, how 의문문, 의문문, to부정사의 명사적·형용사적·부사적 용법, 동명사 1·2, 제안문, 감탄문, that 명사절<br>교양 지문, 영어 원서 66권 로드맵, 반의어·유의어 어휘</td><td data-label="맘폼 학습지">문장 패턴·리딩(6단계) · 영어 원서 추천 · 영단어 반의어</td></tr>
 </tbody></table></div>
-<p class="rm-foot">※ 초등 영어는 학교 교육과정(2022 개정: 공통영어 계열)의 큰 흐름에 맞춰 파닉스→낱말→문장→문법·독해 순서로 묶었어요. 학년 배치는 학교·학원 편성에 따라 다를 수 있어요.</p>
+<div class="ebs-row"><span class="ebs-row-t">EBS 무료 강좌 · 유아·초등</span>
+<a href="https://primary.ebs.co.kr/course/view?courseId=10029514" target="_blank" rel="noopener noreferrer nofollow">Touch! 초등 영어 – 파닉스</a>
+<a href="https://primary.ebs.co.kr/course/series/list?seriesId=S00171" target="_blank" rel="noopener noreferrer nofollow">Step by Step 초등 영문법 LEVEL1~4</a>
+</div>
+<p class="rm-foot">※ 초등 파닉스·문법 순서는 EBS 「Touch! 초등 영어 – 파닉스」(52강)와 「Step by Step 초등 영문법, 독해의 힘! LEVEL1~4」(초3~6) 강의 목록 순서를 따랐어요. 학년 배치는 학교·학원 편성에 따라 다를 수 있어요.</p>
 </article>
 <article class="paper sheet rd-sheet" data-label="영어 로드맵 2 중등·고등수능">
 <div class="sheet-head"><div class="sh-title"><small>맘폼 · 영어 로드맵 (유아~수능)</small>영어 로드맵 ② 중등 · 고등·수능</div><div class="sh-meta">이름 <b class="sh-name">○○○</b><br>날짜 ____년 __월 __일</div></div>
@@ -357,13 +367,25 @@
 <div class="table-scroll"><table class="rd-table">
 <thead><tr><th>단계</th><th>핵심 내용</th><th>맘폼 학습지 · 다음 단계</th></tr></thead>
 <tbody>
-<tr><td class="rd-age">중1</td><td data-label="핵심 내용">핵심 문법 — 문장의 형식, 시제(현재·과거·미래·진행), 조동사, 수동태<br>독해 — 짧은 지문의 주제·세부 내용<br>어휘 — 기본 어휘 1,000~1,500개, 듣기 기초</td><td data-label="학습지 · 다음 단계">문장 패턴·리딩(6단계) · 기초 영단어(어원·단어짝) · 영단어 반의어</td></tr>
-<tr><td class="rd-age">중2</td><td data-label="핵심 내용">핵심 문법 — 관계대명사·관계부사, to부정사·동명사·분사<br>독해 — 주제·요지·세부 정보 유형<br>어휘 — 2,000개 안팎, 듣기·말하기 실전</td><td data-label="학습지 · 다음 단계">문장 패턴·리딩(6단계) · 어학시험 스킬(준비)</td></tr>
-<tr><td class="rd-age">중3</td><td data-label="핵심 내용">핵심 문법 — 가정법, 비교, 특수 구문<br>독해 — 긴 지문 독해, 추론 유형<br>어휘 — 고교 어휘 예습</td><td data-label="학습지 · 다음 단계">문장 패턴·리딩(7단계) → 고등·수능</td></tr>
-<tr><td class="rd-age">고1<br>공통영어1·2</td><td data-label="핵심 내용">수능 구문의 기본 — 문장 구조(주어·동사·수식) 끊어 읽기<br>수능 어휘 2,000~2,500개, 듣기 유형, 독해 유형(대의·세부·추론)</td><td data-label="학습지 · 다음 단계">문장 패턴·리딩(7단계) · 어학시험 스킬</td></tr>
-<tr><td class="rd-age">고2·고3<br>수능</td><td data-label="핵심 내용">수능 구문 — 긴 문장 끊어 읽기, 핵심 문장 잡기<br>빈칸·순서·삽입 독해 전략, 수능 필수 어휘 3,000~5,000개<br>듣기 17문항 핵심 유형</td><td data-label="학습지 · 다음 단계">문장 패턴·리딩(7~8단계) · 어학시험 스킬</td></tr>
+<tr><td class="rd-age">중1</td><td data-label="핵심 내용">EBS 중학 뉴런 영어1 UNIT 01~12 — 현재시제와 be동사 · 현재시제와 일반동사 · 과거시제 · 감각동사와 수여동사 · 현재진행시제 · 조동사 · 명사와 대명사 · 형용사와 부사 · to부정사 · 동명사 · 전치사와 접속사 · 의문사 의문문<br>독해 — 짧은 지문의 주제·세부 내용<br>어휘 — 기본 어휘 1,000~1,500개, 듣기 기초</td><td data-label="학습지 · 다음 단계">문장 패턴·리딩(6단계) · 기초 영단어(어원·단어짝) · 영단어 반의어</td></tr>
+<tr><td class="rd-age">중2</td><td data-label="핵심 내용">EBS 중학 뉴런 영어2 UNIT 01~12 — 현재완료시제 · 수동태 · 조동사 · to부정사(1)·(2) · 동명사 · 분사 · 5형식 문장 · 대명사 · 비교 · 관계대명사 · 접속사<br>독해 — 주제·요지·세부 정보 유형<br>어휘 — 2,000개 안팎, 듣기·말하기 실전</td><td data-label="학습지 · 다음 단계">문장 패턴·리딩(6단계) · 어학시험 스킬(준비)</td></tr>
+<tr><td class="rd-age">중3</td><td data-label="핵심 내용">EBS 중학 뉴런 영어3 UNIT 01~07 — 비교 · 시제 · 의문문 · 대명사 · 접속사(1) · 접속사(2) · 가정법<br>독해 — 긴 지문 독해, 추론 유형<br>어휘 — 고교 어휘 예습</td><td data-label="학습지 · 다음 단계">문장 패턴·리딩(7단계) → 고등·수능</td></tr>
+<tr><td class="rd-age">고1<br>공통영어1·2</td><td data-label="핵심 내용">수능 구문의 기본 — 문장 구조(주어·동사·수식) 끊어 읽기<br>EBS 수능개념 구문 — 1~5형식 → 시제 → 조동사 → 수동태 → 가정법 → 준동사(부정사·동명사·분사) → 관계사 → 접속사·분사구문 → 비교 → 특수 구문(김제희 FOCUS ON 구문 독해)<br>수능 어휘 2,000~2,500개, 듣기 유형, 독해 유형(대의·세부·추론)</td><td data-label="학습지 · 다음 단계">문장 패턴·리딩(7단계) · 어학시험 스킬</td></tr>
+<tr><td class="rd-age">고2·고3<br>수능</td><td data-label="핵심 내용">수능 구문 — 긴 문장 끊어 읽기, 핵심 문장 잡기<br>독해 18유형(올림포스 영어독해 01~18) — 빈칸·순서·삽입 독해 전략, 수능 필수 어휘 3,000~5,000개<br>듣기 17문항 핵심 유형(수능개념: 원정의 독해의 정의 · 김용지 용~한마리 영어듣기)</td><td data-label="학습지 · 다음 단계">문장 패턴·리딩(7~8단계) · 어학시험 스킬</td></tr>
 </tbody></table></div>
-<p class="rm-foot">※ 2022 개정 교육과정 고등 영어 공통 과목은 공통영어1·2이며, 일반 선택은 영어Ⅰ·영어Ⅱ·영어 독해와 작문 등이에요. 2028학년도 수능 영어는 영어Ⅰ·영어Ⅱ에서 출제돼요.</p>
+<div class="ebs-row"><span class="ebs-row-t">EBS 무료 강좌 · 중등</span>
+<a href="https://mid.ebs.co.kr/course/view?courseId=100006120" target="_blank" rel="noopener noreferrer nofollow">중학 뉴런 영어 1</a>
+<a href="https://mid.ebs.co.kr/course/view?courseId=100006278" target="_blank" rel="noopener noreferrer nofollow">중학 뉴런 영어 2</a>
+<a href="https://mid.ebs.co.kr/course/view?courseId=100007277" target="_blank" rel="noopener noreferrer nofollow">중학 뉴런 영어 3</a>
+</div>
+<div class="ebs-row"><span class="ebs-row-t">EBS 무료 강좌 · 2028 수능개념</span>
+<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20260000612" target="_blank" rel="noopener noreferrer nofollow">원정의의 독해의 정의</a>
+<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20260000613" target="_blank" rel="noopener noreferrer nofollow">김제희의 FOCUS ON 구문 독해</a>
+<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20260000614" target="_blank" rel="noopener noreferrer nofollow">이자인의 너를 구하는 구문 300</a>
+<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20260000615" target="_blank" rel="noopener noreferrer nofollow">김예령의 Grammar FIT</a>
+<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20260000616" target="_blank" rel="noopener noreferrer nofollow">김용지의 용~한마리 영어듣기</a>
+</div>
+<p class="rm-foot">※ 2022 개정 교육과정 고등 영어 공통 과목은 공통영어1·2이며, 일반 선택은 영어Ⅰ·영어Ⅱ·영어 독해와 작문 등이에요. 2028학년도 수능 영어는 영어Ⅰ·영어Ⅱ에서 출제돼요. UNIT·개념명은 EBS 중학 뉴런 영어(2022 개정)와 2028 수능개념 강의 목록 기준이에요.</p>
 </article>
 <article class="paper sheet rd-sheet" data-label="영어 로드맵 3 수능 영어 전략">
 <div class="sheet-head"><div class="sh-title"><small>맘폼 · 영어 로드맵 (유아~수능)</small>영어 로드맵 ③ 수능 영어 구성 · 독해 전략 · 어휘·듣기</div><div class="sh-meta">이름 <b class="sh-name">○○○</b><br>날짜 ____년 __월 __일</div></div>
@@ -379,15 +401,23 @@
 <div class="table-scroll"><table class="rd-table">
 <thead><tr><th>유형</th><th>무엇을 묻나</th><th>공략</th></tr></thead>
 <tbody>
-<tr><td class="rd-age">대의 파악</td><td data-label="무엇을 묻나">목적·심경·주장·요지·함축 의미·제목</td><td data-label="공략">첫 문단과 마지막 문단의 핵심 문장에 표시. 접속사(but·however·therefore)와 반복되는 주제어로 중심 화제를 찾기</td></tr>
-<tr><td class="rd-age">세부 정보·추론</td><td data-label="무엇을 묻나">내용 일치·불일치, 추론</td><td data-label="공략">선택지 키워드로 본문의 해당 문장을 찾고, 본문에 그대로 있는 표현인지 바꿔 쓴 표현인지 구분</td></tr>
-<tr><td class="rd-age">어법·어휘</td><td data-label="무엇을 묻나">어법에 맞는 표현, 문맥에 맞는 어휘</td><td data-label="공략">어법은 동사 자리·수일치·관계사·분사·태를 확인. 어휘는 문맥의 반의·유의 관계로 판단</td></tr>
-<tr><td class="rd-age">빈칸 추론</td><td data-label="무엇을 묻나">빈칸에 들어갈 말</td><td data-label="공략">빈칸 앞뒤 문장의 논리(역접·인과·예시)에 표시 → 글쓴이 주장과 같은 뜻의 선택지 고르기</td></tr>
-<tr><td class="rd-age">무관한 문장</td><td data-label="무엇을 묻나">글의 흐름에서 벗어난 문장</td><td data-label="공략">지시어(This·Such)·접속사·반복 어휘로 문장 간 연결을 확인해 흐름이 끊기는 문장 찾기</td></tr>
-<tr><td class="rd-age">순서 배열</td><td data-label="무엇을 묻나">(A)(B)(C)의 올바른 순서</td><td data-label="공략">접속사·지시어(However, This, Such)와 도입부 표현을 단서로 첫 문장 후보부터 정하기</td></tr>
-<tr><td class="rd-age">문장 삽입</td><td data-label="무엇을 묻나">주어진 문장이 들어갈 위치</td><td data-label="공략">주어진 문장의 지시어·연결사가 앞 문장과 어떻게 이어지는지 확인해 위치 결정</td></tr>
-<tr><td class="rd-age">요약문 완성</td><td data-label="무엇을 묻나">요약문의 두 빈칸</td><td data-label="공략">글의 주제어를 찾아 요약문의 빈칸에 주제와 같은 의미의 말을 넣기</td></tr>
+<tr><td class="rd-age">01~05<br>대의 파악</td><td data-label="무엇을 묻나">목적(01)·심경·분위기(02)·주장·요지(03)·함축적 의미(04)·주제·제목(05)</td><td data-label="공략">첫 문단과 마지막 문단의 핵심 문장에 표시. 접속사(but·however·therefore)와 반복되는 주제어로 중심 화제를 찾기</td></tr>
+<tr><td class="rd-age">06~07<br>세부 정보·추론</td><td data-label="무엇을 묻나">도표·실용문 내용 일치/불일치(06), 학술문 내용 불일치·세부 정보(07)</td><td data-label="공략">선택지 키워드로 본문의 해당 문장을 찾고, 본문에 그대로 있는 표현인지 바꿔 쓴 표현인지 구분</td></tr>
+<tr><td class="rd-age">08~09<br>어법·어휘</td><td data-label="무엇을 묻나">어법 정확성(08), 어휘 적절성(09)</td><td data-label="공략">어법은 동사 자리·수일치·관계사·분사·태를 확인. 어휘는 문맥의 반의·유의 관계로 판단</td></tr>
+<tr><td class="rd-age">10~12<br>빈칸 추론</td><td data-label="무엇을 묻나">단어 빈칸(10)·짧은 어구 빈칸(11)·긴 어구 빈칸(12)</td><td data-label="공략">빈칸 앞뒤 문장의 논리(역접·인과·예시)에 표시 → 글쓴이 주장과 같은 뜻의 선택지 고르기</td></tr>
+<tr><td class="rd-age">13<br>무관한 문장</td><td data-label="무엇을 묻나">글의 흐름에서 벗어난 문장</td><td data-label="공략">지시어(This·Such)·접속사·반복 어휘로 문장 간 연결을 확인해 흐름이 끊기는 문장 찾기</td></tr>
+<tr><td class="rd-age">14<br>순서 배열</td><td data-label="무엇을 묻나">(A)(B)(C)의 올바른 순서</td><td data-label="공략">접속사·지시어(However, This, Such)와 도입부 표현을 단서로 첫 문장 후보부터 정하기</td></tr>
+<tr><td class="rd-age">15<br>문장 삽입</td><td data-label="무엇을 묻나">주어진 문장이 들어갈 위치</td><td data-label="공략">주어진 문장의 지시어·연결사가 앞 문장과 어떻게 이어지는지 확인해 위치 결정</td></tr>
+<tr><td class="rd-age">16<br>요약문 완성</td><td data-label="무엇을 묻나">요약문의 두 빈칸</td><td data-label="공략">글의 주제어를 찾아 요약문의 빈칸에 주제와 같은 의미의 말을 넣기</td></tr>
+<tr><td class="rd-age">17~18<br>장문 독해</td><td data-label="무엇을 묻나">장문Ⅰ 1지문 2문항(17) · 장문Ⅱ 1지문 3문항(18)</td><td data-label="공략">긴 지문 두 개를 묶어 푸는 복합 유형. 시간을 재며 풀고 근거 문장에 밑줄 긋기</td></tr>
 </tbody></table></div>
+<div class="ebs-row"><span class="ebs-row-t">EBS 무료 강좌 · 독해 유형</span>
+<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20240000725" target="_blank" rel="noopener noreferrer nofollow">올림포스 영어독해 기본1</a>
+<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20240000726" target="_blank" rel="noopener noreferrer nofollow">올림포스 영어독해 기본2</a>
+<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20240000727" target="_blank" rel="noopener noreferrer nofollow">올림포스 영어독해 9대 변별 유형</a>
+<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20250000876" target="_blank" rel="noopener noreferrer nofollow">2027 수능특강 영어</a>
+</div>
+<p class="rm-foot">※ 유형 번호 01~18은 EBS 올림포스 영어독해(2022 개정) 18유형 순서예요. 2027 수능특강 영어는 교재 번호가 조금 달라요(01 목적, 02 심경·분위기, 03 함축적 의미, 04 요지, 05 주장, 06 주제, 07 제목 …).</p>
 <h2 class="rd-h"><span>5</span>수능 어휘 · 듣기 핵심</h2>
 <div class="rm-sec"><h3>어휘 — 3,000~5,000개를 어원·반의어로 묶어 외우기</h3>
 <p class="rm-lead">접두사(trans-·re-·pre-·un-)와 어근(port·spect·dict·struct)으로 낱말을 쪼개 기억하면 낯선 어휘도 뜻을 짐작할 수 있어요. 반의어 쌍(accept ↔ refuse, appear ↔ disappear)으로 함께 외우면 어휘 문제에 바로 쓸 수 있어요.</p></div>
@@ -397,7 +427,12 @@
 <li>“Why does the man call?”(이유), “What does the woman suggest?”(제안), “What are the speakers talking about?”(주제) 같은 질문 유형을 먼저 파악해요.</li>
 <li>대화·담화의 끝부분에 답이 있는 경우가 많아 마지막 문장까지 집중해요.</li>
 </ul></div>
-<p class="rm-foot">※ 2028학년도 수능 영어는 영어Ⅰ·영어Ⅱ에서 출제되고 45문항·70분, 듣기 17문항, 절대평가(10점 단위 1~9등급)가 유지돼요. 세부 시행계획은 한국교육과정평가원 공고를 확인하세요. (2026-12-30 정리)</p>
+<div class="ebs-row"><span class="ebs-row-t">EBS 무료 강좌 · 듣기·어휘</span>
+<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20260000616" target="_blank" rel="noopener noreferrer nofollow">2028 수능개념 용~한마리 영어듣기</a>
+<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20250000879" target="_blank" rel="noopener noreferrer nofollow">2027 수능특강 영어듣기</a>
+<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20250000880" target="_blank" rel="noopener noreferrer nofollow">2027 수능특강 영어독해연습</a>
+</div>
+<p class="rm-foot">※ 2028학년도 수능 영어는 영어Ⅰ·영어Ⅱ에서 출제되고 45문항·70분, 듣기 17문항, 절대평가(10점 단위 1~9등급)가 유지돼요. 세부 시행계획은 한국교육과정평가원 공고를 확인하세요. EBS 강좌는 2026-12-31 기준 2028 수능개념과 2027학년도 수능특강까지 열려 있고, 2028학년도 수능특강은 2027년 1월 오픈 예정이에요. (2026-12-31 정리)</p>
 </article>
 <article class="paper sheet rd-sheet" data-label="영어 로드맵 4 학습지·팁">
 <div class="sheet-head"><div class="sh-title"><small>맘폼 · 영어 로드맵 (유아~수능)</small>영어 로드맵 ④ 맘폼 영어 학습지 · 단계별 팁</div><div class="sh-meta">이름 <b class="sh-name">○○○</b><br>날짜 ____년 __월 __일</div></div>

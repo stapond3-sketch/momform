@@ -133,6 +133,10 @@
 .kr-links-t { font-size: 9pt; font-weight: 800; color: #555; margin-right: .6mm; }
 .kr-chip { display: inline-block; border: 1.2px solid #222; border-radius: 999px; padding: .3mm 3mm; font-size: 9.4pt; font-weight: 800; color: #111; text-decoration: none; line-height: 1.55; }
 .kr-note { margin: 2.2mm 0 0; font-size: 9.2pt; line-height: 1.5; color: #444; }
+.ebs-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1.4mm 1.6mm; margin: 2.4mm 0 0; }
+.ebs-row-t { font-size: 8.6pt; font-weight: 800; color: #555; margin-right: .4mm; }
+.ebs-row a { display: inline-block; border: 1px solid #bdbdbd; border-radius: 999px; padding: .2mm 2.6mm; font-size: 8.6pt; font-weight: 700; color: #222; line-height: 1.55; text-decoration: none; background: #fff; }
+.kr-ebs { color: #666; font-size: 8.9pt; }
 .kr-foot { margin: 2.8mm 0 0; font-size: 8.8pt; color: #666; line-height: 1.5; }
 .kr-top { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 12.5px; }
 .kr-top label { flex: none; font-weight: 800; color: var(--v1-muted, #757575); white-space: nowrap; }
@@ -154,6 +158,10 @@
   .kr-chip { font-size: 11px; padding: 2px 9px; }
   .kr-links { margin-top: 8px; }
   .kr-note, .kr-foot { font-size: 10px; }
+  .ebs-row { gap: 5px 6px; margin-top: 8px; }
+  .ebs-row-t { font-size: 10px; }
+  .ebs-row a { font-size: 10.5px; padding: 2px 9px; }
+  .kr-ebs { font-size: 10px; }
 }
 @media print {
   .kr-sheet .kr-st + .kr-st { border-top-color: #bbb !important; }
@@ -396,11 +404,12 @@
 <p class="kr-goal"><b>목표</b>한글 낱말 800과 짧은 문장 200을 따라 쓰며 읽고 쓰기에 익숙해지고, 10칸 받아쓰기로 바르게 쓰는 기초를 다진다.</p>
 <div class="kr-cols">
 <div class="kr-col kr-col-a"><h3 class="kr-h">핵심 영역</h3><ul class="kr-ul">
-<li><b>읽기</b> — 낱말과 짧은 글 소리 내어 읽기</li>
-<li><b>쓰기</b> — 낱말·문장 따라 쓰기, 10칸 받아쓰기</li>
-<li><b>문법</b> — 자모와 받침, 문장 부호 알기</li>
-<li><b>듣기·말하기</b> — 바르게 듣고 또렷하게 말하기</li>
-<li><b>문학</b> — 동시·짧은 이야기 읽고 느낌 나누기</li>
+<li><b>읽기</b> — 낱말과 짧은 글 소리 내어 읽기 <span class="kr-ebs">· 만점왕 1-1 받침이 있는 글자를 읽어요, 1-2 낱말을 정확하게 읽어요, 2-1 분위기를 살려 읽어요</span></li>
+<li><b>쓰기</b> — 낱말·문장 따라 쓰기, 10칸 받아쓰기 <span class="kr-ebs">· 1-2 그림일기를 써요, 2-1 겪은 일을 나타내요, 2-2 내 생각은 이래요</span></li>
+<li><b>문법</b> — 자모와 받침, 문장 부호 알기 <span class="kr-ebs">· 1-1 글자를 만들어요, 1-2 문장을 읽고 써요, 2-2 바른 말로 이야기 나누어요</span></li>
+<li><b>듣기·말하기</b> — 바르게 듣고 또렷하게 말하기 <span class="kr-ebs">· 1-1 반갑게 인사해요, 2-1 마음을 담아서 말해요, 2-2 서로 존중해요</span></li>
+<li><b>문학</b> — 동시·짧은 이야기 읽고 느낌 나누기 <span class="kr-ebs">· 1-2 감동을 나누어요, 2-1 다양한 작품을 감상해요, 2-2 나도 작가</span></li>
+<li><b>매체</b> — 그림·영상 자료 보며 내용 알기 <span class="kr-ebs">· 2-2 매체를 경험해요</span></li>
 </ul></div>
 <div class="kr-col kr-col-b">
 <h3 class="kr-h">하루 루틴 <em>20분</em></h3><ol class="kr-routine">
@@ -421,17 +430,24 @@
 <a class="kr-chip" href="diary-dictation.html">일기·받아쓰기</a>
 <a class="kr-chip" href="korean-roadmap.html">국어 로드맵</a>
 </div>
+<div class="ebs-row"><span class="ebs-row-t">EBS 무료 강좌 · 만점왕 국어</span>
+<a href="https://primary.ebs.co.kr/course/view?courseId=100006189" target="_blank" rel="noopener noreferrer nofollow">만점왕 국어 1-1</a>
+<a href="https://primary.ebs.co.kr/course/view?courseId=100006226" target="_blank" rel="noopener noreferrer nofollow">만점왕 국어 1-2</a>
+<a href="https://primary.ebs.co.kr/course/view?courseId=100006190" target="_blank" rel="noopener noreferrer nofollow">만점왕 국어 2-1</a>
+<a href="https://primary.ebs.co.kr/course/view?courseId=100006227" target="_blank" rel="noopener noreferrer nofollow">만점왕 국어 2-2</a>
+</div>
 </section>
 <section class="kr-st" id="stage-4">
 <div class="kr-st-head"><span class="kr-st-n">4</span><h2 class="kr-st-name">초등 3~4학년<small></small></h2></div>
 <p class="kr-goal"><b>목표</b>낱말과 문장을 길게 이어 쓰고, 맞춤법과 속담에 관심을 가지며 일기·독서록으로 생각을 글로 정리한다.</p>
 <div class="kr-cols">
 <div class="kr-col kr-col-a"><h3 class="kr-h">핵심 영역</h3><ul class="kr-ul">
-<li><b>읽기</b> — 이야기·설명하는 글 읽고 내용 요약하기</li>
-<li><b>쓰기</b> — 일기·독서록 쓰기, 문단 나누기</li>
-<li><b>문법</b> — 맞춤법·띄어쓰기의 기초</li>
-<li><b>어휘</b> — 반대말·비슷한말·높임말</li>
-<li><b>문학</b> — 동시·동화 읽고 인물과 사건 파악하기</li>
+<li><b>읽기</b> — 이야기·설명하는 글 읽고 내용 요약하기 <span class="kr-ebs">· 만점왕 3-1 중요한 내용을 찾아요, 3-2 경험과 관련지으며 이해해요, 4-1 뜻을 파악하며 읽어요, 4-2 비교하며 읽어요</span></li>
+<li><b>쓰기</b> — 일기·독서록 쓰기, 문단 나누기 <span class="kr-ebs">· 3-1 짜임새 있는 글, 재미와 감동이 있는 글, 3-2 정확하게 글을 써요, 4-1 말과 글로 전하는 생각</span></li>
+<li><b>문법</b> — 맞춤법·띄어쓰기의 기초 <span class="kr-ebs">· 4-2 우리말 우리글</span></li>
+<li><b>어휘</b> — 반대말·비슷한말·높임말 <span class="kr-ebs">· 3-2 사전으로 여는 세상</span></li>
+<li><b>듣기·말하기</b> — 대화·발표 예절 <span class="kr-ebs">· 3-2 유창하게 읽고 발표해요, 3-2 서로 존중하며 대화해요, 4-2 의견을 모아서</span></li>
+<li><b>문학</b> — 동시·동화 읽고 인물과 사건 파악하기 <span class="kr-ebs">· 3-1 생생하게 표현해요, 3-1 인물에게 마음을 전해요, 4-2 오가는 마음, 4-2 상상의 날개</span></li>
 <li><b>매체</b> — 광고·영상의 내용 파악하기</li>
 </ul></div>
 <div class="kr-col kr-col-b">
@@ -452,6 +468,12 @@
 <a class="kr-chip" href="proverbs.html">속담·사자성어·맞춤법</a>
 <a class="kr-chip" href="korean-vocab.html?stage=elem">국어 어휘 1,000</a>
 </div>
+<div class="ebs-row"><span class="ebs-row-t">EBS 무료 강좌 · 만점왕 국어</span>
+<a href="https://primary.ebs.co.kr/course/view?courseId=100006195" target="_blank" rel="noopener noreferrer nofollow">만점왕 국어 3-1</a>
+<a href="https://primary.ebs.co.kr/course/view?courseId=100006256" target="_blank" rel="noopener noreferrer nofollow">만점왕 국어 3-2</a>
+<a href="https://primary.ebs.co.kr/course/view?courseId=100006196" target="_blank" rel="noopener noreferrer nofollow">만점왕 국어 4-1</a>
+<a href="https://primary.ebs.co.kr/course/view?courseId=100006257" target="_blank" rel="noopener noreferrer nofollow">만점왕 국어 4-2</a>
+</div>
 </section>
 </article>
 <article class="paper sheet rd-sheet kr-sheet" data-label="국어 로드맵 ③ 초등 5~6 · 중등">
@@ -461,13 +483,14 @@
 <p class="kr-goal"><b>목표</b>어휘 1,000의 초등 낱말을 익히고, 사자성어·한자·맞춤법을 넓혀 글의 뜻을 정확히 파악하고 생각을 글로 쓴다.</p>
 <div class="kr-cols">
 <div class="kr-col kr-col-a"><h3 class="kr-h">핵심 영역</h3><ul class="kr-ul">
-<li><b>읽기</b> — 설명문·주장하는 글 읽고 근거 찾기</li>
-<li><b>쓰기</b> — 주장하는 글·독서 감상문</li>
-<li><b>문법</b> — 품사·문장 성분·올바른 표현</li>
-<li><b>어휘</b> — 반대말·비슷한말·높임말과 사자성어</li>
+<li><b>읽기</b> — 설명문·주장하는 글 읽고 근거 찾기 <span class="kr-ebs">· 만점왕 5-2 추론하며 읽어요, 6-1 자신의 삶과 관련지어 읽어요, 6-1 비판적으로 읽어요</span></li>
+<li><b>쓰기</b> — 주장하는 글·독서 감상문 <span class="kr-ebs">· 5-1 체험한 일을 글로 써요, 5-2 올바른 문장으로 글을 써요, 6-1 자신의 글쓰기 과정을 살펴봐요</span></li>
+<li><b>문법</b> — 품사·문장 성분·올바른 표현 <span class="kr-ebs">· 5-2 올바른 문장으로 글을 써요, 6-2 소중한 우리말, 6-2 언어와 소통</span></li>
+<li><b>어휘</b> — 반대말·비슷한말·높임말과 사자성어 <span class="kr-ebs">· 5-2 표준어와 방언을 알아봐요</span></li>
 <li><b>한자</b> — 기초 한자와 사자성어</li>
-<li><b>문학</b> — 시·소설 읽고 표현과 느낌 나누기</li>
-<li><b>매체</b> — 자료의 신뢰성 살펴보기</li>
+<li><b>듣기·말하기</b> — 대화·토의·토론과 발표 <span class="kr-ebs">· 5-1 대화를 나누어요, 5-1 발표하고 질문해요, 5-1 의논하며 토의해요, 6-1 절차를 지키며 토론해요</span></li>
+<li><b>문학</b> — 시·소설 읽고 표현과 느낌 나누기 <span class="kr-ebs">· 5-1 작품을 즐겨요, 5-2 작품을 감상해요, 6-2 깊이 있게 감상해요, 6-2 시와 이야기로 표현해요</span></li>
+<li><b>매체</b> — 자료의 신뢰성 살펴보기 <span class="kr-ebs">· 6-2 보거나 듣고 판단해요</span></li>
 </ul></div>
 <div class="kr-col kr-col-b">
 <h3 class="kr-h">하루 루틴 <em>30분</em></h3><ol class="kr-routine">
@@ -488,18 +511,25 @@
 <a class="kr-chip" href="hanja8.html">한자 전 급수</a>
 <a class="kr-chip" href="diary-dictation.html">일기·받아쓰기</a>
 </div>
+<div class="ebs-row"><span class="ebs-row-t">EBS 무료 강좌 · 만점왕 국어</span>
+<a href="https://primary.ebs.co.kr/course/view?courseId=100007198" target="_blank" rel="noopener noreferrer nofollow">만점왕 국어 5-1</a>
+<a href="https://primary.ebs.co.kr/course/view?courseId=100007264" target="_blank" rel="noopener noreferrer nofollow">만점왕 국어 5-2</a>
+<a href="https://primary.ebs.co.kr/course/view?courseId=100007199" target="_blank" rel="noopener noreferrer nofollow">만점왕 국어 6-1</a>
+<a href="https://primary.ebs.co.kr/course/view?courseId=100007265" target="_blank" rel="noopener noreferrer nofollow">만점왕 국어 6-2</a>
+</div>
 </section>
 <section class="kr-st" id="stage-6">
 <div class="kr-st-head"><span class="kr-st-n">6</span><h2 class="kr-st-name">중등 1~3학년<small></small></h2></div>
 <p class="kr-goal"><b>목표</b>어휘 1,000의 중등 낱말과 헷갈리는 표현을 익히고, 다양한 글을 비판적으로 읽고 논리적인 글을 쓴다.</p>
 <div class="kr-cols">
 <div class="kr-col kr-col-a"><h3 class="kr-h">핵심 영역</h3><ul class="kr-ul">
-<li><b>읽기</b> — 설명·논증·실용 글의 구조와 논지 파악</li>
-<li><b>쓰기</b> — 주장·설명하는 글, 논증과 근거</li>
-<li><b>문법</b> — 음운·품사·문장 구조·언어와 규범</li>
-<li><b>문학</b> — 시·소설·극·수필의 갈래와 표현</li>
-<li><b>매체</b> — 매체 자료의 전달 의도와 신뢰성 평가</li>
-<li><b>어휘</b> — 어휘 1,000(중등), 맞춤법·다의어</li>
+<li><b>읽기</b> — 설명·논증·실용 글의 구조와 논지 파악 <span class="kr-ebs">· 뉴런 국어 중1 요약하며 읽기, 추론하며 읽기 → 중2 설명 방법과 논증 방법, 복합양식의 글이나 자료 읽기 → 중3 논증 방법 파악하기, 관점과 형식 비교하며 읽기</span></li>
+<li><b>쓰기</b> — 주장·설명하는 글, 논증과 근거 <span class="kr-ebs">· 중1 정보를 전달하는 글 쓰기, 주장하는 글 쓰기 → 중2 설명 방법 활용하여 글 쓰기 → 중3 보고하는 글과 주장하는 글, 쓰기의 본질과 쓰기 윤리</span></li>
+<li><b>문법</b> — 음운·품사·문장 구조·언어와 규범 <span class="kr-ebs">· 중1 품사의 종류와 특성, 단어의 짜임과 새말 → 중2 국어의 모음·자음·문자 체계, 피동 표현과 인용 표현 → 중3 국어의 음운 체계, 문장 성분·유형·짜임, 통일 시대의 국어</span></li>
+<li><b>문학</b> — 시·소설·극·수필의 갈래와 표현 <span class="kr-ebs">· 중1 운율 및 비유와 상징의 표현 효과, 갈등의 진행과 해결 과정, 문학과 성장 → 중2 화자와 서술자, 작품의 사회·문화적 상황 → 중3 심미적 체험의 소통, 작품 해석의 다양성</span></li>
+<li><b>듣기·말하기</b> — 토의·토론·발표 <span class="kr-ebs">· 중1 추론하며 듣기, 문제 해결을 위한 토의, 존중하며 말하기 → 중2 공감하며 대화하기, 다양한 자료를 재구성하여 발표하기 → 중3 토론의 과정과 논리적 반박, 연설·설득 전략과 비판적 듣기</span></li>
+<li><b>매체</b> — 매체 자료의 전달 의도와 신뢰성 평가 <span class="kr-ebs">· 중1 대중 매체와 개인 인터넷 방송, 상호 작용적 매체와 의사소통 → 중2 영상 매체 자료 제작, 공유하기, 매체 자료 분석하기</span></li>
+<li><b>어휘</b> — 어휘 1,000(중등), 맞춤법·다의어 <span class="kr-ebs">· 중1 어휘의 양상과 쓰임</span></li>
 </ul></div>
 <div class="kr-col kr-col-b">
 <h3 class="kr-h">하루 루틴 <em>35분</em></h3><ol class="kr-routine">
@@ -519,6 +549,11 @@
 <a class="kr-chip" href="korean-vocab.html?stage=mid">헷갈리는 말(중등)</a>
 <a class="kr-chip" href="hanja8.html">한자 전 급수</a>
 <a class="kr-chip" href="korean-roadmap.html">국어 로드맵</a>
+</div>
+<div class="ebs-row"><span class="ebs-row-t">EBS 무료 강좌 · 중학 뉴런 국어</span>
+<a href="https://mid.ebs.co.kr/course/view?courseId=100006142" target="_blank" rel="noopener noreferrer nofollow">중학 뉴런 국어 1</a>
+<a href="https://mid.ebs.co.kr/course/view?courseId=100007169" target="_blank" rel="noopener noreferrer nofollow">중학 뉴런 국어 2</a>
+<a href="https://mid.ebs.co.kr/course/view?courseId=10203381" target="_blank" rel="noopener noreferrer nofollow">중학 뉴런 국어 3</a>
 </div>
 </section>
 </article>
@@ -555,6 +590,16 @@
 <a class="kr-chip" href="korean-high-reading.html">독서 어휘·문법</a>
 <a class="kr-chip" href="korean-roadmap.html">국어 로드맵</a>
 </div>
+<div class="ebs-row"><span class="ebs-row-t">EBS 무료 강좌 · 올림포스 공통국어</span>
+<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20240000865" target="_blank" rel="noopener noreferrer nofollow">올림포스 공통국어1</a>
+<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20240000866" target="_blank" rel="noopener noreferrer nofollow">올림포스 공통국어2</a>
+</div>
+<div class="ebs-row"><span class="ebs-row-t">EBS 무료 강좌 · 올림포스 선택</span>
+<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20250000948" target="_blank" rel="noopener noreferrer nofollow">독서와 작문</a>
+<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20250000949" target="_blank" rel="noopener noreferrer nofollow">화법과 언어</a>
+<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20250000365" target="_blank" rel="noopener noreferrer nofollow">문학 1 – 현대문학</a>
+<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20250000366" target="_blank" rel="noopener noreferrer nofollow">문학 2 – 고전문학</a>
+</div>
 </section>
 <section class="kr-st" id="suneung">
 <div class="kr-st-head"><span class="kr-st-n">8</span><h2 class="kr-st-name">수능 국어<small>2022 개정 기준: 화법과 언어·독서와 작문·문학·매체 등 · 고3·N수생(수능 대비)</small></h2></div>
@@ -586,9 +631,20 @@
 <a class="kr-chip" href="korean-high-lit.html">문학 개념어·고전 고어</a>
 <a class="kr-chip" href="korean-high-reading.html">독서 어휘·문법</a>
 </div>
-<p class="kr-note">※ 2028학년도 수능부터 국어는 선택 과목이 폐지되어 화법과 언어, 독서와 작문, 문학을 공통 응시하며 45문항·80분이 유지된다(교육부 2023.12 대입제도 개편안, 한국교육과정평가원 2028학년도 수능 예시문항 안내 기준).</p>
+<div class="ebs-row"><span class="ebs-row-t">EBS 무료 강좌 · 2028 수능개념</span>
+<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20260000601" target="_blank" rel="noopener noreferrer nofollow">윤혜정의 개념의 나비효과 수능 편</a>
+<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20260000603" target="_blank" rel="noopener noreferrer nofollow">최서희의 국어 담판 – 실전 개념 완성</a>
+<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20260000607" target="_blank" rel="noopener noreferrer nofollow">김상태의 메시지 국어 – 화법과 언어</a>
+</div>
+<div class="ebs-row"><span class="ebs-row-t">EBS 무료 강좌 · 2027 수능특강</span>
+<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20250000854" target="_blank" rel="noopener noreferrer nofollow">문학</a>
+<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20250000857" target="_blank" rel="noopener noreferrer nofollow">독서</a>
+<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20250000860" target="_blank" rel="noopener noreferrer nofollow">화법과 작문</a>
+<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20250000862" target="_blank" rel="noopener noreferrer nofollow">언어와 매체</a>
+</div>
+<p class="kr-note">※ 2028학년도 수능부터 국어는 선택 과목이 폐지되어 화법과 언어, 독서와 작문, 문학을 공통 응시하며 45문항·80분이 유지된다(교육부 2023.12 대입제도 개편안, 한국교육과정평가원 2028학년도 수능 예시문항 안내 기준). EBS 2028 수능개념 국어도 이 세 과목(화법과 언어·독서와 작문·문학) 체제에 맞춰 열려 있다. 2027학년도 수능특강·수능완성 국어는 이전 선택과목 체제(화법과 작문 / 언어와 매체) 기준이고, 2028학년도 수능특강은 2027년 1월 오픈 예정이다(2026-12-31 기준).</p>
 </section>
-<p class="kr-foot">※ 2028학년도 수능 국어 출제 범위(화법과 언어·독서와 작문·문학)는 교육부 2023.12 대입제도 개편안과 한국교육과정평가원 2028학년도 수능 예시문항 안내 자료를 확인해 반영(2026-12-30). 학년별 묶음은 2022 개정 국어과 교육과정의 학년군(1~2, 3~4, 5~6)과 학교 편성에 따라 다를 수 있음.</p>
+<p class="kr-foot">※ 2028학년도 수능 국어 출제 범위(화법과 언어·독서와 작문·문학)는 교육부 2023.12 대입제도 개편안과 한국교육과정평가원 2028학년도 수능 예시문항 안내 자료를 확인해 반영(2026-12-30). 학년별 묶음은 2022 개정 국어과 교육과정의 학년군(1~2, 3~4, 5~6)과 학교 편성에 따라 다를 수 있음. EBS 강좌 링크는 EBS 공식 무료 강좌 페이지(2026-12-31 HTTP 200 확인)이고, 대단원·개념명은 EBS 강의 목록만 인용함(교재 본문·지문·문제 미포함).</p>
 </article>
       </div>
     </div>
