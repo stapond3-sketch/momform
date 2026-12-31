@@ -141,6 +141,7 @@ a { color: #0A0A0A; }
 .v1-chip:focus-visible { outline: 2px solid #0A0A0A; outline-offset: 1px; }
 .v1-chip[aria-pressed="true"] { border-color: #0A0A0A; background: #0A0A0A; color: #fff; }
 .v1-chip[aria-pressed="true"]::before { content: "\2713"; font-size: 10px; font-weight: 800; line-height: 1; }
+.v1-chip-n { margin-left: 4px; }
 .v1-chip[hidden] { display: none !important; }
 
 /* ---------- 기본 타이포 · 여백 ---------- */

@@ -248,7 +248,19 @@
       c.type = 'button';
       c.className = 'v1-chip';
       c.setAttribute('aria-pressed', 'false');
-      c.textContent = clean(b.textContent) || norm(b.textContent);
+      var raw = clean(b.textContent) || norm(b.textContent);
+      /* 건수 숫자가 라벨에 붙지 않게 분리한다 (예: 전체346 → 전체 346) */
+      var lastEl = b.lastElementChild;
+      var num = lastEl ? clean(lastEl.textContent) : '';
+      if (num && /^\d[\d,]*$/.test(num) && b.childNodes.length > 1 && raw.slice(-num.length) === num) {
+        c.appendChild(document.createTextNode(raw.slice(0, -num.length)));
+        var ns = document.createElement('span');
+        ns.className = 'v1-chip-n';
+        ns.textContent = num;
+        c.appendChild(ns);
+      } else {
+        c.textContent = raw;
+      }
       c.addEventListener('click', function () { b.click(); setTimeout(sync, 0); });
       list.appendChild(c);
       chips.push(c);
