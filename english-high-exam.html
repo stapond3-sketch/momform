@@ -48,6 +48,7 @@
 .ms-tabs { display:flex; flex-wrap:wrap; width:100%; margin:0 0 8px; gap:4px; }
 .ms-tabs .tab { flex:1 1 auto; justify-content:center; text-align:center; font-size:14px; padding:10px 9px; white-space:nowrap; }
 .ms-tabs[data-count="5"] .tab { flex:1 1 calc(33.333% - 4px); }
+.ms-tabs[data-count="3"] .tab { font-size:13px; padding:10px 6px; }
 .ms-summary { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 0 8px; padding:8px 11px; border:1px solid var(--line); border-radius:10px; background:var(--surface); font-size:12.5px; font-weight:700; color:var(--muted); line-height:1.4; }
 .ms-summary #msMeta { min-width:0; word-break:keep-all; }
 .ms-allbtn { flex:none; border:1px solid var(--line-2); background:#fff; border-radius:8px; padding:5px 9px; font:inherit; font-size:12px; font-weight:800; color:#0A0A0A; cursor:pointer; -webkit-tap-highlight-color:transparent; white-space:nowrap; }
@@ -302,7 +303,7 @@
     <div class="tabs ms-tabs no-print" id="msTabs" data-count="3" role="tablist" aria-label="영역 선택">
       <button class="tab" type="button" role="tab" data-ms-group="syn" aria-selected="true" tabindex="0">① 핵심 구문</button>
       <button class="tab" type="button" role="tab" data-ms-group="gram" aria-selected="false" tabindex="-1">② 빈출 어법</button>
-      <button class="tab" type="button" role="tab" data-ms-group="type" aria-selected="false" tabindex="-1">③ 독해 18유형</button>
+      <button class="tab" type="button" role="tab" data-ms-group="type" aria-selected="false" tabindex="-1">③ 독해 18유형 공식</button>
     </div>
 
     <div class="ms-summary no-print">
@@ -487,7 +488,7 @@ window.MS_DATA = {"subject":"en","subjectName":"고등·수능 영어 구문·�
       elMeta.textContent = g.label + ' · ' + st.units + '단원 · ' + st.probs + '문항 · A4 ' + sheetCount(g) + '장';
       elAll.hidden = false;
     } else {
-      elMeta.textContent = g.label + ' · ' + st.units + '유형 · A4 ' + sheetCount(g) + '장';
+      elMeta.textContent = '독해 ' + st.units + '유형 공식 · 접근 전략·시그널·실전 팁 · A4 ' + sheetCount(g) + '장';
       elAll.hidden = true;
     }
     var jh = '';
