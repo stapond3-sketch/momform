@@ -56,6 +56,13 @@
   gtag('config', 'G-1XYWM0FQEH');
 </script>
 <link rel="stylesheet" href="assets/v1.css">
+<style>
+/* 2027-01-01: 37개 항목이 A4 1장에 들어가도록 인쇄 표 행 여백을 살짝 줄인다 */
+@media print {
+  #printArea table.doc.compact th, #printArea table.doc.compact td { padding-top: .28mm !important; padding-bottom: .28mm !important; }
+  #printArea .doc-foot { margin-top: 1.2mm !important; }
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -230,15 +237,6 @@
             <input type="date" id="moveDate">
             <span class="hint" id="dayHint"></span>
           </div>
-          <div class="field">
-            <label for="moveType">계약 형태</label>
-            <select id="moveType">
-              <option value="jeonse">전세</option>
-              <option value="wolse" selected>월세</option>
-              <option value="buy">매매(내 집)</option>
-              <option value="etc">기타(가족·기숙사 등)</option>
-            </select>
-          </div>
 
           <div class="progress-wrap">
             <div class="progress"><i id="bar"></i></div>
@@ -362,32 +360,31 @@
     {id:'t27', d:0, t:'구 집 관리비·공과금 정산', tip:'마지막 관리비와 공과금을 정산하고 영수증을 받아 두세요.'},
 
     {id:'t28', d:1, t:'전입신고 (14일 이내)', tip:'주민센터 방문 또는 정부24 온라인. 미신고 시 5만원 이하 과태료.'},
-    {id:'t29', d:1, t:'확정일자 받기', tip:'임대차계약서 원본 지참. 방문 600원, 온라인(인터넷등기소) 500원.', only:'rent'},
+    {id:'t29', d:1, t:'확정일자 받기 (전월세)', tip:'임대차계약서 원본 지참. 방문 600원, 온라인(인터넷등기소) 500원.'},
     {id:'t30', d:2, t:'인터넷·TV 설치 확인', tip:'속도와 채널을 확인하고 배선 위치를 물어보세요.'},
     {id:'t31', d:3, t:'새 집 하자 보수 요청', tip:'찍어 둔 사진과 함께 집주인·관리사무소에 전달하세요.'},
     {id:'t32', d:7, t:'건강보험 주소 변경 확인', tip:'전입신고 후 자동 반영되지만 증명서 발급 전에 확인하면 좋습니다.'},
     {id:'t33', d:10, t:'자동차 변경등록 완료', tip:'시·도를 옮겼다면 15일 이내. 지역번호판 차량은 15일 이내 신청.'},
     {id:'t34', d:14, t:'전입신고 기한 마지막 확인', tip:'아직 안 했다면 오늘이 마지막입니다. 온라인은 30일에 1회 가능.'},
 
-    {id:'r01', d:-3, t:'집주인과 보증금·관리비 정산 방식 확인', tip:'보증금 반환일과 관리비 정산 기준을 문자로 남겨 두세요.', only:'rent'},
-    {id:'b01', d:-7, t:'잔금일·열쇠 수령 일정 확인', tip:'잔금과 동시에 열쇠를 받고 관리비 정산 내역을 확인하세요.', only:'buy'},
-    {id:'b02', d:3, t:'소유권 이전등기 접수 확인', tip:'법무사 또는 셀프 등기 진행 상황을 확인하세요.', only:'buy'}
+    {id:'r01', d:-3, t:'집주인과 보증금·관리비 정산 방식 확인 (전월세)', tip:'보증금 반환일과 관리비 정산 기준을 문자로 남겨 두세요.'},
+    {id:'b01', d:-7, t:'잔금일·열쇠 수령 일정 확인', tip:'잔금(보증금 잔액)과 동시에 열쇠를 받고 관리비 정산 내역을 확인하세요.'},
+    {id:'b02', d:3, t:'소유권 이전등기 접수 확인 (매매)', tip:'법무사 또는 셀프 등기 진행 상황을 확인하세요.'}
   ];
 
   var done = HJ.get('move.done', {});
-  var moveDate = HJ.get('move.date', '');
-  var moveType = HJ.get('move.type', 'wolse');
+  function todayISO(){
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  /* 이사일 기본값 = 접속한 날의 오늘 날짜(로컬). 저장된 값은 오늘이거나 다가오는 이사일일 때만 유지한다. */
+  var todayStr = todayISO();
+  var savedDate = HJ.get('move.date', '');
+  var moveDate = (/^\d{4}-\d{2}-\d{2}$/.test(savedDate) && savedDate >= todayStr) ? savedDate : todayStr;
+  $('moveDate').value = moveDate;
 
-  if(moveDate) $('moveDate').value = moveDate;
-  $('moveType').value = moveType;
-
-  function tasksFor(type){
-    return TASKS.filter(function(t){
-      if(!t.only) return true;
-      if(t.only === 'rent') return type === 'jeonse' || type === 'wolse';
-      if(t.only === 'buy') return type === 'buy';
-      return true;
-    }).sort(function(a,b){ return a.d - b.d; });
+  function tasksFor(){
+    return TASKS.slice().sort(function(a,b){ return a.d - b.d; });
   }
 
   function phaseOf(d){
@@ -401,7 +398,6 @@
 
   function render(){
     var iso = $('moveDate').value;
-    var type = $('moveType').value;
     var base = HJ.parseDate(iso);
     var list = $('taskList');
     var body = $('pBody');
@@ -422,15 +418,14 @@
     }
 
     $('printPreview').classList.remove('hidden');
-    var tasks = tasksFor(type);
+    var tasks = tasksFor();
     var today = new Date(); today.setHours(0,0,0,0);
     var diff = Math.round((base - today) / 86400000);
 
     $('dayHint').textContent = diff > 0 ? ('오늘 기준 D-' + diff + ' · ' + HJ.fmt(base) + ' ' + HJ.weekday(base))
                           : diff === 0 ? '오늘이 이사일입니다.'
                           : ('이사일이 ' + (-diff) + '일 지났습니다. 이사 후 항목을 확인하세요.');
-    $('pSummary').textContent = '이사일 ' + HJ.fmt(base) + ' (' + HJ.weekday(base) + ') · '
-      + ({jeonse:'전세', wolse:'월세', buy:'매매', etc:'기타'}[type] || '') + ' · 총 ' + tasks.length + '개 항목';
+    $('pSummary').textContent = '이사일 ' + HJ.fmt(base) + ' (' + HJ.weekday(base) + ') · 총 ' + tasks.length + '개 항목';
 
     list.innerHTML = '';
     lastPhase = '';
@@ -468,7 +463,7 @@
       }
       rows += '<tr>'
         + '<td style="white-space:nowrap">' + fmt(date) + '</td>'
-        + '<td>' + task.t + (task.only === 'rent' ? ' <span style="color:#666">(전월세)</span>' : '') + '</td>'
+        + '<td>' + task.t + '</td>'
         + '<td style="text-align:center;font-size:11pt">' + (done[task.id] ? '■' : '□') + '</td>'
         + '</tr>';
     });
@@ -507,10 +502,6 @@
 
   $('moveDate').addEventListener('change', function(){
     HJ.set('move.date', this.value);
-    render();
-  });
-  $('moveType').addEventListener('change', function(){
-    HJ.set('move.type', this.value);
     render();
   });
   $('resetChecks').addEventListener('click', function(){

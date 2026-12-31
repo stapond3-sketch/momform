@@ -421,8 +421,9 @@ select { appearance: none; background-image:
 }
 .task:hover { background: var(--surface-2); border-color: var(--line); }
 .task input { margin: 4px 0 0; width: 17px; height: 17px; accent-color: var(--brand); }
-.task .t-title { font-size: 14.3px; font-weight: 600; color: var(--ink); line-height: 1.45; }
-.task .t-tip { font-size: 12.3px; color: var(--muted); margin-top: 2px; line-height: 1.45; }
+.task > span:nth-child(2) { min-width: 0; }
+.task .t-title { display: block; font-size: 14.3px; font-weight: 600; color: var(--ink); line-height: 1.45; }
+.task .t-tip { display: block; font-size: 12.3px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
 .task .t-date { font-size: 12px; font-weight: 800; color: var(--ink-2); background: var(--bg-soft); border-radius: 6px; padding: 3px 7px; white-space: nowrap; }
 .task input:checked ~ span .t-title { color: var(--muted); text-decoration: line-through; }
 .empty-note { font-size: 14px; color: var(--muted); background: var(--surface-2); border: 1px dashed var(--line-2); border-radius: 12px; padding: 22px; text-align: center; }
