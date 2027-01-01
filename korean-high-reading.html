@@ -368,6 +368,8 @@ window.HR_DATA = {"vocab":{"tab":"독서 어휘 120","title":"독서 어휘 120�
   'use strict';
   var DATA = window.HR_DATA;
   var TABS = ['vocab', 'grammar'];
+  /* 학년 직행 (?grade=1|2|3) — 고2 독서 어휘 120 (2027-01-01) */
+  var GRADE_TAB = { '2': 'vocab' };
   var PER = 20, SHEET_PER = 8;
   var state = { tab: 'vocab', cat: 'all', q: '', page: 1 };
   var $ = function (id) { return document.getElementById(id); };
@@ -567,7 +569,13 @@ window.HR_DATA = {"vocab":{"tab":"독서 어휘 120","title":"독서 어휘 120�
     });
   });
   var initTab = 'vocab';
-  try { initTab = String(new URLSearchParams(location.search).get('tab') || 'vocab').toLowerCase(); } catch (e) {}
+  try {
+    var qsearch = new URLSearchParams(location.search);
+    var qgrade = String(qsearch.get('grade') || '');
+    initTab = String(qsearch.get('tab') || '').toLowerCase();
+    if (!initTab && GRADE_TAB[qgrade]) initTab = GRADE_TAB[qgrade];
+    if (TABS.indexOf(initTab) < 0) initTab = 'vocab';
+  } catch (e) {}
   setTab(initTab, true);
 })();
 </script>

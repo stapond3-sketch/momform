@@ -463,7 +463,8 @@ window.MS_DATA = {"subject":"en","subjectName":"중등 영문법","groups":[{"id
     elPrint.setAttribute('data-subject', DATA.subject);
     syncAllBtn();
     if (saveUrl) {
-      var url = location.pathname + (g.id === GROUPS[0].id ? '' : '?g=' + g.id);
+      /* 이제 학년은 ?grade=1|2|3 으로 연다 (예전 ?g=m2 링크도 그대로 받는다) */
+      var url = location.pathname + (g.id === GROUPS[0].id ? '' : '?grade=' + g.id.replace(/^m/, ''));
       try { history.replaceState(null, '', url); } catch (e) {}
     }
   }
@@ -504,9 +505,14 @@ window.MS_DATA = {"subject":"en","subjectName":"중등 영문법","groups":[{"id
     syncAllBtn();
     track('ms_answer_all', { open: state.openAll, group: state.g });
   });
-  var qg = '';
-  try { qg = new URLSearchParams(location.search).get('g') || ''; } catch (e) {}
+  var qg = '', qgrade = '';
+  try {
+    var qsearch = new URLSearchParams(location.search);
+    qg = qsearch.get('g') || '';
+    qgrade = qsearch.get('grade') || '';
+  } catch (e) {}
   if (qg && groupById(qg)) state.g = qg;
+  if (/^[123]$/.test(qgrade) && groupById('m' + qgrade)) state.g = 'm' + qgrade;
   render(false);
   if (/^#unit-/.test(location.hash)) {
     var tgt = document.getElementById(location.hash.slice(1));

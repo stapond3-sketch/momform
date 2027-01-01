@@ -347,6 +347,8 @@ window.HL_DATA = {"concept":{"tab":"문학 개념어 100","title":"문학 개념
   'use strict';
   var DATA = window.HL_DATA;
   var TABS = ['concept', 'goeo'];
+  /* 학년 직행 (?grade=1|2|3) — 고1 문학 개념어 100 · 고3·수능 고전 고어 80 (2027-01-01) */
+  var GRADE_TAB = { '1': 'concept', '3': 'goeo' };
   var PER = 20, SHEET_PER = 8;
   var state = { tab: 'concept', cat: 'all', q: '', page: 1 };
   var $ = function (id) { return document.getElementById(id); };
@@ -492,7 +494,13 @@ window.HL_DATA = {"concept":{"tab":"문학 개념어 100","title":"문학 개념
     });
   });
   var initTab = 'concept';
-  try { initTab = String(new URLSearchParams(location.search).get('tab') || 'concept').toLowerCase(); } catch (e) {}
+  try {
+    var qsearch = new URLSearchParams(location.search);
+    var qgrade = String(qsearch.get('grade') || '');
+    initTab = String(qsearch.get('tab') || '').toLowerCase();
+    if (!initTab && GRADE_TAB[qgrade]) initTab = GRADE_TAB[qgrade];
+    if (TABS.indexOf(initTab) < 0) initTab = 'concept';
+  } catch (e) {}
   setTab(initTab, true);
 })();
 </script>

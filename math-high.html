@@ -46,6 +46,11 @@
 <style>
 /* ===== 중등·고등 수학 단원별 학습지 (math-mid.html · math-high.html) ===== */
 .ms-tabs { display:flex; flex-wrap:wrap; width:100%; margin:0 0 8px; gap:4px; }
+.ms-tabs[hidden] { display:none; }
+.ms-gblock { display:flex; align-items:baseline; gap:6px; margin:2px 0 8px; padding:0 2px; font-size:14px; font-weight:800; letter-spacing:-.02em; color:#0A0A0A; }
+.ms-gblock:first-child { margin-top:0; }
+.ms-gblock span { font-size:11.5px; font-weight:700; color:#9A9A9A; letter-spacing:0; }
+.ms-gblock b { font-weight:800; }
 .ms-tabs .tab { flex:1 1 auto; justify-content:center; text-align:center; font-size:14px; padding:10px 9px; white-space:nowrap; }
 .ms-tabs[data-count="5"] .tab { flex:1 1 calc(33.333% - 4px); }
 .ms-summary { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 0 8px; padding:8px 11px; border:1px solid var(--line); border-radius:10px; background:var(--surface); font-size:12.5px; font-weight:700; color:var(--muted); line-height:1.4; }
@@ -299,7 +304,14 @@
 
     <div class="tool-head no-print">
       <h1>고등·수능 수학 단원별 학습지</h1>
-      <p>공통수학1·2 · 대수 · 미적분Ⅰ · 확률과 통계 16단원 — 단원마다 핵심 개념·공식 + 연습문제 96문항 + 정답·풀이. 2028 수능 공통 범위.</p>
+      <p>고1 공통수학1·2 · 고2 대수·미적분Ⅰ · 고3·수능 확률과 통계 16단원 — 단원마다 핵심 개념·공식 + 연습문제 96문항 + 정답·풀이. 2028 수능 공통 범위.</p>
+    </div>
+
+    <div class="tabs grade-tabs no-print" id="gradeChips" role="group" aria-label="학년 선택">
+      <button class="tab" type="button" data-grade-chip="all" aria-pressed="true">전체</button>
+      <button class="tab" type="button" data-grade-chip="1" aria-pressed="false">고1</button>
+      <button class="tab" type="button" data-grade-chip="2" aria-pressed="false">고2</button>
+      <button class="tab" type="button" data-grade-chip="3" aria-pressed="false">고3·수능</button>
     </div>
 
     <div class="tabs ms-tabs no-print" id="msTabs" data-count="5" role="tablist" aria-label="과목 선택">
@@ -372,6 +384,31 @@ window.MS_DATA = {"subject":"high","subjectName":"고등·수능 수학","groups
   function track(name, params) { try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) {} }
   function groupById(id) { for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i].id === id) return GROUPS[i]; return null; }
 
+  /* 학년 보기 — 고1(공통수학1·2) · 고2(대수·미적분Ⅰ) · 고3·수능(확률과 통계) 합본 (2027-01-01 ?grade=1|2|3)
+     학년 칩을 누르면 그 학년 과목의 단원을 이어 붙여 한 권처럼 보여 준다 — 단원 번호는 학년 안에서 01부터 이어 센다. */
+  var GRADES = [
+    { id: '1', label: '고1', scope: '공통수학1·2', groups: ['h1', 'h2'] },
+    { id: '2', label: '고2', scope: '대수·미적분Ⅰ', groups: ['al', 'ca'] },
+    { id: '3', label: '고3·수능', scope: '확률과 통계', groups: ['pr'] }
+  ];
+  var GRADE_VIEW = {};
+  GRADES.forEach(function (gd) {
+    var units = [], n = 0;
+    gd.groups.forEach(function (gid) {
+      var gg = groupById(gid); if (!gg) return;
+      var q = 0; gg.units.forEach(function (u) { q += u.probs.length; });
+      gg.units.forEach(function (u, ui) {
+        n++;
+        var c = {}; for (var k in u) c[k] = u[k];
+        c.no = pad2(n); c._blk = gg.label; c._blkFirst = ui === 0;
+        c._blkMeta = gg.units.length + '단원 · ' + q + '문항';
+        units.push(c);
+      });
+    });
+    GRADE_VIEW['g' + gd.id] = { id: 'g' + gd.id, gradeId: gd.id, label: gd.label, scope: gd.scope, groups: gd.groups, units: units };
+  });
+  function viewById(id) { return GRADE_VIEW[id] || groupById(id); }
+
   var elTabs = $('msTabs'), elMeta = $('msMeta'), elJump = $('msJump'), elUnits = $('msUnits'), elPrint = $('printArea'), elAll = $('msToggleAll');
   var state = { g: GROUPS[0].id, openAll: false };
   var opened = {};
@@ -383,7 +420,9 @@ window.MS_DATA = {"subject":"high","subjectName":"고등·수능 수학","groups
   }
   function toggleLabel(open) { return (open ? '정답·풀이 접기' : '정답·풀이 보기') + ' <span class="ms-cv" aria-hidden="true">▾</span>'; }
   function unitHTML(u) {
-    var h = '<article class="ms-unit" id="unit-' + u.id + '">';
+    var h = '';
+    if (u._blkFirst) h += '<div class="ms-gblock"><b>' + esc(u._blk) + '</b><span>' + esc(u._blkMeta) + '</span></div>';
+    h += '<article class="ms-unit" id="unit-' + u.id + '">';
     h += '<header class="ms-uhead"><span class="ms-uno">' + esc(u.no) + '</span><div class="ms-ut"><h2>' + esc(u.title) + '</h2><p>' + esc(u.sub) + '</p></div></header>';
     h += '<section class="ms-conc" aria-label="핵심 개념"><h3 class="ms-h3">핵심 개념·공식</h3><div class="ms-cgrid">';
     u.concepts.forEach(function (c) {
@@ -446,14 +485,20 @@ window.MS_DATA = {"subject":"high","subjectName":"고등·수능 수학","groups
     elAll.textContent = state.openAll ? '정답 모두 접기' : '정답 전체 보기';
   }
   function render(saveUrl) {
-    var g = groupById(state.g) || GROUPS[0];
+    var gv = GRADE_VIEW[state.g] || null;
+    var g = gv || groupById(state.g) || GROUPS[0];
     var st = stats(g);
     Array.prototype.forEach.call(elTabs.querySelectorAll('[data-ms-group]'), function (b) {
-      var on = b.getAttribute('data-ms-group') === g.id;
+      var on = !gv && b.getAttribute('data-ms-group') === g.id;
       b.setAttribute('aria-selected', on ? 'true' : 'false');
       b.tabIndex = on ? 0 : -1;
     });
-    elMeta.textContent = g.label + ' · ' + st.units + '단원 · ' + st.probs + '문제 · A4 ' + (st.units * 2) + '장';
+    elTabs.hidden = !!gv; /* 학년 보기에서는 과목 탭 대신 학년 칩이 범위를 정한다 */
+    Array.prototype.forEach.call(document.querySelectorAll('#gradeChips [data-grade-chip]'), function (b) {
+      var want = gv ? gv.gradeId : 'all';
+      b.setAttribute('aria-pressed', b.getAttribute('data-grade-chip') === want ? 'true' : 'false');
+    });
+    elMeta.textContent = (gv ? gv.label + ' ' + gv.scope : g.label) + ' · ' + st.units + '단원 · ' + st.probs + '문제 · A4 ' + (st.units * 2) + '장';
     var jh = '';
     g.units.forEach(function (u) { jh += '<a href="#unit-' + u.id + '"><b>' + esc(u.no) + '</b>' + esc(u.title) + '</a>'; });
     elJump.innerHTML = jh;
@@ -462,7 +507,7 @@ window.MS_DATA = {"subject":"high","subjectName":"고등·수능 수학","groups
     elPrint.setAttribute('data-subject', DATA.subject);
     syncAllBtn();
     if (saveUrl) {
-      var url = location.pathname + (g.id === GROUPS[0].id ? '' : '?g=' + g.id);
+      var url = location.pathname + (gv ? '?grade=' + gv.gradeId : (g.id === GROUPS[0].id ? '' : '?g=' + g.id));
       try { history.replaceState(null, '', url); } catch (e) {}
     }
   }
@@ -476,6 +521,18 @@ window.MS_DATA = {"subject":"high","subjectName":"고등·수능 수학","groups
     track('ms_group_view', { group: id });
     var top = elTabs.getBoundingClientRect().top + window.pageYOffset - 64;
     if (window.pageYOffset > top) window.scrollTo(0, Math.max(0, top));
+  });
+  var elChips = $('gradeChips');
+  if (elChips) elChips.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-grade-chip]') : null;
+    if (!b) return;
+    var v = b.getAttribute('data-grade-chip');
+    var next = v === 'all' ? (GRADE_VIEW[state.g] ? GRADE_VIEW[state.g].groups[0] : state.g) : ('g' + v);
+    if (next === state.g) return;
+    state.g = next; state.openAll = false;
+    render(true);
+    track('ms_grade_view', { grade: v });
+    if (window.pageYOffset) window.scrollTo(0, 0);
   });
   elUnits.addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('[data-ms-toggle]') : null;
@@ -493,7 +550,7 @@ window.MS_DATA = {"subject":"high","subjectName":"고등·수능 수학","groups
   });
   elAll.addEventListener('click', function () {
     state.openAll = !state.openAll;
-    var g = groupById(state.g) || GROUPS[0];
+    var g = viewById(state.g) || GROUPS[0];
     g.units.forEach(function (u) {
       opened[u.id] = state.openAll;
       var key = $('key-' + u.id), b = elUnits.querySelector('[data-ms-toggle="' + u.id + '"]');
@@ -503,9 +560,14 @@ window.MS_DATA = {"subject":"high","subjectName":"고등·수능 수학","groups
     syncAllBtn();
     track('ms_answer_all', { open: state.openAll, group: state.g });
   });
-  var qg = '';
-  try { qg = new URLSearchParams(location.search).get('g') || ''; } catch (e) {}
+  var qg = '', qgrade = '';
+  try {
+    var qsearch = new URLSearchParams(location.search);
+    qg = qsearch.get('g') || '';
+    qgrade = qsearch.get('grade') || '';
+  } catch (e) {}
   if (qg && groupById(qg)) state.g = qg;
+  if (/^[123]$/.test(qgrade)) state.g = 'g' + qgrade;
   render(false);
   if (/^#unit-/.test(location.hash)) {
     var tgt = document.getElementById(location.hash.slice(1));

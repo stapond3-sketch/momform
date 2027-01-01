@@ -299,7 +299,14 @@
 
     <div class="tool-head no-print">
       <h1>고등·수능 영어 구문·어법·18유형 공식</h1>
-      <p>핵심 구문 8 · 빈출 어법 8 · 독해 18유형 — 구문 공식과 끊어 읽기 연습 32문항, 어법 고르기 40문항, 올림포스 18유형 접근 전략. 2028 수능 영어(영어Ⅰ·영어Ⅱ 공통) 대비.</p>
+      <p>고1 핵심 구문 8 · 고2 빈출 어법 8 · 고3·수능 독해 18유형 — 구문 공식과 끊어 읽기 연습 32문항, 어법 고르기 40문항, 올림포스 18유형 접근 전략. 2028 수능 영어(영어Ⅰ·영어Ⅱ 공통) 대비.</p>
+    </div>
+
+    <div class="tabs grade-tabs no-print" id="gradeChips" role="group" aria-label="학년 선택">
+      <button class="tab" type="button" data-grade-chip="all" aria-pressed="true">전체</button>
+      <button class="tab" type="button" data-grade-chip="1" aria-pressed="false">고1</button>
+      <button class="tab" type="button" data-grade-chip="2" aria-pressed="false">고2</button>
+      <button class="tab" type="button" data-grade-chip="3" aria-pressed="false">고3·수능</button>
     </div>
 
     <div class="tabs ms-tabs no-print" id="msTabs" data-count="3" role="tablist" aria-label="영역 선택">
@@ -370,6 +377,9 @@ window.MS_DATA = {"subject":"en","subjectName":"고등·수능 영어 구문·�
   function track(name, params) { try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) {} }
   function groupById(id) { for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i].id === id) return GROUPS[i]; return null; }
 
+  /* 학년 직행 (2027-01-01 ?grade=1|2|3) — 고1 핵심 구문 · 고2 빈출 어법 · 고3·수능 독해 18유형 공식 */
+  var GRADE_TAB = { '1': 'syn', '2': 'gram', '3': 'type' };
+
   var CFG = {
     syn:  { conc: '핵심 구문 공식',   prob: '연습문제',     a: '해석', s: '풀이', key: '정답·해석', phead: '맘폼 · 고등·수능 영어 핵심 구문 학습지', khead: '고등·수능 영어 핵심 구문 — 정답·해석' },
     gram: { conc: '핵심 어법 포인트', prob: '어법 연습문제', a: '답',   s: '해설', key: '정답·해설', phead: '맘폼 · 고등·수능 영어 빈출 어법 학습지', khead: '고등·수능 영어 빈출 어법 — 정답·해설' },
@@ -380,7 +390,7 @@ window.MS_DATA = {"subject":"en","subjectName":"고등·수능 영어 구문·�
   var TYPE_PER_SHEET = 6;
 
   var elTabs = $('msTabs'), elMeta = $('msMeta'), elJump = $('msJump'), elUnits = $('msUnits'), elPrint = $('printArea'), elAll = $('msToggleAll');
-  var state = { g: GROUPS[0].id, openAll: false };
+  var state = { g: GROUPS[0].id, grade: '', openAll: false };
   var opened = {};
 
   function stats(g) {
@@ -486,6 +496,10 @@ window.MS_DATA = {"subject":"en","subjectName":"고등·수능 영어 구문·�
       b.setAttribute('aria-selected', on ? 'true' : 'false');
       b.tabIndex = on ? 0 : -1;
     });
+    Array.prototype.forEach.call(document.querySelectorAll('#gradeChips [data-grade-chip]'), function (b) {
+      var want = state.grade || 'all';
+      b.setAttribute('aria-pressed', b.getAttribute('data-grade-chip') === want ? 'true' : 'false');
+    });
     if (hasProbs(g)) {
       elMeta.textContent = g.label + ' · ' + st.units + '단원 · ' + st.probs + '문항 · A4 ' + sheetCount(g) + '장';
       elAll.hidden = false;
@@ -501,7 +515,7 @@ window.MS_DATA = {"subject":"en","subjectName":"고등·수능 영어 구문·�
     elPrint.setAttribute('data-subject', DATA.subject);
     syncAllBtn();
     if (saveUrl) {
-      var url = location.pathname + (g.id === GROUPS[0].id ? '' : '?g=' + g.id);
+      var url = location.pathname + (state.grade ? '?grade=' + state.grade : (g.id === GROUPS[0].id ? '' : '?g=' + g.id));
       try { history.replaceState(null, '', url); } catch (e) {}
     }
   }
@@ -509,12 +523,25 @@ window.MS_DATA = {"subject":"en","subjectName":"고등·수능 영어 구문·�
     var b = e.target.closest ? e.target.closest('[data-ms-group]') : null;
     if (!b) return;
     var id = b.getAttribute('data-ms-group');
-    if (id === state.g) return;
-    state.g = id; state.openAll = false;
+    if (id === state.g && !state.grade) return;
+    state.g = id; state.grade = ''; state.openAll = false;
     render(true);
     track('ms_group_view', { group: id });
     var top = elTabs.getBoundingClientRect().top + window.pageYOffset - 64;
     if (window.pageYOffset > top) window.scrollTo(0, Math.max(0, top));
+  });
+  var elChips = $('gradeChips');
+  if (elChips) elChips.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-grade-chip]') : null;
+    if (!b) return;
+    var v = b.getAttribute('data-grade-chip');
+    var nextGrade = v === 'all' ? '' : v;
+    var nextGroup = nextGrade ? GRADE_TAB[nextGrade] : state.g;
+    if (nextGrade === state.grade && nextGroup === state.g) return;
+    state.grade = nextGrade; state.g = nextGroup; state.openAll = false;
+    render(true);
+    track('ms_grade_view', { grade: v });
+    if (window.pageYOffset) window.scrollTo(0, 0);
   });
   elUnits.addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('[data-ms-toggle]') : null;
@@ -543,9 +570,14 @@ window.MS_DATA = {"subject":"en","subjectName":"고등·수능 영어 구문·�
     syncAllBtn();
     track('ms_answer_all', { open: state.openAll, group: state.g });
   });
-  var qg = '';
-  try { qg = new URLSearchParams(location.search).get('g') || ''; } catch (e) {}
+  var qg = '', qgrade = '';
+  try {
+    var qsearch = new URLSearchParams(location.search);
+    qg = qsearch.get('g') || '';
+    qgrade = qsearch.get('grade') || '';
+  } catch (e) {}
   if (qg && groupById(qg)) state.g = qg;
+  if (/^[123]$/.test(qgrade)) { state.grade = qgrade; state.g = GRADE_TAB[qgrade]; }
   render(false);
   if (/^#unit-/.test(location.hash)) {
     var tgt = document.getElementById(location.hash.slice(1));

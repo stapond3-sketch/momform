@@ -144,6 +144,9 @@
       ]
     },
     'korean-words.html': {},
+    /* 학년 직행 칩 — 고1·고2·고3·수능 (2027-01-01): 버튼 줄 #gradeChips 를 흑백 라운드 칩으로 */
+    'math-high.html': { filters: [{ sel: 'button[data-grade-chip]', label: '학년', hideSel: ['#gradeChips'] }] },
+    'english-high-exam.html': { filters: [{ sel: 'button[data-grade-chip]', label: '학년', hideSel: ['#gradeChips'] }] },
     'korean-sentences.html': {},
     'alphablocks.html': {
       page: { sel: '#epGrid' }
