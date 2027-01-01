@@ -86,85 +86,280 @@
 
   gtag('config', 'G-1XYWM0FQEH');
 </script>
-<style>
-/* 유아·초등 자격증 로드맵 (cert-roadmap.html) 전용 */
-.rd-sheet .sheet-head { gap: 3mm; padding-bottom: 1.8mm; margin-bottom: 2.6mm; }
-.rd-h { display: flex; align-items: center; gap: 2.2mm; font-size: 12.5pt; font-weight: 800; margin: 3.6mm 0 1.8mm; padding-bottom: 1mm; border-bottom: 1.2px solid #555; }
-.rd-h:first-of-type { margin-top: 0; }
-.rd-h span { display: inline-grid; place-items: center; width: 6mm; height: 6mm; border-radius: 50%; background: #222; color: #fff; font-size: 9pt; font-weight: 800; }
-.rd-table { width: 100%; border-collapse: collapse; font-size: 8.5pt; line-height: 1.42; }
-.rd-table th, .rd-table td { border: 1px solid #999; padding: 1.3mm 1.5mm; text-align: left; vertical-align: top; }
-.rd-table thead th { background: #f6f6f6; font-weight: 800; white-space: nowrap; }
-.rd-table .rd-age { text-align: center; font-weight: 800; white-space: nowrap; }
-.rd-table td:nth-child(2) { min-width: 28mm; }
-.rd-notes { margin: 0; padding-left: 4.6mm; font-size: 8.8pt; line-height: 1.55; color: #222; }
-.rd-notes li { margin-bottom: 1.4mm; }
-.rd-tip { margin: 3mm 0 0; padding: 2.4mm 3mm; border: 1px dashed #888; border-radius: 2.5mm; background: #ffffff; font-size: 9pt; line-height: 1.5; }
-@media screen {
-  #printArea .rd-sheet + .rd-sheet { margin-top: 16px; }
-}
-@media screen and (max-width: 640px) {
-  .rd-sheet .sheet-head { gap: 3mm; padding-bottom: 1.8mm; margin-bottom: 2.6mm; }
-  .rd-sheet .sh-title { font-size: 14.5px; line-height: 1.2; }
-  .rd-sheet .sh-title small { font-size: 8.8px; margin-bottom: .3mm; }
-  .rd-sheet .sh-meta { font-size: 10.5px; line-height: 1.5; }
-  .rd-sheet .sheet-note { font-size: 10px; margin: -1mm 0 2.4mm; }
-  .rd-notes { font-size: 10.5px; }
-  /* 2026-12-26: 5열 표가 모바일 .paper 안쪽(약 309px)을 넘어 잘리던 문제 → 행을 카드로 펼침 */
-  .rd-table, .rd-table tbody { display: block; width: 100%; }
-  .rd-table thead { display: none; }
-  .rd-table tr { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 6px; align-items: center;
-    border: 1px solid #9a9a9a; border-radius: 6px; padding: 6px 8px 7px; margin: 0 0 6px; background: #fff; }
-  .rd-table td { display: block; border: 0; padding: 2px 0 0; text-align: left; font-size: 11.5px; line-height: 1.5; }
-  .rd-table td:first-child, .rd-table .rd-age { grid-column: 1; align-self: start; text-align: center; font-size: 10px; font-weight: 800; color: #444;
-    background: #f2f2f2; border: 1px solid #cfcfcf; border-radius: 4px; padding: 1px 6px; margin-top: 1px; }
-  .rd-table td:nth-child(2) { grid-column: 2; padding-top: 0; font-size: 12.5px; font-weight: 800; color: #111; }
-  .rd-table td:nth-child(3), .rd-table td:nth-child(4), .rd-table td:nth-child(5) { grid-column: 1 / -1; }
-  .rd-table td[data-label]::before { content: attr(data-label); display: block; font-size: 9.5px; font-weight: 800; color: #777; letter-spacing: .01em; line-height: 1.3; }
-  /* 하단 안내 접기(기본 접힘) — v1 아코디언 */
-  .rd-fold .v1-acc-b { padding: 8px 9px 10px; }
-}
-@media screen {
-  #rdTipFold .rd-tip { margin: 0; padding: 0; border: 0; background: transparent; font-size: 10.5px; line-height: 1.6; }
-}
-@media screen and (min-width: 641px) {
-  #rdTipFold .rd-tip { font-size: 10pt; }
-  .rd-fold .v1-acc-b { padding: 12px 14px 14px; }
-}
-@media print {
-  #printArea .rd-sheet { break-inside: avoid; page-break-inside: avoid; }
-  #printArea .rd-sheet + .rd-sheet { break-before: page; page-break-before: always; }
-  #printArea .rd-table thead th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  #printArea .rd-h span { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  #printArea .rd-fold-h { display: block !important; }
-  #printArea .v1-acc, #printArea .v1-acc-item { border: 0 !important; }
-  #printArea .v1-acc-b { padding: 0 !important; background: transparent !important; border: 0 !important; }
-}
-</style>
+<link rel="stylesheet" href="assets/v1.css">
+<link rel="stylesheet" href="assets/v1.css">
+<link rel="stylesheet" href="assets/v1.css">
+<link rel="stylesheet" href="assets/v1.css">
+<link rel="stylesheet" href="assets/v1.css">
+<link rel="stylesheet" href="assets/v1.css">
 <link rel="stylesheet" href="assets/v1.css">
 <style>
-/* 영어 로드맵 전용 */
-.rm-lead { font-size: 8.9pt; line-height: 1.55; color: #333; margin: 0 0 2.2mm; }
-.rm-tip { margin: 2.4mm 0 0; padding: 2.2mm 3mm; border: 1px dashed #888; border-radius: 2.5mm; font-size: 8.8pt; line-height: 1.55; }
-.rm-sec { margin-top: 3.2mm; }
-.rm-sec h3 { margin: 0 0 1.4mm; font-size: 10.5pt; font-weight: 800; }
-.rm-foot { margin-top: 2.6mm; font-size: 7.9pt; color: #666; line-height: 1.5; }
-.rm-top { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 12.5px; }
-.ebs-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1.4mm 1.6mm; margin: 2.6mm 0 0; }
-.ebs-row-t { font-size: 8.6pt; font-weight: 800; color: #555; margin-right: .4mm; }
-.ebs-row a { display: inline-block; border: 1px solid #bdbdbd; border-radius: 999px; padding: .2mm 2.6mm; font-size: 8.6pt; font-weight: 700; color: #222; line-height: 1.55; text-decoration: none; background: #fff; }
-@media screen and (max-width: 640px) {
-  .rm-top { margin-bottom: 8px; }
+/* ===== 맘폼 로드맵 3종 — 출판물(전자책) 스타일 (2027-01-02) ===== */
+.rdx{
+  --rd-bg:#FFFBF3; --rd-cream2:#FFF5E6; --rd-navy:#1B2A4A; --rd-navy2:#31456B;
+  --rd-ink:#26282E; --rd-muted:#6E6A64; --rd-line:#E8DCC8; --rd-line2:#D8C9AE;
+  --rd-acc:#D9823B; --rd-acc-d:#B5641F; --rd-acc-s:#FFF0DF; --rd-acc-l:#EFC79F; --rd-soft:#FBF3E4;
+  --rd-serif:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo","Batang","AppleMyungjo",Georgia,serif;
 }
-@media screen and (max-width: 640px) {
-  .rm-lead { font-size: 10.5px; }
-  .rm-tip { font-size: 10.5px; }
-  .rm-sec h3 { font-size: 12.5px; }
-  .rm-foot { font-size: 9.5px; }
-  .ebs-row { gap: 5px 6px; margin-top: 8px; }
-  .ebs-row-t { font-size: 10px; }
-  .ebs-row a { font-size: 10.5px; padding: 2px 9px; }
+
+/* --- 화면: 단계 빠른 이동 칩 (흑백 라운드) --- */
+.rdx .rd-jump{ display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 2px; }
+.rdx .rd-jc{
+  display:inline-flex; align-items:center; min-height:30px; padding:5px 12px;
+  border:1px solid #0A0A0A; border-radius:999px; background:#fff; color:#0A0A0A;
+  font-size:12.5px; font-weight:700; line-height:1.2; letter-spacing:-.01em; text-decoration:none;
+  -webkit-tap-highlight-color:transparent; transition:background .12s ease, color .12s ease;
 }
+.rdx .rd-jc:hover{ background:#0A0A0A; color:#fff; }
+.rdx .rd-jc:active{ transform:scale(.98); }
+
+/* --- A4 시트(출판물 페이지) --- */
+.rdx .paper.rd-sheet{
+  width:min(210mm, 100%);
+  margin:0 auto;
+  background:var(--rd-bg);
+  color:var(--rd-ink);
+  border:1px solid var(--rd-line2);
+  border-radius:5px;
+  box-shadow:0 2px 18px rgba(70,50,20,.10);
+  padding:11mm 13mm 8mm;
+  font-family:var(--font);
+  font-size:9.0pt; line-height:1.5; letter-spacing:-.005em;
+  display:flex; flex-direction:column;
+}
+.rdx .paper.rd-sheet, .rdx .paper.rd-sheet *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+@media screen{
+  .rdx #printArea .rd-sheet + .rd-sheet{ margin-top:18px; }
+}
+
+/* 시트 머리말 */
+.rdx .rd-sheet .sheet-head{
+  display:flex; justify-content:space-between; align-items:flex-end; gap:6mm;
+  border-bottom:1px solid var(--rd-line2); padding-bottom:1.6mm; margin-bottom:2.1mm;
+  break-inside:avoid;
+}
+.rdx .rd-sheet .sh-title{
+  font-family:var(--rd-serif); font-size:14.4pt; font-weight:700; color:var(--rd-navy);
+  line-height:1.25; letter-spacing:-.03em;
+}
+.rdx .rd-sheet .sh-title small{
+  display:block; font-family:var(--font); font-size:7.3pt; font-weight:700; color:var(--rd-acc-d);
+  letter-spacing:.14em; margin-bottom:.8mm;
+}
+.rdx .rd-sheet .sh-meta{ font-size:8.4pt; color:var(--rd-muted); text-align:right; white-space:nowrap; padding-bottom:.8mm; }
+
+/* 시트 꼬리말 */
+.rdx .rd-pfoot{
+  margin-top:auto; padding-top:1.1mm; border-top:1px solid var(--rd-line);
+  display:flex; justify-content:space-between; align-items:center; gap:4mm;
+  font-size:6.7pt; color:var(--rd-muted); letter-spacing:.01em; line-height:1.35;
+}
+.rdx .rd-pfoot .pg{ font-family:var(--rd-serif); font-weight:700; color:var(--rd-navy); font-size:8.2pt; }
+.rdx #printArea{ counter-reset:rdpg 0; }
+.rdx .rd-sheet{ counter-increment:rdpg; }
+.rdx .rd-pfoot .pg::after{ content:counter(rdpg, decimal-leading-zero); }
+
+/* --- 단계 카드 --- */
+.rdx .stg{ break-inside:avoid; }
+.rdx .stg + .stg{ margin-top:2.1mm; padding-top:2.1mm; border-top:1px dashed var(--rd-line2); }
+.rdx .stg-h{ display:flex; align-items:center; gap:2mm; flex-wrap:wrap; }
+.rdx .stg-n{
+  display:inline-grid; place-items:center; width:6.6mm; height:6.6mm; border-radius:1.6mm;
+  background:var(--rd-navy); color:#FFF8EC; font-family:var(--rd-serif);
+  font-weight:700; font-size:9.8pt; line-height:1; flex:none; letter-spacing:0;
+}
+.rdx .stg-name{
+  margin:0; font-family:var(--rd-serif); font-size:13.2pt; font-weight:700; color:var(--rd-navy);
+  line-height:1.2; letter-spacing:-.03em;
+}
+.rdx .stg-age{ font-size:8.3pt; font-weight:600; color:var(--rd-muted); line-height:1.4; }
+.rdx .stg-age.long{ flex-basis:100%; padding-left:8.6mm; margin-top:-.4mm; }
+.rdx .stg-goal{ margin:.8mm 0 1.15mm; color:var(--rd-navy); font-size:8.9pt; font-weight:600; line-height:1.42; }
+.rdx .stg-goal .tag{
+  display:inline-block; font-size:7.2pt; font-weight:700; color:#FFF8EC; background:var(--rd-acc);
+  border-radius:1mm; padding:.15mm 1.6mm; margin-right:1.6mm; vertical-align:1.5px; letter-spacing:.06em;
+}
+
+/* 핵심 영역 2열 격자 */
+.rdx .stg-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.05mm 1.4mm; }
+.rdx .ar{
+  background:#fff; border:1px solid var(--rd-line); border-radius:1.8mm;
+  padding:1.1mm 2.1mm 1.2mm; break-inside:avoid; min-width:0;
+}
+.rdx .ar h3{
+  margin:0 0 .25mm; font-size:8.1pt; font-weight:800; color:var(--rd-navy); line-height:1.32;
+  display:flex; align-items:baseline; gap:1.2mm;
+}
+.rdx .ar h3::before{
+  content:""; width:1.25mm; height:1.25mm; border-radius:50%; background:var(--rd-acc);
+  flex:none; transform:translateY(-.25mm);
+}
+.rdx .ar p{ margin:0; font-size:8.15pt; line-height:1.37; color:var(--rd-ink); }
+.rdx .ar .ebs{
+  display:inline; font-size:6.9pt; line-height:1.35; color:var(--rd-muted); white-space:normal;
+}
+.rdx .ar .ebs b{ color:var(--rd-acc-d); font-weight:700; }
+.rdx .stg-grid .ar:last-child:nth-child(odd){ grid-column:1 / -1; }
+
+/* 꼭 챙길 3가지 + 하루/주간 루틴표 */
+.rdx .stg-mid{ display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:1.4mm; margin-top:1.05mm; align-items:stretch; }
+.rdx .stg-box{ border:1px solid var(--rd-line); border-radius:1.6mm; padding:1mm 2.1mm 1.1mm; background:var(--rd-soft); break-inside:avoid; min-width:0; }
+.rdx .stg-box.rt{ background:#fff; }
+.rdx .bl-h{ margin:0 0 .7mm; font-size:8.1pt; font-weight:800; color:var(--rd-navy); display:flex; align-items:center; gap:1.4mm; line-height:1.3; }
+.rdx .bl-h em{ font-style:normal; font-family:var(--rd-serif); color:var(--rd-acc-d); font-size:8.6pt; font-weight:700; margin-left:auto; letter-spacing:0; }
+.rdx .must ol{ list-style:none; margin:0; padding:0; display:grid; gap:.5mm; }
+.rdx .must li{ display:flex; gap:1.3mm; align-items:flex-start; font-size:8.15pt; line-height:1.38; color:var(--rd-ink); }
+.rdx .must i{
+  flex:none; display:inline-grid; place-items:center; width:3.8mm; height:3.8mm; border-radius:50%;
+  background:var(--rd-acc); color:#fff; font-style:normal; font-weight:800; font-size:6.7pt; margin-top:.2mm;
+}
+.rdx .rt table{ width:100%; border-collapse:collapse; }
+.rdx .rt th{
+  width:11.5mm; text-align:left; vertical-align:top; font-size:7.7pt; font-weight:800; color:var(--rd-acc-d);
+  white-space:nowrap; padding:.35mm 1.5mm .35mm 0; border-bottom:1px dashed var(--rd-line);
+}
+.rdx .rt td{ font-size:8.15pt; line-height:1.36; padding:.3mm 0; border-bottom:1px dashed var(--rd-line); color:var(--rd-ink); vertical-align:top; }
+.rdx .rt tr:last-child th, .rdx .rt tr:last-child td{ border-bottom:0; padding-bottom:0; }
+
+/* 이어지는 다음 단계 */
+.rdx .stg-next{
+  margin:1mm 0 0; padding:.75mm 2.2mm; border:1px solid var(--rd-line);
+  border-left:1.2mm solid var(--rd-acc); border-radius:0 1.6mm 1.6mm 0;
+  background:var(--rd-cream2); font-size:8.2pt; color:#4d463c; line-height:1.45;
+}
+.rdx .stg-next b{ color:var(--rd-acc-d); font-weight:800; margin-right:1.5mm; }
+
+/* 추천 활동 · 바로가기 버튼 */
+.rdx .stg-act{ display:flex; flex-wrap:wrap; align-items:center; gap:.7mm 1.1mm; margin-top:.85mm; }
+.rdx .lk-t{ font-size:7.5pt; font-weight:800; color:var(--rd-muted); margin-right:.6mm; letter-spacing:.02em; }
+.rdx .ach{
+  display:inline-block; border:1px solid var(--rd-line2); background:#fff; border-radius:999px;
+  padding:.05mm 2.1mm; font-size:7.6pt; font-weight:600; color:var(--rd-ink); line-height:1.5;
+}
+.rdx .stg-lnk{ margin-top:.8mm; display:grid; gap:.55mm; }
+.rdx .lnk-row{ display:flex; flex-wrap:wrap; align-items:center; gap:1mm 1.2mm; }
+.rdx .lnk-row .lk-t{ min-width:0; }
+.rdx a.b-mf{
+  display:inline-block; border:1px solid var(--rd-navy); background:#fff; color:var(--rd-navy);
+  border-radius:1.2mm; padding:.05mm 2.1mm; font-size:7.8pt; font-weight:700; line-height:1.5; text-decoration:none;
+}
+.rdx a.b-mf:hover{ background:var(--rd-navy); color:#FFF8EC; }
+.rdx a.b-mf span{ font-weight:600; color:var(--rd-muted); margin-left:1.2mm; font-size:7.3pt; }
+.rdx a.b-mf:hover span{ color:#E8DCC8; }
+.rdx a.b-ebs{
+  display:inline-block; border:1px solid var(--rd-acc-l); background:var(--rd-acc-s); color:var(--rd-acc-d);
+  border-radius:1.2mm; padding:.05mm 2.1mm; font-size:7.6pt; font-weight:700; line-height:1.5; text-decoration:none;
+}
+.rdx a.b-ebs:hover{ background:var(--rd-acc); border-color:var(--rd-acc); color:#fff; }
+
+/* --- 안내 상자 · 본문 머리 --- */
+.rdx .rd-lead{ margin:0 0 2mm; font-size:8.6pt; line-height:1.5; color:var(--rd-navy2); }
+.rdx .rd-h2{
+  font-family:var(--rd-serif); font-size:12.6pt; color:var(--rd-navy); margin:0 0 1.5mm; font-weight:700;
+  line-height:1.3; letter-spacing:-.02em; display:flex; align-items:center; gap:2mm;
+}
+.rdx .rd-h2::before{ content:""; width:1.5mm; height:4.6mm; background:var(--rd-acc); border-radius:.8mm; flex:none; }
+.rdx .rd-h2 ~ .rd-h2, .rdx .rd-tbwrap + .rd-h2, .rdx .rd-note + .rd-h2, .rdx .lnk-row + .rd-h2{ margin-top:2.9mm; }
+.rdx .rd-h2 em{ font-style:normal; font-family:var(--font); font-size:8.2pt; font-weight:600; color:var(--rd-muted); }
+.rdx .rd-h3{ font-size:9.4pt; font-weight:800; color:var(--rd-navy); margin:1.8mm 0 1mm; display:flex; align-items:center; gap:1.3mm; line-height:1.35; }
+.rdx .rd-h3::before{ content:""; width:1.2mm; height:1.2mm; border-radius:50%; background:var(--rd-acc); flex:none; }
+.rdx .rd-note{
+  margin:1.6mm 0 0; background:var(--rd-cream2); border:1px solid var(--rd-acc-l); border-left:1.2mm solid var(--rd-acc);
+  border-radius:0 1.6mm 1.6mm 0; padding:1.2mm 2.2mm; font-size:7.5pt; line-height:1.46; color:#52493d;
+}
+.rdx .rd-note b{ color:var(--rd-acc-d); }
+.rdx .rd-foot{ margin:1.4mm 0 0; font-size:7.1pt; line-height:1.46; color:var(--rd-muted); }
+.rdx .rd-list{ margin:0; padding:0 0 0 4.2mm; font-size:8.4pt; line-height:1.5; color:var(--rd-ink); }
+.rdx .rd-list li{ margin:0 0 .8mm; }
+.rdx .rd-list li b{ color:var(--rd-navy); }
+.rdx .rd-p{ margin:0 0 1.2mm; font-size:8.5pt; line-height:1.5; color:var(--rd-ink); }
+
+/* --- 참고 표 (출판물 스타일) --- */
+.rdx .rd-tbwrap{ width:100%; max-width:100%; }
+.rdx table.rd-tb{ width:100%; border-collapse:collapse; font-size:8.25pt; line-height:1.45; table-layout:fixed; }
+.rdx table.rd-tb th{
+  background:var(--rd-navy); color:#FFF8EC; font-weight:700; padding:1.15mm 1.7mm;
+  text-align:left; font-size:7.95pt; line-height:1.38; letter-spacing:0;
+}
+.rdx table.rd-tb th:first-child{ border-radius:1.4mm 0 0 0; }
+.rdx table.rd-tb th:last-child{ border-radius:0 1.4mm 0 0; }
+.rdx table.rd-tb td{ padding:1.1mm 1.7mm; border-bottom:1px solid var(--rd-line); vertical-align:top; }
+.rdx table.rd-tb tbody tr:nth-child(even) td{ background:#FFFDF8; }
+.rdx table.rd-tb td.k{ font-weight:700; color:var(--rd-navy); font-size:8.3pt; }
+.rdx table.rd-tb td.c{ text-align:center; }
+.rdx table.rd-tb.rows td:first-child{ font-weight:700; color:var(--rd-navy); }
+.rdx table.rd-tb.tight td{ padding:.85mm 1.5mm; font-size:7.95pt; }
+.rdx table.rd-tb.tight th{ padding:.9mm 1.5mm; font-size:7.75pt; }
+.rdx table.rd-tb a{ color:var(--rd-acc-d); font-weight:700; text-decoration:underline; text-underline-offset:1.5px; }
+.rdx table.rd-tb .file{ font-size:7.8pt; color:var(--rd-acc-d); font-weight:700; overflow-wrap:anywhere; word-break:break-all; }
+.rdx table.rd-tb sup, .rdx table.rd-tb sub{ font-size:6.6pt; line-height:0; }
+
+/* --- 인쇄 --- */
+@media (max-width:640px){
+  .rdx .rd-jump{ gap:5px; margin:8px 0 0; }
+  .rdx .rd-jc{ min-height:28px; padding:4px 10px; font-size:12px; }
+  .rdx .paper.rd-sheet{ padding:7.5mm 5.5mm 7mm; font-size:10pt; border-radius:4px; }
+  .rdx .rd-sheet .sh-title{ font-size:15.5px; }
+  .rdx .rd-sheet .sh-title small{ font-size:8.6px; letter-spacing:.1em; }
+  .rdx .rd-sheet .sh-meta{ font-size:9.6px; padding-bottom:1px; }
+  .rdx .stg + .stg{ margin-top:13px; padding-top:13px; }
+  .rdx .stg-n{ width:22px; height:22px; border-radius:6px; font-size:11px; }
+  .rdx .stg-name{ font-size:15.5px; }
+  .rdx .stg-age{ font-size:10.5px; }
+  .rdx .stg-age.long{ padding-left:28px; }
+  .rdx .stg-goal{ font-size:11.4px; margin:6px 0 8px; }
+  .rdx .stg-goal .tag{ font-size:9.5px; padding:1px 5px; margin-right:5px; }
+  .rdx .stg-grid{ grid-template-columns:1fr; gap:6px; }
+  .rdx .ar{ padding:7px 10px 8px; border-radius:6px; }
+  .rdx .ar h3{ font-size:11.5px; margin-bottom:2px; }
+  .rdx .ar p{ font-size:11.3px; line-height:1.55; }
+  .rdx .ar .ebs{ font-size:9.8px; margin-top:4px; padding-top:4px; }
+  .rdx .stg-mid{ grid-template-columns:1fr; gap:6px; margin-top:7px; }
+  .rdx .stg-box{ padding:8px 10px 9px; border-radius:6px; }
+  .rdx .bl-h{ font-size:11.5px; margin-bottom:4px; }
+  .rdx .bl-h em{ font-size:11.5px; }
+  .rdx .must li{ font-size:11.3px; gap:6px; }
+  .rdx .must i{ width:17px; height:17px; font-size:10px; }
+  .rdx .rt th{ width:44px; font-size:10.3px; padding:4px 6px 4px 0; }
+  .rdx .rt td{ font-size:11.3px; padding:4px 0; line-height:1.5; }
+  .rdx .stg-next{ font-size:10.5px; padding:5px 9px; margin-top:7px; }
+  .rdx .stg-act{ gap:5px 5px; margin-top:7px; }
+  .rdx .lk-t{ font-size:10px; }
+  .rdx .ach{ font-size:10.3px; padding:1px 8px; }
+  .rdx .stg-lnk{ margin-top:6px; gap:5px; }
+  .rdx a.b-mf{ font-size:10.8px; padding:2px 9px; }
+  .rdx a.b-mf span{ font-size:10px; }
+  .rdx a.b-ebs{ font-size:10.3px; padding:2px 9px; }
+  .rdx .rd-lead{ font-size:11.2px; margin-bottom:9px; }
+  .rdx .rd-h2{ font-size:15px; margin-bottom:7px; }
+  .rdx .rd-h3{ font-size:12px; }
+  .rdx .rd-note{ font-size:10px; padding:7px 10px; }
+  .rdx .rd-foot{ font-size:9.4px; }
+  .rdx .rd-list{ font-size:11.3px; }
+  .rdx .rd-p{ font-size:11.3px; }
+  .rdx table.rd-tb{ font-size:10.6px; }
+  .rdx table.rd-tb th{ font-size:10.2px; padding:6px 6px; }
+  .rdx table.rd-tb td{ padding:6px 6px; }
+  .rdx table.rd-tb td.k{ font-size:10.4px; }
+  .rdx table.rd-tb.tight td{ padding:5px 5px; font-size:10px; }
+  .rdx table.rd-tb.tight th{ padding:5px 5px; font-size:9.8px; }
+  .rdx .rd-pfoot{ font-size:8.8px; padding-top:8px; margin-top:14px; }
+  .rdx .rd-pfoot .pg{ font-size:10px; }
+}
+
+@media print{
+  .rdx #printArea{ counter-reset:rdpg 0; }
+  .rdx #printArea .paper.rd-sheet{
+    display:flex !important; flex-direction:column !important;
+    width:100% !important; min-height:275mm !important; margin:0 !important; padding:0 !important;
+    border:0 !important; border-radius:0 !important; box-shadow:none !important;
+    background:var(--rd-bg) !important;
+  }
+  .rdx #printArea .paper.rd-sheet + .paper.rd-sheet{ break-before:page; page-break-before:always; }
+  .rdx #printArea .stg, .rdx #printArea .ar, .rdx #printArea .stg-box, .rdx #printArea .rd-tbwrap{ break-inside:avoid; page-break-inside:avoid; }
+  .rdx #printArea table.rd-tb tr{ break-inside:avoid; page-break-inside:avoid; }
+}
+
 </style>
 </head>
 <body>
@@ -328,141 +523,341 @@
   </div>
 </header>
 
-<main id="main" class="tool">
+<main id="main" class="tool rdx">
   <div class="wrap">
     <nav class="breadcrumb no-print" aria-label="위치"><a href="index.html">홈</a> <span aria-hidden="true">›</span> <a href="forms.html">서식·학습지</a> <span aria-hidden="true">›</span> <a href="forms.html#en">영어</a> <span aria-hidden="true">›</span> <span>영어 로드맵</span></nav>
-
     <div class="tool-head no-print">
       <h1>영어 로드맵</h1>
-    </div>
-
-    <div class="rm-top no-print">
-      <button class="btn btn-primary" type="button" data-print>🖨 로드맵 인쇄 / PDF</button>
+      <nav class="rd-jump" aria-label="단계 바로가기"><a class="rd-jc" href="#stage-1">유아</a><a class="rd-jc" href="#stage-2">초1</a><a class="rd-jc" href="#stage-3">초2</a><a class="rd-jc" href="#stage-4">초3</a><a class="rd-jc" href="#stage-5">초4</a><a class="rd-jc" href="#stage-6">초5</a><a class="rd-jc" href="#stage-7">초6</a><a class="rd-jc" href="#stage-8">중1</a><a class="rd-jc" href="#stage-9">중2</a><a class="rd-jc" href="#stage-10">중3</a><a class="rd-jc" href="#stage-11">고1</a><a class="rd-jc" href="#stage-12">고2·고3</a><a class="rd-jc" href="#suneung">수능 전략</a><a class="rd-jc" href="#sheets">활동지</a></nav>
     </div>
 
     <div class="preview rm-preview">
-        <div class="preview-bar no-print">
-          <span id="currentName">영어 로드맵 · A4 미리보기</span>
-          <div class="btn-row"><button class="btn btn-sm" type="button" data-print>인쇄 / PDF</button></div>
-        </div>
-        <div id="printArea">
-<article class="paper sheet rd-sheet" data-label="영어 로드맵 1 유아·초등">
-<div class="sheet-head"><div class="sh-title"><small>맘폼 · 영어 로드맵 (유아~수능)</small>영어 로드맵 ① 유아 · 초등 1~6학년</div><div class="sh-meta">날짜 ____년 __월 __일</div></div>
-<h2 class="rd-h"><span>1</span>유아 · 초등 1~6학년</h2>
-<p class="rm-lead">파닉스로 글자 소리를 익히고 → 낱말·사이트 워드 → 패턴 문장 → 짧은 문법·독해 순서로 올라가요. 학년에 맞는 단계를 골라 같은 이름의 맘폼 학습지로 바로 연습하세요.</p>
-<div class="table-scroll"><table class="rd-table">
-<thead><tr><th>학년</th><th>이 시기에 배우는 것</th><th>맘폼 학습지</th></tr></thead>
-<tbody>
-<tr><td class="rd-age">유아<br>만 3~7세</td><td data-label="이 시기에 배우는 것">알파벳 대·소문자 모양과 이름, 알파벳 음가 A~Z(EBS Touch! 파닉스 — A,B → … → Y,Z, 모음 복습), 기초 낱말(apple·cat…), 짧은 인사·지시어 듣고 따라 말하기</td><td data-label="맘폼 학습지">알파벳·파닉스(알파벳 밀어서 듣기 · A~Z 쓰기 · 파닉스 1~2단계) · 기초 영단어 52개</td></tr>
-<tr><td class="rd-age">초1</td><td data-label="이 시기에 배우는 것">파닉스 — 헷갈리는 자음(F,P · L,R · D,T · B,V), 짧은 모음 word family(at·ap, an·ag, ad·ig, it·ip, og·op, ug·ut, un·up, en·et, ed·el, eg·ck), 사이트 워드(the·is·and…), 짧은 패턴 문장(I like ~ · This is a ~), 알파벳 쓰기</td><td data-label="맘폼 학습지">알파벳·파닉스(파닉스 2~3단계) · 기초 영단어(사이트 워드 50개)</td></tr>
-<tr><td class="rd-age">초2</td><td data-label="이 시기에 배우는 것">파닉스 — 자음군(st·sl, sm·sn, sp·sw, sk·sc, bl·cl, fl·gl, pl·br, cr·dr, gr·tr, fr·pr), digraph(ch·sh, wh·th), 어미(kn·es, ng·ft, lk·lt, mp·nd, nk·nt, ly, ed), 까다로운 발음 ①② / 장모음(매직 e)·이중모음·R모음(맘폼 파닉스 4~5단계), 사이트 워드, 패턴 문장 5종, 기초 회화(인사·소개·좋아하는 것)</td><td data-label="맘폼 학습지">알파벳·파닉스(파닉스 4~5단계) · 문장 패턴·리딩(4단계)</td></tr>
-<tr><td class="rd-age">초3</td><td data-label="이 시기에 배우는 것">EBS Step by Step LEVEL1(초3) — be동사 현재시제, 일반동사 현재시제, 부정문, 의문문, 주격·목적격·소유격 인칭대명사, 시간·위치·방향 전치사, 등위접속사, 이유·결과 접속사<br>파닉스 문장 읽기(84문장), 패턴 문장 따라쓰기·리딩 지문, 기초 어휘 확장</td><td data-label="맘폼 학습지">문장 패턴·리딩(4~5단계) · 영어 영상 추천·워크지</td></tr>
-<tr><td class="rd-age">초4</td><td data-label="이 시기에 배우는 것">EBS Step by Step LEVEL2(초4) — 과거시제(부정문·의문문), 미래시제, 조동사 can·may·should·must·have to, 시간·위치·주요 전치사, 부사절 접속사 ①②<br>짧은 독해 지문, 일상 회화 표현, 영어 영상·원서 읽기 시작</td><td data-label="맘폼 학습지">문장 패턴·리딩(5단계) · 영어 영상·워크지 · 영어 원서 추천 Step 1~2</td></tr>
-<tr><td class="rd-age">초5</td><td data-label="이 시기에 배우는 것">EBS Step by Step LEVEL3(초5) — 현재진행형, 과거진행형, 형용사, 수량형용사 ①②, 부사, 빈도부사, 비교급, 최상급, 명령문, 의문사 의문문 ①②③<br>리딩 지문 독해, 어휘·어원(접두사·어근), 원서 읽기</td><td data-label="맘폼 학습지">문장 패턴·리딩(5~6단계) · 기초 영단어(어원·단어짝) · 원서 독서 체크리스트</td></tr>
-<tr><td class="rd-age">초6</td><td data-label="이 시기에 배우는 것">EBS Step by Step LEVEL4(초6) — 지시대명사, 부정대명사, how 의문문, 의문문, to부정사의 명사적·형용사적·부사적 용법, 동명사 1·2, 제안문, 감탄문, that 명사절<br>교양 지문, 영어 원서 66권 로드맵, 반의어·유의어 어휘</td><td data-label="맘폼 학습지">문장 패턴·리딩(6단계) · 영어 원서 추천 · 영단어 반의어</td></tr>
-</tbody></table></div>
-<div class="ebs-row"><span class="ebs-row-t">EBS 무료 강좌 · 유아·초등</span>
-<a href="https://primary.ebs.co.kr/course/view?courseId=10029514" target="_blank" rel="noopener noreferrer nofollow">Touch! 초등 영어 – 파닉스</a>
-<a href="https://primary.ebs.co.kr/course/series/list?seriesId=S00171" target="_blank" rel="noopener noreferrer nofollow">Step by Step 초등 영문법 LEVEL1~4</a>
+      <div class="preview-bar no-print">
+        <span id="currentName">영어 로드맵 · A4 미리보기</span>
+        <div class="btn-row"><button class="btn btn-sm" type="button" data-print>인쇄 / PDF</button></div>
+      </div>
+      <div id="printArea" class="rdx">
+<article class="paper sheet rd-sheet" data-label="영어 로드맵 1 유아·초1">
+<div class="sheet-head"><div class="sh-title"><small>맘폼 · 영어 로드맵 (유아~수능)</small>영어 로드맵 ① 유아 · 초1</div><div class="sh-meta">날짜 ____년 __월 __일</div></div>
+<p class="rd-lead">파닉스로 글자 소리를 익히고 → 낱말·사이트 워드 → 패턴 문장 → 짧은 문법·독해 순서로 올라가요. 학년에 맞는 단계를 골라 같은 이름의 맘폼 학습지로 바로 연습하세요.</p>
+<section class="stg" id="stage-1">
+<div class="stg-h"><span class="stg-n">1</span><h2 class="stg-name">유아</h2><span class="stg-age">만 3~7세</span></div>
+<p class="stg-goal"><span class="tag">목표</span>알파벳 대·소문자 모양과 이름, 음가 A~Z를 듣고 따라 말하며 영어 소리에 첫발을 뗀다.</p>
+<div class="stg-grid">
+<div class="ar"><h3>알파벳</h3><p>대·소문자 모양과 이름 알기</p></div>
+<div class="ar"><h3>알파벳 음가 A~Z</h3><p>EBS Touch! 파닉스 — A,B → … → Y,Z, 모음 복습</p></div>
+<div class="ar"><h3>기초 낱말</h3><p>apple·cat… 기초 낱말 듣고 따라 말하기</p></div>
+<div class="ar"><h3>듣기·말하기</h3><p>짧은 인사·지시어 듣고 따라 말하기</p></div>
 </div>
-<p class="rm-foot">※ 초등 파닉스·문법 순서는 EBS 「Touch! 초등 영어 – 파닉스」(52강)와 「Step by Step 초등 영문법, 독해의 힘! LEVEL1~4」(초3~6) 강의 목록 순서를 따랐어요. 학년 배치는 학교·학원 편성에 따라 다를 수 있어요.</p>
+<div class="stg-mid">
+<div class="stg-box must"><h3 class="bl-h">꼭 챙길 3가지</h3><ol>
+<li><i>1</i><span>알파벳 대·소문자 모양과 이름 익히기</span></li>
+<li><i>2</i><span>알파벳 음가 A~Z 듣고 따라 하기</span></li>
+<li><i>3</i><span>짧은 인사·지시어 듣고 따라 말하기</span></li>
+</ol></div>
+<div class="stg-box rt"><h3 class="bl-h">하루 루틴 <em>10분</em></h3><table><tbody><tr><th>5분</th><td>알파벳 밀어서 듣기 · 파닉스 1단계 음원 듣고 따라 하기</td></tr><tr><th>3분</th><td>A~Z 알파벳 쓰기 1장</td></tr><tr><th>2분</th><td>기초 낱말 카드(apple·cat…) 듣고 따라 말하기</td></tr></tbody></table></div>
+</div>
+<div class="stg-lnk">
+<div class="lnk-row"><span class="lk-t">맘폼 추천 활동지</span><a class="b-mf" href="english-phonics.html">알파벳·파닉스<span>알파벳 밀어서 듣기 · A~Z 쓰기 · 파닉스 1~2단계</span></a><a class="b-mf" href="english-words.html">기초 영단어 52개</a></div>
+<div class="lnk-row"><span class="lk-t">EBS 무료 강좌</span><a class="b-ebs" href="https://primary.ebs.co.kr/course/view?courseId=10029514" target="_blank" rel="noopener noreferrer nofollow">Touch! 초등 영어 – 파닉스</a></div>
+</div>
+</section>
+<section class="stg" id="stage-2">
+<div class="stg-h"><span class="stg-n">2</span><h2 class="stg-name">초1</h2><span class="stg-age">초등 1학년</span></div>
+<p class="stg-goal"><span class="tag">목표</span>헷갈리는 자음과 짧은 모음 word family를 익히고, 사이트 워드와 짧은 패턴 문장을 따라 읽는다.</p>
+<div class="stg-grid">
+<div class="ar"><h3>헷갈리는 자음</h3><p>F,P · L,R · D,T · B,V</p></div>
+<div class="ar"><h3>짧은 모음 word family</h3><p>at·ap, an·ag, ad·ig, it·ip, og·op, ug·ut, un·up, en·et, ed·el, eg·ck</p></div>
+<div class="ar"><h3>사이트 워드</h3><p>the·is·and…</p></div>
+<div class="ar"><h3>패턴 문장 · 알파벳 쓰기</h3><p>I like ~ · This is a ~ / 알파벳 쓰기</p></div>
+</div>
+<div class="stg-mid">
+<div class="stg-box must"><h3 class="bl-h">꼭 챙길 3가지</h3><ol>
+<li><i>1</i><span>헷갈리는 자음 F·P, L·R, D·T, B·V 구별하기</span></li>
+<li><i>2</i><span>짧은 모음 word family 읽기</span></li>
+<li><i>3</i><span>사이트 워드 the·is·and… 익히기</span></li>
+</ol></div>
+<div class="stg-box rt"><h3 class="bl-h">하루 루틴 <em>15분</em></h3><table><tbody><tr><th>5분</th><td>파닉스 2~3단계 음원 듣고 따라 읽기</td></tr><tr><th>5분</th><td>사이트 워드 50개 중 5개 읽고 쓰기</td></tr><tr><th>5분</th><td>짧은 패턴 문장(I like ~ · This is a ~) 따라 쓰기</td></tr></tbody></table></div>
+</div>
+<div class="stg-lnk">
+<div class="lnk-row"><span class="lk-t">맘폼 추천 활동지</span><a class="b-mf" href="english-phonics.html">알파벳·파닉스<span>파닉스 2~3단계</span></a><a class="b-mf" href="english-words.html">기초 영단어<span>사이트 워드 50개</span></a></div>
+<div class="lnk-row"><span class="lk-t">EBS 무료 강좌</span><a class="b-ebs" href="https://primary.ebs.co.kr/course/view?courseId=10029514" target="_blank" rel="noopener noreferrer nofollow">Touch! 초등 영어 – 파닉스</a></div>
+</div>
+</section>
+<div class="rd-pfoot"><span>맘폼 MOMFORM · 영어 로드맵 (유아~수능)</span><span class="pg"></span></div>
 </article>
-<article class="paper sheet rd-sheet" data-label="영어 로드맵 2 중등·고등수능">
-<div class="sheet-head"><div class="sh-title"><small>맘폼 · 영어 로드맵 (유아~수능)</small>영어 로드맵 ② 중등 · 고등·수능</div><div class="sh-meta">날짜 ____년 __월 __일</div></div>
-<h2 class="rd-h"><span>2</span>중등 1~3학년 · 고등·수능 영어</h2>
-<p class="rm-lead">중등은 핵심 문법·독해·어휘를, 고등은 수능 영어의 구문·독해 유형·어휘·듣기를 정리했어요. 2022 개정 교육과정 고등 공통 과목은 공통영어1·2예요.</p>
-<div class="table-scroll"><table class="rd-table">
-<thead><tr><th>단계</th><th>핵심 내용</th><th>맘폼 학습지 · 다음 단계</th></tr></thead>
-<tbody>
-<tr><td class="rd-age">중1</td><td data-label="핵심 내용">EBS 중학 뉴런 영어1 UNIT 01~12 — 현재시제와 be동사 · 현재시제와 일반동사 · 과거시제 · 감각동사와 수여동사 · 현재진행시제 · 조동사 · 명사와 대명사 · 형용사와 부사 · to부정사 · 동명사 · 전치사와 접속사 · 의문사 의문문<br>독해 — 짧은 지문의 주제·세부 내용<br>어휘 — 기본 어휘 1,000~1,500개, 듣기 기초</td><td data-label="학습지 · 다음 단계">문장 패턴·리딩(6단계) · 기초 영단어(어원·단어짝) · 영단어 반의어 · 중등 영문법 단원별 학습지</td></tr>
-<tr><td class="rd-age">중2</td><td data-label="핵심 내용">EBS 중학 뉴런 영어2 UNIT 01~12 — 현재완료시제 · 수동태 · 조동사 · to부정사(1)·(2) · 동명사 · 분사 · 5형식 문장 · 대명사 · 비교 · 관계대명사 · 접속사<br>독해 — 주제·요지·세부 정보 유형<br>어휘 — 2,000개 안팎, 듣기·말하기 실전</td><td data-label="학습지 · 다음 단계">문장 패턴·리딩(6단계) · 어학시험 스킬(준비) · 중등 영문법 단원별 학습지</td></tr>
-<tr><td class="rd-age">중3</td><td data-label="핵심 내용">EBS 중학 뉴런 영어3 UNIT 01~07 — 비교 · 시제 · 의문문 · 대명사 · 접속사(1) · 접속사(2) · 가정법<br>독해 — 긴 지문 독해, 추론 유형<br>어휘 — 고교 어휘 예습</td><td data-label="학습지 · 다음 단계">문장 패턴·리딩(7단계) · 중등 영문법 단원별 학습지 → 고등·수능</td></tr>
-<tr><td class="rd-age">고1<br>공통영어1·2</td><td data-label="핵심 내용">수능 구문의 기본 — 문장 구조(주어·동사·수식) 끊어 읽기<br>EBS 수능개념 구문 — 1~5형식 → 시제 → 조동사 → 수동태 → 가정법 → 준동사(부정사·동명사·분사) → 관계사 → 접속사·분사구문 → 비교 → 특수 구문(김제희 FOCUS ON 구문 독해)<br>수능 어휘 2,000~2,500개, 듣기 유형, 독해 유형(대의·세부·추론)</td><td data-label="학습지 · 다음 단계">고등·수능 영어 구문·어법·18유형 · 문장 패턴·리딩(7단계) · 어학시험 스킬</td></tr>
-<tr><td class="rd-age">고2·고3<br>수능</td><td data-label="핵심 내용">수능 구문 — 긴 문장 끊어 읽기, 핵심 문장 잡기<br>독해 18유형(올림포스 영어독해 01~18) — 빈칸·순서·삽입 독해 전략, 수능 필수 어휘 3,000~5,000개<br>듣기 17문항 핵심 유형(수능개념: 원정의 독해의 정의 · 김용지 용~한마리 영어듣기)</td><td data-label="학습지 · 다음 단계">고등·수능 영어 구문·어법·18유형 · 문장 패턴·리딩(7~8단계) · 어학시험 스킬</td></tr>
-</tbody></table></div>
-<div class="ebs-row"><span class="ebs-row-t">EBS 무료 강좌 · 중등</span>
-<a href="https://mid.ebs.co.kr/course/view?courseId=100006120" target="_blank" rel="noopener noreferrer nofollow">중학 뉴런 영어 1</a>
-<a href="https://mid.ebs.co.kr/course/view?courseId=100006278" target="_blank" rel="noopener noreferrer nofollow">중학 뉴런 영어 2</a>
-<a href="https://mid.ebs.co.kr/course/view?courseId=100007277" target="_blank" rel="noopener noreferrer nofollow">중학 뉴런 영어 3</a>
+<article class="paper sheet rd-sheet" data-label="영어 로드맵 2 초2·초3">
+<div class="sheet-head"><div class="sh-title"><small>맘폼 · 영어 로드맵 (유아~수능)</small>영어 로드맵 ② 초2 · 초3</div><div class="sh-meta">날짜 ____년 __월 __일</div></div>
+<section class="stg" id="stage-3">
+<div class="stg-h"><span class="stg-n">3</span><h2 class="stg-name">초2</h2><span class="stg-age">초등 2학년</span></div>
+<p class="stg-goal"><span class="tag">목표</span>자음군·digraph·어미와 장모음·이중모음·R모음까지 파닉스를 마무리하고 패턴 문장·기초 회화로 넘어간다.</p>
+<div class="stg-grid">
+<div class="ar"><h3>자음군</h3><p>st·sl, sm·sn, sp·sw, sk·sc, bl·cl, fl·gl, pl·br, cr·dr, gr·tr, fr·pr</p></div>
+<div class="ar"><h3>digraph와 어미</h3><p>ch·sh, wh·th / kn·es, ng·ft, lk·lt, mp·nd, nk·nt, ly, ed / 까다로운 발음 ①②</p></div>
+<div class="ar"><h3>장모음·이중모음·R모음</h3><p>장모음(매직 e)·이중모음·R모음(맘폼 파닉스 4~5단계)</p></div>
+<div class="ar"><h3>사이트 워드·패턴 문장·회화</h3><p>사이트 워드, 패턴 문장 5종, 기초 회화(인사·소개·좋아하는 것)</p></div>
 </div>
-<div class="ebs-row"><span class="ebs-row-t">EBS 무료 강좌 · 2028 수능개념</span>
-<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20260000612" target="_blank" rel="noopener noreferrer nofollow">원정의의 독해의 정의</a>
-<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20260000613" target="_blank" rel="noopener noreferrer nofollow">김제희의 FOCUS ON 구문 독해</a>
-<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20260000614" target="_blank" rel="noopener noreferrer nofollow">이자인의 너를 구하는 구문 300</a>
-<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20260000615" target="_blank" rel="noopener noreferrer nofollow">김예령의 Grammar FIT</a>
-<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20260000616" target="_blank" rel="noopener noreferrer nofollow">김용지의 용~한마리 영어듣기</a>
+<div class="stg-mid">
+<div class="stg-box must"><h3 class="bl-h">꼭 챙길 3가지</h3><ol>
+<li><i>1</i><span>자음군·digraph·어미 소리 구별하기</span></li>
+<li><i>2</i><span>장모음(매직 e)·이중모음·R모음 읽기</span></li>
+<li><i>3</i><span>패턴 문장 5종과 기초 회화 익히기</span></li>
+</ol></div>
+<div class="stg-box rt"><h3 class="bl-h">하루 루틴 <em>15분</em></h3><table><tbody><tr><th>5분</th><td>파닉스 4~5단계 음원 듣고 따라 읽기</td></tr><tr><th>5분</th><td>패턴 문장 5종 소리 내어 읽기</td></tr><tr><th>5분</th><td>문장 패턴·리딩 4단계 따라 쓰기</td></tr></tbody></table></div>
 </div>
-<p class="rm-foot">※ 2022 개정 교육과정 고등 영어 공통 과목은 공통영어1·2이며, 일반 선택은 영어Ⅰ·영어Ⅱ·영어 독해와 작문 등이에요. 2028학년도 수능 영어는 영어Ⅰ·영어Ⅱ에서 출제돼요. UNIT·개념명은 EBS 중학 뉴런 영어(2022 개정)와 2028 수능개념 강의 목록 기준이에요.</p>
+<div class="stg-lnk">
+<div class="lnk-row"><span class="lk-t">맘폼 추천 활동지</span><a class="b-mf" href="english-phonics.html">알파벳·파닉스<span>파닉스 4~5단계</span></a><a class="b-mf" href="english-reading.html">문장 패턴·리딩<span>4단계</span></a></div>
+<div class="lnk-row"><span class="lk-t">EBS 무료 강좌</span><a class="b-ebs" href="https://primary.ebs.co.kr/course/view?courseId=10029514" target="_blank" rel="noopener noreferrer nofollow">Touch! 초등 영어 – 파닉스</a></div>
+</div>
+</section>
+<section class="stg" id="stage-4">
+<div class="stg-h"><span class="stg-n">4</span><h2 class="stg-name">초3</h2><span class="stg-age">초등 3학년</span></div>
+<p class="stg-goal"><span class="tag">목표</span>be동사·일반동사 현재시제와 부정문·의문문을 익히고, 파닉스 문장 읽기로 읽는 힘을 넓힌다.</p>
+<div class="stg-grid">
+<div class="ar"><h3>문법 ①</h3><p>be동사 현재시제, 일반동사 현재시제, 부정문, 의문문</p></div>
+<div class="ar"><h3>문법 ②</h3><p>주격·목적격·소유격 인칭대명사, 시간·위치·방향 전치사, 등위접속사, 이유·결과 접속사</p></div>
+<div class="ar"><h3>읽기</h3><p>파닉스 문장 읽기(84문장), 패턴 문장 따라쓰기·리딩 지문</p></div>
+<div class="ar"><h3>어휘</h3><p>기초 어휘 확장</p></div>
+</div>
+<div class="stg-mid">
+<div class="stg-box must"><h3 class="bl-h">꼭 챙길 3가지</h3><ol>
+<li><i>1</i><span>be동사·일반동사 현재시제</span></li>
+<li><i>2</i><span>부정문·의문문 만들기</span></li>
+<li><i>3</i><span>파닉스 문장 84문장 소리 내어 읽기</span></li>
+</ol></div>
+<div class="stg-box rt"><h3 class="bl-h">하루 루틴 <em>20분</em></h3><table><tbody><tr><th>5분</th><td>EBS Step by Step LEVEL1 강의 1개</td></tr><tr><th>5분</th><td>파닉스 문장 읽기(84문장)</td></tr><tr><th>5분</th><td>패턴 문장 따라 쓰기</td></tr><tr><th>5분</th><td>기초 어휘 5개 익히기</td></tr></tbody></table></div>
+</div>
+<div class="stg-lnk">
+<div class="lnk-row"><span class="lk-t">맘폼 추천 활동지</span><a class="b-mf" href="english-reading.html">문장 패턴·리딩<span>4~5단계</span></a><a class="b-mf" href="english-videos.html">영어 영상 추천·워크지</a></div>
+<div class="lnk-row"><span class="lk-t">EBS 무료 강좌</span><a class="b-ebs" href="https://primary.ebs.co.kr/course/series/list?seriesId=S00171" target="_blank" rel="noopener noreferrer nofollow">Step by Step 초등 영문법 LEVEL1~4</a></div>
+</div>
+</section>
+<div class="rd-pfoot"><span>맘폼 MOMFORM · 영어 로드맵 (유아~수능)</span><span class="pg"></span></div>
 </article>
-<article class="paper sheet rd-sheet" data-label="영어 로드맵 3 수능 영어 전략">
-<div class="sheet-head"><div class="sh-title"><small>맘폼 · 영어 로드맵 (유아~수능)</small>영어 로드맵 ③ 수능 영어 구성 · 독해 전략 · 어휘·듣기</div><div class="sh-meta">날짜 ____년 __월 __일</div></div>
-<h2 class="rd-h"><span>3</span>수능 영어 — 영역 구성</h2>
-<div class="table-scroll"><table class="rd-table">
-<thead><tr><th>구분</th><th>내용</th><th>시간 · 배점</th></tr></thead>
-<tbody>
-<tr><td class="rd-age">문항·시간</td><td data-label="내용">총 <b>45문항</b> — 듣기 17문항(1~17번) + 읽기(독해) 28문항</td><td data-label="시간 · 배점"><b>70분</b> · 100점</td></tr>
-<tr><td class="rd-age">평가 방식</td><td data-label="내용"><b>절대평가</b> — 원점수 10점 단위로 1~9등급(90점 이상 1등급, 80~89점 2등급, … 20점 미만 9등급). 표준점수·백분위 없음</td><td data-label="시간 · 배점">등급만 표시</td></tr>
-<tr><td class="rd-age">출제 과목</td><td data-label="내용">2028학년도 수능부터 2022 개정 교육과정 <b>영어Ⅰ·영어Ⅱ</b>에서 출제(선택과목 폐지, 공통 응시)</td><td data-label="시간 · 배점">45문항 70분 유지</td></tr>
-</tbody></table></div>
-<h2 class="rd-h"><span>4</span>수능 독해 — 유형별 전략</h2>
-<div class="table-scroll"><table class="rd-table">
-<thead><tr><th>유형</th><th>무엇을 묻나</th><th>공략</th></tr></thead>
-<tbody>
-<tr><td class="rd-age">01~05<br>대의 파악</td><td data-label="무엇을 묻나">목적(01)·심경·분위기(02)·주장·요지(03)·함축적 의미(04)·주제·제목(05)</td><td data-label="공략">첫 문단과 마지막 문단의 핵심 문장에 표시. 접속사(but·however·therefore)와 반복되는 주제어로 중심 화제를 찾기</td></tr>
-<tr><td class="rd-age">06~07<br>세부 정보·추론</td><td data-label="무엇을 묻나">도표·실용문 내용 일치/불일치(06), 학술문 내용 불일치·세부 정보(07)</td><td data-label="공략">선택지 키워드로 본문의 해당 문장을 찾고, 본문에 그대로 있는 표현인지 바꿔 쓴 표현인지 구분</td></tr>
-<tr><td class="rd-age">08~09<br>어법·어휘</td><td data-label="무엇을 묻나">어법 정확성(08), 어휘 적절성(09)</td><td data-label="공략">어법은 동사 자리·수일치·관계사·분사·태를 확인. 어휘는 문맥의 반의·유의 관계로 판단</td></tr>
-<tr><td class="rd-age">10~12<br>빈칸 추론</td><td data-label="무엇을 묻나">단어 빈칸(10)·짧은 어구 빈칸(11)·긴 어구 빈칸(12)</td><td data-label="공략">빈칸 앞뒤 문장의 논리(역접·인과·예시)에 표시 → 글쓴이 주장과 같은 뜻의 선택지 고르기</td></tr>
-<tr><td class="rd-age">13<br>무관한 문장</td><td data-label="무엇을 묻나">글의 흐름에서 벗어난 문장</td><td data-label="공략">지시어(This·Such)·접속사·반복 어휘로 문장 간 연결을 확인해 흐름이 끊기는 문장 찾기</td></tr>
-<tr><td class="rd-age">14<br>순서 배열</td><td data-label="무엇을 묻나">(A)(B)(C)의 올바른 순서</td><td data-label="공략">접속사·지시어(However, This, Such)와 도입부 표현을 단서로 첫 문장 후보부터 정하기</td></tr>
-<tr><td class="rd-age">15<br>문장 삽입</td><td data-label="무엇을 묻나">주어진 문장이 들어갈 위치</td><td data-label="공략">주어진 문장의 지시어·연결사가 앞 문장과 어떻게 이어지는지 확인해 위치 결정</td></tr>
-<tr><td class="rd-age">16<br>요약문 완성</td><td data-label="무엇을 묻나">요약문의 두 빈칸</td><td data-label="공략">글의 주제어를 찾아 요약문의 빈칸에 주제와 같은 의미의 말을 넣기</td></tr>
-<tr><td class="rd-age">17~18<br>장문 독해</td><td data-label="무엇을 묻나">장문Ⅰ 1지문 2문항(17) · 장문Ⅱ 1지문 3문항(18)</td><td data-label="공략">긴 지문 두 개를 묶어 푸는 복합 유형. 시간을 재며 풀고 근거 문장에 밑줄 긋기</td></tr>
-</tbody></table></div>
-<div class="ebs-row"><span class="ebs-row-t">EBS 무료 강좌 · 독해 유형</span>
-<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20240000725" target="_blank" rel="noopener noreferrer nofollow">올림포스 영어독해 기본1</a>
-<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20240000726" target="_blank" rel="noopener noreferrer nofollow">올림포스 영어독해 기본2</a>
-<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20240000727" target="_blank" rel="noopener noreferrer nofollow">올림포스 영어독해 9대 변별 유형</a>
-<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20250000876" target="_blank" rel="noopener noreferrer nofollow">2027 수능특강 영어</a>
+<article class="paper sheet rd-sheet" data-label="영어 로드맵 3 초4·초5">
+<div class="sheet-head"><div class="sh-title"><small>맘폼 · 영어 로드맵 (유아~수능)</small>영어 로드맵 ③ 초4 · 초5</div><div class="sh-meta">날짜 ____년 __월 __일</div></div>
+<section class="stg" id="stage-5">
+<div class="stg-h"><span class="stg-n">5</span><h2 class="stg-name">초4</h2><span class="stg-age">초등 4학년</span></div>
+<p class="stg-goal"><span class="tag">목표</span>과거·미래시제와 조동사를 익히고, 짧은 독해 지문과 일상 회화 표현으로 읽기를 넓힌다.</p>
+<div class="stg-grid">
+<div class="ar"><h3>시제</h3><p>과거시제(부정문·의문문), 미래시제</p></div>
+<div class="ar"><h3>조동사</h3><p>can·may·should·must·have to</p></div>
+<div class="ar"><h3>전치사·접속사</h3><p>시간·위치·주요 전치사, 부사절 접속사 ①②</p></div>
+<div class="ar"><h3>독해·회화·원서</h3><p>짧은 독해 지문, 일상 회화 표현, 영어 영상·원서 읽기 시작</p></div>
 </div>
-<p class="rm-foot">※ 유형 번호 01~18은 EBS 올림포스 영어독해(2022 개정) 18유형 순서예요. 2027 수능특강 영어는 교재 번호가 조금 달라요(01 목적, 02 심경·분위기, 03 함축적 의미, 04 요지, 05 주장, 06 주제, 07 제목 …).</p>
-<h2 class="rd-h"><span>5</span>수능 어휘 · 듣기 핵심</h2>
-<div class="rm-sec"><h3>어휘 — 3,000~5,000개를 어원·반의어로 묶어 외우기</h3>
-<p class="rm-lead">접두사(trans-·re-·pre-·un-)와 어근(port·spect·dict·struct)으로 낱말을 쪼개 기억하면 낯선 어휘도 뜻을 짐작할 수 있어요. 반의어 쌍(accept ↔ refuse, appear ↔ disappear)으로 함께 외우면 어휘 문제에 바로 쓸 수 있어요.</p></div>
-<div class="rm-sec"><h3>듣기 — 17문항, 1회 재생</h3>
-<ul class="rd-notes">
-<li>방송 전 문제를 미리 읽고, 숫자·시간·장소·이유·의견을 짧게 메모해요.</li>
-<li>“Why does the man call?”(이유), “What does the woman suggest?”(제안), “What are the speakers talking about?”(주제) 같은 질문 유형을 먼저 파악해요.</li>
-<li>대화·담화의 끝부분에 답이 있는 경우가 많아 마지막 문장까지 집중해요.</li>
-</ul></div>
-<div class="ebs-row"><span class="ebs-row-t">EBS 무료 강좌 · 듣기·어휘</span>
-<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20260000616" target="_blank" rel="noopener noreferrer nofollow">2028 수능개념 용~한마리 영어듣기</a>
-<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20250000879" target="_blank" rel="noopener noreferrer nofollow">2027 수능특강 영어듣기</a>
-<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20250000880" target="_blank" rel="noopener noreferrer nofollow">2027 수능특강 영어독해연습</a>
+<div class="stg-mid">
+<div class="stg-box must"><h3 class="bl-h">꼭 챙길 3가지</h3><ol>
+<li><i>1</i><span>과거시제 부정문·의문문</span></li>
+<li><i>2</i><span>조동사 can·may·should·must·have to</span></li>
+<li><i>3</i><span>짧은 독해 지문 1편 읽기</span></li>
+</ol></div>
+<div class="stg-box rt"><h3 class="bl-h">하루·주간 루틴 <em>20분</em></h3><table><tbody><tr><th>5분</th><td>EBS Step by Step LEVEL2 강의 1개</td></tr><tr><th>5분</th><td>과거시제·조동사 연습</td></tr><tr><th>5분</th><td>짧은 독해 지문 1편</td></tr><tr><th>5분</th><td>영어 영상 보고 워크지 1장</td></tr><tr><th>주 2회</th><td>영어 원서 Step 1~2 한 챕터 읽기</td></tr></tbody></table></div>
 </div>
-<p class="rm-foot">※ 2028학년도 수능 영어는 영어Ⅰ·영어Ⅱ에서 출제되고 45문항·70분, 듣기 17문항, 절대평가(10점 단위 1~9등급)가 유지돼요. 세부 시행계획은 한국교육과정평가원 공고를 확인하세요. EBS 강좌는 2026-12-31 기준 2028 수능개념과 2027학년도 수능특강까지 열려 있고, 2028학년도 수능특강은 2027년 1월 오픈 예정이에요. (2026-12-31 정리)</p>
+<div class="stg-lnk">
+<div class="lnk-row"><span class="lk-t">맘폼 추천 활동지</span><a class="b-mf" href="english-reading.html">문장 패턴·리딩<span>5단계</span></a><a class="b-mf" href="english-videos.html">영어 영상·워크지</a><a class="b-mf" href="english-books.html">영어 원서 추천<span>Step 1~2</span></a></div>
+<div class="lnk-row"><span class="lk-t">EBS 무료 강좌</span><a class="b-ebs" href="https://primary.ebs.co.kr/course/series/list?seriesId=S00171" target="_blank" rel="noopener noreferrer nofollow">Step by Step 초등 영문법 LEVEL1~4</a></div>
+</div>
+</section>
+<section class="stg" id="stage-6">
+<div class="stg-h"><span class="stg-n">6</span><h2 class="stg-name">초5</h2><span class="stg-age">초등 5학년</span></div>
+<p class="stg-goal"><span class="tag">목표</span>진행형·형용사·부사·비교 표현을 익히고, 리딩 지문 독해와 어원·원서 읽기로 어휘를 넓힌다.</p>
+<div class="stg-grid">
+<div class="ar"><h3>진행형</h3><p>현재진행형, 과거진행형</p></div>
+<div class="ar"><h3>형용사·부사</h3><p>형용사, 수량형용사 ①②, 부사, 빈도부사</p></div>
+<div class="ar"><h3>비교·문장</h3><p>비교급, 최상급, 명령문, 의문사 의문문 ①②③</p></div>
+<div class="ar"><h3>독해·어휘</h3><p>리딩 지문 독해, 어휘·어원(접두사·어근), 원서 읽기</p></div>
+</div>
+<div class="stg-mid">
+<div class="stg-box must"><h3 class="bl-h">꼭 챙길 3가지</h3><ol>
+<li><i>1</i><span>현재진행형·과거진행형</span></li>
+<li><i>2</i><span>비교급·최상급</span></li>
+<li><i>3</i><span>어원(접두사·어근)으로 낱말 묶어 외우기</span></li>
+</ol></div>
+<div class="stg-box rt"><h3 class="bl-h">하루 루틴 <em>25분</em></h3><table><tbody><tr><th>5분</th><td>EBS Step by Step LEVEL3 강의</td></tr><tr><th>10분</th><td>리딩 지문 1개 독해</td></tr><tr><th>5분</th><td>어원·단어짝 5개</td></tr><tr><th>5분</th><td>원서 1~2쪽 읽기</td></tr></tbody></table></div>
+</div>
+<div class="stg-lnk">
+<div class="lnk-row"><span class="lk-t">맘폼 추천 활동지</span><a class="b-mf" href="english-reading.html">문장 패턴·리딩<span>5~6단계</span></a><a class="b-mf" href="english-words.html">기초 영단어<span>어원·단어짝</span></a><a class="b-mf" href="english-reading-log.html">원서 독서 체크리스트</a></div>
+<div class="lnk-row"><span class="lk-t">EBS 무료 강좌</span><a class="b-ebs" href="https://primary.ebs.co.kr/course/series/list?seriesId=S00171" target="_blank" rel="noopener noreferrer nofollow">Step by Step 초등 영문법 LEVEL1~4</a></div>
+</div>
+</section>
+<div class="rd-pfoot"><span>맘폼 MOMFORM · 영어 로드맵 (유아~수능)</span><span class="pg"></span></div>
 </article>
-<article class="paper sheet rd-sheet" data-label="영어 로드맵 4 학습지·팁">
-<div class="sheet-head"><div class="sh-title"><small>맘폼 · 영어 로드맵 (유아~수능)</small>영어 로드맵 ④ 맘폼 영어 학습지 · 단계별 팁</div><div class="sh-meta">날짜 ____년 __월 __일</div></div>
-<h2 class="rd-h"><span>6</span>맘폼 영어 학습지로 바로 연습하기</h2>
-<div class="table-scroll"><table class="rd-table">
-<thead><tr><th>학습지</th><th>무엇을 연습하나요</th><th>주소</th></tr></thead>
-<tbody>
-<tr><td class="rd-age">알파벳·파닉스</td><td data-label="무엇을 연습하나요">A~Z 알파벳 밀어서 듣기·매직 e 체험, 알파벳 쓰기 A~Z, 파닉스 7단계(음가·단모음·장모음·이중자음·이중모음·R모음·문장 84개·심화 한 덩어리 소리)</td><td data-label="주소">english-phonics.html</td></tr>
-<tr><td class="rd-age">기초 영단어</td><td data-label="무엇을 연습하나요">기초 영단어 52개 카드 밀어 듣기·따라쓰기, 사이트 워드 50개, 어원(접두사·어근)·헷갈리는 단어 짝</td><td data-label="주소">english-words.html</td></tr>
-<tr><td class="rd-age">문장 패턴·리딩</td><td data-label="무엇을 연습하나요">4단계 패턴 문장, 5~7단계 기초·중급·고급 문법·독해, 8단계 성인 회화·토익/토스</td><td data-label="주소">english-reading.html</td></tr>
-<tr><td class="rd-age">중등 영문법 단원별 학습지</td><td data-label="무엇을 연습하나요">중1~중3 12단원 — 핵심 문법 공식·표, 빈칸·어법·영작 연습문제 84문항, 정답·해설 (EBS 중학 뉴런 영어 UNIT 순서)</td><td data-label="주소">english-mid-grammar.html</td></tr>
-<tr><td class="rd-age">고등·수능 영어 구문·어법·18유형</td><td data-label="무엇을 연습하나요">핵심 구문 8단원(분사구문·관계사·도치·강조·가정법·비교·병렬·명사절) 공식과 끊어 읽기·해석 연습 32문항, 빈출 어법 8단원 어법 고르기 40문항, 올림포스 독해 18유형 핵심 접근 전략 · 정답·해석·해설</td><td data-label="주소">english-high-exam.html</td></tr>
-<tr><td class="rd-age">영단어 반의어</td><td data-label="무엇을 연습하나요">유아·초등·중등·고등(수능)·토익·토플·아이엘츠·텝스·공무원 9레벨 × 200쌍 — 듣기 카드·세로선 단어장</td><td data-label="주소">antonyms.html</td></tr>
-<tr><td class="rd-age">어학시험 스킬</td><td data-label="무엇을 연습하나요">토익·토플·아이엘츠·텝스 파트 구성, 목표 점수대별 공략, 시간 배분·실전 스킬, 빈출 핵심 표현</td><td data-label="주소">english-exam.html</td></tr>
-<tr><td class="rd-age">영어 영상·원서</td><td data-label="무엇을 연습하나요">연령별 영어 영상 36편 + 작품별 워크지 220장, 원서 66권 로드맵, 원서 독서 체크리스트</td><td data-label="주소">english-videos.html · english-books.html · english-reading-log.html</td></tr>
-</tbody></table></div>
-<h2 class="rd-h"><span>7</span>단계별 학습 팁</h2>
-<ul class="rd-notes">
-<li><b>유아·초등 저학년</b> — 소리 먼저, 글씨는 그다음. 알파벳 밀어서 듣기와 파닉스 음원을 매일 5~10분씩 들려주고, 따라쓰기는 하루 한두 장만.</li>
-<li><b>초등 고학년</b> — 패턴 문장을 소리 내어 읽고 따라 쓰기 → 기초 문법·독해 순서. 영어 영상은 한 편당 워크지 한 장과 짝지어 활용.</li>
-<li><b>중등</b> — 문법은 예문으로, 어휘는 어원·반의어로 묶어서. 문장 형식(1~5형식)을 먼저 잡으면 긴 문장이 쉬워져요.</li>
-<li><b>고등·수능</b> — 구문(끊어 읽기) → 유형별 독해 → 어휘·듣기 순으로 매일 반복. 매일 한 지문씩 유형을 정해 시간을 재며 풀어 보세요.</li>
-</ul>
+<article class="paper sheet rd-sheet" data-label="영어 로드맵 4 초6·중1">
+<div class="sheet-head"><div class="sh-title"><small>맘폼 · 영어 로드맵 (유아~수능)</small>영어 로드맵 ④ 초6 · 중1</div><div class="sh-meta">날짜 ____년 __월 __일</div></div>
+<p class="rd-lead">중등은 핵심 문법·독해·어휘를, 고등은 수능 영어의 구문·독해 유형·어휘·듣기를 정리했어요. 2022 개정 교육과정 고등 공통 과목은 공통영어1·2예요.</p>
+<section class="stg" id="stage-7">
+<div class="stg-h"><span class="stg-n">7</span><h2 class="stg-name">초6</h2><span class="stg-age">초등 6학년</span></div>
+<p class="stg-goal"><span class="tag">목표</span>to부정사·동명사·명사절 등 문장 구조를 확장하고, 교양 지문과 원서 66권으로 독해를 이어 간다.</p>
+<div class="stg-grid">
+<div class="ar"><h3>대명사·의문문</h3><p>지시대명사, 부정대명사, how 의문문, 의문문</p></div>
+<div class="ar"><h3>준동사·절</h3><p>to부정사의 명사적·형용사적·부사적 용법, 동명사 1·2, that 명사절</p></div>
+<div class="ar"><h3>문장 종류</h3><p>제안문, 감탄문</p></div>
+<div class="ar"><h3>독해·원서·어휘</h3><p>교양 지문, 영어 원서 66권 로드맵, 반의어·유의어 어휘</p></div>
+</div>
+<div class="stg-mid">
+<div class="stg-box must"><h3 class="bl-h">꼭 챙길 3가지</h3><ol>
+<li><i>1</i><span>to부정사 세 가지 용법</span></li>
+<li><i>2</i><span>동명사 1·2</span></li>
+<li><i>3</i><span>원서 1권 독서 체크리스트로 완독</span></li>
+</ol></div>
+<div class="stg-box rt"><h3 class="bl-h">하루 루틴 <em>25분</em></h3><table><tbody><tr><th>5분</th><td>EBS Step by Step LEVEL4 강의</td></tr><tr><th>10분</th><td>교양 지문 1편 독해</td></tr><tr><th>5분</th><td>to부정사·동명사 연습</td></tr><tr><th>5분</th><td>반의어·유의어 5쌍</td></tr></tbody></table></div>
+</div>
+<div class="stg-lnk">
+<div class="lnk-row"><span class="lk-t">맘폼 추천 활동지</span><a class="b-mf" href="english-reading.html">문장 패턴·리딩<span>6단계</span></a><a class="b-mf" href="english-books.html">영어 원서 추천<span>66권 로드맵</span></a><a class="b-mf" href="antonyms.html">영단어 반의어</a></div>
+<div class="lnk-row"><span class="lk-t">EBS 무료 강좌</span><a class="b-ebs" href="https://primary.ebs.co.kr/course/series/list?seriesId=S00171" target="_blank" rel="noopener noreferrer nofollow">Step by Step 초등 영문법 LEVEL1~4</a></div>
+</div>
+</section>
+<p class="rd-foot">※ 초등 파닉스·문법 순서는 EBS 「Touch! 초등 영어 – 파닉스」(52강)와 「Step by Step 초등 영문법, 독해의 힘! LEVEL1~4」(초3~6) 강의 목록 순서를 따랐어요. 학년 배치는 학교·학원 편성에 따라 다를 수 있어요.</p>
+<section class="stg" id="stage-8">
+<div class="stg-h"><span class="stg-n">8</span><h2 class="stg-name">중1</h2><span class="stg-age">중등 1학년</span></div>
+<p class="stg-goal"><span class="tag">목표</span>EBS 중학 뉴런 영어1 12개 UNIT으로 시제·조동사·준동사·접속사를 정리하고, 짧은 지문의 주제와 세부 내용을 잡는다.</p>
+<div class="stg-grid">
+<div class="ar"><h3>시제·조동사</h3><p>현재시제와 be동사, 현재시제와 일반동사, 과거시제, 현재진행시제, 조동사</p></div>
+<div class="ar"><h3>동사·품사</h3><p>감각동사와 수여동사, 명사와 대명사, 형용사와 부사</p></div>
+<div class="ar"><h3>준동사·접속사</h3><p>to부정사, 동명사, 전치사와 접속사, 의문사 의문문</p></div>
+<div class="ar"><h3>독해·어휘·듣기</h3><p>EBS 중학 뉴런 영어1 UNIT 01~12 / 짧은 지문의 주제·세부 내용 / 기본 어휘 1,000~1,500개, 듣기 기초</p></div>
+</div>
+<div class="stg-mid">
+<div class="stg-box must"><h3 class="bl-h">꼭 챙길 3가지</h3><ol>
+<li><i>1</i><span>시제(현재·과거·진행) 구별하기</span></li>
+<li><i>2</i><span>to부정사·동명사</span></li>
+<li><i>3</i><span>기본 어휘 1,000~1,500개</span></li>
+</ol></div>
+<div class="stg-box rt"><h3 class="bl-h">하루 루틴 <em>30분</em></h3><table><tbody><tr><th>5분</th><td>중학 뉴런 영어1 강의 1개</td></tr><tr><th>10분</th><td>UNIT 01~12 문제 풀기</td></tr><tr><th>10분</th><td>짧은 지문 독해(주제·세부 내용)</td></tr><tr><th>5분</th><td>어휘 10개·듣기 기초</td></tr></tbody></table></div>
+</div>
+<div class="stg-lnk">
+<div class="lnk-row"><span class="lk-t">맘폼 추천 활동지</span><a class="b-mf" href="english-reading.html">문장 패턴·리딩<span>6단계</span></a><a class="b-mf" href="english-words.html">기초 영단어<span>어원·단어짝</span></a><a class="b-mf" href="antonyms.html">영단어 반의어</a><a class="b-mf" href="english-mid-grammar.html">중등 영문법 단원별 학습지</a></div>
+<div class="lnk-row"><span class="lk-t">EBS 무료 강좌</span><a class="b-ebs" href="https://mid.ebs.co.kr/course/view?courseId=100006120" target="_blank" rel="noopener noreferrer nofollow">중학 뉴런 영어 1</a></div>
+</div>
+</section>
+<div class="rd-pfoot"><span>맘폼 MOMFORM · 영어 로드맵 (유아~수능)</span><span class="pg"></span></div>
+</article>
+<article class="paper sheet rd-sheet" data-label="영어 로드맵 5 중2·중3">
+<div class="sheet-head"><div class="sh-title"><small>맘폼 · 영어 로드맵 (유아~수능)</small>영어 로드맵 ⑤ 중2 · 중3</div><div class="sh-meta">날짜 ____년 __월 __일</div></div>
+<section class="stg" id="stage-9">
+<div class="stg-h"><span class="stg-n">9</span><h2 class="stg-name">중2</h2><span class="stg-age">중등 2학년</span></div>
+<p class="stg-goal"><span class="tag">목표</span>현재완료·수동태·분사·관계대명사로 문장 형식을 넓히고, 주제·요지·세부 정보 유형 독해를 익힌다.</p>
+<div class="stg-grid">
+<div class="ar"><h3>시제·태</h3><p>현재완료시제, 수동태, 조동사</p></div>
+<div class="ar"><h3>준동사·문장</h3><p>to부정사(1)·(2), 동명사, 분사, 5형식 문장</p></div>
+<div class="ar"><h3>품사·연결</h3><p>대명사, 비교, 관계대명사, 접속사</p></div>
+<div class="ar"><h3>독해·어휘·듣기</h3><p>EBS 중학 뉴런 영어2 UNIT 01~12 / 주제·요지·세부 정보 유형 / 어휘 2,000개 안팎, 듣기·말하기 실전</p></div>
+</div>
+<div class="stg-mid">
+<div class="stg-box must"><h3 class="bl-h">꼭 챙길 3가지</h3><ol>
+<li><i>1</i><span>현재완료시제·수동태</span></li>
+<li><i>2</i><span>분사와 관계대명사</span></li>
+<li><i>3</i><span>주제·요지·세부 정보 유형 독해</span></li>
+</ol></div>
+<div class="stg-box rt"><h3 class="bl-h">하루 루틴 <em>35분</em></h3><table><tbody><tr><th>5분</th><td>중학 뉴런 영어2 강의 1개</td></tr><tr><th>10분</th><td>UNIT 01~12 문제 풀기</td></tr><tr><th>10분</th><td>주제·요지 독해 지문 1개</td></tr><tr><th>5분</th><td>어휘 10개</td></tr><tr><th>5분</th><td>듣기·말하기 실전</td></tr></tbody></table></div>
+</div>
+<div class="stg-lnk">
+<div class="lnk-row"><span class="lk-t">맘폼 추천 활동지</span><a class="b-mf" href="english-reading.html">문장 패턴·리딩<span>6단계</span></a><a class="b-mf" href="english-exam.html">어학시험 스킬<span>준비</span></a><a class="b-mf" href="english-mid-grammar.html">중등 영문법 단원별 학습지</a></div>
+<div class="lnk-row"><span class="lk-t">EBS 무료 강좌</span><a class="b-ebs" href="https://mid.ebs.co.kr/course/view?courseId=100006278" target="_blank" rel="noopener noreferrer nofollow">중학 뉴런 영어 2</a></div>
+</div>
+</section>
+<section class="stg" id="stage-10">
+<div class="stg-h"><span class="stg-n">10</span><h2 class="stg-name">중3</h2><span class="stg-age">중등 3학년</span></div>
+<p class="stg-goal"><span class="tag">목표</span>비교·시제·접속사·가정법을 정리하고, 긴 지문 독해와 추론 유형으로 고등 영어를 준비한다.</p>
+<div class="stg-grid">
+<div class="ar"><h3>문법</h3><p>비교, 시제, 의문문, 대명사</p></div>
+<div class="ar"><h3>접속사·가정법</h3><p>접속사(1), 접속사(2), 가정법</p></div>
+<div class="ar"><h3>독해</h3><p>긴 지문 독해, 추론 유형</p></div>
+<div class="ar"><h3>어휘</h3><p>고교 어휘 예습</p></div>
+</div>
+<div class="stg-mid">
+<div class="stg-box must"><h3 class="bl-h">꼭 챙길 3가지</h3><ol>
+<li><i>1</i><span>가정법</span></li>
+<li><i>2</i><span>접속사(1)·(2)</span></li>
+<li><i>3</i><span>긴 지문 추론 유형 독해</span></li>
+</ol></div>
+<div class="stg-box rt"><h3 class="bl-h">하루 루틴 <em>40분</em></h3><table><tbody><tr><th>5분</th><td>중학 뉴런 영어3 강의 1개</td></tr><tr><th>10분</th><td>UNIT 01~07 문제 풀기</td></tr><tr><th>15분</th><td>긴 지문 독해·추론 유형</td></tr><tr><th>5분</th><td>어휘 10개</td></tr><tr><th>5분</th><td>고교 어휘 예습</td></tr></tbody></table></div>
+</div>
+<div class="stg-lnk">
+<div class="lnk-row"><span class="lk-t">맘폼 추천 활동지</span><a class="b-mf" href="english-reading.html">문장 패턴·리딩<span>7단계</span></a><a class="b-mf" href="english-mid-grammar.html">중등 영문법 단원별 학습지<span>→ 고등·수능</span></a></div>
+<div class="lnk-row"><span class="lk-t">EBS 무료 강좌</span><a class="b-ebs" href="https://mid.ebs.co.kr/course/view?courseId=100007277" target="_blank" rel="noopener noreferrer nofollow">중학 뉴런 영어 3</a></div>
+</div>
+</section>
+<div class="rd-pfoot"><span>맘폼 MOMFORM · 영어 로드맵 (유아~수능)</span><span class="pg"></span></div>
+</article>
+<article class="paper sheet rd-sheet" data-label="영어 로드맵 6 고1·수능">
+<div class="sheet-head"><div class="sh-title"><small>맘폼 · 영어 로드맵 (유아~수능)</small>영어 로드맵 ⑥ 고1 · 고2·고3(수능)</div><div class="sh-meta">날짜 ____년 __월 __일</div></div>
+<section class="stg" id="stage-11">
+<div class="stg-h"><span class="stg-n">11</span><h2 class="stg-name">고1</h2><span class="stg-age">공통영어1·2</span></div>
+<p class="stg-goal"><span class="tag">목표</span>문장 구조(주어·동사·수식)를 끊어 읽는 수능 구문의 기본을 세우고, 수능 어휘 2,000~2,500개를 채운다.</p>
+<div class="stg-grid">
+<div class="ar"><h3>수능 구문의 기본</h3><p>문장 구조(주어·동사·수식) 끊어 읽기</p></div>
+<div class="ar"><h3>EBS 수능개념 구문</h3><p>1~5형식 → 시제 → 조동사 → 수동태 → 가정법 → 준동사(부정사·동명사·분사) → 관계사 → 접속사·분사구문 → 비교 → 특수 구문(김제희 FOCUS ON 구문 독해)</p></div>
+<div class="ar"><h3>어휘·듣기</h3><p>수능 어휘 2,000~2,500개, 듣기 유형</p></div>
+<div class="ar"><h3>독해 유형</h3><p>대의·세부·추론</p></div>
+</div>
+<div class="stg-mid">
+<div class="stg-box must"><h3 class="bl-h">꼭 챙길 3가지</h3><ol>
+<li><i>1</i><span>문장 구조 끊어 읽기</span></li>
+<li><i>2</i><span>1~5형식 → 준동사 → 관계사 구문</span></li>
+<li><i>3</i><span>수능 어휘 2,000~2,500개</span></li>
+</ol></div>
+<div class="stg-box rt"><h3 class="bl-h">하루 루틴 <em>45분</em></h3><table><tbody><tr><th>10분</th><td>수능 어휘 20개</td></tr><tr><th>15분</th><td>EBS 수능개념 구문 강의·끊어 읽기</td></tr><tr><th>10분</th><td>독해 유형(대의·세부·추론) 1지문</td></tr><tr><th>10분</th><td>듣기 유형 5문항</td></tr></tbody></table></div>
+</div>
+<div class="stg-lnk">
+<div class="lnk-row"><span class="lk-t">맘폼 추천 활동지</span><a class="b-mf" href="english-high-exam.html">고등·수능 영어 구문·어법·18유형</a><a class="b-mf" href="english-reading.html">문장 패턴·리딩<span>7단계</span></a><a class="b-mf" href="english-exam.html">어학시험 스킬</a></div>
+<div class="lnk-row"><span class="lk-t">EBS 무료 강좌</span><a class="b-ebs" href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20260000613" target="_blank" rel="noopener noreferrer nofollow">김제희의 FOCUS ON 구문 독해</a><a class="b-ebs" href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20260000614" target="_blank" rel="noopener noreferrer nofollow">이자인의 너를 구하는 구문 300</a><a class="b-ebs" href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20260000615" target="_blank" rel="noopener noreferrer nofollow">김예령의 Grammar FIT</a></div>
+</div>
+</section>
+<section class="stg" id="stage-12">
+<div class="stg-h"><span class="stg-n">12</span><h2 class="stg-name">고2·고3</h2><span class="stg-age">수능 영어</span></div>
+<p class="stg-goal"><span class="tag">목표</span>긴 문장 끊어 읽기와 독해 18유형 전략으로 수능 영어 45문항에 맞서고, 필수 어휘 3,000~5,000개를 완성한다.</p>
+<div class="stg-grid">
+<div class="ar"><h3>수능 구문</h3><p>긴 문장 끊어 읽기, 핵심 문장 잡기</p></div>
+<div class="ar"><h3>독해 18유형</h3><p>올림포스 영어독해 01~18 — 빈칸·순서·삽입 독해 전략</p></div>
+<div class="ar"><h3>어휘</h3><p>수능 필수 어휘 3,000~5,000개</p></div>
+<div class="ar"><h3>듣기 17문항</h3><p>핵심 유형(수능개념: 원정의 독해의 정의 · 김용지 용~한마리 영어듣기)</p></div>
+</div>
+<div class="stg-mid">
+<div class="stg-box must"><h3 class="bl-h">꼭 챙길 3가지</h3><ol>
+<li><i>1</i><span>긴 문장 끊어 읽기</span></li>
+<li><i>2</i><span>빈칸·순서·삽입 독해 전략</span></li>
+<li><i>3</i><span>수능 필수 어휘 3,000~5,000개</span></li>
+</ol></div>
+<div class="stg-box rt"><h3 class="bl-h">하루 루틴 <em>60분</em></h3><table><tbody><tr><th>15분</th><td>수능 어휘 20개</td></tr><tr><th>20분</th><td>독해 18유형 1지문 시간 재며 풀기</td></tr><tr><th>15분</th><td>듣기 17문항 유형 연습</td></tr><tr><th>10분</th><td>오답 정리·구문 복습</td></tr></tbody></table></div>
+</div>
+<div class="stg-lnk">
+<div class="lnk-row"><span class="lk-t">맘폼 추천 활동지</span><a class="b-mf" href="english-high-exam.html">고등·수능 영어 구문·어법·18유형</a><a class="b-mf" href="english-reading.html">문장 패턴·리딩<span>7~8단계</span></a><a class="b-mf" href="english-exam.html">어학시험 스킬</a></div>
+<div class="lnk-row"><span class="lk-t">EBS 무료 강좌</span><a class="b-ebs" href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20260000612" target="_blank" rel="noopener noreferrer nofollow">원정의의 독해의 정의</a><a class="b-ebs" href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20260000616" target="_blank" rel="noopener noreferrer nofollow">김용지의 용~한마리 영어듣기</a></div>
+</div>
+</section>
+<p class="rd-foot">※ 2022 개정 교육과정 고등 영어 공통 과목은 공통영어1·2이며, 일반 선택은 영어Ⅰ·영어Ⅱ·영어 독해와 작문 등이에요. 2028학년도 수능 영어는 영어Ⅰ·영어Ⅱ에서 출제돼요. UNIT·개념명은 EBS 중학 뉴런 영어(2022 개정)와 2028 수능개념 강의 목록 기준이에요.</p>
+<div class="rd-pfoot"><span>맘폼 MOMFORM · 영어 로드맵 (유아~수능)</span><span class="pg"></span></div>
+</article>
+<article class="paper sheet rd-sheet" data-label="영어 로드맵 7 수능 전략·어휘·듣기">
+<div class="sheet-head"><div class="sh-title"><small>맘폼 · 영어 로드맵 (유아~수능)</small>영어 로드맵 ⑦ 수능 영어 — 영역 구성 · 독해 전략 · 어휘·듣기</div><div class="sh-meta">날짜 ____년 __월 __일</div></div>
+<h2 class="rd-h2" id="suneung">수능 영어 — 영역 구성</h2>
+<div class="rd-tbwrap"><table class="rd-tb rows"><colgroup><col style="width:18%"><col style="width:56%"><col style="width:26%"></colgroup><thead><tr><th>구분</th><th>내용</th><th>시간 · 배점</th></tr></thead><tbody><tr><td class="k">문항·시간</td><td>총 <b>45문항</b> — 듣기 17문항(1~17번) + 읽기(독해) 28문항</td><td><b>70분</b> · 100점</td></tr><tr><td class="k">평가 방식</td><td><b>절대평가</b> — 원점수 10점 단위로 1~9등급(90점 이상 1등급, 80~89점 2등급, … 20점 미만 9등급). 표준점수·백분위 없음</td><td>등급만 표시</td></tr><tr><td class="k">출제 과목</td><td>2028학년도 수능부터 2022 개정 교육과정 <b>영어Ⅰ·영어Ⅱ</b>에서 출제(선택과목 폐지, 공통 응시)</td><td>45문항 70분 유지</td></tr></tbody></table></div>
+<h2 class="rd-h2">수능 독해 — 유형별 전략</h2>
+<div class="rd-tbwrap"><table class="rd-tb rows tight"><colgroup><col style="width:14%"><col style="width:35%"><col style="width:51%"></colgroup><thead><tr><th>유형</th><th>무엇을 묻나</th><th>공략</th></tr></thead><tbody><tr><td class="k">01~05<br>대의 파악</td><td>목적(01)·심경·분위기(02)·주장·요지(03)·함축적 의미(04)·주제·제목(05)</td><td>첫 문단과 마지막 문단의 핵심 문장에 표시. 접속사(but·however·therefore)와 반복되는 주제어로 중심 화제를 찾기</td></tr><tr><td class="k">06~07<br>세부 정보·추론</td><td>도표·실용문 내용 일치/불일치(06), 학술문 내용 불일치·세부 정보(07)</td><td>선택지 키워드로 본문의 해당 문장을 찾고, 본문에 그대로 있는 표현인지 바꿔 쓴 표현인지 구분</td></tr><tr><td class="k">08~09<br>어법·어휘</td><td>어법 정확성(08), 어휘 적절성(09)</td><td>어법은 동사 자리·수일치·관계사·분사·태를 확인. 어휘는 문맥의 반의·유의 관계로 판단</td></tr><tr><td class="k">10~12<br>빈칸 추론</td><td>단어 빈칸(10)·짧은 어구 빈칸(11)·긴 어구 빈칸(12)</td><td>빈칸 앞뒤 문장의 논리(역접·인과·예시)에 표시 → 글쓴이 주장과 같은 뜻의 선택지 고르기</td></tr><tr><td class="k">13<br>무관한 문장</td><td>글의 흐름에서 벗어난 문장</td><td>지시어(This·Such)·접속사·반복 어휘로 문장 간 연결을 확인해 흐름이 끊기는 문장 찾기</td></tr><tr><td class="k">14<br>순서 배열</td><td>(A)(B)(C)의 올바른 순서</td><td>접속사·지시어(However, This, Such)와 도입부 표현을 단서로 첫 문장 후보부터 정하기</td></tr><tr><td class="k">15<br>문장 삽입</td><td>주어진 문장이 들어갈 위치</td><td>주어진 문장의 지시어·연결사가 앞 문장과 어떻게 이어지는지 확인해 위치 결정</td></tr><tr><td class="k">16<br>요약문 완성</td><td>요약문의 두 빈칸</td><td>글의 주제어를 찾아 요약문의 빈칸에 주제와 같은 의미의 말을 넣기</td></tr><tr><td class="k">17~18<br>장문 독해</td><td>장문Ⅰ 1지문 2문항(17) · 장문Ⅱ 1지문 3문항(18)</td><td>긴 지문 두 개를 묶어 푸는 복합 유형. 시간을 재며 풀고 근거 문장에 밑줄 긋기</td></tr></tbody></table></div>
+<div class="stg-lnk"><div class="lnk-row"><span class="lk-t">EBS 무료 강좌 · 독해 유형</span><a class="b-ebs" href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20240000725" target="_blank" rel="noopener noreferrer nofollow">올림포스 영어독해 기본1</a><a class="b-ebs" href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20240000726" target="_blank" rel="noopener noreferrer nofollow">올림포스 영어독해 기본2</a><a class="b-ebs" href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20240000727" target="_blank" rel="noopener noreferrer nofollow">올림포스 영어독해 9대 변별 유형</a><a class="b-ebs" href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20250000876" target="_blank" rel="noopener noreferrer nofollow">2027 수능특강 영어</a></div></div>
+<p class="rd-foot">※ 유형 번호 01~18은 EBS 올림포스 영어독해(2022 개정) 18유형 순서예요. 2027 수능특강 영어는 교재 번호가 조금 달라요(01 목적, 02 심경·분위기, 03 함축적 의미, 04 요지, 05 주장, 06 주제, 07 제목 …).</p>
+<h2 class="rd-h2" id="vocab-listening">수능 어휘 · 듣기 핵심</h2>
+<h3 class="rd-h3">어휘 — 3,000~5,000개를 어원·반의어로 묶어 외우기</h3>
+<p class="rd-p">접두사(trans-·re-·pre-·un-)와 어근(port·spect·dict·struct)으로 낱말을 쪼개 기억하면 낯선 어휘도 뜻을 짐작할 수 있어요. 반의어 쌍(accept ↔ refuse, appear ↔ disappear)으로 함께 외우면 어휘 문제에 바로 쓸 수 있어요.</p>
+<h3 class="rd-h3">듣기 — 17문항, 1회 재생</h3>
+<ul class="rd-list"><li>방송 전 문제를 미리 읽고, 숫자·시간·장소·이유·의견을 짧게 메모해요.</li><li>“Why does the man call?”(이유), “What does the woman suggest?”(제안), “What are the speakers talking about?”(주제) 같은 질문 유형을 먼저 파악해요.</li><li>대화·담화의 끝부분에 답이 있는 경우가 많아 마지막 문장까지 집중해요.</li></ul>
+<div class="stg-lnk"><div class="lnk-row"><span class="lk-t">EBS 무료 강좌 · 듣기·어휘</span><a class="b-ebs" href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20260000616" target="_blank" rel="noopener noreferrer nofollow">김용지의 용~한마리 영어듣기</a><a class="b-ebs" href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20250000879" target="_blank" rel="noopener noreferrer nofollow">2027 수능특강 영어듣기</a><a class="b-ebs" href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20250000880" target="_blank" rel="noopener noreferrer nofollow">2027 수능특강 영어독해연습</a></div></div>
+<p class="rd-foot">※ 2028학년도 수능 영어는 영어Ⅰ·영어Ⅱ에서 출제되고 45문항·70분, 듣기 17문항, 절대평가(10점 단위 1~9등급)가 유지돼요. 세부 시행계획은 한국교육과정평가원 공고를 확인하세요. EBS 강좌는 2026-12-31 기준 2028 수능개념과 2027학년도 수능특강까지 열려 있고, 2028학년도 수능특강은 2027년 1월 오픈 예정이에요. (2026-12-31 정리)</p>
+<div class="rd-pfoot"><span>맘폼 MOMFORM · 영어 로드맵 (유아~수능)</span><span class="pg"></span></div>
+</article>
+<article class="paper sheet rd-sheet" data-label="영어 로드맵 8 맘폼 학습지·팁">
+<div class="sheet-head"><div class="sh-title"><small>맘폼 · 영어 로드맵 (유아~수능)</small>영어 로드맵 ⑧ 맘폼 영어 학습지 · 단계별 학습 팁</div><div class="sh-meta">날짜 ____년 __월 __일</div></div>
+<h2 class="rd-h2" id="sheets">맘폼 영어 학습지로 바로 연습하기</h2>
+<div class="rd-tbwrap"><table class="rd-tb rows tight"><colgroup><col style="width:19%"><col style="width:55%"><col style="width:26%"></colgroup><thead><tr><th>학습지</th><th>무엇을 연습하나요</th><th>주소</th></tr></thead><tbody><tr><td class="k">알파벳·파닉스</td><td>A~Z 알파벳 밀어서 듣기·매직 e 체험, 알파벳 쓰기 A~Z, 파닉스 7단계(음가·단모음·장모음·이중자음·이중모음·R모음·문장 84개·심화 한 덩어리 소리)</td><td><span class="file"><a href="english-phonics.html">english-phonics.html</a></span></td></tr><tr><td class="k">기초 영단어</td><td>기초 영단어 52개 카드 밀어 듣기·따라쓰기, 사이트 워드 50개, 어원(접두사·어근)·헷갈리는 단어 짝</td><td><span class="file"><a href="english-words.html">english-words.html</a></span></td></tr><tr><td class="k">문장 패턴·리딩</td><td>4단계 패턴 문장, 5~7단계 기초·중급·고급 문법·독해, 8단계 성인 회화·토익/토스</td><td><span class="file"><a href="english-reading.html">english-reading.html</a></span></td></tr><tr><td class="k">중등 영문법 단원별 학습지</td><td>중1~중3 12단원 — 핵심 문법 공식·표, 빈칸·어법·영작 연습문제 84문항, 정답·해설 (EBS 중학 뉴런 영어 UNIT 순서)</td><td><span class="file"><a href="english-mid-grammar.html">english-mid-grammar.html</a></span></td></tr><tr><td class="k">고등·수능 영어 구문·어법·18유형</td><td>핵심 구문 8단원(분사구문·관계사·도치·강조·가정법·비교·병렬·명사절) 공식과 끊어 읽기·해석 연습 32문항, 빈출 어법 8단원 어법 고르기 40문항, 올림포스 독해 18유형 핵심 접근 전략 · 정답·해석·해설</td><td><span class="file"><a href="english-high-exam.html">english-high-exam.html</a></span></td></tr><tr><td class="k">영단어 반의어</td><td>유아·초등·중등·고등(수능)·토익·토플·아이엘츠·텝스·공무원 9레벨 × 200쌍 — 듣기 카드·세로선 단어장</td><td><span class="file"><a href="antonyms.html">antonyms.html</a></span></td></tr><tr><td class="k">어학시험 스킬</td><td>토익·토플·아이엘츠·텝스 파트 구성, 목표 점수대별 공략, 시간 배분·실전 스킬, 빈출 핵심 표현</td><td><span class="file"><a href="english-exam.html">english-exam.html</a></span></td></tr><tr><td class="k">영어 영상·원서</td><td>연령별 영어 영상 36편 + 작품별 워크지 220장, 원서 66권 로드맵, 원서 독서 체크리스트</td><td><span class="file"><a href="english-videos.html">english-videos.html</a></span> · <span class="file"><a href="english-books.html">english-books.html</a></span> · <span class="file"><a href="english-reading-log.html">english-reading-log.html</a></span></td></tr></tbody></table></div>
+<h2 class="rd-h2">단계별 학습 팁</h2>
+<div class="stg-grid">
+<div class="ar"><h3>유아·초등 저학년</h3><p>소리 먼저, 글씨는 그다음. 알파벳 밀어서 듣기와 파닉스 음원을 매일 5~10분씩 들려주고, 따라쓰기는 하루 한두 장만.</p></div>
+<div class="ar"><h3>초등 고학년</h3><p>패턴 문장을 소리 내어 읽고 따라 쓰기 → 기초 문법·독해 순서. 영어 영상은 한 편당 워크지 한 장과 짝지어 활용.</p></div>
+<div class="ar"><h3>중등</h3><p>문법은 예문으로, 어휘는 어원·반의어로 묶어서. 문장 형식(1~5형식)을 먼저 잡으면 긴 문장이 쉬워져요.</p></div>
+<div class="ar"><h3>고등·수능</h3><p>구문(끊어 읽기) → 유형별 독해 → 어휘·듣기 순으로 매일 반복. 매일 한 지문씩 유형을 정해 시간을 재며 풀어 보세요.</p></div>
+</div>
+<div class="rd-pfoot"><span>맘폼 MOMFORM · 영어 로드맵 (유아~수능)</span><span class="pg"></span></div>
 </article>
       </div>
     </div>

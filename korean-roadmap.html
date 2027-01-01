@@ -86,83 +86,280 @@
 
   gtag('config', 'G-1XYWM0FQEH');
 </script>
-<style>
-/* 국어·영어·수학 로드맵 공통 (rd-sheet) */
-.rd-sheet .sheet-head { gap: 3mm; padding-bottom: 1.8mm; margin-bottom: 2.6mm; }
-.rd-h { display: flex; align-items: center; gap: 2.2mm; font-size: 12.5pt; font-weight: 800; margin: 3.6mm 0 1.8mm; padding-bottom: 1mm; border-bottom: 1.2px solid #555; }
-.rd-h span { display: inline-grid; place-items: center; width: 6mm; height: 6mm; border-radius: 50%; background: #222; color: #fff; font-size: 9pt; font-weight: 800; }
-@media screen {
-  #printArea .rd-sheet + .rd-sheet { margin-top: 16px; }
-}
-@media screen and (max-width: 640px) {
-  .rd-sheet .sheet-head { gap: 3mm; padding-bottom: 1.8mm; margin-bottom: 2.6mm; }
-  .rd-sheet .sh-title { font-size: 14.5px; line-height: 1.2; }
-  .rd-sheet .sh-title small { font-size: 8.8px; margin-bottom: .3mm; }
-  .rd-sheet .sh-meta { font-size: 10.5px; line-height: 1.5; }
-  .rd-sheet .sheet-note { font-size: 10px; margin: -1mm 0 2.4mm; }
-}
-@media print {
-  #printArea .rd-sheet { break-inside: avoid; page-break-inside: avoid; }
-  #printArea .rd-sheet + .rd-sheet { break-before: page; page-break-before: always; }
-  #printArea .kr-st-n { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  #printArea .kr-goal b { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-}
-</style>
+<link rel="stylesheet" href="assets/v1.css">
+<link rel="stylesheet" href="assets/v1.css">
+<link rel="stylesheet" href="assets/v1.css">
+<link rel="stylesheet" href="assets/v1.css">
+<link rel="stylesheet" href="assets/v1.css">
+<link rel="stylesheet" href="assets/v1.css">
 <link rel="stylesheet" href="assets/v1.css">
 <style>
-/* 국어 로드맵 (korean-roadmap.html) 전용 — 단계 카드형 */
-.kr-sheet .kr-st { margin: 0 0 7mm; break-inside: avoid; page-break-inside: avoid; }
-.kr-sheet .kr-st:last-of-type { margin-bottom: 0; }
-.kr-sheet .kr-st + .kr-st { padding-top: 5mm; border-top: 1px dashed #b5b5b5; }
-.kr-st-head { display: flex; align-items: center; gap: 2.4mm; margin: 0 0 1.8mm; }
-.kr-st-n { display: inline-grid; place-items: center; width: 7.4mm; height: 7.4mm; border-radius: 50%; background: #222; color: #fff; font-size: 10.5pt; font-weight: 800; flex: none; }
-.kr-st-name { margin: 0; font-size: 14pt; font-weight: 800; letter-spacing: -.01em; line-height: 1.25; }
-.kr-st-name small { font-size: 9.6pt; font-weight: 700; color: #666; margin-left: 1.8mm; letter-spacing: 0; }
-.kr-goal { margin: 0 0 2.6mm; font-size: 10.3pt; line-height: 1.55; color: #222; }
-.kr-goal b { display: inline-block; font-size: 8.6pt; font-weight: 800; color: #fff; background: #333; border-radius: 3px; padding: 0 1.4mm; margin-right: 1.4mm; letter-spacing: .02em; }
-.kr-cols { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 2.6mm 5mm; align-items: start; }
-.kr-h { margin: 0 0 1.2mm; font-size: 9.8pt; font-weight: 800; color: #111; padding-bottom: .5mm; border-bottom: 1px solid #999; }
-.kr-h em { font-style: normal; font-size: 9pt; font-weight: 800; color: #555; margin-left: 1.4mm; }
-.kr-ul, .kr-routine { margin: 0; padding-left: 4.6mm; font-size: 9.9pt; line-height: 1.55; color: #222; }
-.kr-ul li, .kr-routine li { margin-bottom: .7mm; }
-.kr-ul b { font-weight: 800; }
-.kr-col-b .kr-routine { margin-bottom: 2mm; }
-.kr-chips { display: flex; flex-wrap: wrap; gap: 1.4mm; }
-.kr-achip { display: inline-block; border: 1px solid #bbb; border-radius: 999px; padding: .2mm 2.6mm; font-size: 9.2pt; font-weight: 700; color: #333; line-height: 1.55; }
-.kr-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1.6mm; margin-top: 2.8mm; }
-.kr-links-t { font-size: 9pt; font-weight: 800; color: #555; margin-right: .6mm; }
-.kr-chip { display: inline-block; border: 1.2px solid #222; border-radius: 999px; padding: .3mm 3mm; font-size: 9.4pt; font-weight: 800; color: #111; text-decoration: none; line-height: 1.55; }
-.kr-note { margin: 2.2mm 0 0; font-size: 9.2pt; line-height: 1.5; color: #444; }
-.ebs-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1.4mm 1.6mm; margin: 2.4mm 0 0; }
-.ebs-row-t { font-size: 8.6pt; font-weight: 800; color: #555; margin-right: .4mm; }
-.ebs-row a { display: inline-block; border: 1px solid #bdbdbd; border-radius: 999px; padding: .2mm 2.6mm; font-size: 8.6pt; font-weight: 700; color: #222; line-height: 1.55; text-decoration: none; background: #fff; }
-.kr-ebs { color: #666; font-size: 8.9pt; }
-.kr-foot { margin: 2.8mm 0 0; font-size: 8.8pt; color: #666; line-height: 1.5; }
-.kr-top { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 12.5px; }
-@media screen and (max-width: 640px) {
-  .kr-top { margin-bottom: 8px; }
-  .kr-sheet .kr-st { margin-bottom: 14px; }
-  .kr-st-head { margin-bottom: 6px; }
-  .kr-st-n { width: 22px; height: 22px; font-size: 11.5px; }
-  .kr-st-name { font-size: 15.5px; }
-  .kr-st-name small { font-size: 10px; display: block; margin: 2px 0 0; }
-  .kr-goal { font-size: 11.5px; margin-bottom: 8px; }
-  .kr-goal b { font-size: 10px; padding: 1px 5px; }
-  .kr-cols { grid-template-columns: 1fr; gap: 7px; }
-  .kr-h { font-size: 11.5px; margin-bottom: 4px; }
-  .kr-ul, .kr-routine { font-size: 11.5px; line-height: 1.55; }
-  .kr-achip { font-size: 10.5px; padding: 1px 7px; }
-  .kr-chip { font-size: 11px; padding: 2px 9px; }
-  .kr-links { margin-top: 8px; }
-  .kr-note, .kr-foot { font-size: 10px; }
-  .ebs-row { gap: 5px 6px; margin-top: 8px; }
-  .ebs-row-t { font-size: 10px; }
-  .ebs-row a { font-size: 10.5px; padding: 2px 9px; }
-  .kr-ebs { font-size: 10px; }
+/* ===== 맘폼 로드맵 3종 — 출판물(전자책) 스타일 (2027-01-02) ===== */
+.rdx{
+  --rd-bg:#FFFBF3; --rd-cream2:#FFF5E6; --rd-navy:#1B2A4A; --rd-navy2:#31456B;
+  --rd-ink:#26282E; --rd-muted:#6E6A64; --rd-line:#E8DCC8; --rd-line2:#D8C9AE;
+  --rd-acc:#D9823B; --rd-acc-d:#B5641F; --rd-acc-s:#FFF0DF; --rd-acc-l:#EFC79F; --rd-soft:#FBF3E4;
+  --rd-serif:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo","Batang","AppleMyungjo",Georgia,serif;
 }
-@media print {
-  .kr-sheet .kr-st + .kr-st { border-top-color: #bbb !important; }
+
+/* --- 화면: 단계 빠른 이동 칩 (흑백 라운드) --- */
+.rdx .rd-jump{ display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 2px; }
+.rdx .rd-jc{
+  display:inline-flex; align-items:center; min-height:30px; padding:5px 12px;
+  border:1px solid #0A0A0A; border-radius:999px; background:#fff; color:#0A0A0A;
+  font-size:12.5px; font-weight:700; line-height:1.2; letter-spacing:-.01em; text-decoration:none;
+  -webkit-tap-highlight-color:transparent; transition:background .12s ease, color .12s ease;
 }
+.rdx .rd-jc:hover{ background:#0A0A0A; color:#fff; }
+.rdx .rd-jc:active{ transform:scale(.98); }
+
+/* --- A4 시트(출판물 페이지) --- */
+.rdx .paper.rd-sheet{
+  width:min(210mm, 100%);
+  margin:0 auto;
+  background:var(--rd-bg);
+  color:var(--rd-ink);
+  border:1px solid var(--rd-line2);
+  border-radius:5px;
+  box-shadow:0 2px 18px rgba(70,50,20,.10);
+  padding:11mm 13mm 8mm;
+  font-family:var(--font);
+  font-size:9.0pt; line-height:1.5; letter-spacing:-.005em;
+  display:flex; flex-direction:column;
+}
+.rdx .paper.rd-sheet, .rdx .paper.rd-sheet *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+@media screen{
+  .rdx #printArea .rd-sheet + .rd-sheet{ margin-top:18px; }
+}
+
+/* 시트 머리말 */
+.rdx .rd-sheet .sheet-head{
+  display:flex; justify-content:space-between; align-items:flex-end; gap:6mm;
+  border-bottom:1px solid var(--rd-line2); padding-bottom:1.6mm; margin-bottom:2.1mm;
+  break-inside:avoid;
+}
+.rdx .rd-sheet .sh-title{
+  font-family:var(--rd-serif); font-size:14.4pt; font-weight:700; color:var(--rd-navy);
+  line-height:1.25; letter-spacing:-.03em;
+}
+.rdx .rd-sheet .sh-title small{
+  display:block; font-family:var(--font); font-size:7.3pt; font-weight:700; color:var(--rd-acc-d);
+  letter-spacing:.14em; margin-bottom:.8mm;
+}
+.rdx .rd-sheet .sh-meta{ font-size:8.4pt; color:var(--rd-muted); text-align:right; white-space:nowrap; padding-bottom:.8mm; }
+
+/* 시트 꼬리말 */
+.rdx .rd-pfoot{
+  margin-top:auto; padding-top:1.1mm; border-top:1px solid var(--rd-line);
+  display:flex; justify-content:space-between; align-items:center; gap:4mm;
+  font-size:6.7pt; color:var(--rd-muted); letter-spacing:.01em; line-height:1.35;
+}
+.rdx .rd-pfoot .pg{ font-family:var(--rd-serif); font-weight:700; color:var(--rd-navy); font-size:8.2pt; }
+.rdx #printArea{ counter-reset:rdpg 0; }
+.rdx .rd-sheet{ counter-increment:rdpg; }
+.rdx .rd-pfoot .pg::after{ content:counter(rdpg, decimal-leading-zero); }
+
+/* --- 단계 카드 --- */
+.rdx .stg{ break-inside:avoid; }
+.rdx .stg + .stg{ margin-top:2.1mm; padding-top:2.1mm; border-top:1px dashed var(--rd-line2); }
+.rdx .stg-h{ display:flex; align-items:center; gap:2mm; flex-wrap:wrap; }
+.rdx .stg-n{
+  display:inline-grid; place-items:center; width:6.6mm; height:6.6mm; border-radius:1.6mm;
+  background:var(--rd-navy); color:#FFF8EC; font-family:var(--rd-serif);
+  font-weight:700; font-size:9.8pt; line-height:1; flex:none; letter-spacing:0;
+}
+.rdx .stg-name{
+  margin:0; font-family:var(--rd-serif); font-size:13.2pt; font-weight:700; color:var(--rd-navy);
+  line-height:1.2; letter-spacing:-.03em;
+}
+.rdx .stg-age{ font-size:8.3pt; font-weight:600; color:var(--rd-muted); line-height:1.4; }
+.rdx .stg-age.long{ flex-basis:100%; padding-left:8.6mm; margin-top:-.4mm; }
+.rdx .stg-goal{ margin:.8mm 0 1.15mm; color:var(--rd-navy); font-size:8.9pt; font-weight:600; line-height:1.42; }
+.rdx .stg-goal .tag{
+  display:inline-block; font-size:7.2pt; font-weight:700; color:#FFF8EC; background:var(--rd-acc);
+  border-radius:1mm; padding:.15mm 1.6mm; margin-right:1.6mm; vertical-align:1.5px; letter-spacing:.06em;
+}
+
+/* 핵심 영역 2열 격자 */
+.rdx .stg-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.05mm 1.4mm; }
+.rdx .ar{
+  background:#fff; border:1px solid var(--rd-line); border-radius:1.8mm;
+  padding:1.1mm 2.1mm 1.2mm; break-inside:avoid; min-width:0;
+}
+.rdx .ar h3{
+  margin:0 0 .25mm; font-size:8.1pt; font-weight:800; color:var(--rd-navy); line-height:1.32;
+  display:flex; align-items:baseline; gap:1.2mm;
+}
+.rdx .ar h3::before{
+  content:""; width:1.25mm; height:1.25mm; border-radius:50%; background:var(--rd-acc);
+  flex:none; transform:translateY(-.25mm);
+}
+.rdx .ar p{ margin:0; font-size:8.15pt; line-height:1.37; color:var(--rd-ink); }
+.rdx .ar .ebs{
+  display:inline; font-size:6.9pt; line-height:1.35; color:var(--rd-muted); white-space:normal;
+}
+.rdx .ar .ebs b{ color:var(--rd-acc-d); font-weight:700; }
+.rdx .stg-grid .ar:last-child:nth-child(odd){ grid-column:1 / -1; }
+
+/* 꼭 챙길 3가지 + 하루/주간 루틴표 */
+.rdx .stg-mid{ display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:1.4mm; margin-top:1.05mm; align-items:stretch; }
+.rdx .stg-box{ border:1px solid var(--rd-line); border-radius:1.6mm; padding:1mm 2.1mm 1.1mm; background:var(--rd-soft); break-inside:avoid; min-width:0; }
+.rdx .stg-box.rt{ background:#fff; }
+.rdx .bl-h{ margin:0 0 .7mm; font-size:8.1pt; font-weight:800; color:var(--rd-navy); display:flex; align-items:center; gap:1.4mm; line-height:1.3; }
+.rdx .bl-h em{ font-style:normal; font-family:var(--rd-serif); color:var(--rd-acc-d); font-size:8.6pt; font-weight:700; margin-left:auto; letter-spacing:0; }
+.rdx .must ol{ list-style:none; margin:0; padding:0; display:grid; gap:.5mm; }
+.rdx .must li{ display:flex; gap:1.3mm; align-items:flex-start; font-size:8.15pt; line-height:1.38; color:var(--rd-ink); }
+.rdx .must i{
+  flex:none; display:inline-grid; place-items:center; width:3.8mm; height:3.8mm; border-radius:50%;
+  background:var(--rd-acc); color:#fff; font-style:normal; font-weight:800; font-size:6.7pt; margin-top:.2mm;
+}
+.rdx .rt table{ width:100%; border-collapse:collapse; }
+.rdx .rt th{
+  width:11.5mm; text-align:left; vertical-align:top; font-size:7.7pt; font-weight:800; color:var(--rd-acc-d);
+  white-space:nowrap; padding:.35mm 1.5mm .35mm 0; border-bottom:1px dashed var(--rd-line);
+}
+.rdx .rt td{ font-size:8.15pt; line-height:1.36; padding:.3mm 0; border-bottom:1px dashed var(--rd-line); color:var(--rd-ink); vertical-align:top; }
+.rdx .rt tr:last-child th, .rdx .rt tr:last-child td{ border-bottom:0; padding-bottom:0; }
+
+/* 이어지는 다음 단계 */
+.rdx .stg-next{
+  margin:1mm 0 0; padding:.75mm 2.2mm; border:1px solid var(--rd-line);
+  border-left:1.2mm solid var(--rd-acc); border-radius:0 1.6mm 1.6mm 0;
+  background:var(--rd-cream2); font-size:8.2pt; color:#4d463c; line-height:1.45;
+}
+.rdx .stg-next b{ color:var(--rd-acc-d); font-weight:800; margin-right:1.5mm; }
+
+/* 추천 활동 · 바로가기 버튼 */
+.rdx .stg-act{ display:flex; flex-wrap:wrap; align-items:center; gap:.7mm 1.1mm; margin-top:.85mm; }
+.rdx .lk-t{ font-size:7.5pt; font-weight:800; color:var(--rd-muted); margin-right:.6mm; letter-spacing:.02em; }
+.rdx .ach{
+  display:inline-block; border:1px solid var(--rd-line2); background:#fff; border-radius:999px;
+  padding:.05mm 2.1mm; font-size:7.6pt; font-weight:600; color:var(--rd-ink); line-height:1.5;
+}
+.rdx .stg-lnk{ margin-top:.8mm; display:grid; gap:.55mm; }
+.rdx .lnk-row{ display:flex; flex-wrap:wrap; align-items:center; gap:1mm 1.2mm; }
+.rdx .lnk-row .lk-t{ min-width:0; }
+.rdx a.b-mf{
+  display:inline-block; border:1px solid var(--rd-navy); background:#fff; color:var(--rd-navy);
+  border-radius:1.2mm; padding:.05mm 2.1mm; font-size:7.8pt; font-weight:700; line-height:1.5; text-decoration:none;
+}
+.rdx a.b-mf:hover{ background:var(--rd-navy); color:#FFF8EC; }
+.rdx a.b-mf span{ font-weight:600; color:var(--rd-muted); margin-left:1.2mm; font-size:7.3pt; }
+.rdx a.b-mf:hover span{ color:#E8DCC8; }
+.rdx a.b-ebs{
+  display:inline-block; border:1px solid var(--rd-acc-l); background:var(--rd-acc-s); color:var(--rd-acc-d);
+  border-radius:1.2mm; padding:.05mm 2.1mm; font-size:7.6pt; font-weight:700; line-height:1.5; text-decoration:none;
+}
+.rdx a.b-ebs:hover{ background:var(--rd-acc); border-color:var(--rd-acc); color:#fff; }
+
+/* --- 안내 상자 · 본문 머리 --- */
+.rdx .rd-lead{ margin:0 0 2mm; font-size:8.6pt; line-height:1.5; color:var(--rd-navy2); }
+.rdx .rd-h2{
+  font-family:var(--rd-serif); font-size:12.6pt; color:var(--rd-navy); margin:0 0 1.5mm; font-weight:700;
+  line-height:1.3; letter-spacing:-.02em; display:flex; align-items:center; gap:2mm;
+}
+.rdx .rd-h2::before{ content:""; width:1.5mm; height:4.6mm; background:var(--rd-acc); border-radius:.8mm; flex:none; }
+.rdx .rd-h2 ~ .rd-h2, .rdx .rd-tbwrap + .rd-h2, .rdx .rd-note + .rd-h2, .rdx .lnk-row + .rd-h2{ margin-top:2.9mm; }
+.rdx .rd-h2 em{ font-style:normal; font-family:var(--font); font-size:8.2pt; font-weight:600; color:var(--rd-muted); }
+.rdx .rd-h3{ font-size:9.4pt; font-weight:800; color:var(--rd-navy); margin:1.8mm 0 1mm; display:flex; align-items:center; gap:1.3mm; line-height:1.35; }
+.rdx .rd-h3::before{ content:""; width:1.2mm; height:1.2mm; border-radius:50%; background:var(--rd-acc); flex:none; }
+.rdx .rd-note{
+  margin:1.6mm 0 0; background:var(--rd-cream2); border:1px solid var(--rd-acc-l); border-left:1.2mm solid var(--rd-acc);
+  border-radius:0 1.6mm 1.6mm 0; padding:1.2mm 2.2mm; font-size:7.5pt; line-height:1.46; color:#52493d;
+}
+.rdx .rd-note b{ color:var(--rd-acc-d); }
+.rdx .rd-foot{ margin:1.4mm 0 0; font-size:7.1pt; line-height:1.46; color:var(--rd-muted); }
+.rdx .rd-list{ margin:0; padding:0 0 0 4.2mm; font-size:8.4pt; line-height:1.5; color:var(--rd-ink); }
+.rdx .rd-list li{ margin:0 0 .8mm; }
+.rdx .rd-list li b{ color:var(--rd-navy); }
+.rdx .rd-p{ margin:0 0 1.2mm; font-size:8.5pt; line-height:1.5; color:var(--rd-ink); }
+
+/* --- 참고 표 (출판물 스타일) --- */
+.rdx .rd-tbwrap{ width:100%; max-width:100%; }
+.rdx table.rd-tb{ width:100%; border-collapse:collapse; font-size:8.25pt; line-height:1.45; table-layout:fixed; }
+.rdx table.rd-tb th{
+  background:var(--rd-navy); color:#FFF8EC; font-weight:700; padding:1.15mm 1.7mm;
+  text-align:left; font-size:7.95pt; line-height:1.38; letter-spacing:0;
+}
+.rdx table.rd-tb th:first-child{ border-radius:1.4mm 0 0 0; }
+.rdx table.rd-tb th:last-child{ border-radius:0 1.4mm 0 0; }
+.rdx table.rd-tb td{ padding:1.1mm 1.7mm; border-bottom:1px solid var(--rd-line); vertical-align:top; }
+.rdx table.rd-tb tbody tr:nth-child(even) td{ background:#FFFDF8; }
+.rdx table.rd-tb td.k{ font-weight:700; color:var(--rd-navy); font-size:8.3pt; }
+.rdx table.rd-tb td.c{ text-align:center; }
+.rdx table.rd-tb.rows td:first-child{ font-weight:700; color:var(--rd-navy); }
+.rdx table.rd-tb.tight td{ padding:.85mm 1.5mm; font-size:7.95pt; }
+.rdx table.rd-tb.tight th{ padding:.9mm 1.5mm; font-size:7.75pt; }
+.rdx table.rd-tb a{ color:var(--rd-acc-d); font-weight:700; text-decoration:underline; text-underline-offset:1.5px; }
+.rdx table.rd-tb .file{ font-size:7.8pt; color:var(--rd-acc-d); font-weight:700; overflow-wrap:anywhere; word-break:break-all; }
+.rdx table.rd-tb sup, .rdx table.rd-tb sub{ font-size:6.6pt; line-height:0; }
+
+/* --- 인쇄 --- */
+@media (max-width:640px){
+  .rdx .rd-jump{ gap:5px; margin:8px 0 0; }
+  .rdx .rd-jc{ min-height:28px; padding:4px 10px; font-size:12px; }
+  .rdx .paper.rd-sheet{ padding:7.5mm 5.5mm 7mm; font-size:10pt; border-radius:4px; }
+  .rdx .rd-sheet .sh-title{ font-size:15.5px; }
+  .rdx .rd-sheet .sh-title small{ font-size:8.6px; letter-spacing:.1em; }
+  .rdx .rd-sheet .sh-meta{ font-size:9.6px; padding-bottom:1px; }
+  .rdx .stg + .stg{ margin-top:13px; padding-top:13px; }
+  .rdx .stg-n{ width:22px; height:22px; border-radius:6px; font-size:11px; }
+  .rdx .stg-name{ font-size:15.5px; }
+  .rdx .stg-age{ font-size:10.5px; }
+  .rdx .stg-age.long{ padding-left:28px; }
+  .rdx .stg-goal{ font-size:11.4px; margin:6px 0 8px; }
+  .rdx .stg-goal .tag{ font-size:9.5px; padding:1px 5px; margin-right:5px; }
+  .rdx .stg-grid{ grid-template-columns:1fr; gap:6px; }
+  .rdx .ar{ padding:7px 10px 8px; border-radius:6px; }
+  .rdx .ar h3{ font-size:11.5px; margin-bottom:2px; }
+  .rdx .ar p{ font-size:11.3px; line-height:1.55; }
+  .rdx .ar .ebs{ font-size:9.8px; margin-top:4px; padding-top:4px; }
+  .rdx .stg-mid{ grid-template-columns:1fr; gap:6px; margin-top:7px; }
+  .rdx .stg-box{ padding:8px 10px 9px; border-radius:6px; }
+  .rdx .bl-h{ font-size:11.5px; margin-bottom:4px; }
+  .rdx .bl-h em{ font-size:11.5px; }
+  .rdx .must li{ font-size:11.3px; gap:6px; }
+  .rdx .must i{ width:17px; height:17px; font-size:10px; }
+  .rdx .rt th{ width:44px; font-size:10.3px; padding:4px 6px 4px 0; }
+  .rdx .rt td{ font-size:11.3px; padding:4px 0; line-height:1.5; }
+  .rdx .stg-next{ font-size:10.5px; padding:5px 9px; margin-top:7px; }
+  .rdx .stg-act{ gap:5px 5px; margin-top:7px; }
+  .rdx .lk-t{ font-size:10px; }
+  .rdx .ach{ font-size:10.3px; padding:1px 8px; }
+  .rdx .stg-lnk{ margin-top:6px; gap:5px; }
+  .rdx a.b-mf{ font-size:10.8px; padding:2px 9px; }
+  .rdx a.b-mf span{ font-size:10px; }
+  .rdx a.b-ebs{ font-size:10.3px; padding:2px 9px; }
+  .rdx .rd-lead{ font-size:11.2px; margin-bottom:9px; }
+  .rdx .rd-h2{ font-size:15px; margin-bottom:7px; }
+  .rdx .rd-h3{ font-size:12px; }
+  .rdx .rd-note{ font-size:10px; padding:7px 10px; }
+  .rdx .rd-foot{ font-size:9.4px; }
+  .rdx .rd-list{ font-size:11.3px; }
+  .rdx .rd-p{ font-size:11.3px; }
+  .rdx table.rd-tb{ font-size:10.6px; }
+  .rdx table.rd-tb th{ font-size:10.2px; padding:6px 6px; }
+  .rdx table.rd-tb td{ padding:6px 6px; }
+  .rdx table.rd-tb td.k{ font-size:10.4px; }
+  .rdx table.rd-tb.tight td{ padding:5px 5px; font-size:10px; }
+  .rdx table.rd-tb.tight th{ padding:5px 5px; font-size:9.8px; }
+  .rdx .rd-pfoot{ font-size:8.8px; padding-top:8px; margin-top:14px; }
+  .rdx .rd-pfoot .pg{ font-size:10px; }
+}
+
+@media print{
+  .rdx #printArea{ counter-reset:rdpg 0; }
+  .rdx #printArea .paper.rd-sheet{
+    display:flex !important; flex-direction:column !important;
+    width:100% !important; min-height:275mm !important; margin:0 !important; padding:0 !important;
+    border:0 !important; border-radius:0 !important; box-shadow:none !important;
+    background:var(--rd-bg) !important;
+  }
+  .rdx #printArea .paper.rd-sheet + .paper.rd-sheet{ break-before:page; page-break-before:always; }
+  .rdx #printArea .stg, .rdx #printArea .ar, .rdx #printArea .stg-box, .rdx #printArea .rd-tbwrap{ break-inside:avoid; page-break-inside:avoid; }
+  .rdx #printArea table.rd-tb tr{ break-inside:avoid; page-break-inside:avoid; }
+}
+
 </style>
 </head>
 <body>
@@ -326,16 +523,12 @@
   </div>
 </header>
 
-<main id="main" class="tool">
+<main id="main" class="tool rdx">
   <div class="wrap">
     <nav class="breadcrumb no-print" aria-label="위치"><a href="index.html">홈</a> <span aria-hidden="true">›</span> <a href="forms.html">서식·학습지</a> <span aria-hidden="true">›</span> <a href="forms.html#ko">국어</a> <span aria-hidden="true">›</span> <span>국어 로드맵</span></nav>
-
     <div class="tool-head no-print">
       <h1>국어 로드맵</h1>
-    </div>
-
-    <div class="kr-top no-print">
-      <button class="btn btn-primary" type="button" data-print>🖨 로드맵 인쇄 / PDF</button>
+      <nav class="rd-jump" aria-label="단계 바로가기"><a class="rd-jc" href="#stage-1">유아</a><a class="rd-jc" href="#stage-2">예비 초1</a><a class="rd-jc" href="#stage-3">초등 1~2</a><a class="rd-jc" href="#stage-4">초등 3~4</a><a class="rd-jc" href="#stage-5">초등 5~6</a><a class="rd-jc" href="#stage-6">중등</a><a class="rd-jc" href="#stage-7">고등</a><a class="rd-jc" href="#suneung">수능 국어</a></nav>
     </div>
 
     <div class="preview rm-preview" id="stages">
@@ -343,317 +536,225 @@
         <span id="currentName">국어 로드맵 · A4 미리보기</span>
         <div class="btn-row"><button class="btn btn-sm" type="button" data-print>인쇄 / PDF</button></div>
       </div>
-      <div id="printArea">
-<article class="paper sheet rd-sheet kr-sheet" data-label="국어 로드맵 ① 유아·예비 초1">
+      <div id="printArea" class="rdx">
+<article class="paper sheet rd-sheet" data-label="국어 로드맵 ① 유아 · 예비 초1">
 <div class="sheet-head"><div class="sh-title"><small>맘폼 · 국어 로드맵 (유아~수능)</small>국어 로드맵 ① 유아 · 예비 초1</div><div class="sh-meta">날짜 ____년 __월 __일</div></div>
-<section class="kr-st" id="stage-1">
-<div class="kr-st-head"><span class="kr-st-n">1</span><h2 class="kr-st-name">유아<small>만 3~5세</small></h2></div>
-<p class="kr-goal"><b>목표</b>말과 글에 흥미를 갖고, 소리와 글자의 관계를 놀이로 익혀 한글 읽기·쓰기의 첫걸음을 뗀다.</p>
-<div class="kr-cols">
-<div class="kr-col kr-col-a"><h3 class="kr-h">핵심 영역</h3><ul class="kr-ul">
-<li><b>듣기·말하기</b> — 또렷하게 발음하고 바른 태도로 듣기</li>
-<li><b>읽기</b> — 자음·모음의 소리와 모양 알아보기, 내 이름 읽기</li>
-<li><b>쓰기</b> — 손 근육 기르기(선 긋기·색칠), 내 이름 따라 쓰기</li>
-<li><b>문학</b> — 짧은 동요·그림책 듣고 즐기기</li>
-<li><b>매체</b> — 그림책과 영상에 담긴 이야기 알아보기</li>
-</ul></div>
-<div class="kr-col kr-col-b">
-<h3 class="kr-h">하루 루틴 <em>15분</em></h3><ol class="kr-routine">
-<li>5분: 그림책 1권 함께 읽고 이야기 나누기</li>
-<li>5분: 자음·모음 노래와 놀이(낱말 카드)</li>
-<li>5분: 색칠·선 긋기·내 이름 따라 쓰기</li>
-</ol>
-<h3 class="kr-h">추천 활동</h3><div class="kr-chips">
-<span class="kr-achip">그림책 읽고 낱말 찾기</span>
-<span class="kr-achip">한글 자음·모음 따라 쓰기 활동지</span>
-<span class="kr-achip">내 이름 따라 쓰고 꾸미기</span>
-<span class="kr-achip">동요 부르며 끝말잇기 놀이</span>
-</div></div></div>
-<div class="kr-links"><span class="kr-links-t">바로가기</span>
-<a class="kr-chip" href="hangul.html">유아 한글</a>
+<section class="stg" id="stage-1">
+<div class="stg-h"><span class="stg-n">1</span><h2 class="stg-name">유아</h2><span class="stg-age">만 3~5세</span></div>
+<p class="stg-goal"><span class="tag">목표</span>말과 글에 흥미를 갖고, 소리와 글자의 관계를 놀이로 익혀 한글 읽기·쓰기의 첫걸음을 뗀다.</p>
+<div class="stg-grid">
+<div class="ar"><h3>듣기·말하기</h3><p>또렷하게 발음하고 바른 태도로 듣기</p></div>
+<div class="ar"><h3>읽기</h3><p>자음·모음의 소리와 모양 알아보기, 내 이름 읽기</p></div>
+<div class="ar"><h3>쓰기</h3><p>손 근육 기르기(선 긋기·색칠), 내 이름 따라 쓰기</p></div>
+<div class="ar"><h3>문학</h3><p>짧은 동요·그림책 듣고 즐기기</p></div>
+<div class="ar"><h3>매체</h3><p>그림책과 영상에 담긴 이야기 알아보기</p></div>
+</div>
+<div class="stg-mid">
+<div class="stg-box must"><h3 class="bl-h">꼭 챙길 3가지</h3><ol>
+<li><i>1</i><span>자음·모음 소리와 모양 익히기</span></li>
+<li><i>2</i><span>내 이름 읽고 따라 쓰기</span></li>
+<li><i>3</i><span>그림책 1권 듣고 이야기 나누기</span></li>
+</ol></div>
+<div class="stg-box rt"><h3 class="bl-h">하루 루틴 <em>15분</em></h3><table><tbody><tr><th>5분</th><td>그림책 1권 함께 읽고 이야기 나누기</td></tr><tr><th>5분</th><td>자음·모음 노래와 놀이(낱말 카드)</td></tr><tr><th>5분</th><td>색칠·선 긋기·내 이름 따라 쓰기</td></tr></tbody></table></div>
+</div>
+<div class="stg-act"><span class="lk-t">추천 활동</span><span class="ach">그림책 읽고 낱말 찾기</span><span class="ach">한글 자음·모음 따라 쓰기 활동지</span><span class="ach">내 이름 따라 쓰고 꾸미기</span><span class="ach">동요 부르며 끝말잇기 놀이</span></div>
+<div class="stg-lnk">
+<div class="lnk-row"><span class="lk-t">맘폼 추천 활동지</span><a class="b-mf" href="hangul.html">유아 한글</a></div>
 </div>
 </section>
-<section class="kr-st" id="stage-2">
-<div class="kr-st-head"><span class="kr-st-n">2</span><h2 class="kr-st-name">예비 초1<small>취학 전 1년(만 5~6세)</small></h2></div>
-<p class="kr-goal"><b>목표</b>자음·모음과 받침을 정리해 낱말을 읽고, 바르게 앉아 또박또박 따라 쓰는 습관을 만든다.</p>
-<div class="kr-cols">
-<div class="kr-col kr-col-a"><h3 class="kr-h">핵심 영역</h3><ul class="kr-ul">
-<li><b>읽기</b> — 자음·모음 결합, 받침 있는 낱말 읽기</li>
-<li><b>쓰기</b> — 자모 쓰기, 칸 공책에 또박또박 쓰기</li>
-<li><b>듣기·말하기</b> — 바른 자세로 듣고 질문하기</li>
-<li><b>문학</b> — 짧은 동시·그림책 읽고 느낌 말하기</li>
-<li><b>어휘</b> — 생활 낱말을 읽고 써 보기</li>
-</ul></div>
-<div class="kr-col kr-col-b">
-<h3 class="kr-h">하루 루틴 <em>20분</em></h3><ol class="kr-routine">
-<li>5분: 동요·그림책 읽기</li>
-<li>5분: 자음·모음·받침 낱말 읽기</li>
-<li>5분: 따라 쓰기(내 이름·낱말)</li>
-<li>5분: 받아쓰기 맛보기(3~5칸)</li>
-</ol>
-<h3 class="kr-h">추천 활동</h3><div class="kr-chips">
-<span class="kr-achip">한글 자음·모음 활동지 14종</span>
-<span class="kr-achip">받침 낱말 카드 읽기</span>
-<span class="kr-achip">내 이름 따라 쓰기</span>
-<span class="kr-achip">그림일기 한 줄 쓰기</span>
-</div></div></div>
-<div class="kr-links"><span class="kr-links-t">바로가기</span>
-<a class="kr-chip" href="hangul.html">유아 한글</a>
-<a class="kr-chip" href="korean-words.html">한글 낱말 800</a>
-<a class="kr-chip" href="diary-dictation.html">일기·받아쓰기</a>
+<section class="stg" id="stage-2">
+<div class="stg-h"><span class="stg-n">2</span><h2 class="stg-name">예비 초1</h2><span class="stg-age">취학 전 1년(만 5~6세)</span></div>
+<p class="stg-goal"><span class="tag">목표</span>자음·모음과 받침을 정리해 낱말을 읽고, 바르게 앉아 또박또박 따라 쓰는 습관을 만든다.</p>
+<div class="stg-grid">
+<div class="ar"><h3>읽기</h3><p>자음·모음 결합, 받침 있는 낱말 읽기</p></div>
+<div class="ar"><h3>쓰기</h3><p>자모 쓰기, 칸 공책에 또박또박 쓰기</p></div>
+<div class="ar"><h3>듣기·말하기</h3><p>바른 자세로 듣고 질문하기</p></div>
+<div class="ar"><h3>문학</h3><p>짧은 동시·그림책 읽고 느낌 말하기</p></div>
+<div class="ar"><h3>어휘</h3><p>생활 낱말을 읽고 써 보기</p></div>
+</div>
+<div class="stg-mid">
+<div class="stg-box must"><h3 class="bl-h">꼭 챙길 3가지</h3><ol>
+<li><i>1</i><span>자음·모음·받침 있는 낱말 읽기</span></li>
+<li><i>2</i><span>칸 공책에 또박또박 따라 쓰기</span></li>
+<li><i>3</i><span>받아쓰기 맛보기 3~5칸</span></li>
+</ol></div>
+<div class="stg-box rt"><h3 class="bl-h">하루 루틴 <em>20분</em></h3><table><tbody><tr><th>5분</th><td>동요·그림책 읽기</td></tr><tr><th>5분</th><td>자음·모음·받침 낱말 읽기</td></tr><tr><th>5분</th><td>따라 쓰기(내 이름·낱말)</td></tr><tr><th>5분</th><td>받아쓰기 맛보기(3~5칸)</td></tr></tbody></table></div>
+</div>
+<div class="stg-act"><span class="lk-t">추천 활동</span><span class="ach">한글 자음·모음 활동지 14종</span><span class="ach">받침 낱말 카드 읽기</span><span class="ach">내 이름 따라 쓰기</span><span class="ach">그림일기 한 줄 쓰기</span></div>
+<div class="stg-lnk">
+<div class="lnk-row"><span class="lk-t">맘폼 추천 활동지</span><a class="b-mf" href="hangul.html">유아 한글</a><a class="b-mf" href="korean-words.html">한글 낱말 800</a><a class="b-mf" href="diary-dictation.html">일기·받아쓰기</a></div>
 </div>
 </section>
+<div class="rd-pfoot"><span>맘폼 MOMFORM · 국어 로드맵 (유아~수능)</span><span class="pg"></span></div>
 </article>
-<article class="paper sheet rd-sheet kr-sheet" data-label="국어 로드맵 ② 초등 1~4학년">
+<article class="paper sheet rd-sheet" data-label="국어 로드맵 ② 초등 1~4학년">
 <div class="sheet-head"><div class="sh-title"><small>맘폼 · 국어 로드맵 (유아~수능)</small>국어 로드맵 ② 초등 1~2 · 초등 3~4학년</div><div class="sh-meta">날짜 ____년 __월 __일</div></div>
-<section class="kr-st" id="stage-3">
-<div class="kr-st-head"><span class="kr-st-n">3</span><h2 class="kr-st-name">초등 1~2학년<small></small></h2></div>
-<p class="kr-goal"><b>목표</b>한글 낱말 800과 짧은 문장 200을 따라 쓰며 읽고 쓰기에 익숙해지고, 10칸 받아쓰기로 바르게 쓰는 기초를 다진다.</p>
-<div class="kr-cols">
-<div class="kr-col kr-col-a"><h3 class="kr-h">핵심 영역</h3><ul class="kr-ul">
-<li><b>읽기</b> — 낱말과 짧은 글 소리 내어 읽기 <span class="kr-ebs">· 만점왕 1-1 받침이 있는 글자를 읽어요, 1-2 낱말을 정확하게 읽어요, 2-1 분위기를 살려 읽어요</span></li>
-<li><b>쓰기</b> — 낱말·문장 따라 쓰기, 10칸 받아쓰기 <span class="kr-ebs">· 1-2 그림일기를 써요, 2-1 겪은 일을 나타내요, 2-2 내 생각은 이래요</span></li>
-<li><b>문법</b> — 자모와 받침, 문장 부호 알기 <span class="kr-ebs">· 1-1 글자를 만들어요, 1-2 문장을 읽고 써요, 2-2 바른 말로 이야기 나누어요</span></li>
-<li><b>듣기·말하기</b> — 바르게 듣고 또렷하게 말하기 <span class="kr-ebs">· 1-1 반갑게 인사해요, 2-1 마음을 담아서 말해요, 2-2 서로 존중해요</span></li>
-<li><b>문학</b> — 동시·짧은 이야기 읽고 느낌 나누기 <span class="kr-ebs">· 1-2 감동을 나누어요, 2-1 다양한 작품을 감상해요, 2-2 나도 작가</span></li>
-<li><b>매체</b> — 그림·영상 자료 보며 내용 알기 <span class="kr-ebs">· 2-2 매체를 경험해요</span></li>
-</ul></div>
-<div class="kr-col kr-col-b">
-<h3 class="kr-h">하루 루틴 <em>20분</em></h3><ol class="kr-routine">
-<li>5분: 낱말 읽기·따라 쓰기(10개)</li>
-<li>5분: 짧은 문장 따라 쓰기(2문장)</li>
-<li>5분: 10칸 받아쓰기 1급씩</li>
-<li>5분: 그림일기 한 줄</li>
-</ol>
-<h3 class="kr-h">추천 활동</h3><div class="kr-chips">
-<span class="kr-achip">한글 낱말 800(80세트)</span>
-<span class="kr-achip">짧은 문장 200(20세트)</span>
-<span class="kr-achip">10칸 받아쓰기 1~10급</span>
-<span class="kr-achip">그림일기·한 줄 일기</span>
-</div></div></div>
-<div class="kr-links"><span class="kr-links-t">바로가기</span>
-<a class="kr-chip" href="korean-words.html">한글 낱말 800</a>
-<a class="kr-chip" href="korean-sentences.html">짧은 문장 200</a>
-<a class="kr-chip" href="diary-dictation.html">일기·받아쓰기</a>
-<a class="kr-chip" href="korean-roadmap.html">국어 로드맵</a>
+<section class="stg" id="stage-3">
+<div class="stg-h"><span class="stg-n">3</span><h2 class="stg-name">초등 1~2학년</h2></div>
+<p class="stg-goal"><span class="tag">목표</span>한글 낱말 800과 짧은 문장 200을 따라 쓰며 읽고 쓰기에 익숙해지고, 10칸 받아쓰기로 바르게 쓰는 기초를 다진다.</p>
+<div class="stg-grid">
+<div class="ar"><h3>읽기</h3><p>낱말과 짧은 글 소리 내어 읽기 <span class="ebs"><b>EBS</b> · 만점왕 1-1 받침이 있는 글자를 읽어요, 1-2 낱말을 정확하게 읽어요, 2-1 분위기를 살려 읽어요</span></p></div>
+<div class="ar"><h3>쓰기</h3><p>낱말·문장 따라 쓰기, 10칸 받아쓰기 <span class="ebs"><b>EBS</b> · 1-2 그림일기를 써요, 2-1 겪은 일을 나타내요, 2-2 내 생각은 이래요</span></p></div>
+<div class="ar"><h3>문법</h3><p>자모와 받침, 문장 부호 알기 <span class="ebs"><b>EBS</b> · 1-1 글자를 만들어요, 1-2 문장을 읽고 써요, 2-2 바른 말로 이야기 나누어요</span></p></div>
+<div class="ar"><h3>듣기·말하기</h3><p>바르게 듣고 또렷하게 말하기 <span class="ebs"><b>EBS</b> · 1-1 반갑게 인사해요, 2-1 마음을 담아서 말해요, 2-2 서로 존중해요</span></p></div>
+<div class="ar"><h3>문학</h3><p>동시·짧은 이야기 읽고 느낌 나누기 <span class="ebs"><b>EBS</b> · 1-2 감동을 나누어요, 2-1 다양한 작품을 감상해요, 2-2 나도 작가</span></p></div>
+<div class="ar"><h3>매체</h3><p>그림·영상 자료 보며 내용 알기 <span class="ebs"><b>EBS</b> · 2-2 매체를 경험해요</span></p></div>
 </div>
-<div class="ebs-row"><span class="ebs-row-t">EBS 무료 강좌 · 만점왕 국어</span>
-<a href="https://primary.ebs.co.kr/course/view?courseId=100006189" target="_blank" rel="noopener noreferrer nofollow">만점왕 국어 1-1</a>
-<a href="https://primary.ebs.co.kr/course/view?courseId=100006226" target="_blank" rel="noopener noreferrer nofollow">만점왕 국어 1-2</a>
-<a href="https://primary.ebs.co.kr/course/view?courseId=100006190" target="_blank" rel="noopener noreferrer nofollow">만점왕 국어 2-1</a>
-<a href="https://primary.ebs.co.kr/course/view?courseId=100006227" target="_blank" rel="noopener noreferrer nofollow">만점왕 국어 2-2</a>
+<div class="stg-mid">
+<div class="stg-box must"><h3 class="bl-h">꼭 챙길 3가지</h3><ol>
+<li><i>1</i><span>한글 낱말 800 따라 읽고 쓰기</span></li>
+<li><i>2</i><span>짧은 문장 200 따라 쓰기</span></li>
+<li><i>3</i><span>10칸 받아쓰기 1~10급</span></li>
+</ol></div>
+<div class="stg-box rt"><h3 class="bl-h">하루 루틴 <em>20분</em></h3><table><tbody><tr><th>5분</th><td>낱말 읽기·따라 쓰기(10개)</td></tr><tr><th>5분</th><td>짧은 문장 따라 쓰기(2문장)</td></tr><tr><th>5분</th><td>10칸 받아쓰기 1급씩</td></tr><tr><th>5분</th><td>그림일기 한 줄</td></tr></tbody></table></div>
+</div>
+<div class="stg-act"><span class="lk-t">추천 활동</span><span class="ach">한글 낱말 800(80세트)</span><span class="ach">짧은 문장 200(20세트)</span><span class="ach">10칸 받아쓰기 1~10급</span><span class="ach">그림일기·한 줄 일기</span></div>
+<div class="stg-lnk">
+<div class="lnk-row"><span class="lk-t">맘폼 추천 활동지</span><a class="b-mf" href="korean-words.html">한글 낱말 800</a><a class="b-mf" href="korean-sentences.html">짧은 문장 200</a><a class="b-mf" href="diary-dictation.html">일기·받아쓰기</a><a class="b-mf" href="korean-roadmap.html">국어 로드맵</a></div>
+<div class="lnk-row"><span class="lk-t">EBS 무료 강좌 · 만점왕 국어</span><a class="b-ebs" href="https://primary.ebs.co.kr/course/view?courseId=100006189" target="_blank" rel="noopener noreferrer nofollow">만점왕 국어 1-1</a><a class="b-ebs" href="https://primary.ebs.co.kr/course/view?courseId=100006226" target="_blank" rel="noopener noreferrer nofollow">만점왕 국어 1-2</a><a class="b-ebs" href="https://primary.ebs.co.kr/course/view?courseId=100006190" target="_blank" rel="noopener noreferrer nofollow">만점왕 국어 2-1</a><a class="b-ebs" href="https://primary.ebs.co.kr/course/view?courseId=100006227" target="_blank" rel="noopener noreferrer nofollow">만점왕 국어 2-2</a></div>
 </div>
 </section>
-<section class="kr-st" id="stage-4">
-<div class="kr-st-head"><span class="kr-st-n">4</span><h2 class="kr-st-name">초등 3~4학년<small></small></h2></div>
-<p class="kr-goal"><b>목표</b>낱말과 문장을 길게 이어 쓰고, 맞춤법과 속담에 관심을 가지며 일기·독서록으로 생각을 글로 정리한다.</p>
-<div class="kr-cols">
-<div class="kr-col kr-col-a"><h3 class="kr-h">핵심 영역</h3><ul class="kr-ul">
-<li><b>읽기</b> — 이야기·설명하는 글 읽고 내용 요약하기 <span class="kr-ebs">· 만점왕 3-1 중요한 내용을 찾아요, 3-2 경험과 관련지으며 이해해요, 4-1 뜻을 파악하며 읽어요, 4-2 비교하며 읽어요</span></li>
-<li><b>쓰기</b> — 일기·독서록 쓰기, 문단 나누기 <span class="kr-ebs">· 3-1 짜임새 있는 글, 재미와 감동이 있는 글, 3-2 정확하게 글을 써요, 4-1 말과 글로 전하는 생각</span></li>
-<li><b>문법</b> — 맞춤법·띄어쓰기의 기초 <span class="kr-ebs">· 4-2 우리말 우리글</span></li>
-<li><b>어휘</b> — 반대말·비슷한말·높임말 <span class="kr-ebs">· 3-2 사전으로 여는 세상</span></li>
-<li><b>듣기·말하기</b> — 대화·발표 예절 <span class="kr-ebs">· 3-2 유창하게 읽고 발표해요, 3-2 서로 존중하며 대화해요, 4-2 의견을 모아서</span></li>
-<li><b>문학</b> — 동시·동화 읽고 인물과 사건 파악하기 <span class="kr-ebs">· 3-1 생생하게 표현해요, 3-1 인물에게 마음을 전해요, 4-2 오가는 마음, 4-2 상상의 날개</span></li>
-<li><b>매체</b> — 광고·영상의 내용 파악하기</li>
-</ul></div>
-<div class="kr-col kr-col-b">
-<h3 class="kr-h">하루 루틴 <em>25분</em></h3><ol class="kr-routine">
-<li>5분: 어휘 학습(반대말·비슷한말·높임말)</li>
-<li>10분: 책 1장 읽고 독서록 한 줄</li>
-<li>5분: 일기·받아쓰기 연습</li>
-<li>5분: 속담 1개·맞춤법 1개</li>
-</ol>
-<h3 class="kr-h">추천 활동</h3><div class="kr-chips">
-<span class="kr-achip">일기·독서록</span>
-<span class="kr-achip">속담·사자성어·맞춤법 50</span>
-<span class="kr-achip">반대말·비슷한말·높임말 카드</span>
-<span class="kr-achip">10칸 받아쓰기 복습</span>
-</div></div></div>
-<div class="kr-links"><span class="kr-links-t">바로가기</span>
-<a class="kr-chip" href="diary-dictation.html">일기·받아쓰기</a>
-<a class="kr-chip" href="proverbs.html">속담·사자성어·맞춤법</a>
-<a class="kr-chip" href="korean-vocab.html?stage=elem">국어 어휘 1,000</a>
+<section class="stg" id="stage-4">
+<div class="stg-h"><span class="stg-n">4</span><h2 class="stg-name">초등 3~4학년</h2></div>
+<p class="stg-goal"><span class="tag">목표</span>낱말과 문장을 길게 이어 쓰고, 맞춤법과 속담에 관심을 가지며 일기·독서록으로 생각을 글로 정리한다.</p>
+<div class="stg-grid">
+<div class="ar"><h3>읽기</h3><p>이야기·설명하는 글 읽고 내용 요약하기 <span class="ebs"><b>EBS</b> · 만점왕 3-1 중요한 내용을 찾아요, 3-2 경험과 관련지으며 이해해요, 4-1 뜻을 파악하며 읽어요, 4-2 비교하며 읽어요</span></p></div>
+<div class="ar"><h3>쓰기</h3><p>일기·독서록 쓰기, 문단 나누기 <span class="ebs"><b>EBS</b> · 3-1 짜임새 있는 글, 재미와 감동이 있는 글, 3-2 정확하게 글을 써요, 4-1 말과 글로 전하는 생각</span></p></div>
+<div class="ar"><h3>문법</h3><p>맞춤법·띄어쓰기의 기초 <span class="ebs"><b>EBS</b> · 4-2 우리말 우리글</span></p></div>
+<div class="ar"><h3>어휘</h3><p>반대말·비슷한말·높임말 <span class="ebs"><b>EBS</b> · 3-2 사전으로 여는 세상</span></p></div>
+<div class="ar"><h3>듣기·말하기</h3><p>대화·발표 예절 <span class="ebs"><b>EBS</b> · 3-2 유창하게 읽고 발표해요, 3-2 서로 존중하며 대화해요, 4-2 의견을 모아서</span></p></div>
+<div class="ar"><h3>문학</h3><p>동시·동화 읽고 인물과 사건 파악하기 <span class="ebs"><b>EBS</b> · 3-1 생생하게 표현해요, 3-1 인물에게 마음을 전해요, 4-2 오가는 마음, 4-2 상상의 날개</span></p></div>
+<div class="ar"><h3>매체</h3><p>광고·영상의 내용 파악하기</p></div>
 </div>
-<div class="ebs-row"><span class="ebs-row-t">EBS 무료 강좌 · 만점왕 국어</span>
-<a href="https://primary.ebs.co.kr/course/view?courseId=100006195" target="_blank" rel="noopener noreferrer nofollow">만점왕 국어 3-1</a>
-<a href="https://primary.ebs.co.kr/course/view?courseId=100006256" target="_blank" rel="noopener noreferrer nofollow">만점왕 국어 3-2</a>
-<a href="https://primary.ebs.co.kr/course/view?courseId=100006196" target="_blank" rel="noopener noreferrer nofollow">만점왕 국어 4-1</a>
-<a href="https://primary.ebs.co.kr/course/view?courseId=100006257" target="_blank" rel="noopener noreferrer nofollow">만점왕 국어 4-2</a>
+<div class="stg-mid">
+<div class="stg-box must"><h3 class="bl-h">꼭 챙길 3가지</h3><ol>
+<li><i>1</i><span>책 1장 읽고 독서록 한 줄</span></li>
+<li><i>2</i><span>속담 1개·맞춤법 1개</span></li>
+<li><i>3</i><span>일기·10칸 받아쓰기 연습</span></li>
+</ol></div>
+<div class="stg-box rt"><h3 class="bl-h">하루 루틴 <em>25분</em></h3><table><tbody><tr><th>5분</th><td>어휘 학습(반대말·비슷한말·높임말)</td></tr><tr><th>10분</th><td>책 1장 읽고 독서록 한 줄</td></tr><tr><th>5분</th><td>일기·받아쓰기 연습</td></tr><tr><th>5분</th><td>속담 1개·맞춤법 1개</td></tr></tbody></table></div>
+</div>
+<div class="stg-act"><span class="lk-t">추천 활동</span><span class="ach">일기·독서록</span><span class="ach">속담·사자성어·맞춤법 50</span><span class="ach">반대말·비슷한말·높임말 카드</span><span class="ach">10칸 받아쓰기 복습</span></div>
+<div class="stg-lnk">
+<div class="lnk-row"><span class="lk-t">맘폼 추천 활동지</span><a class="b-mf" href="diary-dictation.html">일기·받아쓰기</a><a class="b-mf" href="proverbs.html">속담·사자성어·맞춤법</a><a class="b-mf" href="korean-vocab.html?stage=elem">국어 어휘 1,000</a></div>
+<div class="lnk-row"><span class="lk-t">EBS 무료 강좌 · 만점왕 국어</span><a class="b-ebs" href="https://primary.ebs.co.kr/course/view?courseId=100006195" target="_blank" rel="noopener noreferrer nofollow">만점왕 국어 3-1</a><a class="b-ebs" href="https://primary.ebs.co.kr/course/view?courseId=100006256" target="_blank" rel="noopener noreferrer nofollow">만점왕 국어 3-2</a><a class="b-ebs" href="https://primary.ebs.co.kr/course/view?courseId=100006196" target="_blank" rel="noopener noreferrer nofollow">만점왕 국어 4-1</a><a class="b-ebs" href="https://primary.ebs.co.kr/course/view?courseId=100006257" target="_blank" rel="noopener noreferrer nofollow">만점왕 국어 4-2</a></div>
 </div>
 </section>
+<div class="rd-pfoot"><span>맘폼 MOMFORM · 국어 로드맵 (유아~수능)</span><span class="pg"></span></div>
 </article>
-<article class="paper sheet rd-sheet kr-sheet" data-label="국어 로드맵 ③ 초등 5~6 · 중등">
+<article class="paper sheet rd-sheet" data-label="국어 로드맵 ③ 초등 5~6 · 중등">
 <div class="sheet-head"><div class="sh-title"><small>맘폼 · 국어 로드맵 (유아~수능)</small>국어 로드맵 ③ 초등 5~6학년 · 중등 1~3학년</div><div class="sh-meta">날짜 ____년 __월 __일</div></div>
-<section class="kr-st" id="stage-5">
-<div class="kr-st-head"><span class="kr-st-n">5</span><h2 class="kr-st-name">초등 5~6학년<small></small></h2></div>
-<p class="kr-goal"><b>목표</b>어휘 1,000의 초등 낱말을 익히고, 사자성어·한자·맞춤법을 넓혀 글의 뜻을 정확히 파악하고 생각을 글로 쓴다.</p>
-<div class="kr-cols">
-<div class="kr-col kr-col-a"><h3 class="kr-h">핵심 영역</h3><ul class="kr-ul">
-<li><b>읽기</b> — 설명문·주장하는 글 읽고 근거 찾기 <span class="kr-ebs">· 만점왕 5-2 추론하며 읽어요, 6-1 자신의 삶과 관련지어 읽어요, 6-1 비판적으로 읽어요</span></li>
-<li><b>쓰기</b> — 주장하는 글·독서 감상문 <span class="kr-ebs">· 5-1 체험한 일을 글로 써요, 5-2 올바른 문장으로 글을 써요, 6-1 자신의 글쓰기 과정을 살펴봐요</span></li>
-<li><b>문법</b> — 품사·문장 성분·올바른 표현 <span class="kr-ebs">· 5-2 올바른 문장으로 글을 써요, 6-2 소중한 우리말, 6-2 언어와 소통</span></li>
-<li><b>어휘</b> — 반대말·비슷한말·높임말과 사자성어 <span class="kr-ebs">· 5-2 표준어와 방언을 알아봐요</span></li>
-<li><b>한자</b> — 기초 한자와 사자성어</li>
-<li><b>듣기·말하기</b> — 대화·토의·토론과 발표 <span class="kr-ebs">· 5-1 대화를 나누어요, 5-1 발표하고 질문해요, 5-1 의논하며 토의해요, 6-1 절차를 지키며 토론해요</span></li>
-<li><b>문학</b> — 시·소설 읽고 표현과 느낌 나누기 <span class="kr-ebs">· 5-1 작품을 즐겨요, 5-2 작품을 감상해요, 6-2 깊이 있게 감상해요, 6-2 시와 이야기로 표현해요</span></li>
-<li><b>매체</b> — 자료의 신뢰성 살펴보기 <span class="kr-ebs">· 6-2 보거나 듣고 판단해요</span></li>
-</ul></div>
-<div class="kr-col kr-col-b">
-<h3 class="kr-h">하루 루틴 <em>30분</em></h3><ol class="kr-routine">
-<li>10분: 어휘 20항목 읽고 예문 쓰기</li>
-<li>10분: 독서·독서록</li>
-<li>5분: 속담·사자성어 1개</li>
-<li>5분: 한자 2~3자</li>
-</ol>
-<h3 class="kr-h">추천 활동</h3><div class="kr-chips">
-<span class="kr-achip">국어 어휘 1,000(초등 탭)</span>
-<span class="kr-achip">속담·사자성어 200</span>
-<span class="kr-achip">한자 전 급수</span>
-<span class="kr-achip">일기·독서록</span>
-</div></div></div>
-<div class="kr-links"><span class="kr-links-t">바로가기</span>
-<a class="kr-chip" href="korean-vocab.html?stage=elem">국어 어휘 1,000(초등)</a>
-<a class="kr-chip" href="proverbs.html">속담·사자성어·맞춤법</a>
-<a class="kr-chip" href="hanja8.html">한자 전 급수</a>
-<a class="kr-chip" href="diary-dictation.html">일기·받아쓰기</a>
+<section class="stg" id="stage-5">
+<div class="stg-h"><span class="stg-n">5</span><h2 class="stg-name">초등 5~6학년</h2></div>
+<p class="stg-goal"><span class="tag">목표</span>어휘 1,000의 초등 낱말을 익히고, 사자성어·한자·맞춤법을 넓혀 글의 뜻을 정확히 파악하고 생각을 글로 쓴다.</p>
+<div class="stg-grid">
+<div class="ar"><h3>읽기</h3><p>설명문·주장하는 글 읽고 근거 찾기 <span class="ebs"><b>EBS</b> · 만점왕 5-2 추론하며 읽어요, 6-1 자신의 삶과 관련지어 읽어요, 6-1 비판적으로 읽어요</span></p></div>
+<div class="ar"><h3>쓰기</h3><p>주장하는 글·독서 감상문 <span class="ebs"><b>EBS</b> · 5-1 체험한 일을 글로 써요, 5-2 올바른 문장으로 글을 써요, 6-1 자신의 글쓰기 과정을 살펴봐요</span></p></div>
+<div class="ar"><h3>문법</h3><p>품사·문장 성분·올바른 표현 <span class="ebs"><b>EBS</b> · 5-2 올바른 문장으로 글을 써요, 6-2 소중한 우리말, 6-2 언어와 소통</span></p></div>
+<div class="ar"><h3>어휘</h3><p>반대말·비슷한말·높임말과 사자성어 <span class="ebs"><b>EBS</b> · 5-2 표준어와 방언을 알아봐요</span></p></div>
+<div class="ar"><h3>한자</h3><p>기초 한자와 사자성어</p></div>
+<div class="ar"><h3>듣기·말하기</h3><p>대화·토의·토론과 발표 <span class="ebs"><b>EBS</b> · 5-1 대화를 나누어요, 5-1 발표하고 질문해요, 5-1 의논하며 토의해요, 6-1 절차를 지키며 토론해요</span></p></div>
+<div class="ar"><h3>문학</h3><p>시·소설 읽고 표현과 느낌 나누기 <span class="ebs"><b>EBS</b> · 5-1 작품을 즐겨요, 5-2 작품을 감상해요, 6-2 깊이 있게 감상해요, 6-2 시와 이야기로 표현해요</span></p></div>
+<div class="ar"><h3>매체</h3><p>자료의 신뢰성 살펴보기 <span class="ebs"><b>EBS</b> · 6-2 보거나 듣고 판단해요</span></p></div>
 </div>
-<div class="ebs-row"><span class="ebs-row-t">EBS 무료 강좌 · 만점왕 국어</span>
-<a href="https://primary.ebs.co.kr/course/view?courseId=100007198" target="_blank" rel="noopener noreferrer nofollow">만점왕 국어 5-1</a>
-<a href="https://primary.ebs.co.kr/course/view?courseId=100007264" target="_blank" rel="noopener noreferrer nofollow">만점왕 국어 5-2</a>
-<a href="https://primary.ebs.co.kr/course/view?courseId=100007199" target="_blank" rel="noopener noreferrer nofollow">만점왕 국어 6-1</a>
-<a href="https://primary.ebs.co.kr/course/view?courseId=100007265" target="_blank" rel="noopener noreferrer nofollow">만점왕 국어 6-2</a>
+<div class="stg-mid">
+<div class="stg-box must"><h3 class="bl-h">꼭 챙길 3가지</h3><ol>
+<li><i>1</i><span>국어 어휘 1,000(초등) 20항목</span></li>
+<li><i>2</i><span>속담·사자성어 1개</span></li>
+<li><i>3</i><span>한자 2~3자</span></li>
+</ol></div>
+<div class="stg-box rt"><h3 class="bl-h">하루 루틴 <em>30분</em></h3><table><tbody><tr><th>10분</th><td>어휘 20항목 읽고 예문 쓰기</td></tr><tr><th>10분</th><td>독서·독서록</td></tr><tr><th>5분</th><td>속담·사자성어 1개</td></tr><tr><th>5분</th><td>한자 2~3자</td></tr></tbody></table></div>
+</div>
+<div class="stg-act"><span class="lk-t">추천 활동</span><span class="ach">국어 어휘 1,000(초등 탭)</span><span class="ach">속담·사자성어 200</span><span class="ach">한자 전 급수</span><span class="ach">일기·독서록</span></div>
+<div class="stg-lnk">
+<div class="lnk-row"><span class="lk-t">맘폼 추천 활동지</span><a class="b-mf" href="korean-vocab.html?stage=elem">국어 어휘 1,000(초등)</a><a class="b-mf" href="proverbs.html">속담·사자성어·맞춤법</a><a class="b-mf" href="hanja8.html">한자 전 급수</a><a class="b-mf" href="diary-dictation.html">일기·받아쓰기</a></div>
+<div class="lnk-row"><span class="lk-t">EBS 무료 강좌 · 만점왕 국어</span><a class="b-ebs" href="https://primary.ebs.co.kr/course/view?courseId=100007198" target="_blank" rel="noopener noreferrer nofollow">만점왕 국어 5-1</a><a class="b-ebs" href="https://primary.ebs.co.kr/course/view?courseId=100007264" target="_blank" rel="noopener noreferrer nofollow">만점왕 국어 5-2</a><a class="b-ebs" href="https://primary.ebs.co.kr/course/view?courseId=100007199" target="_blank" rel="noopener noreferrer nofollow">만점왕 국어 6-1</a><a class="b-ebs" href="https://primary.ebs.co.kr/course/view?courseId=100007265" target="_blank" rel="noopener noreferrer nofollow">만점왕 국어 6-2</a></div>
 </div>
 </section>
-<section class="kr-st" id="stage-6">
-<div class="kr-st-head"><span class="kr-st-n">6</span><h2 class="kr-st-name">중등 1~3학년<small></small></h2></div>
-<p class="kr-goal"><b>목표</b>어휘 1,000의 중등 낱말과 헷갈리는 표현을 익히고, 다양한 글을 비판적으로 읽고 논리적인 글을 쓴다.</p>
-<div class="kr-cols">
-<div class="kr-col kr-col-a"><h3 class="kr-h">핵심 영역</h3><ul class="kr-ul">
-<li><b>읽기</b> — 설명·논증·실용 글의 구조와 논지 파악 <span class="kr-ebs">· 뉴런 국어 중1 요약하며 읽기, 추론하며 읽기 → 중2 설명 방법과 논증 방법, 복합양식의 글이나 자료 읽기 → 중3 논증 방법 파악하기, 관점과 형식 비교하며 읽기</span></li>
-<li><b>쓰기</b> — 주장·설명하는 글, 논증과 근거 <span class="kr-ebs">· 중1 정보를 전달하는 글 쓰기, 주장하는 글 쓰기 → 중2 설명 방법 활용하여 글 쓰기 → 중3 보고하는 글과 주장하는 글, 쓰기의 본질과 쓰기 윤리</span></li>
-<li><b>문법</b> — 음운·품사·문장 구조·언어와 규범 <span class="kr-ebs">· 중1 품사의 종류와 특성, 단어의 짜임과 새말 → 중2 국어의 모음·자음·문자 체계, 피동 표현과 인용 표현 → 중3 국어의 음운 체계, 문장 성분·유형·짜임, 통일 시대의 국어</span></li>
-<li><b>문학</b> — 시·소설·극·수필의 갈래와 표현 <span class="kr-ebs">· 중1 운율 및 비유와 상징의 표현 효과, 갈등의 진행과 해결 과정, 문학과 성장 → 중2 화자와 서술자, 작품의 사회·문화적 상황 → 중3 심미적 체험의 소통, 작품 해석의 다양성</span></li>
-<li><b>듣기·말하기</b> — 토의·토론·발표 <span class="kr-ebs">· 중1 추론하며 듣기, 문제 해결을 위한 토의, 존중하며 말하기 → 중2 공감하며 대화하기, 다양한 자료를 재구성하여 발표하기 → 중3 토론의 과정과 논리적 반박, 연설·설득 전략과 비판적 듣기</span></li>
-<li><b>매체</b> — 매체 자료의 전달 의도와 신뢰성 평가 <span class="kr-ebs">· 중1 대중 매체와 개인 인터넷 방송, 상호 작용적 매체와 의사소통 → 중2 영상 매체 자료 제작, 공유하기, 매체 자료 분석하기</span></li>
-<li><b>어휘</b> — 어휘 1,000(중등), 맞춤법·다의어 <span class="kr-ebs">· 중1 어휘의 양상과 쓰임</span></li>
-</ul></div>
-<div class="kr-col kr-col-b">
-<h3 class="kr-h">하루 루틴 <em>35분</em></h3><ol class="kr-routine">
-<li>10분: 어휘 20항목(중등)</li>
-<li>15분: 지문 1개 읽고 요약</li>
-<li>5분: 서술형 1문항 쓰기</li>
-<li>5분: 헷갈리는 표현·맞춤법 1개</li>
-</ol>
-<h3 class="kr-h">추천 활동</h3><div class="kr-chips">
-<span class="kr-achip">국어 어휘 1,000(중등 탭)</span>
-<span class="kr-achip">중등 국어 단원별 학습지</span>
-<span class="kr-achip">헷갈리는 말·맞춤법</span>
-<span class="kr-achip">한자 전 급수</span>
-<span class="kr-achip">독서록·서술형 연습</span>
-</div></div></div>
-<div class="kr-links"><span class="kr-links-t">바로가기</span>
-<a class="kr-chip" href="korean-vocab.html?stage=mid">국어 어휘 1,000(중등)</a>
-<a class="kr-chip" href="korean-mid.html">중등 국어 단원별 학습지</a>
-<a class="kr-chip" href="korean-vocab.html?stage=mid">헷갈리는 말(중등)</a>
-<a class="kr-chip" href="hanja8.html">한자 전 급수</a>
-<a class="kr-chip" href="korean-roadmap.html">국어 로드맵</a>
+<section class="stg" id="stage-6">
+<div class="stg-h"><span class="stg-n">6</span><h2 class="stg-name">중등 1~3학년</h2></div>
+<p class="stg-goal"><span class="tag">목표</span>어휘 1,000의 중등 낱말과 헷갈리는 표현을 익히고, 다양한 글을 비판적으로 읽고 논리적인 글을 쓴다.</p>
+<div class="stg-grid">
+<div class="ar"><h3>읽기</h3><p>설명·논증·실용 글의 구조와 논지 파악 <span class="ebs"><b>EBS</b> · 뉴런 국어 중1 요약하며 읽기, 추론하며 읽기 → 중2 설명 방법과 논증 방법, 복합양식의 글이나 자료 읽기 → 중3 논증 방법 파악하기, 관점과 형식 비교하며 읽기</span></p></div>
+<div class="ar"><h3>쓰기</h3><p>주장·설명하는 글, 논증과 근거 <span class="ebs"><b>EBS</b> · 중1 정보를 전달하는 글 쓰기, 주장하는 글 쓰기 → 중2 설명 방법 활용하여 글 쓰기 → 중3 보고하는 글과 주장하는 글, 쓰기의 본질과 쓰기 윤리</span></p></div>
+<div class="ar"><h3>문법</h3><p>음운·품사·문장 구조·언어와 규범 <span class="ebs"><b>EBS</b> · 중1 품사의 종류와 특성, 단어의 짜임과 새말 → 중2 국어의 모음·자음·문자 체계, 피동 표현과 인용 표현 → 중3 국어의 음운 체계, 문장 성분·유형·짜임, 통일 시대의 국어</span></p></div>
+<div class="ar"><h3>문학</h3><p>시·소설·극·수필의 갈래와 표현 <span class="ebs"><b>EBS</b> · 중1 운율 및 비유와 상징의 표현 효과, 갈등의 진행과 해결 과정, 문학과 성장 → 중2 화자와 서술자, 작품의 사회·문화적 상황 → 중3 심미적 체험의 소통, 작품 해석의 다양성</span></p></div>
+<div class="ar"><h3>듣기·말하기</h3><p>토의·토론·발표 <span class="ebs"><b>EBS</b> · 중1 추론하며 듣기, 문제 해결을 위한 토의, 존중하며 말하기 → 중2 공감하며 대화하기, 다양한 자료를 재구성하여 발표하기 → 중3 토론의 과정과 논리적 반박, 연설·설득 전략과 비판적 듣기</span></p></div>
+<div class="ar"><h3>매체</h3><p>매체 자료의 전달 의도와 신뢰성 평가 <span class="ebs"><b>EBS</b> · 중1 대중 매체와 개인 인터넷 방송, 상호 작용적 매체와 의사소통 → 중2 영상 매체 자료 제작, 공유하기, 매체 자료 분석하기</span></p></div>
+<div class="ar"><h3>어휘</h3><p>어휘 1,000(중등), 맞춤법·다의어 <span class="ebs"><b>EBS</b> · 중1 어휘의 양상과 쓰임</span></p></div>
 </div>
-<div class="ebs-row"><span class="ebs-row-t">EBS 무료 강좌 · 중학 뉴런 국어</span>
-<a href="https://mid.ebs.co.kr/course/view?courseId=100006142" target="_blank" rel="noopener noreferrer nofollow">중학 뉴런 국어 1</a>
-<a href="https://mid.ebs.co.kr/course/view?courseId=100007169" target="_blank" rel="noopener noreferrer nofollow">중학 뉴런 국어 2</a>
-<a href="https://mid.ebs.co.kr/course/view?courseId=10203381" target="_blank" rel="noopener noreferrer nofollow">중학 뉴런 국어 3</a>
+<div class="stg-mid">
+<div class="stg-box must"><h3 class="bl-h">꼭 챙길 3가지</h3><ol>
+<li><i>1</i><span>국어 어휘 1,000(중등) 20항목</span></li>
+<li><i>2</i><span>지문 1개 읽고 요약</span></li>
+<li><i>3</i><span>서술형 1문항 쓰기</span></li>
+</ol></div>
+<div class="stg-box rt"><h3 class="bl-h">하루 루틴 <em>35분</em></h3><table><tbody><tr><th>10분</th><td>어휘 20항목(중등)</td></tr><tr><th>15분</th><td>지문 1개 읽고 요약</td></tr><tr><th>5분</th><td>서술형 1문항 쓰기</td></tr><tr><th>5분</th><td>헷갈리는 표현·맞춤법 1개</td></tr></tbody></table></div>
+</div>
+<div class="stg-act"><span class="lk-t">추천 활동</span><span class="ach">국어 어휘 1,000(중등 탭)</span><span class="ach">중등 국어 단원별 학습지</span><span class="ach">헷갈리는 말·맞춤법</span><span class="ach">한자 전 급수</span><span class="ach">독서록·서술형 연습</span></div>
+<div class="stg-lnk">
+<div class="lnk-row"><span class="lk-t">맘폼 추천 활동지</span><a class="b-mf" href="korean-vocab.html?stage=mid">국어 어휘 1,000(중등)</a><a class="b-mf" href="korean-mid.html">중등 국어 단원별 학습지</a><a class="b-mf" href="korean-vocab.html?stage=mid">헷갈리는 말(중등)</a><a class="b-mf" href="hanja8.html">한자 전 급수</a><a class="b-mf" href="korean-roadmap.html">국어 로드맵</a></div>
+<div class="lnk-row"><span class="lk-t">EBS 무료 강좌 · 중학 뉴런 국어</span><a class="b-ebs" href="https://mid.ebs.co.kr/course/view?courseId=100006142" target="_blank" rel="noopener noreferrer nofollow">중학 뉴런 국어 1</a><a class="b-ebs" href="https://mid.ebs.co.kr/course/view?courseId=100007169" target="_blank" rel="noopener noreferrer nofollow">중학 뉴런 국어 2</a><a class="b-ebs" href="https://mid.ebs.co.kr/course/view?courseId=10203381" target="_blank" rel="noopener noreferrer nofollow">중학 뉴런 국어 3</a></div>
 </div>
 </section>
+<div class="rd-pfoot"><span>맘폼 MOMFORM · 국어 로드맵 (유아~수능)</span><span class="pg"></span></div>
 </article>
-<article class="paper sheet rd-sheet kr-sheet" data-label="국어 로드맵 ④ 고등·수능 국어">
+<article class="paper sheet rd-sheet" data-label="국어 로드맵 ④ 고등·수능 국어">
 <div class="sheet-head"><div class="sh-title"><small>맘폼 · 국어 로드맵 (유아~수능)</small>국어 로드맵 ④ 고등 1~3학년 · 수능 국어</div><div class="sh-meta">날짜 ____년 __월 __일</div></div>
-<section class="kr-st" id="stage-7">
-<div class="kr-st-head"><span class="kr-st-n">7</span><h2 class="kr-st-name">고등 1~3학년<small></small></h2></div>
-<p class="kr-goal"><b>목표</b>2022 개정 고등 국어 공통국어1·2를 바탕으로 선택 과목(화법과 언어·독서와 작문·문학)의 핵심을 익혀 수능 국어의 독해·문법·문학 감상을 준비한다.</p>
-<div class="kr-cols">
-<div class="kr-col kr-col-a"><h3 class="kr-h">핵심 영역</h3><ul class="kr-ul">
-<li><b>공통국어1·2</b> — 듣기·말하기, 읽기, 쓰기, 문법, 문학, 매체</li>
-<li><b>화법과 언어</b> — 담화 유형, 언어의 본질·음운·문법</li>
-<li><b>독서와 작문</b> — 설명·논증·실용 글, 작문 과정</li>
-<li><b>문학</b> — 한국 문학의 흐름과 감상·비평</li>
-<li><b>매체</b> — 매체 의사소통(진로 선택 과목)</li>
-<li><b>어휘</b> — 고등 어휘·헷갈리는 표현</li>
-</ul></div>
-<div class="kr-col kr-col-b">
-<h3 class="kr-h">하루 루틴 <em>45분</em></h3><ol class="kr-routine">
-<li>10분: 고등 어휘 20항목</li>
-<li>20분: 비문학 지문 1개 풀기</li>
-<li>10분: 문학 작품 1편 감상</li>
-<li>5분: 문법·화법 개념 정리</li>
-</ol>
-<h3 class="kr-h">추천 활동</h3><div class="kr-chips">
-<span class="kr-achip">국어 어휘 1,000(고등 탭)</span>
-<span class="kr-achip">문학 개념어 100·고전 고어 80</span>
-<span class="kr-achip">독서 어휘 120·문법 핵심</span>
-<span class="kr-achip">수능 국어 영역별 가이드</span>
-</div></div></div>
-<div class="kr-links"><span class="kr-links-t">바로가기</span>
-<a class="kr-chip" href="korean-vocab.html?stage=high">국어 어휘 1,000(고등)</a>
-<a class="kr-chip" href="korean-high-lit.html">문학 개념어·고전 고어</a>
-<a class="kr-chip" href="korean-high-reading.html">독서 어휘·문법</a>
-<a class="kr-chip" href="korean-roadmap.html">국어 로드맵</a>
+<section class="stg" id="stage-7">
+<div class="stg-h"><span class="stg-n">7</span><h2 class="stg-name">고등 1~3학년</h2></div>
+<p class="stg-goal"><span class="tag">목표</span>2022 개정 고등 국어 공통국어1·2를 바탕으로 선택 과목(화법과 언어·독서와 작문·문학)의 핵심을 익혀 수능 국어의 독해·문법·문학 감상을 준비한다.</p>
+<div class="stg-grid">
+<div class="ar"><h3>공통국어1·2</h3><p>듣기·말하기, 읽기, 쓰기, 문법, 문학, 매체</p></div>
+<div class="ar"><h3>화법과 언어</h3><p>담화 유형, 언어의 본질·음운·문법</p></div>
+<div class="ar"><h3>독서와 작문</h3><p>설명·논증·실용 글, 작문 과정</p></div>
+<div class="ar"><h3>문학</h3><p>한국 문학의 흐름과 감상·비평</p></div>
+<div class="ar"><h3>매체</h3><p>매체 의사소통(진로 선택 과목)</p></div>
+<div class="ar"><h3>어휘</h3><p>고등 어휘·헷갈리는 표현</p></div>
 </div>
-<div class="ebs-row"><span class="ebs-row-t">EBS 무료 강좌 · 올림포스 공통국어</span>
-<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20240000865" target="_blank" rel="noopener noreferrer nofollow">올림포스 공통국어1</a>
-<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20240000866" target="_blank" rel="noopener noreferrer nofollow">올림포스 공통국어2</a>
+<div class="stg-mid">
+<div class="stg-box must"><h3 class="bl-h">꼭 챙길 3가지</h3><ol>
+<li><i>1</i><span>고등 어휘 20항목</span></li>
+<li><i>2</i><span>비문학 지문 1개 풀기</span></li>
+<li><i>3</i><span>문학 작품 1편 감상</span></li>
+</ol></div>
+<div class="stg-box rt"><h3 class="bl-h">하루 루틴 <em>45분</em></h3><table><tbody><tr><th>10분</th><td>고등 어휘 20항목</td></tr><tr><th>20분</th><td>비문학 지문 1개 풀기</td></tr><tr><th>10분</th><td>문학 작품 1편 감상</td></tr><tr><th>5분</th><td>문법·화법 개념 정리</td></tr></tbody></table></div>
 </div>
-<div class="ebs-row"><span class="ebs-row-t">EBS 무료 강좌 · 올림포스 선택</span>
-<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20250000948" target="_blank" rel="noopener noreferrer nofollow">독서와 작문</a>
-<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20250000949" target="_blank" rel="noopener noreferrer nofollow">화법과 언어</a>
-<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20250000365" target="_blank" rel="noopener noreferrer nofollow">문학 1 – 현대문학</a>
-<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20250000366" target="_blank" rel="noopener noreferrer nofollow">문학 2 – 고전문학</a>
+<div class="stg-act"><span class="lk-t">추천 활동</span><span class="ach">국어 어휘 1,000(고등 탭)</span><span class="ach">문학 개념어 100·고전 고어 80</span><span class="ach">독서 어휘 120·문법 핵심</span><span class="ach">수능 국어 영역별 가이드</span></div>
+<div class="stg-lnk">
+<div class="lnk-row"><span class="lk-t">맘폼 추천 활동지</span><a class="b-mf" href="korean-vocab.html?stage=high">국어 어휘 1,000(고등)</a><a class="b-mf" href="korean-high-lit.html">문학 개념어·고전 고어</a><a class="b-mf" href="korean-high-reading.html">독서 어휘·문법</a><a class="b-mf" href="korean-roadmap.html">국어 로드맵</a></div>
+<div class="lnk-row"><span class="lk-t">EBS 무료 강좌 · 올림포스 공통국어</span><a class="b-ebs" href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20240000865" target="_blank" rel="noopener noreferrer nofollow">올림포스 공통국어1</a><a class="b-ebs" href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20240000866" target="_blank" rel="noopener noreferrer nofollow">올림포스 공통국어2</a></div>
+<div class="lnk-row"><span class="lk-t">EBS 무료 강좌 · 올림포스 선택</span><a class="b-ebs" href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20250000948" target="_blank" rel="noopener noreferrer nofollow">독서와 작문</a><a class="b-ebs" href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20250000949" target="_blank" rel="noopener noreferrer nofollow">화법과 언어</a><a class="b-ebs" href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20250000365" target="_blank" rel="noopener noreferrer nofollow">문학 1 – 현대문학</a><a class="b-ebs" href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20250000366" target="_blank" rel="noopener noreferrer nofollow">문학 2 – 고전문학</a></div>
 </div>
 </section>
-<section class="kr-st" id="suneung">
-<div class="kr-st-head"><span class="kr-st-n">8</span><h2 class="kr-st-name">수능 국어<small>2022 개정 기준: 화법과 언어·독서와 작문·문학·매체 등 · 고3·N수생(수능 대비)</small></h2></div>
-<p class="kr-goal"><b>목표</b>2028학년도 수능부터 적용되는 2022 개정 국어 출제 범위(화법과 언어, 독서와 작문, 문학)를 중심으로 지문 독해·문법·문학 감상·화법·작문을 실전에 맞게 정리한다.</p>
-<div class="kr-cols">
-<div class="kr-col kr-col-a"><h3 class="kr-h">핵심 영역</h3><ul class="kr-ul">
-<li><b>화법과 언어</b> — 담화·화법 유형, 음운·품사·문장·언어의 역사</li>
-<li><b>독서와 작문</b> — 인문·사회·과학·기술·예술 글 독해와 작문 원리</li>
-<li><b>문학</b> — 시·소설·극·수필의 감상과 갈래·표현, 한국 문학사</li>
-<li><b>매체</b> — 매체 자료 이해와 비판적 평가(교과 선택 과목 &#x27;매체 의사소통&#x27; 연계)</li>
-<li><b>어휘·개념</b> — 독서·문학 빈출 어휘와 개념어</li>
-</ul></div>
-<div class="kr-col kr-col-b">
-<h3 class="kr-h">하루 루틴 <em>75분</em></h3><ol class="kr-routine">
-<li>15분: 고등 어휘·헷갈리는 표현</li>
-<li>35분: 수능 지문 1세트(독서·문학)</li>
-<li>15분: 문법·화법 개념 복습</li>
-<li>10분: 오답 정리·오늘의 어휘 20개</li>
-</ol>
-<h3 class="kr-h">추천 활동</h3><div class="kr-chips">
-<span class="kr-achip">수능 국어 영역별 가이드(로드맵 8단계)</span>
-<span class="kr-achip">국어 어휘 1,000(고등 탭)</span>
-<span class="kr-achip">헷갈리는 표현 200</span>
-<span class="kr-achip">기출 지문 풀이·오답 노트</span>
-</div></div></div>
-<div class="kr-links"><span class="kr-links-t">바로가기</span>
-<a class="kr-chip" href="korean-roadmap.html">국어 로드맵</a>
-<a class="kr-chip" href="korean-vocab.html?stage=high">국어 어휘 1,000(고등)</a>
-<a class="kr-chip" href="korean-high-lit.html">문학 개념어·고전 고어</a>
-<a class="kr-chip" href="korean-high-reading.html">독서 어휘·문법</a>
+<section class="stg" id="suneung">
+<div class="stg-h"><span class="stg-n">8</span><h2 class="stg-name">수능 국어</h2><span class="stg-age long">2022 개정 기준: 화법과 언어·독서와 작문·문학·매체 등 · 고3·N수생(수능 대비)</span></div>
+<p class="stg-goal"><span class="tag">목표</span>2028학년도 수능부터 적용되는 2022 개정 국어 출제 범위(화법과 언어, 독서와 작문, 문학)를 중심으로 지문 독해·문법·문학 감상·화법·작문을 실전에 맞게 정리한다.</p>
+<div class="stg-grid">
+<div class="ar"><h3>화법과 언어</h3><p>담화·화법 유형, 음운·품사·문장·언어의 역사</p></div>
+<div class="ar"><h3>독서와 작문</h3><p>인문·사회·과학·기술·예술 글 독해와 작문 원리</p></div>
+<div class="ar"><h3>문학</h3><p>시·소설·극·수필의 감상과 갈래·표현, 한국 문학사</p></div>
+<div class="ar"><h3>매체</h3><p>매체 자료 이해와 비판적 평가(교과 선택 과목 '매체 의사소통' 연계)</p></div>
+<div class="ar"><h3>어휘·개념</h3><p>독서·문학 빈출 어휘와 개념어</p></div>
 </div>
-<div class="ebs-row"><span class="ebs-row-t">EBS 무료 강좌 · 2028 수능개념</span>
-<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20260000601" target="_blank" rel="noopener noreferrer nofollow">윤혜정의 개념의 나비효과 수능 편</a>
-<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20260000603" target="_blank" rel="noopener noreferrer nofollow">최서희의 국어 담판 – 실전 개념 완성</a>
-<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20260000607" target="_blank" rel="noopener noreferrer nofollow">김상태의 메시지 국어 – 화법과 언어</a>
+<div class="stg-mid">
+<div class="stg-box must"><h3 class="bl-h">꼭 챙길 3가지</h3><ol>
+<li><i>1</i><span>수능 지문 1세트(독서·문학)</span></li>
+<li><i>2</i><span>문법·화법 개념 복습</span></li>
+<li><i>3</i><span>오답 정리·오늘의 어휘 20개</span></li>
+</ol></div>
+<div class="stg-box rt"><h3 class="bl-h">하루 루틴 <em>75분</em></h3><table><tbody><tr><th>15분</th><td>고등 어휘·헷갈리는 표현</td></tr><tr><th>35분</th><td>수능 지문 1세트(독서·문학)</td></tr><tr><th>15분</th><td>문법·화법 개념 복습</td></tr><tr><th>10분</th><td>오답 정리·오늘의 어휘 20개</td></tr></tbody></table></div>
 </div>
-<div class="ebs-row"><span class="ebs-row-t">EBS 무료 강좌 · 2027 수능특강</span>
-<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20250000854" target="_blank" rel="noopener noreferrer nofollow">문학</a>
-<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20250000857" target="_blank" rel="noopener noreferrer nofollow">독서</a>
-<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20250000860" target="_blank" rel="noopener noreferrer nofollow">화법과 작문</a>
-<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20250000862" target="_blank" rel="noopener noreferrer nofollow">언어와 매체</a>
+<div class="stg-act"><span class="lk-t">추천 활동</span><span class="ach">수능 국어 영역별 가이드(로드맵 8단계)</span><span class="ach">국어 어휘 1,000(고등 탭)</span><span class="ach">헷갈리는 표현 200</span><span class="ach">기출 지문 풀이·오답 노트</span></div>
+<div class="stg-lnk">
+<div class="lnk-row"><span class="lk-t">맘폼 추천 활동지</span><a class="b-mf" href="korean-vocab.html?stage=high">국어 어휘 1,000(고등)</a><a class="b-mf" href="korean-high-lit.html">문학 개념어·고전 고어</a><a class="b-mf" href="korean-high-reading.html">독서 어휘·문법</a><a class="b-mf" href="korean-roadmap.html">국어 로드맵</a></div>
+<div class="lnk-row"><span class="lk-t">EBS 무료 강좌 · 2028 수능개념</span><a class="b-ebs" href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20260000601" target="_blank" rel="noopener noreferrer nofollow">윤혜정의 개념의 나비효과 수능 편</a><a class="b-ebs" href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20260000603" target="_blank" rel="noopener noreferrer nofollow">최서희의 국어 담판 – 실전 개념 완성</a><a class="b-ebs" href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20260000607" target="_blank" rel="noopener noreferrer nofollow">김상태의 메시지 국어 – 화법과 언어</a></div>
+<div class="lnk-row"><span class="lk-t">EBS 무료 강좌 · 2027 수능특강</span><a class="b-ebs" href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20250000854" target="_blank" rel="noopener noreferrer nofollow">문학</a><a class="b-ebs" href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20250000857" target="_blank" rel="noopener noreferrer nofollow">독서</a><a class="b-ebs" href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20250000860" target="_blank" rel="noopener noreferrer nofollow">화법과 작문</a><a class="b-ebs" href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20250000862" target="_blank" rel="noopener noreferrer nofollow">언어와 매체</a></div>
 </div>
-<p class="kr-note">※ 2028학년도 수능부터 국어는 선택 과목이 폐지되어 화법과 언어, 독서와 작문, 문학을 공통 응시하며 45문항·80분이 유지된다(교육부 2023.12 대입제도 개편안, 한국교육과정평가원 2028학년도 수능 예시문항 안내 기준). EBS 2028 수능개념 국어도 이 세 과목(화법과 언어·독서와 작문·문학) 체제에 맞춰 열려 있다. 2027학년도 수능특강·수능완성 국어는 이전 선택과목 체제(화법과 작문 / 언어와 매체) 기준이고, 2028학년도 수능특강은 2027년 1월 오픈 예정이다(2026-12-31 기준).</p>
+<p class="rd-note">※ 2028학년도 수능부터 국어는 선택 과목이 폐지되어 화법과 언어, 독서와 작문, 문학을 공통 응시하며 45문항·80분이 유지된다(교육부 2023.12 대입제도 개편안, 한국교육과정평가원 2028학년도 수능 예시문항 안내 기준). EBS 2028 수능개념 국어도 이 세 과목(화법과 언어·독서와 작문·문학) 체제에 맞춰 열려 있다. 2027학년도 수능특강·수능완성 국어는 이전 선택과목 체제(화법과 작문 / 언어와 매체) 기준이고, 2028학년도 수능특강은 2027년 1월 오픈 예정이다(2026-12-31 기준).</p>
 </section>
-<p class="kr-foot">※ 2028학년도 수능 국어 출제 범위(화법과 언어·독서와 작문·문학)는 교육부 2023.12 대입제도 개편안과 한국교육과정평가원 2028학년도 수능 예시문항 안내 자료를 확인해 반영(2026-12-30). 학년별 묶음은 2022 개정 국어과 교육과정의 학년군(1~2, 3~4, 5~6)과 학교 편성에 따라 다를 수 있음. EBS 강좌 링크는 EBS 공식 무료 강좌 페이지(2026-12-31 HTTP 200 확인)이고, 대단원·개념명은 EBS 강의 목록만 인용함(교재 본문·지문·문제 미포함).</p>
+<p class="rd-foot">※ 2028학년도 수능 국어 출제 범위(화법과 언어·독서와 작문·문학)는 교육부 2023.12 대입제도 개편안과 한국교육과정평가원 2028학년도 수능 예시문항 안내 자료를 확인해 반영(2026-12-30). 학년별 묶음은 2022 개정 국어과 교육과정의 학년군(1~2, 3~4, 5~6)과 학교 편성에 따라 다를 수 있음. EBS 강좌 링크는 EBS 공식 무료 강좌 페이지(2026-12-31 HTTP 200 확인)이고, 대단원·개념명은 EBS 강의 목록만 인용함(교재 본문·지문·문제 미포함).</p>
+<div class="rd-pfoot"><span>맘폼 MOMFORM · 국어 로드맵 (유아~수능)</span><span class="pg"></span></div>
 </article>
       </div>
     </div>

@@ -94,87 +94,280 @@
 
   gtag('config', 'G-1XYWM0FQEH');
 </script>
-<style>
-/* 유아·초등 자격증 로드맵 (cert-roadmap.html) 전용 */
-.rd-sheet .sheet-head { gap: 3mm; padding-bottom: 1.8mm; margin-bottom: 2.6mm; }
-.rd-h { display: flex; align-items: center; gap: 2.2mm; font-size: 12.5pt; font-weight: 800; margin: 3.6mm 0 1.8mm; padding-bottom: 1mm; border-bottom: 1.2px solid #555; }
-.rd-h:first-of-type { margin-top: 0; }
-.rd-h span { display: inline-grid; place-items: center; width: 6mm; height: 6mm; border-radius: 50%; background: #222; color: #fff; font-size: 9pt; font-weight: 800; }
-.rd-table { width: 100%; border-collapse: collapse; font-size: 8.5pt; line-height: 1.42; }
-.rd-table th, .rd-table td { border: 1px solid #999; padding: 1.3mm 1.5mm; text-align: left; vertical-align: top; }
-.rd-table thead th { background: #f6f6f6; font-weight: 800; white-space: nowrap; }
-.rd-table .rd-age { text-align: center; font-weight: 800; white-space: nowrap; }
-.rd-table td:nth-child(2) { min-width: 28mm; }
-.rd-notes { margin: 0; padding-left: 4.6mm; font-size: 8.8pt; line-height: 1.55; color: #222; }
-.rd-notes li { margin-bottom: 1.4mm; }
-.rd-tip { margin: 3mm 0 0; padding: 2.4mm 3mm; border: 1px dashed #888; border-radius: 2.5mm; background: #ffffff; font-size: 9pt; line-height: 1.5; }
-@media screen {
-  #printArea .rd-sheet + .rd-sheet { margin-top: 16px; }
-}
-@media screen and (max-width: 640px) {
-  .rd-sheet .sheet-head { gap: 3mm; padding-bottom: 1.8mm; margin-bottom: 2.6mm; }
-  .rd-sheet .sh-title { font-size: 14.5px; line-height: 1.2; }
-  .rd-sheet .sh-title small { font-size: 8.8px; margin-bottom: .3mm; }
-  .rd-sheet .sh-meta { font-size: 10.5px; line-height: 1.5; }
-  .rd-sheet .sheet-note { font-size: 10px; margin: -1mm 0 2.4mm; }
-  .rd-notes { font-size: 10.5px; }
-  /* 2026-12-26: 5열 표가 모바일 .paper 안쪽(약 309px)을 넘어 잘리던 문제 → 행을 카드로 펼침 */
-  .rd-table, .rd-table tbody { display: block; width: 100%; }
-  .rd-table thead { display: none; }
-  .rd-table tr { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 6px; align-items: center;
-    border: 1px solid #9a9a9a; border-radius: 6px; padding: 6px 8px 7px; margin: 0 0 6px; background: #fff; }
-  .rd-table td { display: block; border: 0; padding: 2px 0 0; text-align: left; font-size: 11.5px; line-height: 1.5; }
-  .rd-table td:first-child, .rd-table .rd-age { grid-column: 1; align-self: start; text-align: center; font-size: 10px; font-weight: 800; color: #444;
-    background: #f2f2f2; border: 1px solid #cfcfcf; border-radius: 4px; padding: 1px 6px; margin-top: 1px; }
-  .rd-table td:nth-child(2) { grid-column: 2; padding-top: 0; font-size: 12.5px; font-weight: 800; color: #111; }
-  .rd-table td:nth-child(3), .rd-table td:nth-child(4), .rd-table td:nth-child(5) { grid-column: 1 / -1; }
-  .rd-table td[data-label]::before { content: attr(data-label); display: block; font-size: 9.5px; font-weight: 800; color: #777; letter-spacing: .01em; line-height: 1.3; }
-  /* 하단 안내 접기(기본 접힘) — v1 아코디언 */
-  .rd-fold .v1-acc-b { padding: 8px 9px 10px; }
-}
-@media screen {
-  #rdTipFold .rd-tip { margin: 0; padding: 0; border: 0; background: transparent; font-size: 10.5px; line-height: 1.6; }
-}
-@media screen and (min-width: 641px) {
-  #rdTipFold .rd-tip { font-size: 10pt; }
-  .rd-fold .v1-acc-b { padding: 12px 14px 14px; }
-}
-@media print {
-  #printArea .rd-sheet { break-inside: avoid; page-break-inside: avoid; }
-  #printArea .rd-sheet + .rd-sheet { break-before: page; page-break-before: always; }
-  #printArea .rd-table thead th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  #printArea .rd-h span { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  #printArea .rd-fold-h { display: block !important; }
-  #printArea .v1-acc, #printArea .v1-acc-item { border: 0 !important; }
-  #printArea .v1-acc-b { padding: 0 !important; background: transparent !important; border: 0 !important; }
-}
-</style>
+<link rel="stylesheet" href="assets/v1.css">
+<link rel="stylesheet" href="assets/v1.css">
+<link rel="stylesheet" href="assets/v1.css">
+<link rel="stylesheet" href="assets/v1.css">
+<link rel="stylesheet" href="assets/v1.css">
+<link rel="stylesheet" href="assets/v1.css">
 <link rel="stylesheet" href="assets/v1.css">
 <style>
-/* 수학 로드맵 전용 */
-.rm-sheet .rd-h { margin-top: 3mm; }
-.rm-lead { font-size: 8.9pt; line-height: 1.55; color: #333; margin: 0 0 2.2mm; }
-.rm-tip { margin: 2.4mm 0 0; padding: 2.2mm 3mm; border: 1px dashed #888; border-radius: 2.5mm; font-size: 8.8pt; line-height: 1.55; }
-.rm-tip b { font-weight: 800; }
-.rm-sec { margin-top: 3.2mm; }
-.rm-sec h3 { margin: 0 0 1.4mm; font-size: 10.5pt; font-weight: 800; }
-.rm-foot { margin-top: 2.6mm; font-size: 7.9pt; color: #666; line-height: 1.5; }
-.rm-top { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 12.5px; }
-.ebs-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1.4mm 1.6mm; margin: 2.6mm 0 0; }
-.ebs-row-t { font-size: 8.6pt; font-weight: 800; color: #555; margin-right: .4mm; }
-.ebs-row a { display: inline-block; border: 1px solid #bdbdbd; border-radius: 999px; padding: .2mm 2.6mm; font-size: 8.6pt; font-weight: 700; color: #222; line-height: 1.55; text-decoration: none; background: #fff; }
-@media screen and (max-width: 640px) {
-  .rm-top { margin-bottom: 8px; }
+/* ===== 맘폼 로드맵 3종 — 출판물(전자책) 스타일 (2027-01-02) ===== */
+.rdx{
+  --rd-bg:#FFFBF3; --rd-cream2:#FFF5E6; --rd-navy:#1B2A4A; --rd-navy2:#31456B;
+  --rd-ink:#26282E; --rd-muted:#6E6A64; --rd-line:#E8DCC8; --rd-line2:#D8C9AE;
+  --rd-acc:#D9823B; --rd-acc-d:#B5641F; --rd-acc-s:#FFF0DF; --rd-acc-l:#EFC79F; --rd-soft:#FBF3E4;
+  --rd-serif:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo","Batang","AppleMyungjo",Georgia,serif;
 }
-@media screen and (max-width: 640px) {
-  .rm-lead { font-size: 10.5px; }
-  .rm-tip { font-size: 10.5px; }
-  .rm-sec h3 { font-size: 12.5px; }
-  .rm-foot { font-size: 9.5px; }
-  .ebs-row { gap: 5px 6px; margin-top: 8px; }
-  .ebs-row-t { font-size: 10px; }
-  .ebs-row a { font-size: 10.5px; padding: 2px 9px; }
+
+/* --- 화면: 단계 빠른 이동 칩 (흑백 라운드) --- */
+.rdx .rd-jump{ display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 2px; }
+.rdx .rd-jc{
+  display:inline-flex; align-items:center; min-height:30px; padding:5px 12px;
+  border:1px solid #0A0A0A; border-radius:999px; background:#fff; color:#0A0A0A;
+  font-size:12.5px; font-weight:700; line-height:1.2; letter-spacing:-.01em; text-decoration:none;
+  -webkit-tap-highlight-color:transparent; transition:background .12s ease, color .12s ease;
 }
+.rdx .rd-jc:hover{ background:#0A0A0A; color:#fff; }
+.rdx .rd-jc:active{ transform:scale(.98); }
+
+/* --- A4 시트(출판물 페이지) --- */
+.rdx .paper.rd-sheet{
+  width:min(210mm, 100%);
+  margin:0 auto;
+  background:var(--rd-bg);
+  color:var(--rd-ink);
+  border:1px solid var(--rd-line2);
+  border-radius:5px;
+  box-shadow:0 2px 18px rgba(70,50,20,.10);
+  padding:11mm 13mm 8mm;
+  font-family:var(--font);
+  font-size:9.0pt; line-height:1.5; letter-spacing:-.005em;
+  display:flex; flex-direction:column;
+}
+.rdx .paper.rd-sheet, .rdx .paper.rd-sheet *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+@media screen{
+  .rdx #printArea .rd-sheet + .rd-sheet{ margin-top:18px; }
+}
+
+/* 시트 머리말 */
+.rdx .rd-sheet .sheet-head{
+  display:flex; justify-content:space-between; align-items:flex-end; gap:6mm;
+  border-bottom:1px solid var(--rd-line2); padding-bottom:1.6mm; margin-bottom:2.1mm;
+  break-inside:avoid;
+}
+.rdx .rd-sheet .sh-title{
+  font-family:var(--rd-serif); font-size:14.4pt; font-weight:700; color:var(--rd-navy);
+  line-height:1.25; letter-spacing:-.03em;
+}
+.rdx .rd-sheet .sh-title small{
+  display:block; font-family:var(--font); font-size:7.3pt; font-weight:700; color:var(--rd-acc-d);
+  letter-spacing:.14em; margin-bottom:.8mm;
+}
+.rdx .rd-sheet .sh-meta{ font-size:8.4pt; color:var(--rd-muted); text-align:right; white-space:nowrap; padding-bottom:.8mm; }
+
+/* 시트 꼬리말 */
+.rdx .rd-pfoot{
+  margin-top:auto; padding-top:1.1mm; border-top:1px solid var(--rd-line);
+  display:flex; justify-content:space-between; align-items:center; gap:4mm;
+  font-size:6.7pt; color:var(--rd-muted); letter-spacing:.01em; line-height:1.35;
+}
+.rdx .rd-pfoot .pg{ font-family:var(--rd-serif); font-weight:700; color:var(--rd-navy); font-size:8.2pt; }
+.rdx #printArea{ counter-reset:rdpg 0; }
+.rdx .rd-sheet{ counter-increment:rdpg; }
+.rdx .rd-pfoot .pg::after{ content:counter(rdpg, decimal-leading-zero); }
+
+/* --- 단계 카드 --- */
+.rdx .stg{ break-inside:avoid; }
+.rdx .stg + .stg{ margin-top:2.1mm; padding-top:2.1mm; border-top:1px dashed var(--rd-line2); }
+.rdx .stg-h{ display:flex; align-items:center; gap:2mm; flex-wrap:wrap; }
+.rdx .stg-n{
+  display:inline-grid; place-items:center; width:6.6mm; height:6.6mm; border-radius:1.6mm;
+  background:var(--rd-navy); color:#FFF8EC; font-family:var(--rd-serif);
+  font-weight:700; font-size:9.8pt; line-height:1; flex:none; letter-spacing:0;
+}
+.rdx .stg-name{
+  margin:0; font-family:var(--rd-serif); font-size:13.2pt; font-weight:700; color:var(--rd-navy);
+  line-height:1.2; letter-spacing:-.03em;
+}
+.rdx .stg-age{ font-size:8.3pt; font-weight:600; color:var(--rd-muted); line-height:1.4; }
+.rdx .stg-age.long{ flex-basis:100%; padding-left:8.6mm; margin-top:-.4mm; }
+.rdx .stg-goal{ margin:.8mm 0 1.15mm; color:var(--rd-navy); font-size:8.9pt; font-weight:600; line-height:1.42; }
+.rdx .stg-goal .tag{
+  display:inline-block; font-size:7.2pt; font-weight:700; color:#FFF8EC; background:var(--rd-acc);
+  border-radius:1mm; padding:.15mm 1.6mm; margin-right:1.6mm; vertical-align:1.5px; letter-spacing:.06em;
+}
+
+/* 핵심 영역 2열 격자 */
+.rdx .stg-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.05mm 1.4mm; }
+.rdx .ar{
+  background:#fff; border:1px solid var(--rd-line); border-radius:1.8mm;
+  padding:1.1mm 2.1mm 1.2mm; break-inside:avoid; min-width:0;
+}
+.rdx .ar h3{
+  margin:0 0 .25mm; font-size:8.1pt; font-weight:800; color:var(--rd-navy); line-height:1.32;
+  display:flex; align-items:baseline; gap:1.2mm;
+}
+.rdx .ar h3::before{
+  content:""; width:1.25mm; height:1.25mm; border-radius:50%; background:var(--rd-acc);
+  flex:none; transform:translateY(-.25mm);
+}
+.rdx .ar p{ margin:0; font-size:8.15pt; line-height:1.37; color:var(--rd-ink); }
+.rdx .ar .ebs{
+  display:inline; font-size:6.9pt; line-height:1.35; color:var(--rd-muted); white-space:normal;
+}
+.rdx .ar .ebs b{ color:var(--rd-acc-d); font-weight:700; }
+.rdx .stg-grid .ar:last-child:nth-child(odd){ grid-column:1 / -1; }
+
+/* 꼭 챙길 3가지 + 하루/주간 루틴표 */
+.rdx .stg-mid{ display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:1.4mm; margin-top:1.05mm; align-items:stretch; }
+.rdx .stg-box{ border:1px solid var(--rd-line); border-radius:1.6mm; padding:1mm 2.1mm 1.1mm; background:var(--rd-soft); break-inside:avoid; min-width:0; }
+.rdx .stg-box.rt{ background:#fff; }
+.rdx .bl-h{ margin:0 0 .7mm; font-size:8.1pt; font-weight:800; color:var(--rd-navy); display:flex; align-items:center; gap:1.4mm; line-height:1.3; }
+.rdx .bl-h em{ font-style:normal; font-family:var(--rd-serif); color:var(--rd-acc-d); font-size:8.6pt; font-weight:700; margin-left:auto; letter-spacing:0; }
+.rdx .must ol{ list-style:none; margin:0; padding:0; display:grid; gap:.5mm; }
+.rdx .must li{ display:flex; gap:1.3mm; align-items:flex-start; font-size:8.15pt; line-height:1.38; color:var(--rd-ink); }
+.rdx .must i{
+  flex:none; display:inline-grid; place-items:center; width:3.8mm; height:3.8mm; border-radius:50%;
+  background:var(--rd-acc); color:#fff; font-style:normal; font-weight:800; font-size:6.7pt; margin-top:.2mm;
+}
+.rdx .rt table{ width:100%; border-collapse:collapse; }
+.rdx .rt th{
+  width:11.5mm; text-align:left; vertical-align:top; font-size:7.7pt; font-weight:800; color:var(--rd-acc-d);
+  white-space:nowrap; padding:.35mm 1.5mm .35mm 0; border-bottom:1px dashed var(--rd-line);
+}
+.rdx .rt td{ font-size:8.15pt; line-height:1.36; padding:.3mm 0; border-bottom:1px dashed var(--rd-line); color:var(--rd-ink); vertical-align:top; }
+.rdx .rt tr:last-child th, .rdx .rt tr:last-child td{ border-bottom:0; padding-bottom:0; }
+
+/* 이어지는 다음 단계 */
+.rdx .stg-next{
+  margin:1mm 0 0; padding:.75mm 2.2mm; border:1px solid var(--rd-line);
+  border-left:1.2mm solid var(--rd-acc); border-radius:0 1.6mm 1.6mm 0;
+  background:var(--rd-cream2); font-size:8.2pt; color:#4d463c; line-height:1.45;
+}
+.rdx .stg-next b{ color:var(--rd-acc-d); font-weight:800; margin-right:1.5mm; }
+
+/* 추천 활동 · 바로가기 버튼 */
+.rdx .stg-act{ display:flex; flex-wrap:wrap; align-items:center; gap:.7mm 1.1mm; margin-top:.85mm; }
+.rdx .lk-t{ font-size:7.5pt; font-weight:800; color:var(--rd-muted); margin-right:.6mm; letter-spacing:.02em; }
+.rdx .ach{
+  display:inline-block; border:1px solid var(--rd-line2); background:#fff; border-radius:999px;
+  padding:.05mm 2.1mm; font-size:7.6pt; font-weight:600; color:var(--rd-ink); line-height:1.5;
+}
+.rdx .stg-lnk{ margin-top:.8mm; display:grid; gap:.55mm; }
+.rdx .lnk-row{ display:flex; flex-wrap:wrap; align-items:center; gap:1mm 1.2mm; }
+.rdx .lnk-row .lk-t{ min-width:0; }
+.rdx a.b-mf{
+  display:inline-block; border:1px solid var(--rd-navy); background:#fff; color:var(--rd-navy);
+  border-radius:1.2mm; padding:.05mm 2.1mm; font-size:7.8pt; font-weight:700; line-height:1.5; text-decoration:none;
+}
+.rdx a.b-mf:hover{ background:var(--rd-navy); color:#FFF8EC; }
+.rdx a.b-mf span{ font-weight:600; color:var(--rd-muted); margin-left:1.2mm; font-size:7.3pt; }
+.rdx a.b-mf:hover span{ color:#E8DCC8; }
+.rdx a.b-ebs{
+  display:inline-block; border:1px solid var(--rd-acc-l); background:var(--rd-acc-s); color:var(--rd-acc-d);
+  border-radius:1.2mm; padding:.05mm 2.1mm; font-size:7.6pt; font-weight:700; line-height:1.5; text-decoration:none;
+}
+.rdx a.b-ebs:hover{ background:var(--rd-acc); border-color:var(--rd-acc); color:#fff; }
+
+/* --- 안내 상자 · 본문 머리 --- */
+.rdx .rd-lead{ margin:0 0 2mm; font-size:8.6pt; line-height:1.5; color:var(--rd-navy2); }
+.rdx .rd-h2{
+  font-family:var(--rd-serif); font-size:12.6pt; color:var(--rd-navy); margin:0 0 1.5mm; font-weight:700;
+  line-height:1.3; letter-spacing:-.02em; display:flex; align-items:center; gap:2mm;
+}
+.rdx .rd-h2::before{ content:""; width:1.5mm; height:4.6mm; background:var(--rd-acc); border-radius:.8mm; flex:none; }
+.rdx .rd-h2 ~ .rd-h2, .rdx .rd-tbwrap + .rd-h2, .rdx .rd-note + .rd-h2, .rdx .lnk-row + .rd-h2{ margin-top:2.9mm; }
+.rdx .rd-h2 em{ font-style:normal; font-family:var(--font); font-size:8.2pt; font-weight:600; color:var(--rd-muted); }
+.rdx .rd-h3{ font-size:9.4pt; font-weight:800; color:var(--rd-navy); margin:1.8mm 0 1mm; display:flex; align-items:center; gap:1.3mm; line-height:1.35; }
+.rdx .rd-h3::before{ content:""; width:1.2mm; height:1.2mm; border-radius:50%; background:var(--rd-acc); flex:none; }
+.rdx .rd-note{
+  margin:1.6mm 0 0; background:var(--rd-cream2); border:1px solid var(--rd-acc-l); border-left:1.2mm solid var(--rd-acc);
+  border-radius:0 1.6mm 1.6mm 0; padding:1.2mm 2.2mm; font-size:7.5pt; line-height:1.46; color:#52493d;
+}
+.rdx .rd-note b{ color:var(--rd-acc-d); }
+.rdx .rd-foot{ margin:1.4mm 0 0; font-size:7.1pt; line-height:1.46; color:var(--rd-muted); }
+.rdx .rd-list{ margin:0; padding:0 0 0 4.2mm; font-size:8.4pt; line-height:1.5; color:var(--rd-ink); }
+.rdx .rd-list li{ margin:0 0 .8mm; }
+.rdx .rd-list li b{ color:var(--rd-navy); }
+.rdx .rd-p{ margin:0 0 1.2mm; font-size:8.5pt; line-height:1.5; color:var(--rd-ink); }
+
+/* --- 참고 표 (출판물 스타일) --- */
+.rdx .rd-tbwrap{ width:100%; max-width:100%; }
+.rdx table.rd-tb{ width:100%; border-collapse:collapse; font-size:8.25pt; line-height:1.45; table-layout:fixed; }
+.rdx table.rd-tb th{
+  background:var(--rd-navy); color:#FFF8EC; font-weight:700; padding:1.15mm 1.7mm;
+  text-align:left; font-size:7.95pt; line-height:1.38; letter-spacing:0;
+}
+.rdx table.rd-tb th:first-child{ border-radius:1.4mm 0 0 0; }
+.rdx table.rd-tb th:last-child{ border-radius:0 1.4mm 0 0; }
+.rdx table.rd-tb td{ padding:1.1mm 1.7mm; border-bottom:1px solid var(--rd-line); vertical-align:top; }
+.rdx table.rd-tb tbody tr:nth-child(even) td{ background:#FFFDF8; }
+.rdx table.rd-tb td.k{ font-weight:700; color:var(--rd-navy); font-size:8.3pt; }
+.rdx table.rd-tb td.c{ text-align:center; }
+.rdx table.rd-tb.rows td:first-child{ font-weight:700; color:var(--rd-navy); }
+.rdx table.rd-tb.tight td{ padding:.85mm 1.5mm; font-size:7.95pt; }
+.rdx table.rd-tb.tight th{ padding:.9mm 1.5mm; font-size:7.75pt; }
+.rdx table.rd-tb a{ color:var(--rd-acc-d); font-weight:700; text-decoration:underline; text-underline-offset:1.5px; }
+.rdx table.rd-tb .file{ font-size:7.8pt; color:var(--rd-acc-d); font-weight:700; overflow-wrap:anywhere; word-break:break-all; }
+.rdx table.rd-tb sup, .rdx table.rd-tb sub{ font-size:6.6pt; line-height:0; }
+
+/* --- 인쇄 --- */
+@media (max-width:640px){
+  .rdx .rd-jump{ gap:5px; margin:8px 0 0; }
+  .rdx .rd-jc{ min-height:28px; padding:4px 10px; font-size:12px; }
+  .rdx .paper.rd-sheet{ padding:7.5mm 5.5mm 7mm; font-size:10pt; border-radius:4px; }
+  .rdx .rd-sheet .sh-title{ font-size:15.5px; }
+  .rdx .rd-sheet .sh-title small{ font-size:8.6px; letter-spacing:.1em; }
+  .rdx .rd-sheet .sh-meta{ font-size:9.6px; padding-bottom:1px; }
+  .rdx .stg + .stg{ margin-top:13px; padding-top:13px; }
+  .rdx .stg-n{ width:22px; height:22px; border-radius:6px; font-size:11px; }
+  .rdx .stg-name{ font-size:15.5px; }
+  .rdx .stg-age{ font-size:10.5px; }
+  .rdx .stg-age.long{ padding-left:28px; }
+  .rdx .stg-goal{ font-size:11.4px; margin:6px 0 8px; }
+  .rdx .stg-goal .tag{ font-size:9.5px; padding:1px 5px; margin-right:5px; }
+  .rdx .stg-grid{ grid-template-columns:1fr; gap:6px; }
+  .rdx .ar{ padding:7px 10px 8px; border-radius:6px; }
+  .rdx .ar h3{ font-size:11.5px; margin-bottom:2px; }
+  .rdx .ar p{ font-size:11.3px; line-height:1.55; }
+  .rdx .ar .ebs{ font-size:9.8px; margin-top:4px; padding-top:4px; }
+  .rdx .stg-mid{ grid-template-columns:1fr; gap:6px; margin-top:7px; }
+  .rdx .stg-box{ padding:8px 10px 9px; border-radius:6px; }
+  .rdx .bl-h{ font-size:11.5px; margin-bottom:4px; }
+  .rdx .bl-h em{ font-size:11.5px; }
+  .rdx .must li{ font-size:11.3px; gap:6px; }
+  .rdx .must i{ width:17px; height:17px; font-size:10px; }
+  .rdx .rt th{ width:44px; font-size:10.3px; padding:4px 6px 4px 0; }
+  .rdx .rt td{ font-size:11.3px; padding:4px 0; line-height:1.5; }
+  .rdx .stg-next{ font-size:10.5px; padding:5px 9px; margin-top:7px; }
+  .rdx .stg-act{ gap:5px 5px; margin-top:7px; }
+  .rdx .lk-t{ font-size:10px; }
+  .rdx .ach{ font-size:10.3px; padding:1px 8px; }
+  .rdx .stg-lnk{ margin-top:6px; gap:5px; }
+  .rdx a.b-mf{ font-size:10.8px; padding:2px 9px; }
+  .rdx a.b-mf span{ font-size:10px; }
+  .rdx a.b-ebs{ font-size:10.3px; padding:2px 9px; }
+  .rdx .rd-lead{ font-size:11.2px; margin-bottom:9px; }
+  .rdx .rd-h2{ font-size:15px; margin-bottom:7px; }
+  .rdx .rd-h3{ font-size:12px; }
+  .rdx .rd-note{ font-size:10px; padding:7px 10px; }
+  .rdx .rd-foot{ font-size:9.4px; }
+  .rdx .rd-list{ font-size:11.3px; }
+  .rdx .rd-p{ font-size:11.3px; }
+  .rdx table.rd-tb{ font-size:10.6px; }
+  .rdx table.rd-tb th{ font-size:10.2px; padding:6px 6px; }
+  .rdx table.rd-tb td{ padding:6px 6px; }
+  .rdx table.rd-tb td.k{ font-size:10.4px; }
+  .rdx table.rd-tb.tight td{ padding:5px 5px; font-size:10px; }
+  .rdx table.rd-tb.tight th{ padding:5px 5px; font-size:9.8px; }
+  .rdx .rd-pfoot{ font-size:8.8px; padding-top:8px; margin-top:14px; }
+  .rdx .rd-pfoot .pg{ font-size:10px; }
+}
+
+@media print{
+  .rdx #printArea{ counter-reset:rdpg 0; }
+  .rdx #printArea .paper.rd-sheet{
+    display:flex !important; flex-direction:column !important;
+    width:100% !important; min-height:275mm !important; margin:0 !important; padding:0 !important;
+    border:0 !important; border-radius:0 !important; box-shadow:none !important;
+    background:var(--rd-bg) !important;
+  }
+  .rdx #printArea .paper.rd-sheet + .paper.rd-sheet{ break-before:page; page-break-before:always; }
+  .rdx #printArea .stg, .rdx #printArea .ar, .rdx #printArea .stg-box, .rdx #printArea .rd-tbwrap{ break-inside:avoid; page-break-inside:avoid; }
+  .rdx #printArea table.rd-tb tr{ break-inside:avoid; page-break-inside:avoid; }
+}
+
 </style>
 </head>
 <body>
@@ -338,166 +531,352 @@
   </div>
 </header>
 
-<main id="main" class="tool">
+<main id="main" class="tool rdx">
   <div class="wrap">
     <nav class="breadcrumb no-print" aria-label="위치"><a href="index.html">홈</a> <span aria-hidden="true">›</span> <a href="forms.html">서식·학습지</a> <span aria-hidden="true">›</span> <a href="forms.html#math">수학</a> <span aria-hidden="true">›</span> <span>수학 로드맵</span></nav>
-
     <div class="tool-head no-print">
       <h1>수학 로드맵</h1>
-    </div>
-
-    <div class="rm-top no-print">
-      <button class="btn btn-primary" type="button" data-print>🖨 로드맵 인쇄 / PDF</button>
+      <nav class="rd-jump" aria-label="단계 바로가기"><a class="rd-jc" href="#stage-1">유아</a><a class="rd-jc" href="#stage-2">초1</a><a class="rd-jc" href="#stage-3">초2</a><a class="rd-jc" href="#stage-4">초3</a><a class="rd-jc" href="#stage-5">초4</a><a class="rd-jc" href="#stage-6">초5</a><a class="rd-jc" href="#stage-7">초6</a><a class="rd-jc" href="#stage-8">중1</a><a class="rd-jc" href="#stage-9">중2</a><a class="rd-jc" href="#stage-10">중3</a><a class="rd-jc" href="#stage-11">공통수학1</a><a class="rd-jc" href="#stage-12">공통수학2</a><a class="rd-jc" href="#suneung">수능·공식</a><a class="rd-jc" href="#electives">선택 과목</a><a class="rd-jc" href="#books">교재·학습지</a></nav>
     </div>
 
     <div class="preview rm-preview">
-        <div class="preview-bar no-print">
-          <span id="currentName">수학 로드맵 · A4 미리보기</span>
-          <div class="btn-row"><button class="btn btn-sm" type="button" data-print>인쇄 / PDF</button></div>
-        </div>
-        <div id="printArea">
-<article class="paper sheet rd-sheet rm-sheet" data-label="수학 로드맵 1 유아·초등">
-<div class="sheet-head"><div class="sh-title"><small>맘폼 · 수학 로드맵 (유아~수능)</small>수학 로드맵 ① 유아 · 초등 1~6학년</div><div class="sh-meta">날짜 ____년 __월 __일</div></div>
-<h2 class="rd-h"><span>1</span>유아 · 초등 1~6학년</h2>
-<p class="rm-lead">아이 학년에 맞는 단원을 먼저 확인하고, 같은 이름의 맘폼 학습지로 바로 연습하세요. 학년별 묶음은 초등 수학 교육과정을 기준으로 정리했어요.</p>
-<div class="table-scroll"><table class="rd-table">
-<thead><tr><th>학년</th><th>이 시기에 배우는 것</th><th>맘폼 학습지</th></tr></thead>
-<tbody>
-<tr><td class="rd-age">유아<br>만 3~7세</td><td data-label="이 시기에 배우는 것">수 세기 1~20과 수와 양의 짝짓기 · 하나 더/하나 덜 · 1~10 더하고 빼기<br>모양(원·삼각형·네모)과 규칙 찾기 · 크기·길이 비교 · 시계 정각 맛보기</td><td data-label="맘폼 학습지">기초 연산·수세기 · 시계 보기 · 구구단 연습(묶음 세기)</td></tr>
-<tr><td class="rd-age">초1</td><td data-label="이 시기에 배우는 것">9까지의 수 · 50까지의 수 · 100까지의 수, 한 자리 덧셈·뺄셈, 받아올림·내림이 있는 두 자리 덧셈·뺄셈, 모양, 시계(정각·30분), 규칙 찾기, 분류와 비교</td><td data-label="맘폼 학습지">기초 연산·수세기(1~20 따라쓰기·1~100 빈칸·한 자리 연산) · 시계 보기(정각·30분)</td></tr>
-<tr><td class="rd-age">초2</td><td data-label="이 시기에 배우는 것">세 자리 수, 네 자리 수, 여러 가지 도형, 세 자리 덧셈·뺄셈, 곱셈구구(구구단), 길이(cm·m), 시각과 시간, 표와 그래프, 분류하기, 규칙 찾기</td><td data-label="맘폼 학습지">기초 연산·수세기(받아올림 두 자리 연산) · 구구단 연습(2~9단)</td></tr>
-<tr><td class="rd-age">초3</td><td data-label="이 시기에 배우는 것">곱셈(두 자리×한 자리)·나눗셈(몫과 나머지), 분수(분모가 같은 분수 비교), 소수, 원, 평면도형, 길이와 시간, 들이와 무게, 그림그래프</td><td data-label="맘폼 학습지">기초 연산·수세기(곱셈·나눗셈) · 분수·도형·단위(분수 비교·화폐·단위)</td></tr>
-<tr><td class="rd-age">초4</td><td data-label="이 시기에 배우는 것">큰 수, 각도, 세 자리×두 자리 곱셈과 나눗셈, 평면도형의 이동, 막대그래프, 규칙 찾기, 삼각형(이등변삼각형·정삼각형), 사각형, 다각형, 꺾은선그래프, 분수의 덧셈·뺄셈, 소수의 덧셈·뺄셈</td><td data-label="맘폼 학습지">분수·도형·단위(동분모 덧셈뺄셈·소수·도형 둘레·넓이) · 구구단 연습</td></tr>
-<tr><td class="rd-age">초5</td><td data-label="이 시기에 배우는 것">자연수의 혼합계산, 약수와 배수, 규칙과 대응, 약분과 통분, 분수의 덧셈·뺄셈, 다각형의 둘레와 넓이, 수의 범위와 어림하기, 분수의 곱셈, 합동과 대칭, 소수의 곱셈, 직육면체와 정육면체, 평균과 가능성</td><td data-label="맘폼 학습지">분수·도형·단위(분수·소수·도형 둘레·넓이) · 기초 연산·수세기(곱셈·나눗셈)</td></tr>
-<tr><td class="rd-age">초6</td><td data-label="이 시기에 배우는 것">분수의 나눗셈, 소수의 나눗셈, 비와 비율, 비례식과 비례배분, 원의 둘레와 넓이, 원기둥·원뿔·구, 각기둥과 각뿔, 공간과 입체, 직육면체의 부피와 겉넓이, 여러 가지 그래프</td><td data-label="맘폼 학습지">분수·도형·단위(분수·소수·도형·단위) → 중등 1학년으로 이어서</td></tr>
-</tbody></table></div>
-<div class="ebs-row"><span class="ebs-row-t">EBS 무료 강좌 · 초등</span>
-<a href="https://primary.ebs.co.kr/course/series/list?seriesId=S00053" target="_blank" rel="noopener noreferrer nofollow">만점왕 (초1~6)</a>
-<a href="https://primary.ebs.co.kr/course/series/list?seriesId=S00097" target="_blank" rel="noopener noreferrer nofollow">만점왕 연산 (Pre1~12단계)</a>
+      <div class="preview-bar no-print">
+        <span id="currentName">수학 로드맵 · A4 미리보기</span>
+        <div class="btn-row"><button class="btn btn-sm" type="button" data-print>인쇄 / PDF</button></div>
+      </div>
+      <div id="printArea" class="rdx">
+<article class="paper sheet rd-sheet" data-label="수학 로드맵 1 유아·초1">
+<div class="sheet-head"><div class="sh-title"><small>맘폼 · 수학 로드맵 (유아~수능)</small>수학 로드맵 ① 유아 · 초1</div><div class="sh-meta">날짜 ____년 __월 __일</div></div>
+<p class="rd-lead">아이 학년에 맞는 단원을 먼저 확인하고, 같은 이름의 맘폼 학습지로 바로 연습하세요. 학년별 묶음은 초등 수학 교육과정을 기준으로 정리했어요.</p>
+<section class="stg" id="stage-1">
+<div class="stg-h"><span class="stg-n">1</span><h2 class="stg-name">유아</h2><span class="stg-age">만 3~7세</span></div>
+<p class="stg-goal"><span class="tag">목표</span>수 세기 1~20과 하나 더/하나 덜, 1~10 더하고 빼기를 놀이로 익힌다.</p>
+<div class="stg-grid">
+<div class="ar"><h3>수 세기</h3><p>수 세기 1~20과 수와 양의 짝짓기, 하나 더/하나 덜</p></div>
+<div class="ar"><h3>덧셈·뺄셈</h3><p>1~10 더하고 빼기</p></div>
+<div class="ar"><h3>모양·규칙·비교</h3><p>모양(원·삼각형·네모)과 규칙 찾기, 크기·길이 비교</p></div>
+<div class="ar"><h3>시계</h3><p>시계 정각 맛보기</p></div>
 </div>
-<p class="rm-foot">※ 2022 개정 초등 수학과 교육과정(EBS 만점왕 수학 2022 개정 강의 목록) 기준으로 정리한 학년별 큰 흐름이에요. 학년·학기 배치는 학교 교육과정 편성에 따라 조금 다를 수 있어요. EBS 만점왕 시리즈에서 학년·과목(수학)을 고르면 무료로 들을 수 있어요.</p>
+<div class="stg-mid">
+<div class="stg-box must"><h3 class="bl-h">꼭 챙길 3가지</h3><ol>
+<li><i>1</i><span>1~20 수 세기와 수·양 짝짓기</span></li>
+<li><i>2</i><span>1~10 더하고 빼기</span></li>
+<li><i>3</i><span>모양(원·삼각형·네모)과 규칙 찾기</span></li>
+</ol></div>
+<div class="stg-box rt"><h3 class="bl-h">하루 루틴 <em>10분</em></h3><table><tbody><tr><th>5분</th><td>수 세기 1~20 따라쓰기·수와 양 짝짓기</td></tr><tr><th>3분</th><td>하나 더/하나 덜 놀이</td></tr><tr><th>2분</th><td>모양·크기·길이 비교, 시계 정각 맛보기</td></tr></tbody></table></div>
+</div>
+<div class="stg-lnk">
+<div class="lnk-row"><span class="lk-t">맘폼 추천 활동지</span><a class="b-mf" href="math-basic.html">기초 연산·수세기</a><a class="b-mf" href="math-clock.html">시계 보기</a><a class="b-mf" href="math-times.html">구구단 연습<span>묶음 세기</span></a></div>
+<div class="lnk-row"><span class="lk-t">EBS 무료 강좌</span><a class="b-ebs" href="https://primary.ebs.co.kr/course/series/list?seriesId=S00097" target="_blank" rel="noopener noreferrer nofollow">만점왕 연산 (Pre1~12단계)</a></div>
+</div>
+</section>
+<section class="stg" id="stage-2">
+<div class="stg-h"><span class="stg-n">2</span><h2 class="stg-name">초1</h2><span class="stg-age">초등 1학년</span></div>
+<p class="stg-goal"><span class="tag">목표</span>100까지의 수와 한 자리 덧셈·뺄셈, 받아올림·내림이 있는 두 자리 계산으로 수 감각을 세운다.</p>
+<div class="stg-grid">
+<div class="ar"><h3>수</h3><p>9까지의 수, 50까지의 수, 100까지의 수</p></div>
+<div class="ar"><h3>덧셈·뺄셈</h3><p>한 자리 덧셈·뺄셈, 받아올림·내림이 있는 두 자리 덧셈·뺄셈</p></div>
+<div class="ar"><h3>도형·시계</h3><p>모양, 시계(정각·30분)</p></div>
+<div class="ar"><h3>규칙·분류</h3><p>규칙 찾기, 분류와 비교</p></div>
+</div>
+<div class="stg-mid">
+<div class="stg-box must"><h3 class="bl-h">꼭 챙길 3가지</h3><ol>
+<li><i>1</i><span>100까지의 수</span></li>
+<li><i>2</i><span>받아올림·내림이 있는 두 자리 덧셈·뺄셈</span></li>
+<li><i>3</i><span>시계 정각·30분 읽기</span></li>
+</ol></div>
+<div class="stg-box rt"><h3 class="bl-h">하루 루틴 <em>15분</em></h3><table><tbody><tr><th>5분</th><td>1~100 빈칸·1~20 따라쓰기</td></tr><tr><th>5분</th><td>한 자리·두 자리 덧셈뺄셈</td></tr><tr><th>5분</th><td>시계 정각·30분 보기</td></tr></tbody></table></div>
+</div>
+<div class="stg-lnk">
+<div class="lnk-row"><span class="lk-t">맘폼 추천 활동지</span><a class="b-mf" href="math-basic.html">기초 연산·수세기<span>1~20 따라쓰기·1~100 빈칸·한 자리 연산</span></a><a class="b-mf" href="math-clock.html">시계 보기<span>정각·30분</span></a></div>
+<div class="lnk-row"><span class="lk-t">EBS 무료 강좌</span><a class="b-ebs" href="https://primary.ebs.co.kr/course/series/list?seriesId=S00053" target="_blank" rel="noopener noreferrer nofollow">만점왕 (초1~6)</a><a class="b-ebs" href="https://primary.ebs.co.kr/course/series/list?seriesId=S00097" target="_blank" rel="noopener noreferrer nofollow">만점왕 연산 (Pre1~12단계)</a></div>
+</div>
+</section>
+<div class="rd-pfoot"><span>맘폼 MOMFORM · 수학 로드맵 (유아~수능)</span><span class="pg"></span></div>
 </article>
-<article class="paper sheet rd-sheet rm-sheet" data-label="수학 로드맵 2 중등·고등 공통">
-<div class="sheet-head"><div class="sh-title"><small>맘폼 · 수학 로드맵 (유아~수능)</small>수학 로드맵 ② 중등 · 고등 공통수학</div><div class="sh-meta">날짜 ____년 __월 __일</div></div>
-<h2 class="rd-h"><span>2</span>중등 1~3학년 · 고등 공통수학1·2</h2>
-<p class="rm-lead">중등은 학년별 단원을, 고등은 2022 개정 교육과정의 공통 과목(공통수학1·2, 2025년 고등학교 1학년부터 적용)을 정리했어요.</p>
-<div class="table-scroll"><table class="rd-table">
-<thead><tr><th>단계</th><th>핵심 단원</th><th>이어지는 다음 단계</th></tr></thead>
-<tbody>
-<tr><td class="rd-age">중1</td><td data-label="핵심 단원">① 수와 연산 — 소인수분해, 정수와 유리수<br>② 문자와 식 — 문자의 사용과 식의 계산, 일차방정식<br>③ 좌표평면과 그래프 — 순서쌍과 좌표, 정비례와 반비례<br>④ 도형 — 기본도형, 작도와 합동, 평면도형, 입체도형의 겉넓이와 부피<br>⑤ 통계 — 자료의 정리와 해석</td><td data-label="이어지는 다음 단계">중2 일차함수·연립방정식 → 고등 공통수학1</td></tr>
-<tr><td class="rd-age">중2</td><td data-label="핵심 단원">유리수와 순환소수, 식의 계산, 일차부등식, 연립일차방정식, 일차함수와 그래프, 삼각형·사각형의 성질, 도형의 닮음과 닮음의 활용, 피타고라스 정리, 경우의 수와 확률(확률의 뜻·성질·계산)</td><td data-label="이어지는 다음 단계">중3 이차방정식·이차함수 → 고등 경우의 수·확률</td></tr>
-<tr><td class="rd-age">중3</td><td data-label="핵심 단원">제곱근과 실수, 다항식의 곱셈과 인수분해, 이차방정식, 이차함수, 삼각비, 원의 성질, 통계(대푯값과 산포도, 산점도와 상관관계)</td><td data-label="이어지는 다음 단계">고등 공통수학1·2 → 대수</td></tr>
-<tr><td class="rd-age">고1<br>공통수학1</td><td data-label="핵심 단원">다항식 — 다항식의 연산, 항등식과 나머지정리, 인수분해<br>방정식과 부등식 — 복소수와 이차방정식, 이차방정식과 이차함수, 여러 가지 방정식, 여러 가지 부등식<br>경우의 수 — 순열과 조합<br>행렬 — 행렬의 뜻과 연산</td><td data-label="이어지는 다음 단계">대수(지수·로그, 삼각함수, 수열)</td></tr>
-<tr><td class="rd-age">고1<br>공통수학2</td><td data-label="핵심 단원">도형의 방정식 — 평면좌표, 직선의 방정식, 원의 방정식, 도형의 이동<br>집합과 명제<br>함수와 그래프 — 함수, 유리함수와 무리함수</td><td data-label="이어지는 다음 단계">미적분Ⅰ(함수의 극한과 연속, 미분, 적분)</td></tr>
-</tbody></table></div>
-<div class="ebs-row"><span class="ebs-row-t">EBS 무료 강좌 · 중등</span>
-<a href="https://mid.ebs.co.kr/course/view?courseId=100005139" target="_blank" rel="noopener noreferrer nofollow">중학 뉴런 수학 1(상)</a>
-<a href="https://mid.ebs.co.kr/course/view?courseId=100007161" target="_blank" rel="noopener noreferrer nofollow">중학 뉴런 수학 2(하)</a>
+<article class="paper sheet rd-sheet" data-label="수학 로드맵 2 초2·초3">
+<div class="sheet-head"><div class="sh-title"><small>맘폼 · 수학 로드맵 (유아~수능)</small>수학 로드맵 ② 초2 · 초3</div><div class="sh-meta">날짜 ____년 __월 __일</div></div>
+<section class="stg" id="stage-3">
+<div class="stg-h"><span class="stg-n">3</span><h2 class="stg-name">초2</h2><span class="stg-age">초등 2학년</span></div>
+<p class="stg-goal"><span class="tag">목표</span>네 자리 수와 세 자리 덧셈·뺄셈, 곱셈구구(구구단)를 익히고 길이·시간·표와 그래프를 다룬다.</p>
+<div class="stg-grid">
+<div class="ar"><h3>수와 연산</h3><p>세 자리 수, 네 자리 수, 세 자리 덧셈·뺄셈</p></div>
+<div class="ar"><h3>곱셈</h3><p>곱셈구구(구구단)</p></div>
+<div class="ar"><h3>도형·측정</h3><p>여러 가지 도형, 길이(cm·m), 시각과 시간</p></div>
+<div class="ar"><h3>자료·규칙</h3><p>표와 그래프, 분류하기, 규칙 찾기</p></div>
 </div>
-<div class="ebs-row"><span class="ebs-row-t">EBS 무료 강좌 · 고등 공통</span>
-<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20240000723" target="_blank" rel="noopener noreferrer nofollow">올림포스 공통수학1</a>
-<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20240000724" target="_blank" rel="noopener noreferrer nofollow">올림포스 공통수학2</a>
+<div class="stg-mid">
+<div class="stg-box must"><h3 class="bl-h">꼭 챙길 3가지</h3><ol>
+<li><i>1</i><span>세 자리·네 자리 수</span></li>
+<li><i>2</i><span>곱셈구구(구구단)</span></li>
+<li><i>3</i><span>길이(cm·m)와 시각·시간</span></li>
+</ol></div>
+<div class="stg-box rt"><h3 class="bl-h">하루 루틴 <em>15분</em></h3><table><tbody><tr><th>5분</th><td>구구단 연습 2~9단</td></tr><tr><th>5분</th><td>받아올림 두 자리 연산</td></tr><tr><th>3분</th><td>길이·시각과 시간 문제</td></tr><tr><th>2분</th><td>표와 그래프·규칙 찾기</td></tr></tbody></table></div>
 </div>
-<h2 class="rd-h"><span>3</span>고등 선택 과목 — 일반·진로·융합 선택</h2>
-<div class="table-scroll"><table class="rd-table">
-<thead><tr><th>구분</th><th>과목</th><th>핵심 단원</th></tr></thead>
-<tbody>
-<tr><td class="rd-age">일반 선택</td><td data-label="과목">대수</td><td data-label="핵심 단원">지수함수와 로그함수, 삼각함수, 수열</td></tr>
-<tr><td class="rd-age">일반 선택</td><td data-label="과목">미적분Ⅰ</td><td data-label="핵심 단원">함수의 극한과 연속, 미분, 적분</td></tr>
-<tr><td class="rd-age">일반 선택</td><td data-label="과목">확률과 통계</td><td data-label="핵심 단원">경우의 수, 확률, 통계(확률분포·통계적 추정)</td></tr>
-<tr><td class="rd-age">진로 선택</td><td data-label="과목">기하</td><td data-label="핵심 단원">이차곡선, 평면벡터, 공간도형과 공간좌표</td></tr>
-<tr><td class="rd-age">진로 선택</td><td data-label="과목">미적분Ⅱ</td><td data-label="핵심 단원">수열의 극한, 미분법, 적분법</td></tr>
-<tr><td class="rd-age">진로 선택</td><td data-label="과목">경제 수학 · 인공지능 수학 · 직무 수학</td><td data-label="핵심 단원">실생활·진로 연계 수학</td></tr>
-<tr><td class="rd-age">융합 선택</td><td data-label="과목">수학과 문화 · 실용 통계 · 수학과제 탐구</td><td data-label="핵심 단원">주제 융합·탐구 활동</td></tr>
-</tbody></table></div>
-<div class="ebs-row"><span class="ebs-row-t">EBS 무료 강좌 · 선택 과목</span>
-<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20250000708" target="_blank" rel="noopener noreferrer nofollow">올림포스 대수</a>
-<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20250000709" target="_blank" rel="noopener noreferrer nofollow">올림포스 미적분Ⅰ</a>
-<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20250000710" target="_blank" rel="noopener noreferrer nofollow">올림포스 확률과 통계</a>
-<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20260000358" target="_blank" rel="noopener noreferrer nofollow">올림포스 기하</a>
-<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20260000357" target="_blank" rel="noopener noreferrer nofollow">올림포스 미적분Ⅱ</a>
+<div class="stg-lnk">
+<div class="lnk-row"><span class="lk-t">맘폼 추천 활동지</span><a class="b-mf" href="math-basic.html">기초 연산·수세기<span>받아올림 두 자리 연산</span></a><a class="b-mf" href="math-times.html">구구단 연습<span>2~9단</span></a></div>
+<div class="lnk-row"><span class="lk-t">EBS 무료 강좌</span><a class="b-ebs" href="https://primary.ebs.co.kr/course/series/list?seriesId=S00053" target="_blank" rel="noopener noreferrer nofollow">만점왕 (초1~6)</a><a class="b-ebs" href="https://primary.ebs.co.kr/course/series/list?seriesId=S00097" target="_blank" rel="noopener noreferrer nofollow">만점왕 연산 (Pre1~12단계)</a></div>
 </div>
-<p class="rm-foot">※ 2022 개정 교육과정(고등학교 2025년 1학년부터 적용) 기준. 학교마다 개설 과목과 이수 시기가 다를 수 있어요. EBS 중학 뉴런 수학은 1(상)~3(하) 6권(예비중1 포함), 고등 올림포스는 2022 개정 강좌예요.</p>
+</section>
+<section class="stg" id="stage-4">
+<div class="stg-h"><span class="stg-n">4</span><h2 class="stg-name">초3</h2><span class="stg-age">초등 3학년</span></div>
+<p class="stg-goal"><span class="tag">목표</span>두 자리×한 자리 곱셈과 나눗셈(몫과 나머지), 분수·소수를 익히고 도형·단위 감각을 넓힌다.</p>
+<div class="stg-grid">
+<div class="ar"><h3>곱셈·나눗셈</h3><p>곱셈(두 자리×한 자리), 나눗셈(몫과 나머지)</p></div>
+<div class="ar"><h3>분수·소수</h3><p>분수(분모가 같은 분수 비교), 소수</p></div>
+<div class="ar"><h3>도형</h3><p>원, 평면도형</p></div>
+<div class="ar"><h3>측정·그래프</h3><p>길이와 시간, 들이와 무게, 그림그래프</p></div>
+</div>
+<div class="stg-mid">
+<div class="stg-box must"><h3 class="bl-h">꼭 챙길 3가지</h3><ol>
+<li><i>1</i><span>두 자리×한 자리 곱셈</span></li>
+<li><i>2</i><span>나눗셈의 몫과 나머지</span></li>
+<li><i>3</i><span>분모가 같은 분수 비교</span></li>
+</ol></div>
+<div class="stg-box rt"><h3 class="bl-h">하루 루틴 <em>20분</em></h3><table><tbody><tr><th>5분</th><td>곱셈·나눗셈 연산</td></tr><tr><th>5분</th><td>분수 비교·소수</td></tr><tr><th>5분</th><td>도형·길이·시간·들이·무게</td></tr><tr><th>5분</th><td>그림그래프·오답 정리</td></tr></tbody></table></div>
+</div>
+<div class="stg-lnk">
+<div class="lnk-row"><span class="lk-t">맘폼 추천 활동지</span><a class="b-mf" href="math-basic.html">기초 연산·수세기<span>곱셈·나눗셈</span></a><a class="b-mf" href="math-fractions.html">분수·도형·단위<span>분수 비교·화폐·단위</span></a></div>
+<div class="lnk-row"><span class="lk-t">EBS 무료 강좌</span><a class="b-ebs" href="https://primary.ebs.co.kr/course/series/list?seriesId=S00053" target="_blank" rel="noopener noreferrer nofollow">만점왕 (초1~6)</a><a class="b-ebs" href="https://primary.ebs.co.kr/course/series/list?seriesId=S00097" target="_blank" rel="noopener noreferrer nofollow">만점왕 연산 (Pre1~12단계)</a></div>
+</div>
+</section>
+<div class="rd-pfoot"><span>맘폼 MOMFORM · 수학 로드맵 (유아~수능)</span><span class="pg"></span></div>
 </article>
-<article class="paper sheet rd-sheet rm-sheet" data-label="수학 로드맵 3 수능 범위·대수·미적분">
-<div class="sheet-head"><div class="sh-title"><small>맘폼 · 수학 로드맵 (유아~수능)</small>수학 로드맵 ③ 수능 출제 범위 · 대수·미적분Ⅰ</div><div class="sh-meta">날짜 ____년 __월 __일</div></div>
-<h2 class="rd-h"><span>4</span>수능 수학 출제 범위 — 2028학년도 개편 기준</h2>
-<div class="table-scroll"><table class="rd-table">
-<thead><tr><th>구분</th><th>시험 범위</th><th>문항·시간</th></tr></thead>
-<tbody>
-<tr><td class="rd-age">2028학년도<br>수능부터</td><td data-label="시험 범위"><b>대수 · 미적분Ⅰ · 확률과 통계</b> 세 과목 공통 응시(선택과목 폐지). 공통수학1·2 내용은 간접 출제 범위에 포함</td><td data-label="문항·시간"><b>30문항 · 100분</b><br>5지선다형 + 단답형 9문항(30%)</td></tr>
-<tr><td class="rd-age">2027학년도<br>수능까지</td><td data-label="시험 범위">공통 <b>수학Ⅰ · 수학Ⅱ</b> + 선택 1과목(<b>확률과 통계 / 미적분 / 기하</b> 중 택 1)</td><td data-label="문항·시간"><b>30문항 · 100분</b><br>단답형 9문항 포함</td></tr>
-</tbody></table></div>
-<p class="rm-tip"><b>정리</b> — 2026년 현재 고1(2025년 입학)부터 2022 개정 교육과정이 적용되어, 이 학생들이 치르는 2028학년도 수능 수학은 <b>대수, 미적분Ⅰ, 확률과 통계</b> 공통 응시예요. 그 전까지(2027학년도 수능까지)는 수학Ⅰ·수학Ⅱ 공통 + 선택 1과목 체제가 유지돼요.<br><b>EBS 수능 강좌</b> — 2026-12-31 기준 2028학년도 수능특강·수능완성은 아직 열리지 않았어요(2028 수능특강은 2027년 1월 오픈 예정). 지금 열려 있는 수능특강·수능완성은 2027학년도분이에요.</p>
-<div class="ebs-row"><span class="ebs-row-t">EBS 무료 강좌 · 수능</span>
-<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20260000608" target="_blank" rel="noopener noreferrer nofollow">2028 수능개념 대수</a>
-<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20260000610" target="_blank" rel="noopener noreferrer nofollow">2028 수능개념 미적분Ⅰ</a>
-<a href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20260000611" target="_blank" rel="noopener noreferrer nofollow">2028 수능개념 확률과 통계</a>
-<a href="https://www.ebsi.co.kr/ebs/pot/potg/retrieveSeriesSubjectList.ebs?seriesGrpId=PKG_0001&amp;seriesId=PRO_1966" target="_blank" rel="noopener noreferrer nofollow">2027 수능특강 (2027학년도)</a>
+<article class="paper sheet rd-sheet" data-label="수학 로드맵 3 초4·초5">
+<div class="sheet-head"><div class="sh-title"><small>맘폼 · 수학 로드맵 (유아~수능)</small>수학 로드맵 ③ 초4 · 초5</div><div class="sh-meta">날짜 ____년 __월 __일</div></div>
+<section class="stg" id="stage-5">
+<div class="stg-h"><span class="stg-n">5</span><h2 class="stg-name">초4</h2><span class="stg-age">초등 4학년</span></div>
+<p class="stg-goal"><span class="tag">목표</span>큰 수와 세 자리×두 자리 곱셈·나눗셈, 분수·소수의 덧셈·뺄셈을 익히고 각도·도형·그래프를 다룬다.</p>
+<div class="stg-grid">
+<div class="ar"><h3>수와 연산</h3><p>큰 수, 세 자리×두 자리 곱셈과 나눗셈</p></div>
+<div class="ar"><h3>분수·소수</h3><p>분수의 덧셈·뺄셈, 소수의 덧셈·뺄셈</p></div>
+<div class="ar"><h3>도형</h3><p>각도, 평면도형의 이동, 삼각형(이등변삼각형·정삼각형), 사각형, 다각형</p></div>
+<div class="ar"><h3>그래프·규칙</h3><p>막대그래프, 꺾은선그래프, 규칙 찾기</p></div>
 </div>
-<h2 class="rd-h"><span>5</span>수능 수학 — 단원별 핵심 개념·공식</h2>
-<div class="rm-sec"><h3>대수</h3>
-<div class="table-scroll"><table class="rd-table">
-<thead><tr><th>단원</th><th>핵심 개념 · 공식</th><th>출제 포인트</th></tr></thead>
-<tbody>
-<tr><td class="rd-age">지수함수와<br>로그함수</td><td data-label="핵심 개념 · 공식">지수법칙 a<sup>m</sup>·a<sup>n</sup>=a<sup>m+n</sup>, (a<sup>m</sup>)<sup>n</sup>=a<sup>mn</sup>, (ab)<sup>n</sup>=a<sup>n</sup>b<sup>n</sup><br>로그 log<sub>a</sub>b=c ⇔ a<sup>c</sup>=b, log<sub>a</sub>xy=log<sub>a</sub>x+log<sub>a</sub>y, log<sub>a</sub>x<sup>n</sup>=n·log<sub>a</sub>x, 밑의 변환 log<sub>a</sub>b=log<sub>c</sub>b/log<sub>c</sub>a</td><td data-label="출제 포인트">지수·로그 방정식과 부등식, 그래프의 대칭·역함수 관계</td></tr>
-<tr><td class="rd-age">삼각함수</td><td data-label="핵심 개념 · 공식">호도법 1라디안=180°/π, 사인·코사인·탄젠트의 뜻, 사인법칙 a/sin A=2R, 코사인법칙 a²=b²+c²-2bc·cos A, 삼각형의 넓이 ½bc·sin A</td><td data-label="출제 포인트">삼각함수 그래프의 주기·최댓값·최솟값, 삼각형의 변·각 구하기</td></tr>
-<tr><td class="rd-age">수열</td><td data-label="핵심 개념 · 공식">등차수열 a<sub>n</sub>=a+(n-1)d, S<sub>n</sub>=n{2a+(n-1)d}/2<br>등비수열 a<sub>n</sub>=ar<sup>n-1</sup>, S<sub>n</sub>=a(r<sup>n</sup>-1)/(r-1)<br>Σk=n(n+1)/2, Σk²=n(n+1)(2n+1)/6, Σk³={n(n+1)/2}², 수학적 귀납법</td><td data-label="출제 포인트">수열의 합·군수열·귀납법 증명</td></tr>
-</tbody></table></div></div>
-<div class="rm-sec"><h3>미적분Ⅰ</h3>
-<div class="table-scroll"><table class="rd-table">
-<thead><tr><th>단원</th><th>핵심 개념 · 공식</th><th>출제 포인트</th></tr></thead>
-<tbody>
-<tr><td class="rd-age">함수의 극한과<br>연속</td><td data-label="핵심 개념 · 공식">좌극한과 우극한이 같으면 극한값이 존재, 연속의 뜻(극한값=함숫값), 최대·최소 정리</td><td data-label="출제 포인트">극한값 계산, 불연속 판별, 연속 조건으로 상수 구하기</td></tr>
-<tr><td class="rd-age">미분</td><td data-label="핵심 개념 · 공식">미분계수 f′(a)=lim<sub>h→0</sub>{f(a+h)-f(a)}/h, 접선 y=f′(a)(x-a)+f(a)<br>f′의 부호로 증가·감소·극대·극소 판별, 구간의 양 끝값과 극값을 비교해 최대·최소 결정</td><td data-label="출제 포인트">접선의 방정식, 증감표·그래프 추론, 최대·최소 활용</td></tr>
-<tr><td class="rd-age">적분</td><td data-label="핵심 개념 · 공식">부정적분 ∫x<sup>n</sup>dx=x<sup>n+1</sup>/(n+1)+C (n≠-1), 정적분 ∫<sub>a</sub><sup>b</sup>f(x)dx<br>곡선과 x축 사이 넓이 ∫|f(x)|dx, 두 곡선 사이 넓이 ∫(위의 함수-아래의 함수)dx</td><td data-label="출제 포인트">정적분 계산과 성질, 넓이 구하기</td></tr>
-</tbody></table></div></div>
+<div class="stg-mid">
+<div class="stg-box must"><h3 class="bl-h">꼭 챙길 3가지</h3><ol>
+<li><i>1</i><span>세 자리×두 자리 곱셈과 나눗셈</span></li>
+<li><i>2</i><span>분수·소수 덧셈·뺄셈</span></li>
+<li><i>3</i><span>각도와 삼각형·사각형</span></li>
+</ol></div>
+<div class="stg-box rt"><h3 class="bl-h">하루 루틴 <em>20분</em></h3><table><tbody><tr><th>5분</th><td>세 자리×두 자리 곱셈·나눗셈</td></tr><tr><th>5분</th><td>분수·소수 덧셈뺄셈</td></tr><tr><th>5분</th><td>각도·도형의 이동·둘레와 넓이</td></tr><tr><th>5분</th><td>막대·꺾은선그래프 읽기</td></tr></tbody></table></div>
+</div>
+<div class="stg-lnk">
+<div class="lnk-row"><span class="lk-t">맘폼 추천 활동지</span><a class="b-mf" href="math-fractions.html">분수·도형·단위<span>동분모 덧셈뺄셈·소수·도형 둘레·넓이</span></a><a class="b-mf" href="math-times.html">구구단 연습</a></div>
+<div class="lnk-row"><span class="lk-t">EBS 무료 강좌</span><a class="b-ebs" href="https://primary.ebs.co.kr/course/series/list?seriesId=S00053" target="_blank" rel="noopener noreferrer nofollow">만점왕 (초1~6)</a><a class="b-ebs" href="https://primary.ebs.co.kr/course/series/list?seriesId=S00097" target="_blank" rel="noopener noreferrer nofollow">만점왕 연산 (Pre1~12단계)</a></div>
+</div>
+</section>
+<section class="stg" id="stage-6">
+<div class="stg-h"><span class="stg-n">6</span><h2 class="stg-name">초5</h2><span class="stg-age">초등 5학년</span></div>
+<p class="stg-goal"><span class="tag">목표</span>약수·배수와 약분·통분, 분수·소수의 곱셈을 익히고 다각형의 둘레·넓이와 입체도형을 다룬다.</p>
+<div class="stg-grid">
+<div class="ar"><h3>수와 연산</h3><p>자연수의 혼합계산, 약수와 배수, 수의 범위와 어림하기</p></div>
+<div class="ar"><h3>분수·소수</h3><p>약분과 통분, 분수의 덧셈·뺄셈, 분수의 곱셈, 소수의 곱셈</p></div>
+<div class="ar"><h3>도형</h3><p>다각형의 둘레와 넓이, 합동과 대칭, 직육면체와 정육면체</p></div>
+<div class="ar"><h3>규칙·자료</h3><p>규칙과 대응, 평균과 가능성</p></div>
+</div>
+<div class="stg-mid">
+<div class="stg-box must"><h3 class="bl-h">꼭 챙길 3가지</h3><ol>
+<li><i>1</i><span>약수·배수와 약분·통분</span></li>
+<li><i>2</i><span>분수·소수의 곱셈</span></li>
+<li><i>3</i><span>다각형의 둘레와 넓이</span></li>
+</ol></div>
+<div class="stg-box rt"><h3 class="bl-h">하루 루틴 <em>25분</em></h3><table><tbody><tr><th>5분</th><td>약수·배수·약분·통분</td></tr><tr><th>10분</th><td>분수·소수 곱셈 연산</td></tr><tr><th>5분</th><td>도형의 둘레·넓이</td></tr><tr><th>5분</th><td>평균과 가능성·오답 정리</td></tr></tbody></table></div>
+</div>
+<div class="stg-lnk">
+<div class="lnk-row"><span class="lk-t">맘폼 추천 활동지</span><a class="b-mf" href="math-fractions.html">분수·도형·단위<span>분수·소수·도형 둘레·넓이</span></a><a class="b-mf" href="math-basic.html">기초 연산·수세기<span>곱셈·나눗셈</span></a></div>
+<div class="lnk-row"><span class="lk-t">EBS 무료 강좌</span><a class="b-ebs" href="https://primary.ebs.co.kr/course/series/list?seriesId=S00053" target="_blank" rel="noopener noreferrer nofollow">만점왕 (초1~6)</a><a class="b-ebs" href="https://primary.ebs.co.kr/course/series/list?seriesId=S00097" target="_blank" rel="noopener noreferrer nofollow">만점왕 연산 (Pre1~12단계)</a></div>
+</div>
+</section>
+<div class="rd-pfoot"><span>맘폼 MOMFORM · 수학 로드맵 (유아~수능)</span><span class="pg"></span></div>
 </article>
-<article class="paper sheet rd-sheet rm-sheet" data-label="수학 로드맵 4 확률통계·공통수학">
-<div class="sheet-head"><div class="sh-title"><small>맘폼 · 수학 로드맵 (유아~수능)</small>수학 로드맵 ④ 확률과 통계 · 공통수학 핵심 공식</div><div class="sh-meta">날짜 ____년 __월 __일</div></div>
-<h2 class="rd-h"><span>6</span>수능 수학 — 단원별 핵심 개념·공식 (확률과 통계 · 공통수학)</h2>
-<div class="rm-sec"><h3>확률과 통계</h3>
-<div class="table-scroll"><table class="rd-table">
-<thead><tr><th>단원</th><th>핵심 개념 · 공식</th><th>출제 포인트</th></tr></thead>
-<tbody>
-<tr><td class="rd-age">경우의 수</td><td data-label="핵심 개념 · 공식">순열 nPr=n!/(n-r)!, 조합 nCr=n!/(r!(n-r)!), nCr=nC(n-r), 이항정리 (a+b)<sup>n</sup>=Σ nCk·a<sup>n-k</sup>b<sup>k</sup></td><td data-label="출제 포인트">여사건·간접 세기, 이항계수</td></tr>
-<tr><td class="rd-age">확률</td><td data-label="핵심 개념 · 공식">P(A<sup>c</sup>)=1-P(A), P(A∪B)=P(A)+P(B)-P(A∩B)<br>조건부확률 P(B|A)=P(A∩B)/P(A), 곱셈정리 P(A∩B)=P(A)P(B|A), 독립 P(A∩B)=P(A)P(B)</td><td data-label="출제 포인트">조건부확률, 독립·종속 판별</td></tr>
-<tr><td class="rd-age">통계</td><td data-label="핵심 개념 · 공식">이산확률분포의 기댓값 E(X)·분산 V(X), 이항분포 B(n,p)의 E=np·V=npq<br>정규분포 N(m,σ²)의 표준화 Z=(X-m)/σ, 표본평균의 평균 m·표준편차 σ/√n</td><td data-label="출제 포인트">이항분포·정규분포 확률, 표본평균·표본비율의 분포</td></tr>
-</tbody></table></div></div>
-<div class="rm-sec"><h3>공통수학 (간접 출제 범위)</h3>
-<div class="table-scroll"><table class="rd-table">
-<thead><tr><th>단원</th><th>핵심 개념 · 공식</th><th>출제 포인트</th></tr></thead>
-<tbody>
-<tr><td class="rd-age">공통수학1·2</td><td data-label="핵심 개념 · 공식">근의 공식 x={-b±√(b²-4ac)}/2a, 판별식 D=b²-4ac, 이차함수 y=a(x-p)²+q의 꼭짓점 (p,q)<br>두 점 사이의 거리, 원 (x-a)²+(y-b)²=r², 점과 직선 사이의 거리 |ax+by+c|/√(a²+b²)</td><td data-label="출제 포인트">이차방정식·이차함수, 도형의 방정식</td></tr>
-</tbody></table></div></div>
-<p class="rm-foot">※ 2028학년도 수능 출제 범위는 한국교육과정평가원 「2028학년도 대학수학능력시험 예시문항 안내」(2025. 4.) 기준이에요. 출제 범위·문항 수는 입시 제도에 따라 달라질 수 있으니 원서 접수 전 해당 연도 시행계획을 확인하세요. EBS 강좌 링크는 EBS 공식 무료 강좌 페이지(2026-12-31 HTTP 200 확인)이고, 단원명은 EBS 강의 목록만 인용했어요(교재 본문·문제 미포함).</p>
+<article class="paper sheet rd-sheet" data-label="수학 로드맵 4 초6·중1">
+<div class="sheet-head"><div class="sh-title"><small>맘폼 · 수학 로드맵 (유아~수능)</small>수학 로드맵 ④ 초6 · 중1</div><div class="sh-meta">날짜 ____년 __월 __일</div></div>
+<p class="rd-lead">중등은 학년별 단원을, 고등은 2022 개정 교육과정의 공통 과목(공통수학1·2, 2025년 고등학교 1학년부터 적용)을 정리했어요.</p>
+<section class="stg" id="stage-7">
+<div class="stg-h"><span class="stg-n">7</span><h2 class="stg-name">초6</h2><span class="stg-age">초등 6학년</span></div>
+<p class="stg-goal"><span class="tag">목표</span>분수·소수의 나눗셈과 비·비율, 비례식을 익히고 원·입체도형의 둘레·넓이·부피를 구한다.</p>
+<div class="stg-grid">
+<div class="ar"><h3>수와 연산</h3><p>분수의 나눗셈, 소수의 나눗셈</p></div>
+<div class="ar"><h3>비·비율</h3><p>비와 비율, 비례식과 비례배분</p></div>
+<div class="ar"><h3>도형</h3><p>원의 둘레와 넓이, 원기둥·원뿔·구, 각기둥과 각뿔, 공간과 입체, 직육면체의 부피와 겉넓이</p></div>
+<div class="ar"><h3>자료</h3><p>여러 가지 그래프</p></div>
+</div>
+<div class="stg-mid">
+<div class="stg-box must"><h3 class="bl-h">꼭 챙길 3가지</h3><ol>
+<li><i>1</i><span>분수·소수의 나눗셈</span></li>
+<li><i>2</i><span>비와 비율·비례식</span></li>
+<li><i>3</i><span>원의 둘레와 넓이</span></li>
+</ol></div>
+<div class="stg-box rt"><h3 class="bl-h">하루 루틴 <em>25분</em></h3><table><tbody><tr><th>5분</th><td>분수·소수 나눗셈</td></tr><tr><th>5분</th><td>비·비율·비례식</td></tr><tr><th>10분</th><td>원·입체도형 둘레·넓이·부피</td></tr><tr><th>5분</th><td>여러 가지 그래프·오답 정리</td></tr></tbody></table></div>
+</div>
+<p class="stg-next"><b>이어지는 다음 단계</b>중등 1학년으로 이어서</p>
+<div class="stg-lnk">
+<div class="lnk-row"><span class="lk-t">맘폼 추천 활동지</span><a class="b-mf" href="math-fractions.html">분수·도형·단위<span>분수·소수·도형·단위</span></a></div>
+<div class="lnk-row"><span class="lk-t">EBS 무료 강좌</span><a class="b-ebs" href="https://primary.ebs.co.kr/course/series/list?seriesId=S00053" target="_blank" rel="noopener noreferrer nofollow">만점왕 (초1~6)</a><a class="b-ebs" href="https://primary.ebs.co.kr/course/series/list?seriesId=S00097" target="_blank" rel="noopener noreferrer nofollow">만점왕 연산 (Pre1~12단계)</a></div>
+</div>
+</section>
+<p class="rd-foot">※ 2022 개정 초등 수학과 교육과정(EBS 만점왕 수학 2022 개정 강의 목록) 기준으로 정리한 학년별 큰 흐름이에요. 학년·학기 배치는 학교 교육과정 편성에 따라 조금 다를 수 있어요. EBS 만점왕 시리즈에서 학년·과목(수학)을 고르면 무료로 들을 수 있어요.</p>
+<section class="stg" id="stage-8">
+<div class="stg-h"><span class="stg-n">8</span><h2 class="stg-name">중1</h2><span class="stg-age">중등 1학년</span></div>
+<p class="stg-goal"><span class="tag">목표</span>소인수분해·정수와 유리수에서 일차방정식, 좌표평면과 그래프, 도형·통계까지 중등 수학의 출발점을 연다.</p>
+<div class="stg-grid">
+<div class="ar"><h3>① 수와 연산</h3><p>소인수분해, 정수와 유리수</p></div>
+<div class="ar"><h3>② 문자와 식</h3><p>문자의 사용과 식의 계산, 일차방정식</p></div>
+<div class="ar"><h3>③ 좌표평면과 그래프</h3><p>순서쌍과 좌표, 정비례와 반비례</p></div>
+<div class="ar"><h3>④ 도형</h3><p>기본도형, 작도와 합동, 평면도형, 입체도형의 겉넓이와 부피</p></div>
+<div class="ar"><h3>⑤ 통계</h3><p>자료의 정리와 해석</p></div>
+</div>
+<div class="stg-mid">
+<div class="stg-box must"><h3 class="bl-h">꼭 챙길 3가지</h3><ol>
+<li><i>1</i><span>소인수분해와 정수·유리수</span></li>
+<li><i>2</i><span>일차방정식</span></li>
+<li><i>3</i><span>정비례와 반비례</span></li>
+</ol></div>
+<div class="stg-box rt"><h3 class="bl-h">하루 루틴 <em>30분</em></h3><table><tbody><tr><th>10분</th><td>개념·공식 정리(중등 단원별 학습지)</td></tr><tr><th>10분</th><td>기본 문제 풀기</td></tr><tr><th>5분</th><td>응용 문제 1~2개</td></tr><tr><th>5분</th><td>오답 정리</td></tr></tbody></table></div>
+</div>
+<p class="stg-next"><b>이어지는 다음 단계</b>중2 일차함수·연립방정식 → 고등 공통수학1</p>
+<div class="stg-lnk">
+<div class="lnk-row"><span class="lk-t">맘폼 추천 활동지</span><a class="b-mf" href="math-mid.html">중등 수학 단원별 학습지</a></div>
+<div class="lnk-row"><span class="lk-t">EBS 무료 강좌</span><a class="b-ebs" href="https://mid.ebs.co.kr/course/view?courseId=100005139" target="_blank" rel="noopener noreferrer nofollow">중학 뉴런 수학 1(상)</a><a class="b-ebs" href="https://mid.ebs.co.kr/course/view?courseId=100007161" target="_blank" rel="noopener noreferrer nofollow">중학 뉴런 수학 2(하)</a></div>
+</div>
+</section>
+<div class="rd-pfoot"><span>맘폼 MOMFORM · 수학 로드맵 (유아~수능)</span><span class="pg"></span></div>
 </article>
-<article class="paper sheet rd-sheet rm-sheet" data-label="수학 로드맵 5 교재·학습지">
-<div class="sheet-head"><div class="sh-title"><small>맘폼 · 수학 로드맵 (유아~수능)</small>수학 로드맵 ⑤ 초등 교재 참고 · 맘폼 학습지</div><div class="sh-meta">날짜 ____년 __월 __일</div></div>
-<h2 class="rd-h"><span>7</span>초등 교재 참고 — 출판사 공식 안내 기준</h2>
-<div class="table-scroll"><table class="rd-table">
-<thead><tr><th>단계</th><th>함께 쓰면 좋은 교재</th><th>출판사 공식 대상</th></tr></thead>
-<tbody>
-<tr><td class="rd-age">유아</td><td data-label="함께 쓰면 좋은 교재">시매쓰 영재사고력수학 1031 키즈</td><td data-label="출판사 공식 대상">만 3~6세</td></tr>
-<tr><td class="rd-age">유아·예비 초등</td><td data-label="함께 쓰면 좋은 교재">시매쓰 유아수학, 상위권연산960</td><td data-label="출판사 공식 대상">유아수학 5~7세 · 상위권연산960 7세~초등 4</td></tr>
-<tr><td class="rd-age">예비 초등</td><td data-label="함께 쓰면 좋은 교재">시매쓰 상위권도형·측정·문제해결960, 기적의 계산법 1~2권</td><td data-label="출판사 공식 대상">7세·초등 1~4 · 초등 1~2학년</td></tr>
-<tr><td class="rd-age">초등 1~2</td><td data-label="함께 쓰면 좋은 교재">시매쓰 영재사고력수학 1031 Pre, 기적의 계산법 1~4권</td><td data-label="출판사 공식 대상">1031 Pre 초등 1학년 과정을 이수한 1~2학년</td></tr>
-<tr><td class="rd-age">초등 3~4</td><td data-label="함께 쓰면 좋은 교재">시매쓰 영재사고력수학 1031 입문·초급, 기적의 계산법 3~8권</td><td data-label="출판사 공식 대상">1031 초등 1~6 대상 시리즈</td></tr>
-<tr><td class="rd-age">초등 5~6</td><td data-label="함께 쓰면 좋은 교재">기적의 계산법 9~12권, 시매쓰 이것이 연산이다·도형이다, 1031 중급·고급</td><td data-label="출판사 공식 대상">초등 1~6</td></tr>
-<tr><td class="rd-age">예비 중등</td><td data-label="함께 쓰면 좋은 교재">시매쓰 빨라지고 강해지는 중등수학</td><td data-label="출판사 공식 대상">초등 고학년~중학생 개념 입문서</td></tr>
-</tbody></table></div>
-<p class="rm-tip"><b>교재 기준 안내</b> — 시매쓰(cmath.co.kr) 공식 안내: 1031 키즈 만3~6세 / 1031 초등 1~6 / 1031 Pre 초등 1학년 과정 이수 1~2학년 / 상위권연산960 7세~초등4 / 상위권도형·측정·문제해결960 7세·초등1~4 / 이것이 연산이다·도형이다 초등1~6 / 중등수학 초등 고학년~중학생. 기적의 계산법(길벗스쿨)은 공식 도서 안내 기준 학년 표기예요. 판본·판매처에 따라 다를 수 있어요.</p>
-<h2 class="rd-h"><span>8</span>맘폼 수학 학습지로 바로 연습하기</h2>
-<div class="table-scroll"><table class="rd-table">
-<thead><tr><th>학습지</th><th>무엇을 연습하나요</th><th>주소</th></tr></thead>
-<tbody>
-<tr><td class="rd-age">기초 연산·수세기</td><td data-label="무엇을 연습하나요">1~20 따라쓰기, 1~100 빈칸, 한 자리 덧셈·뺄셈, 받아올림 두 자리 연산, 두·세 자리 덧셈·뺄셈, 곱셈·나눗셈</td><td data-label="주소">math-basic.html</td></tr>
-<tr><td class="rd-age">구구단 연습</td><td data-label="무엇을 연습하나요">2~9단 구구단 24문제, 답 구하기·중간 수 맞히기, 눌러서 답 보는 구구단 놀이</td><td data-label="주소">math-times.html</td></tr>
-<tr><td class="rd-age">시계 보기</td><td data-label="무엇을 연습하나요">정각·30분·5분 단위 시계 8문제, 바늘 돌려 보는 체험 시계</td><td data-label="주소">math-clock.html</td></tr>
-<tr><td class="rd-age">분수·도형·단위</td><td data-label="무엇을 연습하나요">분수·소수 비교와 덧셈뺄셈, 도형의 둘레·넓이, 화폐·시간·길이·무게 단위</td><td data-label="주소">math-fractions.html</td></tr>
-<tr><td class="rd-age">중등 수학 단원별 학습지</td><td data-label="무엇을 연습하나요">중1~중3 18단원 — 단원마다 핵심 개념·공식 정리, 기본·응용 연습문제 145문항, 정답·간단 풀이</td><td data-label="주소">math-mid.html</td></tr>
-<tr><td class="rd-age">고등·수능 수학 단원별 학습지</td><td data-label="무엇을 연습하나요">공통수학1·2, 대수, 미적분Ⅰ, 확률과 통계 16단원 — 핵심 개념·공식, 연습문제 96문항, 정답·풀이</td><td data-label="주소">math-high.html</td></tr>
-</tbody></table></div>
+<article class="paper sheet rd-sheet" data-label="수학 로드맵 5 중2·중3">
+<div class="sheet-head"><div class="sh-title"><small>맘폼 · 수학 로드맵 (유아~수능)</small>수학 로드맵 ⑤ 중2 · 중3</div><div class="sh-meta">날짜 ____년 __월 __일</div></div>
+<section class="stg" id="stage-9">
+<div class="stg-h"><span class="stg-n">9</span><h2 class="stg-name">중2</h2><span class="stg-age">중등 2학년</span></div>
+<p class="stg-goal"><span class="tag">목표</span>일차부등식·연립일차방정식·일차함수를 익히고, 도형의 성질·닮음·피타고라스 정리와 확률로 넓힌다.</p>
+<div class="stg-grid">
+<div class="ar"><h3>수와 식</h3><p>유리수와 순환소수, 식의 계산, 일차부등식, 연립일차방정식</p></div>
+<div class="ar"><h3>함수</h3><p>일차함수와 그래프</p></div>
+<div class="ar"><h3>도형</h3><p>삼각형·사각형의 성질, 도형의 닮음과 닮음의 활용, 피타고라스 정리</p></div>
+<div class="ar"><h3>확률</h3><p>경우의 수와 확률(확률의 뜻·성질·계산)</p></div>
+</div>
+<div class="stg-mid">
+<div class="stg-box must"><h3 class="bl-h">꼭 챙길 3가지</h3><ol>
+<li><i>1</i><span>연립일차방정식</span></li>
+<li><i>2</i><span>일차함수와 그래프</span></li>
+<li><i>3</i><span>피타고라스 정리</span></li>
+</ol></div>
+<div class="stg-box rt"><h3 class="bl-h">하루 루틴 <em>35분</em></h3><table><tbody><tr><th>10분</th><td>개념·공식 정리</td></tr><tr><th>15분</th><td>기본·응용 문제 풀기</td></tr><tr><th>5분</th><td>도형(닮음·피타고라스)</td></tr><tr><th>5분</th><td>오답 정리</td></tr></tbody></table></div>
+</div>
+<p class="stg-next"><b>이어지는 다음 단계</b>중3 이차방정식·이차함수 → 고등 경우의 수·확률</p>
+<div class="stg-lnk">
+<div class="lnk-row"><span class="lk-t">맘폼 추천 활동지</span><a class="b-mf" href="math-mid.html">중등 수학 단원별 학습지</a></div>
+<div class="lnk-row"><span class="lk-t">EBS 무료 강좌</span><a class="b-ebs" href="https://mid.ebs.co.kr/course/view?courseId=100005139" target="_blank" rel="noopener noreferrer nofollow">중학 뉴런 수학 1(상)</a><a class="b-ebs" href="https://mid.ebs.co.kr/course/view?courseId=100007161" target="_blank" rel="noopener noreferrer nofollow">중학 뉴런 수학 2(하)</a></div>
+</div>
+</section>
+<section class="stg" id="stage-10">
+<div class="stg-h"><span class="stg-n">10</span><h2 class="stg-name">중3</h2><span class="stg-age">중등 3학년</span></div>
+<p class="stg-goal"><span class="tag">목표</span>제곱근·인수분해·이차방정식·이차함수를 익히고 삼각비·원의 성질·통계로 중등 수학을 마무리한다.</p>
+<div class="stg-grid">
+<div class="ar"><h3>수와 식</h3><p>제곱근과 실수, 다항식의 곱셈과 인수분해</p></div>
+<div class="ar"><h3>방정식·함수</h3><p>이차방정식, 이차함수</p></div>
+<div class="ar"><h3>도형</h3><p>삼각비, 원의 성질</p></div>
+<div class="ar"><h3>통계</h3><p>대푯값과 산포도, 산점도와 상관관계</p></div>
+</div>
+<div class="stg-mid">
+<div class="stg-box must"><h3 class="bl-h">꼭 챙길 3가지</h3><ol>
+<li><i>1</i><span>이차방정식</span></li>
+<li><i>2</i><span>이차함수</span></li>
+<li><i>3</i><span>삼각비</span></li>
+</ol></div>
+<div class="stg-box rt"><h3 class="bl-h">하루 루틴 <em>40분</em></h3><table><tbody><tr><th>10분</th><td>개념·공식 정리</td></tr><tr><th>20분</th><td>기본·응용 문제 풀기</td></tr><tr><th>5분</th><td>삼각비·원의 성질</td></tr><tr><th>5분</th><td>오답 정리</td></tr></tbody></table></div>
+</div>
+<p class="stg-next"><b>이어지는 다음 단계</b>고등 공통수학1·2 → 대수</p>
+<div class="stg-lnk">
+<div class="lnk-row"><span class="lk-t">맘폼 추천 활동지</span><a class="b-mf" href="math-mid.html">중등 수학 단원별 학습지</a></div>
+<div class="lnk-row"><span class="lk-t">EBS 무료 강좌</span><a class="b-ebs" href="https://mid.ebs.co.kr/course/view?courseId=100005139" target="_blank" rel="noopener noreferrer nofollow">중학 뉴런 수학 1(상)</a><a class="b-ebs" href="https://mid.ebs.co.kr/course/view?courseId=100007161" target="_blank" rel="noopener noreferrer nofollow">중학 뉴런 수학 2(하)</a></div>
+</div>
+</section>
+<div class="rd-pfoot"><span>맘폼 MOMFORM · 수학 로드맵 (유아~수능)</span><span class="pg"></span></div>
+</article>
+<article class="paper sheet rd-sheet" data-label="수학 로드맵 6 고등 공통수학">
+<div class="sheet-head"><div class="sh-title"><small>맘폼 · 수학 로드맵 (유아~수능)</small>수학 로드맵 ⑥ 고1 공통수학1 · 공통수학2</div><div class="sh-meta">날짜 ____년 __월 __일</div></div>
+<section class="stg" id="stage-11">
+<div class="stg-h"><span class="stg-n">11</span><h2 class="stg-name">고1 공통수학1</h2><span class="stg-age">2022 개정 교육과정</span></div>
+<p class="stg-goal"><span class="tag">목표</span>다항식·방정식과 부등식·경우의 수·행렬로 고등 공통수학1을 한 바퀴 정리한다.</p>
+<div class="stg-grid">
+<div class="ar"><h3>다항식</h3><p>다항식의 연산, 항등식과 나머지정리, 인수분해</p></div>
+<div class="ar"><h3>방정식과 부등식</h3><p>복소수와 이차방정식, 이차방정식과 이차함수, 여러 가지 방정식, 여러 가지 부등식</p></div>
+<div class="ar"><h3>경우의 수</h3><p>순열과 조합</p></div>
+<div class="ar"><h3>행렬</h3><p>행렬의 뜻과 연산</p></div>
+</div>
+<div class="stg-mid">
+<div class="stg-box must"><h3 class="bl-h">꼭 챙길 3가지</h3><ol>
+<li><i>1</i><span>항등식과 나머지정리·인수분해</span></li>
+<li><i>2</i><span>이차방정식과 이차함수</span></li>
+<li><i>3</i><span>순열과 조합</span></li>
+</ol></div>
+<div class="stg-box rt"><h3 class="bl-h">하루 루틴 <em>45분</em></h3><table><tbody><tr><th>10분</th><td>개념·공식 정리</td></tr><tr><th>20분</th><td>기본·응용 문제 풀기</td></tr><tr><th>10분</th><td>서술형 풀이</td></tr><tr><th>5분</th><td>오답 정리</td></tr></tbody></table></div>
+</div>
+<p class="stg-next"><b>이어지는 다음 단계</b>대수(지수·로그, 삼각함수, 수열)</p>
+<div class="stg-lnk">
+<div class="lnk-row"><span class="lk-t">맘폼 추천 활동지</span><a class="b-mf" href="math-high.html">고등·수능 수학 단원별 학습지</a></div>
+<div class="lnk-row"><span class="lk-t">EBS 무료 강좌</span><a class="b-ebs" href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20240000723" target="_blank" rel="noopener noreferrer nofollow">올림포스 공통수학1</a></div>
+</div>
+</section>
+<section class="stg" id="stage-12">
+<div class="stg-h"><span class="stg-n">12</span><h2 class="stg-name">고1 공통수학2</h2><span class="stg-age">2022 개정 교육과정</span></div>
+<p class="stg-goal"><span class="tag">목표</span>도형의 방정식, 집합과 명제, 함수와 그래프로 고등 공통수학2를 마무리한다.</p>
+<div class="stg-grid">
+<div class="ar"><h3>도형의 방정식</h3><p>평면좌표, 직선의 방정식, 원의 방정식, 도형의 이동</p></div>
+<div class="ar"><h3>집합과 명제</h3><p>집합과 명제</p></div>
+<div class="ar"><h3>함수와 그래프</h3><p>함수, 유리함수와 무리함수</p></div>
+</div>
+<div class="stg-mid">
+<div class="stg-box must"><h3 class="bl-h">꼭 챙길 3가지</h3><ol>
+<li><i>1</i><span>직선·원의 방정식</span></li>
+<li><i>2</i><span>집합과 명제</span></li>
+<li><i>3</i><span>유리함수와 무리함수</span></li>
+</ol></div>
+<div class="stg-box rt"><h3 class="bl-h">하루 루틴 <em>45분</em></h3><table><tbody><tr><th>10분</th><td>개념·공식 정리</td></tr><tr><th>20분</th><td>기본·응용 문제 풀기</td></tr><tr><th>10분</th><td>서술형 풀이</td></tr><tr><th>5분</th><td>오답 정리</td></tr></tbody></table></div>
+</div>
+<p class="stg-next"><b>이어지는 다음 단계</b>미적분Ⅰ(함수의 극한과 연속, 미분, 적분)</p>
+<div class="stg-lnk">
+<div class="lnk-row"><span class="lk-t">맘폼 추천 활동지</span><a class="b-mf" href="math-high.html">고등·수능 수학 단원별 학습지</a></div>
+<div class="lnk-row"><span class="lk-t">EBS 무료 강좌</span><a class="b-ebs" href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20240000724" target="_blank" rel="noopener noreferrer nofollow">올림포스 공통수학2</a></div>
+</div>
+</section>
+<div class="rd-pfoot"><span>맘폼 MOMFORM · 수학 로드맵 (유아~수능)</span><span class="pg"></span></div>
+</article>
+<article class="paper sheet rd-sheet" data-label="수학 로드맵 7 수능 범위·대수·미적분">
+<div class="sheet-head"><div class="sh-title"><small>맘폼 · 수학 로드맵 (유아~수능)</small>수학 로드맵 ⑦ 수능 출제 범위 · 대수 · 미적분Ⅰ 핵심 공식</div><div class="sh-meta">날짜 ____년 __월 __일</div></div>
+<h2 class="rd-h2" id="suneung">수능 수학 출제 범위 — 2028학년도 개편 기준</h2>
+<div class="rd-tbwrap"><table class="rd-tb rows"><colgroup><col style="width:15%"><col style="width:57%"><col style="width:28%"></colgroup><thead><tr><th>구분</th><th>시험 범위</th><th>문항·시간</th></tr></thead><tbody><tr><td class="k">2028학년도<br>수능부터</td><td><b>대수 · 미적분Ⅰ · 확률과 통계</b> 세 과목 공통 응시(선택과목 폐지). 공통수학1·2 내용은 간접 출제 범위에 포함</td><td><b>30문항 · 100분</b><br>5지선다형 + 단답형 9문항(30%)</td></tr><tr><td class="k">2027학년도<br>수능까지</td><td>공통 <b>수학Ⅰ · 수학Ⅱ</b> + 선택 1과목(<b>확률과 통계 / 미적분 / 기하</b> 중 택 1)</td><td><b>30문항 · 100분</b><br>단답형 9문항 포함</td></tr></tbody></table></div>
+<p class="rd-note"><b>정리</b> — 2026년 현재 고1(2025년 입학)부터 2022 개정 교육과정이 적용되어, 이 학생들이 치르는 2028학년도 수능 수학은 <b>대수, 미적분Ⅰ, 확률과 통계</b> 공통 응시예요. 그 전까지(2027학년도 수능까지)는 수학Ⅰ·수학Ⅱ 공통 + 선택 1과목 체제가 유지돼요.<br><b>EBS 수능 강좌</b> — 2026-12-31 기준 2028학년도 수능특강·수능완성은 아직 열리지 않았어요(2028 수능특강은 2027년 1월 오픈 예정). 지금 열려 있는 수능특강·수능완성은 2027학년도분이에요.</p>
+<div class="stg-lnk"><div class="lnk-row"><span class="lk-t">EBS 무료 강좌 · 수능</span><a class="b-ebs" href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20260000608" target="_blank" rel="noopener noreferrer nofollow">2028 수능개념 대수</a><a class="b-ebs" href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20260000610" target="_blank" rel="noopener noreferrer nofollow">2028 수능개념 미적분Ⅰ</a><a class="b-ebs" href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20260000611" target="_blank" rel="noopener noreferrer nofollow">2028 수능개념 확률과 통계</a><a class="b-ebs" href="https://www.ebsi.co.kr/ebs/pot/potg/retrieveSeriesSubjectList.ebs?seriesGrpId=PKG_0001&amp;seriesId=PRO_1966" target="_blank" rel="noopener noreferrer nofollow">2027 수능특강 (2027학년도)</a></div></div>
+<h2 class="rd-h2">수능 수학 — 단원별 핵심 개념·공식</h2>
+<h3 class="rd-h3">대수</h3>
+<div class="rd-tbwrap"><table class="rd-tb rows tight"><colgroup><col style="width:15%"><col style="width:58%"><col style="width:27%"></colgroup><thead><tr><th>단원</th><th>핵심 개념 · 공식</th><th>출제 포인트</th></tr></thead><tbody><tr><td class="k">지수함수와<br>로그함수</td><td>지수법칙 a<sup>m</sup>·a<sup>n</sup>=a<sup>m+n</sup>, (a<sup>m</sup>)<sup>n</sup>=a<sup>mn</sup>, (ab)<sup>n</sup>=a<sup>n</sup>b<sup>n</sup><br>로그 log<sub>a</sub>b=c ⇔ a<sup>c</sup>=b, log<sub>a</sub>xy=log<sub>a</sub>x+log<sub>a</sub>y, log<sub>a</sub>x<sup>n</sup>=n·log<sub>a</sub>x, 밑의 변환 log<sub>a</sub>b=log<sub>c</sub>b/log<sub>c</sub>a</td><td>지수·로그 방정식과 부등식, 그래프의 대칭·역함수 관계</td></tr><tr><td class="k">삼각함수</td><td>호도법 1라디안=180°/π, 사인·코사인·탄젠트의 뜻, 사인법칙 a/sin A=2R, 코사인법칙 a²=b²+c²-2bc·cos A, 삼각형의 넓이 ½bc·sin A</td><td>삼각함수 그래프의 주기·최댓값·최솟값, 삼각형의 변·각 구하기</td></tr><tr><td class="k">수열</td><td>등차수열 a<sub>n</sub>=a+(n-1)d, S<sub>n</sub>=n{2a+(n-1)d}/2<br>등비수열 a<sub>n</sub>=ar<sup>n-1</sup>, S<sub>n</sub>=a(r<sup>n</sup>-1)/(r-1)<br>Σk=n(n+1)/2, Σk²=n(n+1)(2n+1)/6, Σk³={n(n+1)/2}², 수학적 귀납법</td><td>수열의 합·군수열·귀납법 증명</td></tr></tbody></table></div>
+<h3 class="rd-h3">미적분Ⅰ</h3>
+<div class="rd-tbwrap"><table class="rd-tb rows tight"><colgroup><col style="width:15%"><col style="width:58%"><col style="width:27%"></colgroup><thead><tr><th>단원</th><th>핵심 개념 · 공식</th><th>출제 포인트</th></tr></thead><tbody><tr><td class="k">함수의 극한과<br>연속</td><td>좌극한과 우극한이 같으면 극한값이 존재, 연속의 뜻(극한값=함숫값), 최대·최소 정리</td><td>극한값 계산, 불연속 판별, 연속 조건으로 상수 구하기</td></tr><tr><td class="k">미분</td><td>미분계수 f′(a)=lim<sub>h→0</sub>{f(a+h)-f(a)}/h, 접선 y=f′(a)(x-a)+f(a)<br>f′의 부호로 증가·감소·극대·극소 판별, 구간의 양 끝값과 극값을 비교해 최대·최소 결정</td><td>접선의 방정식, 증감표·그래프 추론, 최대·최소 활용</td></tr><tr><td class="k">적분</td><td>부정적분 ∫x<sup>n</sup>dx=x<sup>n+1</sup>/(n+1)+C (n≠-1), 정적분 ∫<sub>a</sub><sup>b</sup>f(x)dx<br>곡선과 x축 사이 넓이 ∫|f(x)|dx, 두 곡선 사이 넓이 ∫(위의 함수-아래의 함수)dx</td><td>정적분 계산과 성질, 넓이 구하기</td></tr></tbody></table></div>
+<div class="rd-pfoot"><span>맘폼 MOMFORM · 수학 로드맵 (유아~수능)</span><span class="pg"></span></div>
+</article>
+<article class="paper sheet rd-sheet" data-label="수학 로드맵 8 확률통계·공통수학·선택과목">
+<div class="sheet-head"><div class="sh-title"><small>맘폼 · 수학 로드맵 (유아~수능)</small>수학 로드맵 ⑧ 확률과 통계 · 공통수학 핵심 공식 · 고등 선택 과목</div><div class="sh-meta">날짜 ____년 __월 __일</div></div>
+<h2 class="rd-h2" id="formula2">수능 수학 — 단원별 핵심 개념·공식 (확률과 통계 · 공통수학)</h2>
+<h3 class="rd-h3">확률과 통계</h3>
+<div class="rd-tbwrap"><table class="rd-tb rows tight"><colgroup><col style="width:15%"><col style="width:58%"><col style="width:27%"></colgroup><thead><tr><th>단원</th><th>핵심 개념 · 공식</th><th>출제 포인트</th></tr></thead><tbody><tr><td class="k">경우의 수</td><td>순열 nPr=n!/(n-r)!, 조합 nCr=n!/(r!(n-r)!), nCr=nC(n-r), 이항정리 (a+b)<sup>n</sup>=Σ nCk·a<sup>n-k</sup>b<sup>k</sup></td><td>여사건·간접 세기, 이항계수</td></tr><tr><td class="k">확률</td><td>P(A<sup>c</sup>)=1-P(A), P(A∪B)=P(A)+P(B)-P(A∩B)<br>조건부확률 P(B|A)=P(A∩B)/P(A), 곱셈정리 P(A∩B)=P(A)P(B|A), 독립 P(A∩B)=P(A)P(B)</td><td>조건부확률, 독립·종속 판별</td></tr><tr><td class="k">통계</td><td>이산확률분포의 기댓값 E(X)·분산 V(X), 이항분포 B(n,p)의 E=np·V=npq<br>정규분포 N(m,σ²)의 표준화 Z=(X-m)/σ, 표본평균의 평균 m·표준편차 σ/√n</td><td>이항분포·정규분포 확률, 표본평균·표본비율의 분포</td></tr></tbody></table></div>
+<h3 class="rd-h3">공통수학 (간접 출제 범위)</h3>
+<div class="rd-tbwrap"><table class="rd-tb rows tight"><colgroup><col style="width:15%"><col style="width:58%"><col style="width:27%"></colgroup><thead><tr><th>단원</th><th>핵심 개념 · 공식</th><th>출제 포인트</th></tr></thead><tbody><tr><td class="k">공통수학1·2</td><td>근의 공식 x={-b±√(b²-4ac)}/2a, 판별식 D=b²-4ac, 이차함수 y=a(x-p)²+q의 꼭짓점 (p,q)<br>두 점 사이의 거리, 원 (x-a)²+(y-b)²=r², 점과 직선 사이의 거리 |ax+by+c|/√(a²+b²)</td><td>이차방정식·이차함수, 도형의 방정식</td></tr></tbody></table></div>
+<p class="rd-foot">※ 2028학년도 수능 출제 범위는 한국교육과정평가원 「2028학년도 대학수학능력시험 예시문항 안내」(2025. 4.) 기준이에요. 출제 범위·문항 수는 입시 제도에 따라 달라질 수 있으니 원서 접수 전 해당 연도 시행계획을 확인하세요. EBS 강좌 링크는 EBS 공식 무료 강좌 페이지(2026-12-31 HTTP 200 확인)이고, 단원명은 EBS 강의 목록만 인용했어요(교재 본문·문제 미포함).</p>
+<h2 class="rd-h2" id="electives">고등 선택 과목 — 일반·진로·융합 선택</h2>
+<div class="rd-tbwrap"><table class="rd-tb rows tight"><colgroup><col style="width:17%"><col style="width:36%"><col style="width:47%"></colgroup><thead><tr><th>구분</th><th>과목</th><th>핵심 단원</th></tr></thead><tbody><tr><td class="k">일반 선택</td><td>대수</td><td>지수함수와 로그함수, 삼각함수, 수열</td></tr><tr><td class="k">일반 선택</td><td>미적분Ⅰ</td><td>함수의 극한과 연속, 미분, 적분</td></tr><tr><td class="k">일반 선택</td><td>확률과 통계</td><td>경우의 수, 확률, 통계(확률분포·통계적 추정)</td></tr><tr><td class="k">진로 선택</td><td>기하</td><td>이차곡선, 평면벡터, 공간도형과 공간좌표</td></tr><tr><td class="k">진로 선택</td><td>미적분Ⅱ</td><td>수열의 극한, 미분법, 적분법</td></tr><tr><td class="k">진로 선택</td><td>경제 수학 · 인공지능 수학 · 직무 수학</td><td>실생활·진로 연계 수학</td></tr><tr><td class="k">융합 선택</td><td>수학과 문화 · 실용 통계 · 수학과제 탐구</td><td>주제 융합·탐구 활동</td></tr></tbody></table></div>
+<div class="stg-lnk"><div class="lnk-row"><span class="lk-t">EBS 무료 강좌 · 선택 과목</span><a class="b-ebs" href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20250000708" target="_blank" rel="noopener noreferrer nofollow">올림포스 대수</a><a class="b-ebs" href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20250000709" target="_blank" rel="noopener noreferrer nofollow">올림포스 미적분Ⅰ</a><a class="b-ebs" href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20250000710" target="_blank" rel="noopener noreferrer nofollow">올림포스 확률과 통계</a><a class="b-ebs" href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20260000358" target="_blank" rel="noopener noreferrer nofollow">올림포스 기하</a><a class="b-ebs" href="https://www.ebsi.co.kr/ebs/lms/lmsx/retrieveSbjtDtl.ebs?courseId=S20260000357" target="_blank" rel="noopener noreferrer nofollow">올림포스 미적분Ⅱ</a></div></div>
+<p class="rd-foot">※ 2022 개정 교육과정(고등학교 2025년 1학년부터 적용) 기준. 학교마다 개설 과목과 이수 시기가 다를 수 있어요. EBS 중학 뉴런 수학은 1(상)~3(하) 6권(예비중1 포함), 고등 올림포스는 2022 개정 강좌예요.</p>
+<div class="rd-pfoot"><span>맘폼 MOMFORM · 수학 로드맵 (유아~수능)</span><span class="pg"></span></div>
+</article>
+<article class="paper sheet rd-sheet" data-label="수학 로드맵 9 교재·학습지">
+<div class="sheet-head"><div class="sh-title"><small>맘폼 · 수학 로드맵 (유아~수능)</small>수학 로드맵 ⑨ 초등 교재 참고 · 맘폼 수학 학습지</div><div class="sh-meta">날짜 ____년 __월 __일</div></div>
+<h2 class="rd-h2" id="books">초등 교재 참고 — 출판사 공식 안내 기준</h2>
+<div class="rd-tbwrap"><table class="rd-tb rows"><colgroup><col style="width:16%"><col style="width:48%"><col style="width:36%"></colgroup><thead><tr><th>단계</th><th>함께 쓰면 좋은 교재</th><th>출판사 공식 대상</th></tr></thead><tbody><tr><td class="k">유아</td><td>시매쓰 영재사고력수학 1031 키즈</td><td>만 3~6세</td></tr><tr><td class="k">유아·예비 초등</td><td>시매쓰 유아수학, 상위권연산960</td><td>유아수학 5~7세 · 상위권연산960 7세~초등 4</td></tr><tr><td class="k">예비 초등</td><td>시매쓰 상위권도형·측정·문제해결960, 기적의 계산법 1~2권</td><td>7세·초등 1~4 · 초등 1~2학년</td></tr><tr><td class="k">초등 1~2</td><td>시매쓰 영재사고력수학 1031 Pre, 기적의 계산법 1~4권</td><td>1031 Pre 초등 1학년 과정을 이수한 1~2학년</td></tr><tr><td class="k">초등 3~4</td><td>시매쓰 영재사고력수학 1031 입문·초급, 기적의 계산법 3~8권</td><td>1031 초등 1~6 대상 시리즈</td></tr><tr><td class="k">초등 5~6</td><td>기적의 계산법 9~12권, 시매쓰 이것이 연산이다·도형이다, 1031 중급·고급</td><td>초등 1~6</td></tr><tr><td class="k">예비 중등</td><td>시매쓰 빨라지고 강해지는 중등수학</td><td>초등 고학년~중학생 개념 입문서</td></tr></tbody></table></div>
+<p class="rd-note"><b>교재 기준 안내</b> — 시매쓰(cmath.co.kr) 공식 안내: 1031 키즈 만3~6세 / 1031 초등 1~6 / 1031 Pre 초등 1학년 과정 이수 1~2학년 / 상위권연산960 7세~초등4 / 상위권도형·측정·문제해결960 7세·초등1~4 / 이것이 연산이다·도형이다 초등1~6 / 중등수학 초등 고학년~중학생. 기적의 계산법(길벗스쿨)은 공식 도서 안내 기준 학년 표기예요. 판본·판매처에 따라 다를 수 있어요.</p>
+<h2 class="rd-h2">맘폼 수학 학습지로 바로 연습하기</h2>
+<div class="rd-tbwrap"><table class="rd-tb rows tight"><colgroup><col style="width:21%"><col style="width:54%"><col style="width:25%"></colgroup><thead><tr><th>학습지</th><th>무엇을 연습하나요</th><th>주소</th></tr></thead><tbody><tr><td class="k">기초 연산·수세기</td><td>1~20 따라쓰기, 1~100 빈칸, 한 자리 덧셈·뺄셈, 받아올림 두 자리 연산, 두·세 자리 덧셈·뺄셈, 곱셈·나눗셈</td><td><span class="file"><a href="math-basic.html">math-basic.html</a></span></td></tr><tr><td class="k">구구단 연습</td><td>2~9단 구구단 24문제, 답 구하기·중간 수 맞히기, 눌러서 답 보는 구구단 놀이</td><td><span class="file"><a href="math-times.html">math-times.html</a></span></td></tr><tr><td class="k">시계 보기</td><td>정각·30분·5분 단위 시계 8문제, 바늘 돌려 보는 체험 시계</td><td><span class="file"><a href="math-clock.html">math-clock.html</a></span></td></tr><tr><td class="k">분수·도형·단위</td><td>분수·소수 비교와 덧셈뺄셈, 도형의 둘레·넓이, 화폐·시간·길이·무게 단위</td><td><span class="file"><a href="math-fractions.html">math-fractions.html</a></span></td></tr><tr><td class="k">중등 수학 단원별 학습지</td><td>중1~중3 18단원 — 단원마다 핵심 개념·공식 정리, 기본·응용 연습문제 145문항, 정답·간단 풀이</td><td><span class="file"><a href="math-mid.html">math-mid.html</a></span></td></tr><tr><td class="k">고등·수능 수학 단원별 학습지</td><td>공통수학1·2, 대수, 미적분Ⅰ, 확률과 통계 16단원 — 핵심 개념·공식, 연습문제 96문항, 정답·풀이</td><td><span class="file"><a href="math-high.html">math-high.html</a></span></td></tr></tbody></table></div>
+<div class="rd-pfoot"><span>맘폼 MOMFORM · 수학 로드맵 (유아~수능)</span><span class="pg"></span></div>
 </article>
       </div>
     </div>
