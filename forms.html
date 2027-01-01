@@ -138,6 +138,14 @@
 /* 학년 화면 아래 참고·어휘 도구 — 교과 학습지와 구분되는 작은 목록 */
 .ref-tools { margin-top: 20px; }
 .ref-tools h2 .ref-n { margin-left: 4px; font-weight: 700; color: #9A9A9A; }
+
+/* 고3·수능 학년 화면 아래 실전 모의고사 강조 카드 */
+.related.me-hub-exam { margin-top: 16px; }
+.related.me-hub-exam a { display: block; background: #0A0A0A; border-color: #0A0A0A; color: #fff; padding: 12px 14px; }
+.related.me-hub-exam a:hover { border-color: #0A0A0A; }
+.related.me-hub-exam a b { display: block; font-size: 13.5px; font-weight: 800; letter-spacing: -.02em; color: #fff; }
+.related.me-hub-exam a span { display: block; margin-top: 3px; font-size: 11.5px; font-weight: 600; color: rgba(255, 255, 255, .74); }
+.related.me-hub-exam a span::after { content: "  →"; font-weight: 800; color: #fff; }
 </style>
 </head>
 <body>
@@ -213,6 +221,7 @@
             <a href="math-roadmap.html">수학 로드맵 (유아~수능)</a>
             <a href="math-mid.html">중등 수학 단원별 학습지</a>
             <a href="math-high.html">고등·수능 수학 단원별 학습지</a>
+            <a href="mock-exam-math.html">고등·수능 수학 실전 모의고사 1회</a>
             <a href="math-basic.html">기초 연산·수세기</a>
             <a href="math-times.html">구구단 연습</a>
             <a href="math-clock.html">시계 보기</a>
@@ -780,6 +789,13 @@
           </a>
         </div>
       </div>
+
+        <div class="related me-hub-exam no-print">
+          <h2>실전 모의고사</h2>
+          <div class="related-grid">
+            <a href="mock-exam-math.html"><b>고등·수능 수학 실전 모의고사 1회</b><span>30문항 · 100분 · 100점 — 수능 시험지 A4 2단 문제지 · 해설지 · 온라인 채점</span></a>
+          </div>
+        </div>
     </section>
     <!-- 3뎁스(또는 단일 분야): 해당 카드만 2열 그리드 -->
     <section id="depth2" class="depth-view" aria-label="분야별 서식·학습지" hidden>

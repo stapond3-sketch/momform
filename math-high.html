@@ -139,6 +139,13 @@
   #printArea .ms-sheet + .ms-sheet { break-before:page; page-break-before:always; }
   #printArea .ms-sheet .sheet-head { border-bottom-color:#222 !important; }
 }
+
+/* 실전 모의고사 바로가기 (2027-01-01) */
+.me-exam-top { display:block; margin-top:9px; padding:10px 12px 11px; border-radius:9px; background:#0A0A0A; color:#fff; text-decoration:none; -webkit-tap-highlight-color:transparent; }
+.me-exam-top b { display:block; font-size:13.5px; font-weight:800; letter-spacing:-.02em; color:#fff; }
+.me-exam-top span { display:block; margin-top:2px; font-size:11.5px; font-weight:600; color:rgba(255,255,255,.74); }
+.me-exam-top span::after { content:"  →"; font-weight:800; color:#fff; }
+.me-exam-top:active { transform:scale(.995); }
 </style>
 <link rel="stylesheet" href="assets/v1.css">
 </head>
@@ -215,6 +222,7 @@
             <a href="math-roadmap.html">수학 로드맵 (유아~수능)</a>
             <a href="math-mid.html">중등 수학 단원별 학습지</a>
             <a href="math-high.html">고등·수능 수학 단원별 학습지</a>
+            <a href="mock-exam-math.html">고등·수능 수학 실전 모의고사 1회</a>
             <a href="math-basic.html">기초 연산·수세기</a>
             <a href="math-times.html">구구단 연습</a>
             <a href="math-clock.html">시계 보기</a>
@@ -305,6 +313,7 @@
     <div class="tool-head no-print">
       <h1>고등·수능 수학 단원별 학습지</h1>
       <p>고1 공통수학1·2 · 고2 대수·미적분Ⅰ · 고3·수능 확률과 통계 16단원 — 단원마다 핵심 개념·공식 + 연습문제 96문항 + 정답·풀이. 2028 수능 공통 범위.</p>
+      <a class="me-exam-top" href="mock-exam-math.html"><b>고등·수능 수학 실전 모의고사 1회</b><span>30문항 · 100분 · 100점 — 수능 시험지 A4 2단 문제지 · 해설지 · 온라인 채점</span></a>
     </div>
 
     <div class="tabs grade-tabs no-print" id="gradeChips" role="group" aria-label="학년 선택">

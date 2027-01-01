@@ -730,6 +730,27 @@ if os.path.exists(ss_path):
             '%s · 권장 %s · %s' % (sg['cat'], sg['age'], w),
             ', '.join(['슈퍼심플송', 'Super Simple Songs', sg['t'], sg['cat'], sg['age']] + [x[0] for x in sg['w']]))
 
+# ---------- 17) 고등·수능 수학 실전 모의고사 1회 (mock-exam-math.html, 2027-01-01) ----------
+if os.path.exists('mock-exam-math.html'):
+    msrc = open('mock-exam-math.html', encoding='utf-8').read()
+    mmk = re.search(r'window\.ME_DATA = (\{.*?\});\n</script>', msrc, re.S)
+    if mmk:
+        md = json.loads(mmk.group(1).replace('<\\/', '</'))
+        qn = len(md['questions'])
+        mc = md.get('multiple_choice_count', 0); sa = md.get('short_answer_count', 0)
+        add('고등·수능 수학 실전 모의고사 1회 — 수능 시험지 A4 2단 문제지·해설지·온라인 채점', '학습지·색칠', 'mock-exam-math.html',
+            '2022 개정 교육과정 공통수학1·2·대수·미적분Ⅰ·확률과 통계 · %d문항(객관식 %d·단답형 %d) · 100분 · 100점 · 수능 시험지 형식 A4 인쇄' % (qn, mc, sa),
+            '고등 수학 모의고사, 수능 수학 모의고사, 실전 모의고사, 30문항 100분 100점, 수능 시험지, 모의고사 문제지, 모의고사 해설지, 공통수학1, 공통수학2, 대수, 미적분Ⅰ, 확률과 통계, 고3 수학')
+        add('모의고사 1회 시험지 보기 — 30문항 문제지 (A4 2단)', '학습지·색칠', 'mock-exam-math.html?tab=paper',
+            '제 2 교시 수학 영역 · 성명·수험번호·수험생 유의사항 · 2단 시험지 · 넉넉한 풀이 여백 · 30문항 100점',
+            '수능 시험지 양식, 모의고사 문제지, 2단 시험지, 수능 문제지, 모의고사 출력')
+        add('모의고사 1회 정답·해설지 — 빠른 정답표·전 문항 해설', '학습지·색칠', 'mock-exam-math.html?tab=answer',
+            '빠른 정답표 1~30번 · [정답]·핵심 개념·단계별 풀이·자주 틀리는 포인트 · 별책 A4 인쇄',
+            '모의고사 정답, 모의고사 해설지, 빠른 정답표, 수학 해설, 단계별 풀이, 자주 틀리는 포인트')
+        add('모의고사 1회 온라인 채점 — 점수·과목별 결과', '학습지·색칠', 'mock-exam-math.html?tab=grade',
+            '객관식 ①~⑤·단답형 정수 입력 · 자동 채점 · 100점 점수·과목별 정답·틀린 번호 해설 바로가기',
+            '온라인 채점, 모의고사 채점, 수학 채점, 자동 채점, 모의고사 점수')
+
 # ---------- 저장 ----------
 os.makedirs('assets/data', exist_ok=True)
 out = 'assets/data/search-index.json'
