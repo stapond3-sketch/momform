@@ -751,6 +751,27 @@ if os.path.exists('mock-exam-math.html'):
             '객관식 ①~⑤·단답형 정수 입력 · 자동 채점 · 100점 점수·과목별 정답·틀린 번호 해설 바로가기',
             '온라인 채점, 모의고사 채점, 수학 채점, 자동 채점, 모의고사 점수')
 
+# ---------- 18) 고등·수능 국어 실전 모의고사 1회 (mock-exam-korean.html, 2027-01-01) ----------
+if os.path.exists('mock-exam-korean.html'):
+    ksrc = open('mock-exam-korean.html', encoding='utf-8').read()
+    kmk = re.search(r'window\.ME_DATA = (\{.*?\});\n</script>', ksrc, re.S)
+    if kmk:
+        kd = json.loads(kmk.group(1).replace('<\\/', '</'))
+        kqn = len(kd['questions'])
+        kmc = kd.get('multiple_choice_count', 0)
+        add('고등·수능 국어 실전 모의고사 1회 — 수능 시험지 2단 문제지·해설지·온라인 채점', '학습지·색칠', 'mock-exam-korean.html',
+            '2022 개정 교육과정 공통과목(독서·문학)+선택과목 언어와 매체 · %d문항(객관식 %d) · 80분 · 100점 · 지문 10세트 · 수능 시험지 형식 A4 인쇄' % (kqn, kmc),
+            '고등 국어 모의고사, 수능 국어 모의고사, 실전 모의고사, 45문항 80분 100점, 수능 시험지, 모의고사 문제지, 모의고사 해설지, 독서, 문학, 언어와 매체, 문법, 매체, 고3 국어')
+        add('국어 모의고사 1회 시험지 보기 — 45문항 문제지 (A4 2단)', '학습지·색칠', 'mock-exam-korean.html?tab=paper',
+            '제 1 교시 국어 영역 · 성명·수험번호·수험생 유의사항 · 지문 10세트·보기 박스 · 2단 시험지 · 45문항 100점',
+            '수능 국어 시험지, 국어 모의고사 문제지, 2단 시험지, 수능 문제지, 모의고사 출력, 지문')
+        add('국어 모의고사 1회 정답·해설지 — 빠른 정답표·전 문항 해설·오답 풀이', '학습지·색칠', 'mock-exam-korean.html?tab=answer',
+            '빠른 정답표 1~45번 · [정답]·핵심 개념·지문 근거 인용·정답 해설·오답 풀이(4개 선택지)·자주 틀리는 포인트 · 별책 A4 인쇄',
+            '국어 모의고사 정답, 국어 해설지, 빠른 정답표, 오답 풀이, 지문 근거, 자주 틀리는 포인트')
+        add('국어 모의고사 1회 온라인 채점 — 점수·영역별 결과', '학습지·색칠', 'mock-exam-korean.html?tab=grade',
+            '1~45번 ①~⑤ 선택 · 자동 채점 · 100점 점수·독서/문학/문법/매체 영역별 집계·틀린 번호 해설 바로가기',
+            '온라인 채점, 모의고사 채점, 국어 채점, 자동 채점, 모의고사 점수, 영역별 성적')
+
 # ---------- 저장 ----------
 os.makedirs('assets/data', exist_ok=True)
 out = 'assets/data/search-index.json'
