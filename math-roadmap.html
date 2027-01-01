@@ -95,41 +95,28 @@
   gtag('config', 'G-1XYWM0FQEH');
 </script>
 <link rel="stylesheet" href="assets/v1.css">
-<link rel="stylesheet" href="assets/v1.css">
-<link rel="stylesheet" href="assets/v1.css">
-<link rel="stylesheet" href="assets/v1.css">
-<link rel="stylesheet" href="assets/v1.css">
-<link rel="stylesheet" href="assets/v1.css">
-<link rel="stylesheet" href="assets/v1.css">
 <style>
-/* ===== 맘폼 로드맵 3종 — 출판물(전자책) 스타일 (2027-01-02) ===== */
+/* ===== 맘폼 로드맵 3종 — 흑백 미니멀 (2027-01-02) ===== */
 .rdx{
-  --rd-bg:#FFFBF3; --rd-cream2:#FFF5E6; --rd-navy:#1B2A4A; --rd-navy2:#31456B;
-  --rd-ink:#26282E; --rd-muted:#6E6A64; --rd-line:#E8DCC8; --rd-line2:#D8C9AE;
-  --rd-acc:#D9823B; --rd-acc-d:#B5641F; --rd-acc-s:#FFF0DF; --rd-acc-l:#EFC79F; --rd-soft:#FBF3E4;
+  --rd-bg:#FFFFFF; --rd-cream2:#F8F9FA; --rd-navy:#111827; --rd-navy2:#374151;
+  --rd-ink:#111827; --rd-muted:#6B7280; --rd-line:#E5E7EB; --rd-line2:#D1D5DB;
+  --rd-acc:#111827; --rd-acc-d:#111827; --rd-acc-s:#FFFFFF; --rd-acc-l:#D1D5DB; --rd-soft:#F8F9FA;
   --rd-serif:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo","Batang","AppleMyungjo",Georgia,serif;
 }
 
-/* --- 화면: 단계 빠른 이동 칩 (흑백 라운드) --- */
+/* --- 화면: 단계 빠른 이동 칩 (맘폼 공통 .v1-chip 그대로 사용) --- */
 .rdx .rd-jump{ display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 2px; }
-.rdx .rd-jc{
-  display:inline-flex; align-items:center; min-height:30px; padding:5px 12px;
-  border:1px solid #0A0A0A; border-radius:999px; background:#fff; color:#0A0A0A;
-  font-size:12.5px; font-weight:700; line-height:1.2; letter-spacing:-.01em; text-decoration:none;
-  -webkit-tap-highlight-color:transparent; transition:background .12s ease, color .12s ease;
-}
-.rdx .rd-jc:hover{ background:#0A0A0A; color:#fff; }
-.rdx .rd-jc:active{ transform:scale(.98); }
+.rdx a.rd-jc{ text-decoration:none; -webkit-tap-highlight-color:transparent; }
 
-/* --- A4 시트(출판물 페이지) --- */
+/* --- A4 시트 (출판물 페이지) --- */
 .rdx .paper.rd-sheet{
   width:min(210mm, 100%);
   margin:0 auto;
-  background:var(--rd-bg);
+  background:#fff;
   color:var(--rd-ink);
   border:1px solid var(--rd-line2);
-  border-radius:5px;
-  box-shadow:0 2px 18px rgba(70,50,20,.10);
+  border-radius:4px;
+  box-shadow:0 1px 14px rgba(0,0,0,.06);
   padding:11mm 13mm 8mm;
   font-family:var(--font);
   font-size:9.0pt; line-height:1.5; letter-spacing:-.005em;
@@ -147,11 +134,11 @@
   break-inside:avoid;
 }
 .rdx .rd-sheet .sh-title{
-  font-family:var(--rd-serif); font-size:14.4pt; font-weight:700; color:var(--rd-navy);
+  font-family:var(--rd-serif); font-size:14.4pt; font-weight:700; color:#111827;
   line-height:1.25; letter-spacing:-.03em;
 }
 .rdx .rd-sheet .sh-title small{
-  display:block; font-family:var(--font); font-size:7.3pt; font-weight:700; color:var(--rd-acc-d);
+  display:block; font-family:var(--font); font-size:7.3pt; font-weight:700; color:var(--rd-muted);
   letter-spacing:.14em; margin-bottom:.8mm;
 }
 .rdx .rd-sheet .sh-meta{ font-size:8.4pt; color:var(--rd-muted); text-align:right; white-space:nowrap; padding-bottom:.8mm; }
@@ -162,30 +149,32 @@
   display:flex; justify-content:space-between; align-items:center; gap:4mm;
   font-size:6.7pt; color:var(--rd-muted); letter-spacing:.01em; line-height:1.35;
 }
-.rdx .rd-pfoot .pg{ font-family:var(--rd-serif); font-weight:700; color:var(--rd-navy); font-size:8.2pt; }
+.rdx .rd-pfoot .pg{ font-family:var(--rd-serif); font-weight:700; color:#111827; font-size:8.2pt; }
 .rdx #printArea{ counter-reset:rdpg 0; }
 .rdx .rd-sheet{ counter-increment:rdpg; }
 .rdx .rd-pfoot .pg::after{ content:counter(rdpg, decimal-leading-zero); }
 
 /* --- 단계 카드 --- */
 .rdx .stg{ break-inside:avoid; }
-.rdx .stg + .stg{ margin-top:2.1mm; padding-top:2.1mm; border-top:1px dashed var(--rd-line2); }
+.rdx .stg + .stg{ margin-top:2.1mm; padding-top:2.1mm; border-top:1px dashed var(--rd-line); }
 .rdx .stg-h{ display:flex; align-items:center; gap:2mm; flex-wrap:wrap; }
+/* 단계 번호: 동그라미 배지 대신 큰 숫자 타이포 01 · 02 */
 .rdx .stg-n{
-  display:inline-grid; place-items:center; width:6.6mm; height:6.6mm; border-radius:1.6mm;
-  background:var(--rd-navy); color:#FFF8EC; font-family:var(--rd-serif);
-  font-weight:700; font-size:9.8pt; line-height:1; flex:none; letter-spacing:0;
+  display:inline-block; flex:none; min-width:6.6mm;
+  font-family:var(--rd-serif); font-weight:700; font-size:17pt; line-height:1;
+  color:#111827; letter-spacing:-.03em; font-variant-numeric:tabular-nums;
+  background:none; border:0; border-radius:0; padding:0;
 }
 .rdx .stg-name{
-  margin:0; font-family:var(--rd-serif); font-size:13.2pt; font-weight:700; color:var(--rd-navy);
+  margin:0; font-family:var(--rd-serif); font-size:13.2pt; font-weight:700; color:#111827;
   line-height:1.2; letter-spacing:-.03em;
 }
 .rdx .stg-age{ font-size:8.3pt; font-weight:600; color:var(--rd-muted); line-height:1.4; }
 .rdx .stg-age.long{ flex-basis:100%; padding-left:8.6mm; margin-top:-.4mm; }
-.rdx .stg-goal{ margin:.8mm 0 1.15mm; color:var(--rd-navy); font-size:8.9pt; font-weight:600; line-height:1.42; }
+.rdx .stg-goal{ margin:.8mm 0 1.15mm; color:#111827; font-size:8.9pt; font-weight:600; line-height:1.42; }
 .rdx .stg-goal .tag{
-  display:inline-block; font-size:7.2pt; font-weight:700; color:#FFF8EC; background:var(--rd-acc);
-  border-radius:1mm; padding:.15mm 1.6mm; margin-right:1.6mm; vertical-align:1.5px; letter-spacing:.06em;
+  display:inline-block; font-size:7.2pt; font-weight:800; color:#fff; background:#111827;
+  border-radius:.8mm; padding:.15mm 1.6mm; margin-right:1.6mm; vertical-align:1.5px; letter-spacing:.06em;
 }
 
 /* 핵심 영역 2열 격자 */
@@ -195,35 +184,32 @@
   padding:1.1mm 2.1mm 1.2mm; break-inside:avoid; min-width:0;
 }
 .rdx .ar h3{
-  margin:0 0 .25mm; font-size:8.1pt; font-weight:800; color:var(--rd-navy); line-height:1.32;
-  display:flex; align-items:baseline; gap:1.2mm;
-}
-.rdx .ar h3::before{
-  content:""; width:1.25mm; height:1.25mm; border-radius:50%; background:var(--rd-acc);
-  flex:none; transform:translateY(-.25mm);
+  margin:0 0 .25mm; font-size:8.1pt; font-weight:800; color:#111827; line-height:1.32;
 }
 .rdx .ar p{ margin:0; font-size:8.15pt; line-height:1.37; color:var(--rd-ink); }
 .rdx .ar .ebs{
   display:inline; font-size:6.9pt; line-height:1.35; color:var(--rd-muted); white-space:normal;
 }
-.rdx .ar .ebs b{ color:var(--rd-acc-d); font-weight:700; }
+.rdx .ar .ebs b{ color:#111827; font-weight:700; }
 .rdx .stg-grid .ar:last-child:nth-child(odd){ grid-column:1 / -1; }
 
 /* 꼭 챙길 3가지 + 하루/주간 루틴표 */
 .rdx .stg-mid{ display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:1.4mm; margin-top:1.05mm; align-items:stretch; }
-.rdx .stg-box{ border:1px solid var(--rd-line); border-radius:1.6mm; padding:1mm 2.1mm 1.1mm; background:var(--rd-soft); break-inside:avoid; min-width:0; }
+.rdx .stg-box{ border:1px solid var(--rd-line); border-radius:1.6mm; padding:1mm 2.1mm 1.1mm; background:#F8F9FA; break-inside:avoid; min-width:0; }
 .rdx .stg-box.rt{ background:#fff; }
-.rdx .bl-h{ margin:0 0 .7mm; font-size:8.1pt; font-weight:800; color:var(--rd-navy); display:flex; align-items:center; gap:1.4mm; line-height:1.3; }
-.rdx .bl-h em{ font-style:normal; font-family:var(--rd-serif); color:var(--rd-acc-d); font-size:8.6pt; font-weight:700; margin-left:auto; letter-spacing:0; }
+.rdx .bl-h{ margin:0 0 .7mm; font-size:8.1pt; font-weight:800; color:#111827; display:flex; align-items:center; gap:1.4mm; line-height:1.3; }
+.rdx .bl-h em{ font-style:normal; font-family:var(--rd-serif); color:#111827; font-size:8.6pt; font-weight:700; margin-left:auto; letter-spacing:0; }
 .rdx .must ol{ list-style:none; margin:0; padding:0; display:grid; gap:.5mm; }
-.rdx .must li{ display:flex; gap:1.3mm; align-items:flex-start; font-size:8.15pt; line-height:1.38; color:var(--rd-ink); }
+.rdx .must li{ display:flex; gap:.6mm; align-items:flex-start; font-size:8.15pt; line-height:1.38; color:var(--rd-ink); }
+/* 꼭 챙길 3가지: 원형 배지 대신 텍스트 번호 1. 2. 3. */
 .rdx .must i{
-  flex:none; display:inline-grid; place-items:center; width:3.8mm; height:3.8mm; border-radius:50%;
-  background:var(--rd-acc); color:#fff; font-style:normal; font-weight:800; font-size:6.7pt; margin-top:.2mm;
+  flex:none; font-style:normal; font-weight:800; font-size:8.15pt; line-height:1.38;
+  color:#111827; padding:0; background:none; border-radius:0; letter-spacing:0;
 }
+.rdx .must i::after{ content:"."; }
 .rdx .rt table{ width:100%; border-collapse:collapse; }
 .rdx .rt th{
-  width:11.5mm; text-align:left; vertical-align:top; font-size:7.7pt; font-weight:800; color:var(--rd-acc-d);
+  width:11.5mm; text-align:left; vertical-align:top; font-size:7.7pt; font-weight:800; color:#111827;
   white-space:nowrap; padding:.35mm 1.5mm .35mm 0; border-bottom:1px dashed var(--rd-line);
 }
 .rdx .rt td{ font-size:8.15pt; line-height:1.36; padding:.3mm 0; border-bottom:1px dashed var(--rd-line); color:var(--rd-ink); vertical-align:top; }
@@ -232,86 +218,83 @@
 /* 이어지는 다음 단계 */
 .rdx .stg-next{
   margin:1mm 0 0; padding:.75mm 2.2mm; border:1px solid var(--rd-line);
-  border-left:1.2mm solid var(--rd-acc); border-radius:0 1.6mm 1.6mm 0;
-  background:var(--rd-cream2); font-size:8.2pt; color:#4d463c; line-height:1.45;
+  border-left:1.2mm solid #111827; border-radius:0;
+  background:#F8F9FA; font-size:8.2pt; color:#374151; line-height:1.45;
 }
-.rdx .stg-next b{ color:var(--rd-acc-d); font-weight:800; margin-right:1.5mm; }
+.rdx .stg-next b{ color:#111827; font-weight:800; margin-right:1.5mm; }
 
 /* 추천 활동 · 바로가기 버튼 */
 .rdx .stg-act{ display:flex; flex-wrap:wrap; align-items:center; gap:.7mm 1.1mm; margin-top:.85mm; }
 .rdx .lk-t{ font-size:7.5pt; font-weight:800; color:var(--rd-muted); margin-right:.6mm; letter-spacing:.02em; }
 .rdx .ach{
-  display:inline-block; border:1px solid var(--rd-line2); background:#fff; border-radius:999px;
-  padding:.05mm 2.1mm; font-size:7.6pt; font-weight:600; color:var(--rd-ink); line-height:1.5;
+  display:inline-block; border:1px solid var(--rd-line2); background:#fff; border-radius:1.2mm;
+  padding:.05mm 1.9mm; font-size:7.6pt; font-weight:600; color:#374151; line-height:1.5;
 }
 .rdx .stg-lnk{ margin-top:.8mm; display:grid; gap:.55mm; }
 .rdx .lnk-row{ display:flex; flex-wrap:wrap; align-items:center; gap:1mm 1.2mm; }
 .rdx .lnk-row .lk-t{ min-width:0; }
 .rdx a.b-mf{
-  display:inline-block; border:1px solid var(--rd-navy); background:#fff; color:var(--rd-navy);
+  display:inline-block; border:1px solid #111827; background:#fff; color:#111827;
   border-radius:1.2mm; padding:.05mm 2.1mm; font-size:7.8pt; font-weight:700; line-height:1.5; text-decoration:none;
 }
-.rdx a.b-mf:hover{ background:var(--rd-navy); color:#FFF8EC; }
+.rdx a.b-mf:hover{ background:#111827; color:#fff; }
 .rdx a.b-mf span{ font-weight:600; color:var(--rd-muted); margin-left:1.2mm; font-size:7.3pt; }
-.rdx a.b-mf:hover span{ color:#E8DCC8; }
+.rdx a.b-mf:hover span{ color:#D1D5DB; }
 .rdx a.b-ebs{
-  display:inline-block; border:1px solid var(--rd-acc-l); background:var(--rd-acc-s); color:var(--rd-acc-d);
+  display:inline-block; border:1px solid var(--rd-line2); background:#fff; color:#111827;
   border-radius:1.2mm; padding:.05mm 2.1mm; font-size:7.6pt; font-weight:700; line-height:1.5; text-decoration:none;
 }
-.rdx a.b-ebs:hover{ background:var(--rd-acc); border-color:var(--rd-acc); color:#fff; }
+.rdx a.b-ebs:hover{ background:#111827; border-color:#111827; color:#fff; }
 
 /* --- 안내 상자 · 본문 머리 --- */
-.rdx .rd-lead{ margin:0 0 2mm; font-size:8.6pt; line-height:1.5; color:var(--rd-navy2); }
+.rdx .rd-lead{ margin:0 0 2mm; font-size:8.6pt; line-height:1.5; color:#374151; }
 .rdx .rd-h2{
-  font-family:var(--rd-serif); font-size:12.6pt; color:var(--rd-navy); margin:0 0 1.5mm; font-weight:700;
+  font-family:var(--rd-serif); font-size:12.6pt; color:#111827; margin:0 0 1.5mm; font-weight:700;
   line-height:1.3; letter-spacing:-.02em; display:flex; align-items:center; gap:2mm;
 }
-.rdx .rd-h2::before{ content:""; width:1.5mm; height:4.6mm; background:var(--rd-acc); border-radius:.8mm; flex:none; }
+.rdx .rd-h2::before{ content:""; width:1.3mm; height:4.6mm; background:#111827; border-radius:0; flex:none; }
 .rdx .rd-h2 ~ .rd-h2, .rdx .rd-tbwrap + .rd-h2, .rdx .rd-note + .rd-h2, .rdx .lnk-row + .rd-h2{ margin-top:2.9mm; }
 .rdx .rd-h2 em{ font-style:normal; font-family:var(--font); font-size:8.2pt; font-weight:600; color:var(--rd-muted); }
-.rdx .rd-h3{ font-size:9.4pt; font-weight:800; color:var(--rd-navy); margin:1.8mm 0 1mm; display:flex; align-items:center; gap:1.3mm; line-height:1.35; }
-.rdx .rd-h3::before{ content:""; width:1.2mm; height:1.2mm; border-radius:50%; background:var(--rd-acc); flex:none; }
+.rdx .rd-h3{ font-size:9.4pt; font-weight:800; color:#111827; margin:1.8mm 0 1mm; line-height:1.35; }
 .rdx .rd-note{
-  margin:1.6mm 0 0; background:var(--rd-cream2); border:1px solid var(--rd-acc-l); border-left:1.2mm solid var(--rd-acc);
-  border-radius:0 1.6mm 1.6mm 0; padding:1.2mm 2.2mm; font-size:7.5pt; line-height:1.46; color:#52493d;
+  margin:1.6mm 0 0; background:#F8F9FA; border:1px solid var(--rd-line); border-left:1.2mm solid #111827;
+  border-radius:0; padding:1.2mm 2.2mm; font-size:7.5pt; line-height:1.46; color:#374151;
 }
-.rdx .rd-note b{ color:var(--rd-acc-d); }
+.rdx .rd-note b{ color:#111827; }
 .rdx .rd-foot{ margin:1.4mm 0 0; font-size:7.1pt; line-height:1.46; color:var(--rd-muted); }
 .rdx .rd-list{ margin:0; padding:0 0 0 4.2mm; font-size:8.4pt; line-height:1.5; color:var(--rd-ink); }
 .rdx .rd-list li{ margin:0 0 .8mm; }
-.rdx .rd-list li b{ color:var(--rd-navy); }
+.rdx .rd-list li b{ color:#111827; }
 .rdx .rd-p{ margin:0 0 1.2mm; font-size:8.5pt; line-height:1.5; color:var(--rd-ink); }
 
-/* --- 참고 표 (출판물 스타일) --- */
+/* --- 참고 표 (출판물 스타일 · 연회색 머리 + 검정 굵은 글씨) --- */
 .rdx .rd-tbwrap{ width:100%; max-width:100%; }
 .rdx table.rd-tb{ width:100%; border-collapse:collapse; font-size:8.25pt; line-height:1.45; table-layout:fixed; }
 .rdx table.rd-tb th{
-  background:var(--rd-navy); color:#FFF8EC; font-weight:700; padding:1.15mm 1.7mm;
+  background:#F3F4F6; color:#111827; font-weight:800; padding:1.15mm 1.7mm;
   text-align:left; font-size:7.95pt; line-height:1.38; letter-spacing:0;
+  border-top:1px solid #D1D5DB; border-bottom:1px solid #D1D5DB;
 }
-.rdx table.rd-tb th:first-child{ border-radius:1.4mm 0 0 0; }
-.rdx table.rd-tb th:last-child{ border-radius:0 1.4mm 0 0; }
 .rdx table.rd-tb td{ padding:1.1mm 1.7mm; border-bottom:1px solid var(--rd-line); vertical-align:top; }
-.rdx table.rd-tb tbody tr:nth-child(even) td{ background:#FFFDF8; }
-.rdx table.rd-tb td.k{ font-weight:700; color:var(--rd-navy); font-size:8.3pt; }
+.rdx table.rd-tb tbody tr:nth-child(even) td{ background:#F8F9FA; }
+.rdx table.rd-tb td.k{ font-weight:700; color:#111827; font-size:8.3pt; }
 .rdx table.rd-tb td.c{ text-align:center; }
-.rdx table.rd-tb.rows td:first-child{ font-weight:700; color:var(--rd-navy); }
+.rdx table.rd-tb.rows td:first-child{ font-weight:700; color:#111827; }
 .rdx table.rd-tb.tight td{ padding:.85mm 1.5mm; font-size:7.95pt; }
 .rdx table.rd-tb.tight th{ padding:.9mm 1.5mm; font-size:7.75pt; }
-.rdx table.rd-tb a{ color:var(--rd-acc-d); font-weight:700; text-decoration:underline; text-underline-offset:1.5px; }
-.rdx table.rd-tb .file{ font-size:7.8pt; color:var(--rd-acc-d); font-weight:700; overflow-wrap:anywhere; word-break:break-all; }
+.rdx table.rd-tb a{ color:#111827; font-weight:700; text-decoration:underline; text-underline-offset:1.5px; }
+.rdx table.rd-tb .file{ font-size:7.8pt; color:#374151; font-weight:700; overflow-wrap:anywhere; word-break:break-all; }
 .rdx table.rd-tb sup, .rdx table.rd-tb sub{ font-size:6.6pt; line-height:0; }
 
 /* --- 인쇄 --- */
 @media (max-width:640px){
   .rdx .rd-jump{ gap:5px; margin:8px 0 0; }
-  .rdx .rd-jc{ min-height:28px; padding:4px 10px; font-size:12px; }
   .rdx .paper.rd-sheet{ padding:7.5mm 5.5mm 7mm; font-size:10pt; border-radius:4px; }
   .rdx .rd-sheet .sh-title{ font-size:15.5px; }
   .rdx .rd-sheet .sh-title small{ font-size:8.6px; letter-spacing:.1em; }
   .rdx .rd-sheet .sh-meta{ font-size:9.6px; padding-bottom:1px; }
   .rdx .stg + .stg{ margin-top:13px; padding-top:13px; }
-  .rdx .stg-n{ width:22px; height:22px; border-radius:6px; font-size:11px; }
+  .rdx .stg-n{ min-width:22px; font-size:19px; letter-spacing:-.02em; }
   .rdx .stg-name{ font-size:15.5px; }
   .rdx .stg-age{ font-size:10.5px; }
   .rdx .stg-age.long{ padding-left:28px; }
@@ -326,8 +309,8 @@
   .rdx .stg-box{ padding:8px 10px 9px; border-radius:6px; }
   .rdx .bl-h{ font-size:11.5px; margin-bottom:4px; }
   .rdx .bl-h em{ font-size:11.5px; }
-  .rdx .must li{ font-size:11.3px; gap:6px; }
-  .rdx .must i{ width:17px; height:17px; font-size:10px; }
+  .rdx .must li{ font-size:11.3px; gap:3px; }
+  .rdx .must i{ font-size:11.3px; }
   .rdx .rt th{ width:44px; font-size:10.3px; padding:4px 6px 4px 0; }
   .rdx .rt td{ font-size:11.3px; padding:4px 0; line-height:1.5; }
   .rdx .stg-next{ font-size:10.5px; padding:5px 9px; margin-top:7px; }
@@ -361,13 +344,12 @@
     display:flex !important; flex-direction:column !important;
     width:100% !important; min-height:275mm !important; margin:0 !important; padding:0 !important;
     border:0 !important; border-radius:0 !important; box-shadow:none !important;
-    background:var(--rd-bg) !important;
+    background:#fff !important;
   }
   .rdx #printArea .paper.rd-sheet + .paper.rd-sheet{ break-before:page; page-break-before:always; }
   .rdx #printArea .stg, .rdx #printArea .ar, .rdx #printArea .stg-box, .rdx #printArea .rd-tbwrap{ break-inside:avoid; page-break-inside:avoid; }
   .rdx #printArea table.rd-tb tr{ break-inside:avoid; page-break-inside:avoid; }
 }
-
 </style>
 </head>
 <body>
@@ -536,7 +518,7 @@
     <nav class="breadcrumb no-print" aria-label="위치"><a href="index.html">홈</a> <span aria-hidden="true">›</span> <a href="forms.html">서식·학습지</a> <span aria-hidden="true">›</span> <a href="forms.html#math">수학</a> <span aria-hidden="true">›</span> <span>수학 로드맵</span></nav>
     <div class="tool-head no-print">
       <h1>수학 로드맵</h1>
-      <nav class="rd-jump" aria-label="단계 바로가기"><a class="rd-jc" href="#stage-1">유아</a><a class="rd-jc" href="#stage-2">초1</a><a class="rd-jc" href="#stage-3">초2</a><a class="rd-jc" href="#stage-4">초3</a><a class="rd-jc" href="#stage-5">초4</a><a class="rd-jc" href="#stage-6">초5</a><a class="rd-jc" href="#stage-7">초6</a><a class="rd-jc" href="#stage-8">중1</a><a class="rd-jc" href="#stage-9">중2</a><a class="rd-jc" href="#stage-10">중3</a><a class="rd-jc" href="#stage-11">공통수학1</a><a class="rd-jc" href="#stage-12">공통수학2</a><a class="rd-jc" href="#suneung">수능·공식</a><a class="rd-jc" href="#electives">선택 과목</a><a class="rd-jc" href="#books">교재·학습지</a></nav>
+      <nav class="rd-jump" aria-label="단계 바로가기"><a class="rd-jc v1-chip" href="#stage-1">유아</a><a class="rd-jc v1-chip" href="#stage-2">초1</a><a class="rd-jc v1-chip" href="#stage-3">초2</a><a class="rd-jc v1-chip" href="#stage-4">초3</a><a class="rd-jc v1-chip" href="#stage-5">초4</a><a class="rd-jc v1-chip" href="#stage-6">초5</a><a class="rd-jc v1-chip" href="#stage-7">초6</a><a class="rd-jc v1-chip" href="#stage-8">중1</a><a class="rd-jc v1-chip" href="#stage-9">중2</a><a class="rd-jc v1-chip" href="#stage-10">중3</a><a class="rd-jc v1-chip" href="#stage-11">공통수학1</a><a class="rd-jc v1-chip" href="#stage-12">공통수학2</a><a class="rd-jc v1-chip" href="#suneung">수능·공식</a><a class="rd-jc v1-chip" href="#electives">선택 과목</a><a class="rd-jc v1-chip" href="#books">교재·학습지</a></nav>
     </div>
 
     <div class="preview rm-preview">
@@ -549,7 +531,7 @@
 <div class="sheet-head"><div class="sh-title"><small>맘폼 · 수학 로드맵 (유아~수능)</small>수학 로드맵 ① 유아 · 초1</div><div class="sh-meta">날짜 ____년 __월 __일</div></div>
 <p class="rd-lead">아이 학년에 맞는 단원을 먼저 확인하고, 같은 이름의 맘폼 학습지로 바로 연습하세요. 학년별 묶음은 초등 수학 교육과정을 기준으로 정리했어요.</p>
 <section class="stg" id="stage-1">
-<div class="stg-h"><span class="stg-n">1</span><h2 class="stg-name">유아</h2><span class="stg-age">만 3~7세</span></div>
+<div class="stg-h"><span class="stg-n">01</span><h2 class="stg-name">유아</h2><span class="stg-age">만 3~7세</span></div>
 <p class="stg-goal"><span class="tag">목표</span>수 세기 1~20과 하나 더/하나 덜, 1~10 더하고 빼기를 놀이로 익힌다.</p>
 <div class="stg-grid">
 <div class="ar"><h3>수 세기</h3><p>수 세기 1~20과 수와 양의 짝짓기, 하나 더/하나 덜</p></div>
@@ -571,7 +553,7 @@
 </div>
 </section>
 <section class="stg" id="stage-2">
-<div class="stg-h"><span class="stg-n">2</span><h2 class="stg-name">초1</h2><span class="stg-age">초등 1학년</span></div>
+<div class="stg-h"><span class="stg-n">02</span><h2 class="stg-name">초1</h2><span class="stg-age">초등 1학년</span></div>
 <p class="stg-goal"><span class="tag">목표</span>100까지의 수와 한 자리 덧셈·뺄셈, 받아올림·내림이 있는 두 자리 계산으로 수 감각을 세운다.</p>
 <div class="stg-grid">
 <div class="ar"><h3>수</h3><p>9까지의 수, 50까지의 수, 100까지의 수</p></div>
@@ -597,7 +579,7 @@
 <article class="paper sheet rd-sheet" data-label="수학 로드맵 2 초2·초3">
 <div class="sheet-head"><div class="sh-title"><small>맘폼 · 수학 로드맵 (유아~수능)</small>수학 로드맵 ② 초2 · 초3</div><div class="sh-meta">날짜 ____년 __월 __일</div></div>
 <section class="stg" id="stage-3">
-<div class="stg-h"><span class="stg-n">3</span><h2 class="stg-name">초2</h2><span class="stg-age">초등 2학년</span></div>
+<div class="stg-h"><span class="stg-n">03</span><h2 class="stg-name">초2</h2><span class="stg-age">초등 2학년</span></div>
 <p class="stg-goal"><span class="tag">목표</span>네 자리 수와 세 자리 덧셈·뺄셈, 곱셈구구(구구단)를 익히고 길이·시간·표와 그래프를 다룬다.</p>
 <div class="stg-grid">
 <div class="ar"><h3>수와 연산</h3><p>세 자리 수, 네 자리 수, 세 자리 덧셈·뺄셈</p></div>
@@ -619,7 +601,7 @@
 </div>
 </section>
 <section class="stg" id="stage-4">
-<div class="stg-h"><span class="stg-n">4</span><h2 class="stg-name">초3</h2><span class="stg-age">초등 3학년</span></div>
+<div class="stg-h"><span class="stg-n">04</span><h2 class="stg-name">초3</h2><span class="stg-age">초등 3학년</span></div>
 <p class="stg-goal"><span class="tag">목표</span>두 자리×한 자리 곱셈과 나눗셈(몫과 나머지), 분수·소수를 익히고 도형·단위 감각을 넓힌다.</p>
 <div class="stg-grid">
 <div class="ar"><h3>곱셈·나눗셈</h3><p>곱셈(두 자리×한 자리), 나눗셈(몫과 나머지)</p></div>
@@ -645,7 +627,7 @@
 <article class="paper sheet rd-sheet" data-label="수학 로드맵 3 초4·초5">
 <div class="sheet-head"><div class="sh-title"><small>맘폼 · 수학 로드맵 (유아~수능)</small>수학 로드맵 ③ 초4 · 초5</div><div class="sh-meta">날짜 ____년 __월 __일</div></div>
 <section class="stg" id="stage-5">
-<div class="stg-h"><span class="stg-n">5</span><h2 class="stg-name">초4</h2><span class="stg-age">초등 4학년</span></div>
+<div class="stg-h"><span class="stg-n">05</span><h2 class="stg-name">초4</h2><span class="stg-age">초등 4학년</span></div>
 <p class="stg-goal"><span class="tag">목표</span>큰 수와 세 자리×두 자리 곱셈·나눗셈, 분수·소수의 덧셈·뺄셈을 익히고 각도·도형·그래프를 다룬다.</p>
 <div class="stg-grid">
 <div class="ar"><h3>수와 연산</h3><p>큰 수, 세 자리×두 자리 곱셈과 나눗셈</p></div>
@@ -667,7 +649,7 @@
 </div>
 </section>
 <section class="stg" id="stage-6">
-<div class="stg-h"><span class="stg-n">6</span><h2 class="stg-name">초5</h2><span class="stg-age">초등 5학년</span></div>
+<div class="stg-h"><span class="stg-n">06</span><h2 class="stg-name">초5</h2><span class="stg-age">초등 5학년</span></div>
 <p class="stg-goal"><span class="tag">목표</span>약수·배수와 약분·통분, 분수·소수의 곱셈을 익히고 다각형의 둘레·넓이와 입체도형을 다룬다.</p>
 <div class="stg-grid">
 <div class="ar"><h3>수와 연산</h3><p>자연수의 혼합계산, 약수와 배수, 수의 범위와 어림하기</p></div>
@@ -694,7 +676,7 @@
 <div class="sheet-head"><div class="sh-title"><small>맘폼 · 수학 로드맵 (유아~수능)</small>수학 로드맵 ④ 초6 · 중1</div><div class="sh-meta">날짜 ____년 __월 __일</div></div>
 <p class="rd-lead">중등은 학년별 단원을, 고등은 2022 개정 교육과정의 공통 과목(공통수학1·2, 2025년 고등학교 1학년부터 적용)을 정리했어요.</p>
 <section class="stg" id="stage-7">
-<div class="stg-h"><span class="stg-n">7</span><h2 class="stg-name">초6</h2><span class="stg-age">초등 6학년</span></div>
+<div class="stg-h"><span class="stg-n">07</span><h2 class="stg-name">초6</h2><span class="stg-age">초등 6학년</span></div>
 <p class="stg-goal"><span class="tag">목표</span>분수·소수의 나눗셈과 비·비율, 비례식을 익히고 원·입체도형의 둘레·넓이·부피를 구한다.</p>
 <div class="stg-grid">
 <div class="ar"><h3>수와 연산</h3><p>분수의 나눗셈, 소수의 나눗셈</p></div>
@@ -718,7 +700,7 @@
 </section>
 <p class="rd-foot">※ 2022 개정 초등 수학과 교육과정(EBS 만점왕 수학 2022 개정 강의 목록) 기준으로 정리한 학년별 큰 흐름이에요. 학년·학기 배치는 학교 교육과정 편성에 따라 조금 다를 수 있어요. EBS 만점왕 시리즈에서 학년·과목(수학)을 고르면 무료로 들을 수 있어요.</p>
 <section class="stg" id="stage-8">
-<div class="stg-h"><span class="stg-n">8</span><h2 class="stg-name">중1</h2><span class="stg-age">중등 1학년</span></div>
+<div class="stg-h"><span class="stg-n">08</span><h2 class="stg-name">중1</h2><span class="stg-age">중등 1학년</span></div>
 <p class="stg-goal"><span class="tag">목표</span>소인수분해·정수와 유리수에서 일차방정식, 좌표평면과 그래프, 도형·통계까지 중등 수학의 출발점을 연다.</p>
 <div class="stg-grid">
 <div class="ar"><h3>① 수와 연산</h3><p>소인수분해, 정수와 유리수</p></div>
@@ -746,7 +728,7 @@
 <article class="paper sheet rd-sheet" data-label="수학 로드맵 5 중2·중3">
 <div class="sheet-head"><div class="sh-title"><small>맘폼 · 수학 로드맵 (유아~수능)</small>수학 로드맵 ⑤ 중2 · 중3</div><div class="sh-meta">날짜 ____년 __월 __일</div></div>
 <section class="stg" id="stage-9">
-<div class="stg-h"><span class="stg-n">9</span><h2 class="stg-name">중2</h2><span class="stg-age">중등 2학년</span></div>
+<div class="stg-h"><span class="stg-n">09</span><h2 class="stg-name">중2</h2><span class="stg-age">중등 2학년</span></div>
 <p class="stg-goal"><span class="tag">목표</span>일차부등식·연립일차방정식·일차함수를 익히고, 도형의 성질·닮음·피타고라스 정리와 확률로 넓힌다.</p>
 <div class="stg-grid">
 <div class="ar"><h3>수와 식</h3><p>유리수와 순환소수, 식의 계산, 일차부등식, 연립일차방정식</p></div>
