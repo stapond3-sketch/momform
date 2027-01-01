@@ -69,7 +69,7 @@
       "name": "로드맵을 인쇄하거나 이미지로 저장할 수 있나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "각 장을 A4로 인쇄하거나 ‘🖼 PNG 저장’으로 고해상도 이미지로 저장할 수 있어요. 아이 이름을 넣으면 이름 칸에 함께 들어갑니다."
+        "text": "각 장을 A4로 인쇄하거나 ‘🖼 PNG 저장’으로 고해상도 이미지로 저장할 수 있어요."
       }
     }
   ]
@@ -150,14 +150,11 @@
 .rm-sec h3 { margin: 0 0 1.4mm; font-size: 10.5pt; font-weight: 800; }
 .rm-foot { margin-top: 2.6mm; font-size: 7.9pt; color: #666; line-height: 1.5; }
 .rm-top { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 12.5px; }
-.rm-top label { flex: none; font-weight: 800; color: var(--v1-muted, #757575); white-space: nowrap; }
-.rm-top input { flex: 1 1 auto; max-width: 190px; min-width: 0; padding: 5px 9px; font-size: 13px; border-radius: 6px; }
 .ebs-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1.4mm 1.6mm; margin: 2.6mm 0 0; }
 .ebs-row-t { font-size: 8.6pt; font-weight: 800; color: #555; margin-right: .4mm; }
 .ebs-row a { display: inline-block; border: 1px solid #bdbdbd; border-radius: 999px; padding: .2mm 2.6mm; font-size: 8.6pt; font-weight: 700; color: #222; line-height: 1.55; text-decoration: none; background: #fff; }
 @media screen and (max-width: 640px) {
   .rm-top { margin-bottom: 8px; }
-  .rm-top input { font-size: 16px; min-height: 36px; padding: 4px 9px; max-width: 168px; }
 }
 @media screen and (max-width: 640px) {
   .rm-lead { font-size: 10.5px; }
@@ -187,12 +184,12 @@
         <div class="nav-sub nav-mega nav-mega-learn" id="navStudy">
           <div class="nav-mega-col">
             <span class="nav-mega-title">생활·학교 서식</span>
-            <a href="exp.html">교외체험학습 신청서</a>
+            <a href="exp.html">체험학습 신청서</a>
             <a href="absent.html">결석계</a>
-            <a href="move.html">이사 체크리스트</a>
+            <a href="school-ready.html">입학 체크리스트</a>
             <a href="prep.html">입학 준비물</a>
-            <a href="school-ready.html">예비 초1 입학 전 체크리스트 29</a>
             <a href="promise-card.html">우리 집 약속표 · 마음 진정 카드</a>
+            <a href="move.html">이사 체크리스트</a>
           </div>
           <div class="nav-mega-col">
             <span class="nav-mega-title">국어</span>
@@ -340,8 +337,6 @@
     </div>
 
     <div class="rm-top no-print">
-      <label for="childName">아이 이름</label>
-      <input type="text" id="childName" placeholder="예: 하늘" autocomplete="off" maxlength="12">
       <button class="btn btn-primary" type="button" data-print>🖨 로드맵 인쇄 / PDF</button>
     </div>
 
@@ -352,7 +347,7 @@
         </div>
         <div id="printArea">
 <article class="paper sheet rd-sheet" data-label="영어 로드맵 1 유아·초등">
-<div class="sheet-head"><div class="sh-title"><small>맘폼 · 영어 로드맵 (유아~수능)</small>영어 로드맵 ① 유아 · 초등 1~6학년</div><div class="sh-meta">이름 <b class="sh-name">○○○</b><br>날짜 ____년 __월 __일</div></div>
+<div class="sheet-head"><div class="sh-title"><small>맘폼 · 영어 로드맵 (유아~수능)</small>영어 로드맵 ① 유아 · 초등 1~6학년</div><div class="sh-meta">날짜 ____년 __월 __일</div></div>
 <h2 class="rd-h"><span>1</span>유아 · 초등 1~6학년</h2>
 <p class="rm-lead">파닉스로 글자 소리를 익히고 → 낱말·사이트 워드 → 패턴 문장 → 짧은 문법·독해 순서로 올라가요. 학년에 맞는 단계를 골라 같은 이름의 맘폼 학습지로 바로 연습하세요.</p>
 <div class="table-scroll"><table class="rd-table">
@@ -373,7 +368,7 @@
 <p class="rm-foot">※ 초등 파닉스·문법 순서는 EBS 「Touch! 초등 영어 – 파닉스」(52강)와 「Step by Step 초등 영문법, 독해의 힘! LEVEL1~4」(초3~6) 강의 목록 순서를 따랐어요. 학년 배치는 학교·학원 편성에 따라 다를 수 있어요.</p>
 </article>
 <article class="paper sheet rd-sheet" data-label="영어 로드맵 2 중등·고등수능">
-<div class="sheet-head"><div class="sh-title"><small>맘폼 · 영어 로드맵 (유아~수능)</small>영어 로드맵 ② 중등 · 고등·수능</div><div class="sh-meta">이름 <b class="sh-name">○○○</b><br>날짜 ____년 __월 __일</div></div>
+<div class="sheet-head"><div class="sh-title"><small>맘폼 · 영어 로드맵 (유아~수능)</small>영어 로드맵 ② 중등 · 고등·수능</div><div class="sh-meta">날짜 ____년 __월 __일</div></div>
 <h2 class="rd-h"><span>2</span>중등 1~3학년 · 고등·수능 영어</h2>
 <p class="rm-lead">중등은 핵심 문법·독해·어휘를, 고등은 수능 영어의 구문·독해 유형·어휘·듣기를 정리했어요. 2022 개정 교육과정 고등 공통 과목은 공통영어1·2예요.</p>
 <div class="table-scroll"><table class="rd-table">
@@ -400,7 +395,7 @@
 <p class="rm-foot">※ 2022 개정 교육과정 고등 영어 공통 과목은 공통영어1·2이며, 일반 선택은 영어Ⅰ·영어Ⅱ·영어 독해와 작문 등이에요. 2028학년도 수능 영어는 영어Ⅰ·영어Ⅱ에서 출제돼요. UNIT·개념명은 EBS 중학 뉴런 영어(2022 개정)와 2028 수능개념 강의 목록 기준이에요.</p>
 </article>
 <article class="paper sheet rd-sheet" data-label="영어 로드맵 3 수능 영어 전략">
-<div class="sheet-head"><div class="sh-title"><small>맘폼 · 영어 로드맵 (유아~수능)</small>영어 로드맵 ③ 수능 영어 구성 · 독해 전략 · 어휘·듣기</div><div class="sh-meta">이름 <b class="sh-name">○○○</b><br>날짜 ____년 __월 __일</div></div>
+<div class="sheet-head"><div class="sh-title"><small>맘폼 · 영어 로드맵 (유아~수능)</small>영어 로드맵 ③ 수능 영어 구성 · 독해 전략 · 어휘·듣기</div><div class="sh-meta">날짜 ____년 __월 __일</div></div>
 <h2 class="rd-h"><span>3</span>수능 영어 — 영역 구성</h2>
 <div class="table-scroll"><table class="rd-table">
 <thead><tr><th>구분</th><th>내용</th><th>시간 · 배점</th></tr></thead>
@@ -447,7 +442,7 @@
 <p class="rm-foot">※ 2028학년도 수능 영어는 영어Ⅰ·영어Ⅱ에서 출제되고 45문항·70분, 듣기 17문항, 절대평가(10점 단위 1~9등급)가 유지돼요. 세부 시행계획은 한국교육과정평가원 공고를 확인하세요. EBS 강좌는 2026-12-31 기준 2028 수능개념과 2027학년도 수능특강까지 열려 있고, 2028학년도 수능특강은 2027년 1월 오픈 예정이에요. (2026-12-31 정리)</p>
 </article>
 <article class="paper sheet rd-sheet" data-label="영어 로드맵 4 학습지·팁">
-<div class="sheet-head"><div class="sh-title"><small>맘폼 · 영어 로드맵 (유아~수능)</small>영어 로드맵 ④ 맘폼 영어 학습지 · 단계별 팁</div><div class="sh-meta">이름 <b class="sh-name">○○○</b><br>날짜 ____년 __월 __일</div></div>
+<div class="sheet-head"><div class="sh-title"><small>맘폼 · 영어 로드맵 (유아~수능)</small>영어 로드맵 ④ 맘폼 영어 학습지 · 단계별 팁</div><div class="sh-meta">날짜 ____년 __월 __일</div></div>
 <h2 class="rd-h"><span>6</span>맘폼 영어 학습지로 바로 연습하기</h2>
 <div class="table-scroll"><table class="rd-table">
 <thead><tr><th>학습지</th><th>무엇을 연습하나요</th><th>주소</th></tr></thead>
@@ -510,16 +505,5 @@
 
 <script src="assets/app.js"></script>
 <script src="assets/v1.js"></script>
-<script>
-(function(){
-  var el = document.getElementById('childName');
-  if (!el) return;
-  function applyName(){
-    var name = (el.value || '').trim() || '○○○';
-    document.querySelectorAll('.sh-name').forEach(function(x){ x.textContent = name; });
-  }
-  el.addEventListener('input', applyName);
-})();
-</script>
 </body>
 </html>
