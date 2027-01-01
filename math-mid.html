@@ -46,6 +46,7 @@
 <style>
 /* ===== 중등·고등 수학 단원별 학습지 (math-mid.html · math-high.html) ===== */
 .ms-tabs { display:flex; flex-wrap:wrap; width:100%; margin:0 0 8px; gap:4px; }
+.ms-tabs[hidden] { display:none !important; }
 .ms-tabs .tab { flex:1 1 auto; justify-content:center; text-align:center; font-size:14px; padding:10px 9px; white-space:nowrap; }
 .ms-tabs[data-count="5"] .tab { flex:1 1 calc(33.333% - 4px); }
 .ms-summary { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 0 8px; padding:8px 11px; border:1px solid var(--line); border-radius:10px; background:var(--surface); font-size:12.5px; font-weight:700; color:var(--muted); line-height:1.4; }
@@ -64,9 +65,9 @@
 .ms-h3 { display:flex; align-items:baseline; gap:6px; margin:0 0 6px; font-size:12.5px; font-weight:800; color:#555; letter-spacing:.02em; }
 .ms-h3 small { font-size:11px; font-weight:700; color:#9A9A9A; }
 .ms-conc { margin-bottom:12px; }
-.ms-cgrid { display:grid; grid-template-columns:1fr; gap:6px; }
+.ms-cgrid { display:grid; grid-template-columns:1fr; gap:8px 18px; }
 @media (min-width:760px) { .ms-cgrid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
-.ms-cbox { border:1px solid var(--line); border-left:3px solid #0A0A0A; border-radius:8px; padding:8px 10px 9px; background:#FAFAFA; min-width:0; }
+.ms-cbox { border:0; border-top:1px solid var(--line-2); border-radius:0; padding:7px 2px 3px; background:transparent; min-width:0; }
 .ms-cbox h4 { margin:0 0 2px; font-size:12.5px; font-weight:800; color:#0A0A0A; }
 .ms-cbox ul { margin:0; padding:0 0 0 13px; }
 .ms-cbox li { font-size:12.5px; font-weight:600; line-height:1.52; color:#333; margin:1px 0; word-break:keep-all; }
@@ -165,12 +166,11 @@
             <span class="nav-mega-title">국어</span>
             <a href="korean-roadmap.html">국어 로드맵 (유아~수능)</a>
             <span class="nav-mega-note">유아 한글</span>
-            <a href="line-tracing.html">유아 선긋기 워크지 19장</a>
-            <a href="hangul.html?tab=cons">한글 자음 따라쓰기 (ㄱ~ㅎ)</a>
-            <a href="hangul.html?tab=vowel">한글 모음 따라쓰기 (ㅏ~ㅣ)</a>
-            <a href="hangul.html?tab=act">한글 놀이 활동지 40종</a>
-            <a href="hangul.html?tab=name">내 이름 따라쓰기</a>
-            <a href="hangul.html?tab=words">한글 기초 낱말 118개</a>
+            <a href="line-tracing.html">선긋기 활동지</a>
+            <a href="hangul.html?tab=name">이름 따라쓰기</a>
+            <a href="hangul.html?tab=cons">한글 자음모음</a>
+            <a href="hangul.html?tab=words">한글 낱말쓰기</a>
+            <a href="hangul.html?tab=act">한글 놀이 학습지</a>
             <span class="nav-mega-note">초등 국어</span>
             <a href="korean-words.html">한글 낱말 따라쓰기 800</a>
             <a href="korean-sentences.html">짧은 문장 따라쓰기 200</a>
@@ -300,11 +300,11 @@
 
 <main id="main" class="tool">
   <div class="wrap">
-    <nav class="breadcrumb no-print" aria-label="위치"><a href="index.html">홈</a> <span aria-hidden="true">›</span> <a href="forms.html">서식·학습지</a> <span aria-hidden="true">›</span> <a href="forms.html#math">수학</a> <span aria-hidden="true">›</span> <span>단원별 학습지</span></nav>
+    <nav class="breadcrumb no-print" aria-label="위치"><a href="index.html">홈</a> <span aria-hidden="true">›</span> <a href="forms.html">서식·학습지</a> <span aria-hidden="true">›</span> <a href="forms.html#math/mid">수학 · 중등</a> <span aria-hidden="true">›</span> <span id="crumbLast">단원별 학습지</span></nav>
 
     <div class="tool-head no-print">
-      <h1>중등 수학 단원별 학습지</h1>
-      <p>중1~중3 18단원 · 단원마다 핵심 개념·공식 정리 + 기본·응용 연습문제 145문항 + 정답·풀이. EBS 중학 뉴런 2022 개정 단원 순서.</p>
+      <h1 id="msH1">중등 수학 단원별 학습지</h1>
+      <p id="msSub">중1~중3 18단원 · 단원마다 핵심 개념·공식 정리 + 기본·응용 연습문제 145문항 + 정답·풀이. EBS 중학 뉴런 2022 개정 단원 순서.</p>
     </div>
 
     <div class="tabs ms-tabs no-print" id="msTabs" data-count="3" role="tablist" aria-label="학년 선택">
@@ -378,6 +378,13 @@ window.MS_DATA = {"subject":"mid","subjectName":"중등 수학","groups":[{"id":
   var elTabs = $('msTabs'), elMeta = $('msMeta'), elJump = $('msJump'), elUnits = $('msUnits'), elPrint = $('printArea'), elAll = $('msToggleAll');
   var state = { g: GROUPS[0].id, openAll: false };
   var opened = {};
+  /* 2027-01-02: ?grade=1|2|3 (또는 옛 ?g=m1~m3)로 들어오면 학년 단독 화면 — 중복 학년 탭을 숨긴다 */
+  var single = false;
+  var baseH1 = ($('msH1') ? $('msH1').textContent : '');
+  var baseSub = ($('msSub') ? $('msSub').textContent : '');
+  var baseCrumb = ($('crumbLast') ? $('crumbLast').textContent : '');
+  var baseTitle = document.title;
+  var SHORT = { ko: '국어', en: '영문법', mid: '수학' };
 
   function stats(g) {
     var n = 0, q = 0;
@@ -457,6 +464,20 @@ window.MS_DATA = {"subject":"mid","subjectName":"중등 수학","groups":[{"id":
       b.tabIndex = on ? 0 : -1;
     });
     elMeta.textContent = g.label + ' · ' + st.units + '단원 · ' + st.probs + '문제 · A4 ' + (st.units * 2) + '장';
+    if (single) {
+      var subj = SHORT[DATA.subject] || DATA.subjectName || '';
+      elTabs.hidden = true;
+      if ($('msH1')) $('msH1').textContent = g.label + ' ' + subj + ' 단원별 학습지';
+      if ($('msSub')) $('msSub').textContent = st.units + '단원 · ' + st.probs + '문제 · A4 ' + (st.units * 2) + '장 · 단원마다 핵심 개념 정리 + 자체 제작 연습문제 ' + st.probs + '문항 + 정답·해설';
+      if ($('crumbLast')) $('crumbLast').textContent = g.label;
+      document.title = g.label + ' ' + subj + ' 단원별 학습지 — ' + st.units + '단원 ' + st.probs + '문제 무료 인쇄 | 맘폼';
+    } else {
+      elTabs.hidden = false;
+      if ($('msH1')) $('msH1').textContent = baseH1;
+      if ($('msSub')) $('msSub').textContent = baseSub;
+      if ($('crumbLast')) $('crumbLast').textContent = baseCrumb;
+      document.title = baseTitle;
+    }
     var jh = '';
     g.units.forEach(function (u) { jh += '<a href="#unit-' + u.id + '"><b>' + esc(u.no) + '</b>' + esc(u.title) + '</a>'; });
     elJump.innerHTML = jh;
@@ -513,8 +534,8 @@ window.MS_DATA = {"subject":"mid","subjectName":"중등 수학","groups":[{"id":
     qg = qsearch.get('g') || '';
     qgrade = qsearch.get('grade') || '';
   } catch (e) {}
-  if (qg && groupById(qg)) state.g = qg;
-  if (/^[123]$/.test(qgrade) && groupById('m' + qgrade)) state.g = 'm' + qgrade;
+  if (qg && groupById(qg)) { state.g = qg; single = true; }
+  if (/^[123]$/.test(qgrade) && groupById('m' + qgrade)) { state.g = 'm' + qgrade; single = true; }
   render(false);
   if (/^#unit-/.test(location.hash)) {
     var tgt = document.getElementById(location.hash.slice(1));
