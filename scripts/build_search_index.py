@@ -71,7 +71,7 @@ PAGES = [
  ('heritage.html', '한국 문화유산 12종', '학습지·색칠'),
  ('heroes.html', '우리나라를 빛낸 100명의 위인들', '학습지·색칠'),
  ('countries.html', '세계 국기 196개국', '학습지·색칠'),
- ('origami.html', '종이접기·종이놀이 83종 — 단계별 접기 도해', '학습지·색칠'),
+ ('origami.html', '종이접기·종이놀이 85종 — 단계별 접기 도해', '학습지·색칠'),
  ('math-roadmap.html', '수학 로드맵 (유아~수능) — 유아·초등·중등·고등·수능 단원·핵심 공식', '학습지·색칠'),
  ('math-basic.html', '기초 연산·수세기 — 1~20 따라쓰기·1~100 빈칸·덧셈뺄셈·곱셈나눗셈', '학습지·색칠'),
  ('math-times.html', '구구단 연습 — 2~9단 구구단 학습지·눌러서 답 보기', '학습지·색칠'),
@@ -500,7 +500,7 @@ if os.path.exists('kids-news.html'):
             kw = ', '.join([a['title'], a['cat'], '어린이 기사', '배경지식', '문해력 퀴즈', '어린이 신문'] + [w[0] for w in a.get('words', [])])
             add(a['title'], '학습지·색칠', 'kids-news.html#article-' + a['id'], a['fact'], kw)
 
-# ---------- 7) 종이접기·종이놀이 74종 (origami.html#id) ----------
+# ---------- 7) 종이접기·종이놀이 85종 (origami.html#id) ----------
 if os.path.exists('origami.html'):
     osrc = open('origami.html', encoding='utf-8').read()
     om = re.search(r'window\.OG_DATA = (\[.*?\]);', osrc, re.S)
@@ -531,6 +531,10 @@ if os.path.exists('origami.html'):
                 kws += ['종이학 접기', '학 접기', '두루미 접기', '학접기 기본형']
             if d['id'] == 'starbox':
                 kws += ['별상자', '사각 상자 접기', '종이 상자', '상자 접기']
+            if d['id'] == 'princessdress':
+                kws += ['공주 드레스', '종이 드레스', '드레스 접기', '색종이 드레스', '인형 옷']
+            if d['id'] == 'cupballoon':
+                kws += ['종이컵 열기구', '풍선 열기구', '열기구 만들기', '풍선 놀이', '종이컵 만들기']
             desc = d['summary'] + ' ' + d['papers'] + ' · ' + str(len(d['steps'])) + '단계 · ' + d['time'] + '. ' + ' '.join(d['tips'][:1])
             add(d['name'] + ' 종이접기 도해', '학습지·색칠', 'origami.html#' + d['id'], desc, ', '.join(kws))
 
