@@ -404,6 +404,54 @@ if os.path.exists('sight-words.html'):
                 '%s [%s] · %s · %s' % (w['k'], w['r'], w['s'], lv['label'] + ' 사이트 워드'),
                 '%s, %s, 사이트 워드 220, Dolch Sight Words, 사이트 워드, %s' % (w['w'], w['k'], lv['label']))
 
+# ---------- 1-c4) 초3·4 과학 교과 어휘 64 (2027-01-01) ----------
+if os.path.exists('science-vocab.html'):
+    svsrc = open('science-vocab.html', encoding='utf-8').read()
+    svm = re.search(r'window\.SV34 = (\{.*?\});\n</script>', svsrc, re.S)
+    if svm:
+        svd = json.loads(svm.group(1))
+        svu = {u['no']: u for u in svd['units']}
+        svw = svd['items']
+        sv_sem = {}
+        for it in svw:
+            k = '%d-%d' % (it['g'], it['s'])
+            sv_sem.setdefault(k, []).append(it)
+        add('초3·4 과학 교과 어휘 64 — 한자어 훈음·OX 퀴즈·A4 워크지', '학습지·색칠', 'science-vocab.html',
+            '2022 개정 과학과 교육과정 초등 3~4학년 16단원 과학 어휘·한자어 64 · 3-1·3-2·4-1·4-2 학기별 16어휘 · 훈음 분해·쉬운 뜻·예문·짝 어휘·OX·한자 추리 퀴즈 · A4 한 장에 4어휘 워크지 16장 + 정답·해설',
+            '초등 과학 어휘, 과학 교과 어휘, 초3 과학 어휘, 초4 과학 어휘, 과학 한자어, 과학 용어, 한자 훈음, 2022 개정 과학, 과학 워크지, 과학 OX 퀴즈, 한자 추리 퀴즈, 초등 과학 학습지')
+        for k in ('3-1', '3-2', '4-1', '4-2'):
+            lst = sv_sem.get(k, [])
+            g, sm = k.split('-')
+            units_k = []
+            for it in lst:
+                nm = '%d단원 %s' % (it['u'], svu[it['u']]['name'])
+                if nm not in units_k:
+                    units_k.append(nm)
+            add('%s학년 %s학기 과학 교과 어휘 %d — %s' % (g, sm, len(lst), '·'.join(u.split(' ', 1)[1] for u in units_k)), '학습지·색칠',
+                'science-vocab.html?sem=' + k,
+                '%s학년 %s학기 · %d단원 %d어휘 · A4 워크지 %d장 + 정답 · %s' % (g, sm, len(units_k), len(lst), (len(lst) + 3) // 4, ', '.join(it['word'] for it in lst)),
+                ', '.join(['%s학년 %s학기 과학 어휘' % (g, sm), '과학 교과 어휘', '과학 한자어', '초등 과학 학습지'] + units_k + [it['word'] for it in lst]))
+        for g in ('3', '4'):
+            lst = [it for it in svw if str(it['g']) == g]
+            add('%s학년 과학 교과 어휘 %d — 8단원 한자어 훈음·OX 퀴즈' % (g, len(lst)), '학습지·색칠', 'science-vocab.html?grade=' + g,
+                '%s학년 8단원 %d어휘 · A4 워크지 %d장 + 정답·해설 · %s' % (g, len(lst), (len(lst) + 3) // 4, ', '.join(it['word'] for it in lst[:8])),
+                ', '.join(['%s학년 과학 어휘' % g, '과학 교과 어휘', '과학 한자어', '초등 과학 학습지'] + ['%s학년 %s학기 과학 어휘' % (it['g'], it['s']) for it in lst[:2]]))
+        for un in range(1, 17):
+            u = svu.get(un)
+            if not u:
+                continue
+            lst = [it for it in svw if it['u'] == un]
+            add('%d단원 %s — 과학 어휘 %d' % (un, u['name'], len(lst)), '학습지·색칠', 'science-vocab.html?unit=%d' % un,
+                '%d학년 %d학기 %d단원 · %s · A4 워크지 1장' % (u['g'], u['s'], un, ', '.join('%s(%s)' % (it['word'], it['hanja']) for it in lst)),
+                ', '.join([u['name'], '%d단원' % un, '%d학년 %d학기 과학' % (u['g'], u['s']), '과학 어휘', '과학 한자어'] + [it['word'] for it in lst]))
+        for it in svw:
+            u = svu[it['u']]
+            bd = ', '.join('%s(%s)' % (b['c'], b['l']) for b in it['bd'])
+            add('%s(%s) — 초3·4 과학 교과 어휘' % (it['word'], it['hanja']), '학습지·색칠',
+                'science-vocab.html?q=' + urllib.parse.quote(it['word']),
+                '%s · %s · %s · %d학년 %d학기 %d단원 %s' % (it['hanja'], bd, it['def'], it['g'], it['s'], it['u'], u['name']),
+                ', '.join([it['word'], it['hanja'], bd, u['name'], '과학 어휘', '과학 한자어', '초3·4 과학 교과 어휘']))
+
 # ---------- 1-d) 한국어 영상 추천 · 호기심 과학 Q&A (2026-12-30) ----------
 if os.path.exists('korean-videos.html'):
     kvsrc = open('korean-videos.html', encoding='utf-8').read()
