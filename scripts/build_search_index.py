@@ -371,6 +371,39 @@ if os.path.exists('english-videos.html'):
         '슈퍼 심플 송·코코멜론·핑크퐁·리틀 베이비 붐·블루이·페파 피그·넘버블록스·알파블록스 26편 등 37작품 워크지 220장',
         '영어 영상 연계 워크지, 작품별 워크지, 영어 워크지, 슈퍼심플송 워크지, 블리피 워크지, 블루이 워크지, 페파피그 워크지, 넘버블록스 워크지, 알파블록스 워크지, 코코멜론 워크지, 핑크퐁 워크지, 리틀베이비붐 워크지, 옥토넛 워크지, PAW 패트롤 워크지, 내셔널지오그래픽 워크지')
 
+# ---------- 1-c3) 사이트 워드 220 — Dolch Sight Words (2027-01-01) ----------
+if os.path.exists('sight-words.html'):
+    swsrc = open('sight-words.html', encoding='utf-8').read()
+    swm = re.search(r'window\.SW220 = (\{.*?\});\n</script>', swsrc, re.S)
+    if swm:
+        swd = json.loads(swm.group(1))
+        swlv = {l['id']: l for l in swd['levels']}
+        sww = swd['words']
+        swc = {}
+        for w in sww:
+            swc[w['lv']] = swc.get(w['lv'], 0) + 1
+        add('사이트 워드 220 — Dolch Sight Words 읽기·따라쓰기·예문 워크지', '학습지·색칠', 'sight-words.html',
+            'Dolch 220단어 5단계(Pre-K %d·K %d·1st %d·2nd %d·3rd %d) · A4 한 장에 4단어 · Read·Trace & Write·Make a Sentence·Check · 듣기' % (swc['pk'], swc['k'], swc['1'], swc['2'], swc['3']),
+            '사이트 워드, 사이트 워드 220, Dolch 220, Dolch Sight Words, 돌치 사이트 워드, 사이트 워드 학습지, 사이트 워드 따라쓰기, 사이트 워드 워크지, 영어 빈출 단어, 유아 영어 학습지, 초등 영어 학습지, 영어 따라쓰기, 영어 예문')
+        for lid in ('pk', 'k', '1', '2', '3'):
+            lv = swlv[lid]
+            lw = [w for w in sww if w['lv'] == lid]
+            add('사이트 워드 %s %d단어 — Dolch Sight Words 따라쓰기 워크지' % (lv['label'], len(lw)), '학습지·색칠',
+                'sight-words.html?level=' + lid,
+                '%s · %s · %d단어 · A4 %d장 · %s …' % (lv['ko'], lv['label'], len(lw), (len(lw) + 3) // 4, ', '.join(w['w'] for w in lw[:5])),
+                ', '.join(['사이트 워드 ' + lv['label'], 'Dolch ' + lv['label'], lv['ko'] + ' 사이트 워드', '사이트 워드 따라쓰기', '사이트 워드 워크지'] + [w['w'] for w in lw]))
+        for sid, stages, nm in (('toddler', ('pk', 'k'), '유아 Pre-K·K 92단어'), ('elem', ('1', '2', '3'), '초등 1st~3rd 128단어')):
+            n = sum(swc[x] for x in stages)
+            add('사이트 워드 %s — Dolch Sight Words 따라쓰기' % nm, '학습지·색칠', 'sight-words.html?stage=' + sid,
+                '%s · A4 %d장 · 읽기·따라쓰기·예문·체크 · 듣기' % (nm, (n + 3) // 4),
+                ', '.join([nm, '사이트 워드', 'Dolch Sight Words', '사이트 워드 따라쓰기', '유아 사이트 워드' if sid == 'toddler' else '초등 사이트 워드']))
+        for w in sww:
+            lv = swlv[w['lv']]
+            add('%s — %s (사이트 워드 220 · %s)' % (w['w'], w['k'], lv['label']), '학습지·색칠',
+                'sight-words.html?q=' + urllib.parse.quote(w['w']),
+                '%s [%s] · %s · %s' % (w['k'], w['r'], w['s'], lv['label'] + ' 사이트 워드'),
+                '%s, %s, 사이트 워드 220, Dolch Sight Words, 사이트 워드, %s' % (w['w'], w['k'], lv['label']))
+
 # ---------- 1-d) 한국어 영상 추천 · 호기심 과학 Q&A (2026-12-30) ----------
 if os.path.exists('korean-videos.html'):
     kvsrc = open('korean-videos.html', encoding='utf-8').read()
