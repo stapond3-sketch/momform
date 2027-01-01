@@ -388,7 +388,6 @@
 .vid-card:active { transform: scale(.99); }
 .vid-card:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .vid-thumb { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: var(--bg-soft); border-radius: 0; }
-.vid-thumb-img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .vid-top { position: absolute; left: 8px; top: 8px; right: 8px; z-index: 2; display: flex; flex-wrap: wrap; gap: 4px; pointer-events: none; }
 .vid-badge {
   display: inline-flex; align-items: center; font-size: 11px; font-weight: 800; line-height: 1.45;
@@ -492,6 +491,41 @@ body.v1-on .vid-card .vid-desc { font-size: 10.6px; line-height: 1.45; }
 .al-link a::after { content:"↗"; font-size:10.5px; font-weight:800; }
 .al-link a:active { background:#F1F1F1; }
 @media (min-width:720px) { .al-link a { font-size:12.2px; } }
+
+/* ===== 2027-01-01 — YouTube 썸네일 파일 36장 삭제 후 맘폼 자체 타일 =====
+   썸네일 자리에 연령 색톤 · 인라인 SVG 테마 아이콘 · 시리즈명 · YouTube 배지, 연령 배지는 기존 vid-top 그대로 */
+.vid-thumb.vid-tile { position: relative; display: flex; align-items: center; justify-content: center; }
+.vid-tile .vt-in { display: flex; align-items: center; gap: 7px; max-width: 100%; min-width: 0; padding: 20px 9px 15px; }
+.vid-tile .vt-ico { flex: 0 0 auto; display: inline-flex; width: 26px; height: 26px; }
+.vid-tile .vt-ico svg { width: 100%; height: 100%; display: block; }
+.vid-tile .vt-txt { display: flex; flex-direction: column; min-width: 0; gap: 1px; text-align: left; }
+.vid-tile .vt-name { font-size: 12.4px; font-weight: 800; line-height: 1.28; letter-spacing: -.03em; color: #0A0A0A; word-break: keep-all;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.vid-tile .vt-en { font-size: 9.4px; font-weight: 700; line-height: 1.3; color: #444; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vid-tile .vt-yt { position: absolute; right: 6px; bottom: 6px; display: inline-flex; align-items: center; gap: 2px; font-size: 8.6px; font-weight: 800; letter-spacing: -.01em;
+  line-height: 1.4; padding: 1px 6px 1px 5px; border-radius: 999px; background: rgba(255, 255, 255, .84); color: inherit; }
+.vid-tile .vt-yt svg { width: 7px; height: 7px; display: block; }
+.vt-intro { background: radial-gradient(120% 120% at 0% 0%, #F2FAF5 0%, #E0F0E7 100%); color: #16704F; }
+.vt-basic { background: radial-gradient(120% 120% at 0% 0%, #F1F4FB 0%, #DFE6F6 100%); color: #2C4E8A; }
+.vt-mid { background: radial-gradient(120% 120% at 0% 0%, #FDF7EA 0%, #F7EBD2 100%); color: #7A4B12; }
+.vt-elem { background: radial-gradient(120% 120% at 0% 0%, #FDEEF3 0%, #F9DFE9 100%); color: #9B2C53; }
+/* 상세 모달 상단 — 같은 타일을 크게 */
+#vidModal .vdm-thumb.vid-tile { display: flex; align-items: center; justify-content: center; }
+#vidModal .vdm-thumb.vt-intro { background: radial-gradient(120% 120% at 0% 0%, #F2FAF5 0%, #E0F0E7 100%); }
+#vidModal .vdm-thumb.vt-basic { background: radial-gradient(120% 120% at 0% 0%, #F1F4FB 0%, #DFE6F6 100%); }
+#vidModal .vdm-thumb.vt-mid { background: radial-gradient(120% 120% at 0% 0%, #FDF7EA 0%, #F7EBD2 100%); }
+#vidModal .vdm-thumb.vt-elem { background: radial-gradient(120% 120% at 0% 0%, #FDEEF3 0%, #F9DFE9 100%); }
+#vidModal .vdm-thumb.vid-tile .vt-in { gap: 11px; padding: 0 16px; }
+#vidModal .vdm-thumb.vid-tile .vt-ico { width: 46px; height: 46px; }
+#vidModal .vdm-thumb.vid-tile .vt-name { font-size: 19px; line-height: 1.3; }
+#vidModal .vdm-thumb.vid-tile .vt-en { font-size: 12.5px; margin-top: 2px; }
+@media (min-width: 769px) {
+  .vid-tile .vt-in { gap: 9px; padding: 22px 12px 18px; }
+  .vid-tile .vt-ico { width: 32px; height: 32px; }
+  .vid-tile .vt-name { font-size: 15px; }
+  .vid-tile .vt-en { font-size: 11px; }
+  .vid-tile .vt-yt { font-size: 10px; right: 8px; bottom: 8px; }
+}
 </style>
 </head>
 <body>
@@ -679,7 +713,7 @@ body.v1-on .vid-card .vid-desc { font-size: 10.6px; line-height: 1.45; }
 
     <div class="vid-grid" id="vidGrid">
         <article class="vid-card" data-level="intro" data-vid="yCjJyiqpAuU" data-work="supersimple" data-yt="https://www.youtube.com/watch?v=yCjJyiqpAuU" data-allws="supersimple-songs.html" data-alllabel="🎵 전곡 405곡 워크지 →" tabindex="0" role="button" aria-haspopup="dialog" aria-label="슈퍼 심플 송 상세 보기">
-          <div class="vid-thumb"><img class="vid-thumb-img" src="assets/img/videos/yCjJyiqpAuU.jpg" alt="" width="320" height="180" decoding="async"><div class="vid-top"><span class="vid-badge lv intro">입문 · 2~4세</span></div></div>
+          <div class="vid-thumb vid-tile vt-intro"><div class="vt-in"><span class="vt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M9.4 17.6V6.2l8.2-1.8v11.2"/><circle cx="7" cy="17.8" r="2.4"/><circle cx="15.2" cy="15.8" r="2.4"/></svg></span><span class="vt-txt"><span class="vt-name">슈퍼 심플 송</span><span class="vt-en">Super Simple Songs</span></span></div><span class="vt-yt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.8v14.4L19.6 12z" fill="currentColor"/></svg>YouTube</span><div class="vid-top"><span class="vid-badge lv intro">입문 · 2~4세</span></div></div>
           <h3>슈퍼 심플 송</h3>
           <p class="vid-en">Super Simple Songs</p>
           <p class="vid-desc">느린 템포와 또렷한 발음의 동요. 손놀이·율동과 함께 반복되는 가사가 많아 처음 영어를 귀로 듣는 아기에게 좋아요.</p>
@@ -687,245 +721,245 @@ body.v1-on .vid-card .vid-desc { font-size: 10.6px; line-height: 1.45; }
           <template class="vid-detail"><p class="vid-meta">동요 · 유튜브 공식 채널</p><p class="vid-src">Twinkle Twinkle Little Star | Nursery Rhymes for Kids | Super Simple Songs <span>(Super Simple Songs - Kids Songs)</span></p><div class="vid-tip"><b>시청 팁</b> · 하루 10~15분, 한두 곡씩 끊어 보여 주세요. ‘Twinkle Twinkle’처럼 아는 노래부터 시작하면 좋아요.</div></template>
         </article>
         <article class="vid-card" data-level="intro" data-vid="e_04ZrNroTo" data-work="cocomelon" data-yt="https://www.youtube.com/watch?v=e_04ZrNroTo" tabindex="0" role="button" aria-haspopup="dialog" aria-label="코코멜론 상세 보기">
-          <div class="vid-thumb"><img class="vid-thumb-img" src="assets/img/videos/e_04ZrNroTo.jpg" alt="" width="320" height="180" decoding="async"><div class="vid-top"><span class="vid-badge lv intro">입문 · 2~4세</span></div></div>
+          <div class="vid-thumb vid-tile vt-intro"><div class="vt-in"><span class="vt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M9.4 17.6V6.2l8.2-1.8v11.2"/><circle cx="7" cy="17.8" r="2.4"/><circle cx="15.2" cy="15.8" r="2.4"/></svg></span><span class="vt-txt"><span class="vt-name">코코멜론</span><span class="vt-en">Cocomelon</span></span></div><span class="vt-yt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.8v14.4L19.6 12z" fill="currentColor"/></svg>YouTube</span><div class="vid-top"><span class="vid-badge lv intro">입문 · 2~4세</span></div></div>
           <h3>코코멜론</h3>
           <p class="vid-en">Cocomelon</p>
           <p class="vid-desc">3D 애니메이션과 신나는 리듬으로 동요와 생활 습관(양치, 목욕, 잠자리)을 다뤄요. 화면 전환이 빠르고 자극이 강한 편이에요.</p>
           <template class="vid-detail"><p class="vid-meta">동요 · 생활 습관 · 유튜브 공식 채널</p><p class="vid-src">Wheels on the Bus | @CoComelon Nursery Rhymes &amp; Kids Songs <span>(Cocomelon - Nursery Rhymes)</span></p><div class="vid-tip"><b>시청 팁</b> · 한 번에 10분 이내로 짧게. 자동 재생은 꺼 두고 부모가 함께 보며 노래를 따라 불러 주세요.</div></template>
         </article>
         <article class="vid-card" data-level="intro" data-vid="XqZsoesa55w" data-work="pinkfong" data-yt="https://www.youtube.com/watch?v=XqZsoesa55w" tabindex="0" role="button" aria-haspopup="dialog" aria-label="핑크퐁 영어 상세 보기">
-          <div class="vid-thumb"><img class="vid-thumb-img" src="assets/img/videos/XqZsoesa55w.jpg" alt="" width="320" height="180" decoding="async"><div class="vid-top"><span class="vid-badge lv intro">입문 · 2~4세</span></div></div>
+          <div class="vid-thumb vid-tile vt-intro"><div class="vt-in"><span class="vt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M9.4 17.6V6.2l8.2-1.8v11.2"/><circle cx="7" cy="17.8" r="2.4"/><circle cx="15.2" cy="15.8" r="2.4"/></svg></span><span class="vt-txt"><span class="vt-name">핑크퐁 영어</span><span class="vt-en">Pinkfong English</span></span></div><span class="vt-yt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.8v14.4L19.6 12z" fill="currentColor"/></svg>YouTube</span><div class="vid-top"><span class="vid-badge lv intro">입문 · 2~4세</span></div></div>
           <h3>핑크퐁 영어</h3>
           <p class="vid-en">Pinkfong English</p>
           <p class="vid-desc">‘Baby Shark’로 전 세계에 알려진 핑크퐁의 영어 동요 채널. 짧고 반복되는 후렴과 율동이 많아 몸으로 따라 부르기 좋아요.</p>
           <template class="vid-detail"><p class="vid-meta">동요 · 율동 · 유튜브 공식 채널</p><p class="vid-src">Baby Shark Dance | #babyshark Most Viewed Video | Animal Songs | PINKFONG Songs for Children <span>(Baby Shark - Pinkfong Kids’ Songs &amp; Stories)</span></p><div class="vid-tip"><b>시청 팁</b> · 한 곡을 2~3일 반복해 보여 주고, 익숙해지면 같은 표현을 일상에서 써 보세요. 10분 이내로 끊어 주세요.</div></template>
         </article>
         <article class="vid-card" data-level="intro" data-vid="JLl9QwJyjyw" data-work="littlebabybum" data-yt="https://www.youtube.com/watch?v=JLl9QwJyjyw" tabindex="0" role="button" aria-haspopup="dialog" aria-label="리틀 베이비 붐 상세 보기">
-          <div class="vid-thumb"><img class="vid-thumb-img" src="assets/img/videos/JLl9QwJyjyw.jpg" alt="" width="320" height="180" decoding="async"><div class="vid-top"><span class="vid-badge lv intro">입문 · 2~4세</span></div></div>
+          <div class="vid-thumb vid-tile vt-intro"><div class="vt-in"><span class="vt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M9.4 17.6V6.2l8.2-1.8v11.2"/><circle cx="7" cy="17.8" r="2.4"/><circle cx="15.2" cy="15.8" r="2.4"/></svg></span><span class="vt-txt"><span class="vt-name">리틀 베이비 붐</span><span class="vt-en">Little Baby Bum</span></span></div><span class="vt-yt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.8v14.4L19.6 12z" fill="currentColor"/></svg>YouTube</span><div class="vid-top"><span class="vid-badge lv intro">입문 · 2~4세</span></div></div>
           <h3>리틀 베이비 붐</h3>
           <p class="vid-en">Little Baby Bum</p>
           <p class="vid-desc">전통 동요를 3D 애니메이션으로 담은 채널. ‘Wheels on the Bus’, ‘Twinkle Twinkle Little Star’처럼 아기가 먼저 만나는 명곡이 많아요.</p>
           <template class="vid-detail"><p class="vid-meta">동요 · 3D 애니메이션 · 유튜브 공식 채널</p><p class="vid-src">Twinkle Twinkle Little Star | Little Baby Bum | Nursery Rhymes for Babies | Songs for Kids <span>(Little Baby Bum - Nursery Rhymes &amp; Kids Songs)</span></p><div class="vid-tip"><b>시청 팁</b> · 긴 컴필레이션보다 짧은 한 곡씩 골라 반복해 주세요. 노래를 따라 부르며 함께 손뼉 쳐 주면 좋아요.</div></template>
         </article>
         <article class="vid-card" data-level="intro" data-vid="Gj12k0x_3Sw" data-work="yakkadee" data-yt="https://www.youtube.com/watch?v=Gj12k0x_3Sw" tabindex="0" role="button" aria-haspopup="dialog" aria-label="야카 디 상세 보기">
-          <div class="vid-thumb"><img class="vid-thumb-img" src="assets/img/videos/Gj12k0x_3Sw.jpg" alt="" width="320" height="180" decoding="async"><div class="vid-top"><span class="vid-badge lv intro">입문 · 2~4세</span></div></div>
+          <div class="vid-thumb vid-tile vt-intro"><div class="vt-in"><span class="vt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.2 5.4h15.6a1.6 1.6 0 0 1 1.6 1.6v8.2a1.6 1.6 0 0 1-1.6 1.6H10l-4.8 3.6V16.8h-1A1.6 1.6 0 0 1 2.6 15.2V7a1.6 1.6 0 0 1 1.6-1.6z"/><path d="M7.6 10.2h8.8M7.6 13h5.4"/></svg></span><span class="vt-txt"><span class="vt-name">야카 디</span><span class="vt-en">Yakka Dee!</span></span></div><span class="vt-yt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.8v14.4L19.6 12z" fill="currentColor"/></svg>YouTube</span><div class="vid-top"><span class="vid-badge lv intro">입문 · 2~4세</span></div></div>
           <h3>야카 디</h3>
           <p class="vid-en">Yakka Dee!</p>
           <p class="vid-desc">BBC CBeebies의 말하기 유도 프로그램. ‘Banana!’, ‘Dog!’처럼 한 단어를 여러 아이가 큰 소리로 따라 말하며 확실히 익혀요.</p>
           <template class="vid-detail"><p class="vid-meta">말하기 · 한 단어 반복 · BBC 공식 채널</p><p class="vid-src">Yakka Dee - Banana <span>(CBeebies Asia)</span></p><div class="vid-tip"><b>시청 팁</b> · 화면 속 아이처럼 부모도 한 단어씩 크게 따라 말해 보여 주세요. 2~4세 첫 영어 단어를 늘리기에 좋아요.</div></template>
         </article>
         <article class="vid-card" data-level="intro" data-vid="gghDRJVxFxU" data-work="singingwalrus" data-yt="https://www.youtube.com/watch?v=gghDRJVxFxU" tabindex="0" role="button" aria-haspopup="dialog" aria-label="더 싱잉 월러스 상세 보기">
-          <div class="vid-thumb"><img class="vid-thumb-img" src="assets/img/videos/gghDRJVxFxU.jpg" alt="" width="320" height="180" decoding="async"><div class="vid-top"><span class="vid-badge lv intro">입문 · 2~4세</span></div></div>
+          <div class="vid-thumb vid-tile vt-intro"><div class="vt-in"><span class="vt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M9.4 17.6V6.2l8.2-1.8v11.2"/><circle cx="7" cy="17.8" r="2.4"/><circle cx="15.2" cy="15.8" r="2.4"/></svg></span><span class="vt-txt"><span class="vt-name">더 싱잉 월러스</span><span class="vt-en">The Singing Walrus</span></span></div><span class="vt-yt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.8v14.4L19.6 12z" fill="currentColor"/></svg>YouTube</span><div class="vid-top"><span class="vid-badge lv intro">입문 · 2~4세</span></div></div>
           <h3>더 싱잉 월러스</h3>
           <p class="vid-en">The Singing Walrus</p>
           <p class="vid-desc">인사·날씨·숫자처럼 매일 쓰는 표현을 짧고 경쾌한 노래로 만든 채널. ‘Hello Song’은 유치원 첫 수업에서도 자주 써요.</p>
           <template class="vid-detail"><p class="vid-meta">생활 표현 동요 · 유튜브 공식 채널</p><p class="vid-src">Hello Song for Kids | Greeting Song for Kids | The Singing Walrus <span>(The Singing Walrus - English Songs For Kids)</span></p><div class="vid-tip"><b>시청 팁</b> · 노래를 보며 손을 흔들고, 다음 날 아침 인사 때 ‘Hello!’를 노래처럼 불러 주세요.</div></template>
         </article>
         <article class="vid-card" data-level="basic" data-vid="hWdLhB2okqA" data-work="peppa" data-yt="https://www.youtube.com/watch?v=hWdLhB2okqA" tabindex="0" role="button" aria-haspopup="dialog" aria-label="페파 피그 상세 보기">
-          <div class="vid-thumb"><img class="vid-thumb-img" src="assets/img/videos/hWdLhB2okqA.jpg" alt="" width="320" height="180" decoding="async"><div class="vid-top"><span class="vid-badge lv basic">초급 · 4~6세</span></div></div>
+          <div class="vid-thumb vid-tile vt-basic"><div class="vt-in"><span class="vt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.2 5.4h15.6a1.6 1.6 0 0 1 1.6 1.6v8.2a1.6 1.6 0 0 1-1.6 1.6H10l-4.8 3.6V16.8h-1A1.6 1.6 0 0 1 2.6 15.2V7a1.6 1.6 0 0 1 1.6-1.6z"/><path d="M7.6 10.2h8.8M7.6 13h5.4"/></svg></span><span class="vt-txt"><span class="vt-name">페파 피그</span><span class="vt-en">Peppa Pig</span></span></div><span class="vt-yt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.8v14.4L19.6 12z" fill="currentColor"/></svg>YouTube</span><div class="vid-top"><span class="vid-badge lv basic">초급 · 4~6세</span></div></div>
           <h3>페파 피그</h3>
           <p class="vid-en">Peppa Pig</p>
           <p class="vid-desc">5분 안팎의 짧은 에피소드로 가족 일상 회화가 가득해요. 영국식 발음이 특징이지만 문장이 짧고 이야기 구조가 단순해요.</p>
           <template class="vid-detail"><p class="vid-meta">일상 회화 · 5분 안팎 · 공식 채널</p><p class="vid-src">Peppa Pig Minisodes | Swimming with Peppa and George Family Kids Cartoon <span>(Peppa Pig - Official Channel)</span></p><div class="vid-tip"><b>시청 팁</b> · 한 편씩 보고 ‘What's this?’ 같은 아주 짧은 질문을 건네 보세요. 등장인물 이름부터 익혀도 좋아요.</div></template>
         </article>
         <article class="vid-card" data-level="basic" data-vid="7MM7LWE_ZLA" data-work="danieltiger" data-yt="https://www.youtube.com/watch?v=7MM7LWE_ZLA" tabindex="0" role="button" aria-haspopup="dialog" aria-label="다니엘 타이거 상세 보기">
-          <div class="vid-thumb"><img class="vid-thumb-img" src="assets/img/videos/7MM7LWE_ZLA.jpg" alt="" width="320" height="180" decoding="async"><div class="vid-top"><span class="vid-badge lv basic">초급 · 4~6세</span></div></div>
+          <div class="vid-thumb vid-tile vt-basic"><div class="vt-in"><span class="vt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 20s-7.2-4.4-7.2-9.4A4.2 4.2 0 0 1 12 8.2a4.2 4.2 0 0 1 7.2 2.4c0 5-7.2 9.4-7.2 9.4z"/></svg></span><span class="vt-txt"><span class="vt-name">다니엘 타이거</span><span class="vt-en">Daniel Tiger's Neighborhood</span></span></div><span class="vt-yt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.8v14.4L19.6 12z" fill="currentColor"/></svg>YouTube</span><div class="vid-top"><span class="vid-badge lv basic">초급 · 4~6세</span></div></div>
           <h3>다니엘 타이거</h3>
           <p class="vid-en">Daniel Tiger's Neighborhood</p>
           <p class="vid-desc">미국 공영방송 PBS의 어린이 프로그램. 화 다스리기, 친구 사귀기, 양보 같은 사회·감정을 짧은 노래로 배워요.</p>
           <template class="vid-detail"><p class="vid-meta">사회·감정 · 노래 · PBS 공식 채널</p><p class="vid-src">DANIEL TIGER'S NEIGHBORHOOD | Daniel Wants to Play with Dad | PBS KIDS <span>(PBS KIDS)</span></p><div class="vid-tip"><b>시청 팁</b> · ‘화가 나면 숨을 세 번 쉬어요’ 같은 노래를 따라 부르면 생활 습관으로 이어져요.</div></template>
         </article>
         <article class="vid-card" data-level="basic" data-vid="EQ-FAk23sEA" data-work="littlefox" data-yt="https://www.youtube.com/watch?v=EQ-FAk23sEA" tabindex="0" role="button" aria-haspopup="dialog" aria-label="리틀 폭스 상세 보기">
-          <div class="vid-thumb"><img class="vid-thumb-img" src="assets/img/videos/EQ-FAk23sEA.jpg" alt="" width="320" height="180" decoding="async"><div class="vid-top"><span class="vid-badge lv basic">초급 · 4~6세</span></div></div>
+          <div class="vid-thumb vid-tile vt-basic"><div class="vt-in"><span class="vt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 6.4C10.4 5 8.2 4.4 4 4.6v13.2c4.2-.2 6.4.4 8 1.8 1.6-1.4 3.8-2 8-1.8V4.6c-4.2-.2-6.4.4-8 1.8z"/><path d="M12 6.4v13.2"/></svg></span><span class="vt-txt"><span class="vt-name">리틀 폭스</span><span class="vt-en">Little Fox</span></span></div><span class="vt-yt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.8v14.4L19.6 12z" fill="currentColor"/></svg>YouTube</span><div class="vid-top"><span class="vid-badge lv basic">초급 · 4~6세</span></div></div>
           <h3>리틀 폭스</h3>
           <p class="vid-en">Little Fox</p>
           <p class="vid-desc">한국에서 만든 영어 동화 애니메이션 채널. 레벨별로 나뉜 짧은 이야기라 문장이 또렷하고 천천히 들려 귀가 편안해요.</p>
           <template class="vid-detail"><p class="vid-meta">영어 동화 · 레벨별 · 유튜브 공식 채널</p><p class="vid-src">Peter Rabbit 1 | Stories for Kids | Classic Story | Bedtime Stories <span>(Little Fox - Kids Stories and Songs)</span></p><div class="vid-tip"><b>시청 팁</b> · 한 에피소드를 2~3번 반복해 보여 주고, 좋아하는 동화는 원서 그림책으로 이어 주세요.</div></template>
         </article>
         <article class="vid-card" data-level="basic" data-vid="WkswguWRJ5Q" data-work="steve" data-yt="https://www.youtube.com/watch?v=WkswguWRJ5Q" tabindex="0" role="button" aria-haspopup="dialog" aria-label="스티브 앤 매기 상세 보기">
-          <div class="vid-thumb"><img class="vid-thumb-img" src="assets/img/videos/WkswguWRJ5Q.jpg" alt="" width="320" height="180" decoding="async"><div class="vid-top"><span class="vid-badge lv basic">초급 · 4~6세</span></div></div>
+          <div class="vid-thumb vid-tile vt-basic"><div class="vt-in"><span class="vt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.2 5.4h15.6a1.6 1.6 0 0 1 1.6 1.6v8.2a1.6 1.6 0 0 1-1.6 1.6H10l-4.8 3.6V16.8h-1A1.6 1.6 0 0 1 2.6 15.2V7a1.6 1.6 0 0 1 1.6-1.6z"/><path d="M7.6 10.2h8.8M7.6 13h5.4"/></svg></span><span class="vt-txt"><span class="vt-name">스티브 앤 매기</span><span class="vt-en">Steve and Maggie</span></span></div><span class="vt-yt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.8v14.4L19.6 12z" fill="currentColor"/></svg>YouTube</span><div class="vid-top"><span class="vid-badge lv basic">초급 · 4~6세</span></div></div>
           <h3>스티브 앤 매기</h3>
           <p class="vid-en">Steve and Maggie</p>
           <p class="vid-desc">마법사 스티브와 까치 매기가 벌이는 짧은 이야기. ‘How are you?’, ‘I'm hungry.’ 같은 생활 표현을 몸짓과 함께 크게 말해요.</p>
           <template class="vid-detail"><p class="vid-meta">영어 회화 · 리얼 촬영+애니 · 공식 채널</p><p class="vid-src">How are you? I´m Thirsty, Hungry and Sick | Steve and Maggie in English Stories <span>(STEVE AND MAGGIE)</span></p><div class="vid-tip"><b>시청 팁</b> · 영상 속 문장을 따라 해 보는 ‘따라 말하기 놀이’로 이어 주세요. 매기의 ‘Oh no!’ 같은 추임새가 기억에 잘 남아요.</div></template>
         </article>
         <article class="vid-card" data-level="basic" data-vid="5vO2MCmYyuU" data-work="wordworld" data-yt="https://www.youtube.com/watch?v=5vO2MCmYyuU" tabindex="0" role="button" aria-haspopup="dialog" aria-label="워드월드 상세 보기">
-          <div class="vid-thumb"><img class="vid-thumb-img" src="assets/img/videos/5vO2MCmYyuU.jpg" alt="" width="320" height="180" decoding="async"><div class="vid-top"><span class="vid-badge lv basic">초급 · 4~6세</span></div></div>
+          <div class="vid-thumb vid-tile vt-basic"><div class="vt-in"><span class="vt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M2.8 18.2 6 7l3.2 11.2M4 14.8h4"/><path d="M11.4 7v11.2M11.4 7h3a2.5 2.5 0 0 1 0 5.1h-3M11.4 12.1h3.3a2.6 2.6 0 0 1 0 5.1h-3.3"/><path d="M22 9.4a3 3 0 0 0-5.6 1.6v2.2a3 3 0 0 0 5.6 1.6"/></svg></span><span class="vt-txt"><span class="vt-name">워드월드</span><span class="vt-en">WordWorld</span></span></div><span class="vt-yt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.8v14.4L19.6 12z" fill="currentColor"/></svg>YouTube</span><div class="vid-top"><span class="vid-badge lv basic">초급 · 4~6세</span></div></div>
           <h3>워드월드</h3>
           <p class="vid-en">WordWorld</p>
           <p class="vid-desc">등장인물과 사물이 알파벳 글자로 만들어지는 애니메이션. 글자의 소리와 모양을 직접 연결해 줘요.</p>
           <template class="vid-detail"><p class="vid-meta">단어·파닉스 입문 · PBS 공식 채널</p><p class="vid-src">WordWorld | SLEEPOVER for Frog and Duck! | PBS KIDS <span>(PBS KIDS)</span></p><div class="vid-tip"><b>시청 팁</b> · 화면에 나온 글자를 손가락으로 하나씩 짚으며 ‘c-a-t, cat!’처럼 소리 내어 읽어 보세요.</div></template>
         </article>
         <article class="vid-card" data-level="basic" data-vid="jYmzCEyWVHM" data-work="curiousgeorge" data-yt="https://www.youtube.com/watch?v=jYmzCEyWVHM" tabindex="0" role="button" aria-haspopup="dialog" aria-label="호기심 많은 조지 상세 보기">
-          <div class="vid-thumb"><img class="vid-thumb-img" src="assets/img/videos/jYmzCEyWVHM.jpg" alt="" width="320" height="180" decoding="async"><div class="vid-top"><span class="vid-badge lv basic">초급 · 4~6세</span></div></div>
+          <div class="vid-thumb vid-tile vt-basic"><div class="vt-in"><span class="vt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="m15.4 8.6-2 4.8-4.8 2 2-4.8z"/></svg></span><span class="vt-txt"><span class="vt-name">호기심 많은 조지</span><span class="vt-en">Curious George</span></span></div><span class="vt-yt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.8v14.4L19.6 12z" fill="currentColor"/></svg>YouTube</span><div class="vid-top"><span class="vid-badge lv basic">초급 · 4~6세</span></div></div>
           <h3>호기심 많은 조지</h3>
           <p class="vid-en">Curious George</p>
           <p class="vid-desc">호기심 많은 원숭이 조지의 모험 이야기. 일상 사물과 움직임을 나타내는 동사가 많이 나와요.</p>
           <template class="vid-detail"><p class="vid-meta">모험 · 일상 동사 · 공식 채널</p><p class="vid-src">Curious George 🦷 George Learns to Brush His Teeth 🦷 Kids Cartoon 🐵 Kids Movies <span>(Curious George Official)</span></p><div class="vid-tip"><b>시청 팁</b> · 조지가 한 행동을 ‘조지가 뭐 했지?’ 하고 아이가 말로 설명해 보게 해 주세요.</div></template>
         </article>
         <article class="vid-card" data-level="basic" data-vid="zE2ifkoC6hc" data-work="littlebear" data-yt="https://www.youtube.com/watch?v=zE2ifkoC6hc" tabindex="0" role="button" aria-haspopup="dialog" aria-label="리틀 베어 상세 보기">
-          <div class="vid-thumb"><img class="vid-thumb-img" src="assets/img/videos/zE2ifkoC6hc.jpg" alt="" width="320" height="180" decoding="async"><div class="vid-top"><span class="vid-badge lv basic">초급 · 4~6세</span></div></div>
+          <div class="vid-thumb vid-tile vt-basic"><div class="vt-in"><span class="vt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 6.4C10.4 5 8.2 4.4 4 4.6v13.2c4.2-.2 6.4.4 8 1.8 1.6-1.4 3.8-2 8-1.8V4.6c-4.2-.2-6.4.4-8 1.8z"/><path d="M12 6.4v13.2"/></svg></span><span class="vt-txt"><span class="vt-name">리틀 베어</span><span class="vt-en">Little Bear</span></span></div><span class="vt-yt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.8v14.4L19.6 12z" fill="currentColor"/></svg>YouTube</span><div class="vid-top"><span class="vid-badge lv basic">초급 · 4~6세</span></div></div>
           <h3>리틀 베어</h3>
           <p class="vid-en">Little Bear</p>
           <p class="vid-desc">잔잔하고 느린 전개, 따뜻한 가족·친구 이야기. 영어가 천천히 들려 귀가 편안해요.</p>
           <template class="vid-detail"><p class="vid-meta">가족·우정 · 잔잔한 전개 · 공식 채널</p><p class="vid-src">Little Bear | Gingerbread Cookies / Marbles / The Garden War - Ep. 35 <span>(Little Bear - Official)</span></p><div class="vid-tip"><b>시청 팁</b> · 잠자리 전 조용히 보기 좋아요. 한 회를 10~15분 정도로 끊어 주세요.</div></template>
         </article>
         <article class="vid-card" data-level="mid" data-vid="FCeGAAo6WbM" data-work="bluey" data-yt="https://www.youtube.com/watch?v=FCeGAAo6WbM" tabindex="0" role="button" aria-haspopup="dialog" aria-label="블루이 상세 보기">
-          <div class="vid-thumb"><img class="vid-thumb-img" src="assets/img/videos/FCeGAAo6WbM.jpg" alt="" width="320" height="180" decoding="async"><div class="vid-top"><span class="vid-badge lv mid">중급 · 5~8세</span></div></div>
+          <div class="vid-thumb vid-tile vt-mid"><div class="vt-in"><span class="vt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.2 5.4h15.6a1.6 1.6 0 0 1 1.6 1.6v8.2a1.6 1.6 0 0 1-1.6 1.6H10l-4.8 3.6V16.8h-1A1.6 1.6 0 0 1 2.6 15.2V7a1.6 1.6 0 0 1 1.6-1.6z"/><path d="M7.6 10.2h8.8M7.6 13h5.4"/></svg></span><span class="vt-txt"><span class="vt-name">블루이</span><span class="vt-en">Bluey</span></span></div><span class="vt-yt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.8v14.4L19.6 12z" fill="currentColor"/></svg>YouTube</span><div class="vid-top"><span class="vid-badge lv mid">중급 · 5~8세</span></div></div>
           <h3>블루이</h3>
           <p class="vid-en">Bluey</p>
           <p class="vid-desc">호주 가족의 상상 놀이를 담은 7분 안팎 에피소드. 호주 억양·일상 구어체·빠른 대화 속도 때문에 초급이 아니라 영어 노출 경험이 있는 5~8세 중급에 맞아요.</p>
           <template class="vid-detail"><p class="vid-meta">가족·놀이 · 호주 억양 · 7분 안팎</p><p class="vid-src">Movies | Full Episode | Bluey <span>(Bluey - Official Channel)</span></p><div class="vid-tip"><b>시청 팁</b> · 처음엔 한 편을 여러 번 반복해 상황으로 이해하게 해 주세요. 본 뒤 ‘오늘은 블루이처럼 소파 섬 놀이 하자!’ 하고 가족 놀이로 이어 가요.</div></template>
         </article>
         <article class="vid-card" data-level="mid" data-vid="l1jh9TPnYUU" data-work="benandholly" data-yt="https://www.youtube.com/watch?v=l1jh9TPnYUU" tabindex="0" role="button" aria-haspopup="dialog" aria-label="벤과 홀리 상세 보기">
-          <div class="vid-thumb"><img class="vid-thumb-img" src="assets/img/videos/l1jh9TPnYUU.jpg" alt="" width="320" height="180" decoding="async"><div class="vid-top"><span class="vid-badge lv mid">중급 · 5~8세</span></div></div>
+          <div class="vid-thumb vid-tile vt-mid"><div class="vt-in"><span class="vt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.4 2.4 3.6 5.2 3.6 8.6s-1.2 6.2-3.6 8.6c-2.4-2.4-3.6-5.2-3.6-8.6S9.6 5.8 12 3.4z"/></svg></span><span class="vt-txt"><span class="vt-name">벤과 홀리</span><span class="vt-en">Ben and Holly's Little Kingdom</span></span></div><span class="vt-yt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.8v14.4L19.6 12z" fill="currentColor"/></svg>YouTube</span><div class="vid-top"><span class="vid-badge lv mid">중급 · 5~8세</span></div></div>
           <h3>벤과 홀리</h3>
           <p class="vid-en">Ben and Holly's Little Kingdom</p>
           <p class="vid-desc">페파 피그 제작진이 만든 작은 요정 나라 이야기. 영국식 발음과 장난스러운 대화가 빠르게 오가 중급에 맞아요.</p>
           <template class="vid-detail"><p class="vid-meta">요정 나라 · 영국 억양 · 공식 채널</p><p class="vid-src">The Royal Fairy Picnic | S1: E1 | Ben and Holly's Little Kingdom | Kids Cartoons <span>(Ben and Holly’s Little Kingdom – Official Channel)</span></p><div class="vid-tip"><b>시청 팁</b> · 등장인물의 말투를 흉내 내며 따라 말해 보세요. 5~8세에 영국 일상 표현을 익히기 좋아요.</div></template>
         </article>
         <article class="vid-card" data-level="mid" data-vid="jjU3LhKD0C4" data-work="numberblocks" data-yt="https://www.youtube.com/watch?v=jjU3LhKD0C4" tabindex="0" role="button" aria-haspopup="dialog" aria-label="넘버블록스 상세 보기">
-          <div class="vid-thumb"><img class="vid-thumb-img" src="assets/img/videos/jjU3LhKD0C4.jpg" alt="" width="320" height="180" decoding="async"><div class="vid-top"><span class="vid-badge lv mid">중급 · 5~8세</span></div></div>
+          <div class="vid-thumb vid-tile vt-mid"><div class="vt-in"><span class="vt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M9.2 4 7.4 20M16.6 4l-1.8 16M4.6 9h15.8M3.6 15h15.8"/></svg></span><span class="vt-txt"><span class="vt-name">넘버블록스</span><span class="vt-en">Numberblocks</span></span></div><span class="vt-yt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.8v14.4L19.6 12z" fill="currentColor"/></svg>YouTube</span><div class="vid-top"><span class="vid-badge lv mid">중급 · 5~8세</span></div></div>
           <h3>넘버블록스</h3>
           <p class="vid-en">Numberblocks</p>
           <p class="vid-desc">수와 연산을 블록 캐릭터로 보여 줘요. 영어 숫자 표현과 수 개념을 함께 익히지만 노래가 빠르고 어휘가 조금 어려워 5세 이상에 좋아요.</p>
           <template class="vid-detail"><p class="vid-meta">수·숫자 · 영어 · BBC 공식 채널</p><p class="vid-src">@Numberblocks- Count to 5 | Learn to Count <span>(Numberblocks)</span></p><div class="vid-tip"><b>시청 팁</b> · 1부터 5까지의 수부터 시작해 숫자 노래를 따라 부르게 하고, 생활 속 물건을 세며 복습해요.</div></template>
         </article>
         <article class="vid-card" data-level="mid" data-vid="xg4_gWt8N_Q" data-work="alphablocks" data-yt="https://www.youtube.com/watch?v=xg4_gWt8N_Q" tabindex="0" role="button" aria-haspopup="dialog" aria-label="알파블록스 상세 보기">
-          <div class="vid-thumb"><img class="vid-thumb-img" src="assets/img/videos/xg4_gWt8N_Q.jpg" alt="" width="320" height="180" decoding="async"><div class="vid-top"><span class="vid-badge lv mid">중급 · 5~8세</span></div></div>
+          <div class="vid-thumb vid-tile vt-mid"><div class="vt-in"><span class="vt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M2.8 18.2 6 7l3.2 11.2M4 14.8h4"/><path d="M11.4 7v11.2M11.4 7h3a2.5 2.5 0 0 1 0 5.1h-3M11.4 12.1h3.3a2.6 2.6 0 0 1 0 5.1h-3.3"/><path d="M22 9.4a3 3 0 0 0-5.6 1.6v2.2a3 3 0 0 0 5.6 1.6"/></svg></span><span class="vt-txt"><span class="vt-name">알파블록스</span><span class="vt-en">Alphablocks</span></span></div><span class="vt-yt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.8v14.4L19.6 12z" fill="currentColor"/></svg>YouTube</span><div class="vid-top"><span class="vid-badge lv mid">중급 · 5~8세</span></div></div>
           <h3>알파블록스</h3>
           <p class="vid-en">Alphablocks</p>
           <p class="vid-desc">알파벳 블록들이 모여 단어를 만드는 이야기. 두 글자 소리·세 글자 단어 등 파닉스를 단계별로 다루며, 전개가 빨라 파닉스 기초가 있는 아이에게 좋아요.</p>
           <template class="vid-detail"><p class="vid-meta">파닉스 · 짧은 편 · BBC 공식 채널</p><p class="vid-src">The Alphabet From A - Z | Phonics For Kids - Learn To Read | Alphablocks <span>(Alphablocks)</span></p><div class="vid-tip"><b>시청 팁</b> · 두 글자 소리 → 세 글자 단어 순서로 골라 보여 주고, <a href="?tab=worksheets&work=alphablocks">알파블록스 파닉스 워크지</a>에서 회차별 대표 단어 듣기·4선지 따라쓰기 워크지(26편)로 이어 보세요.</div></template>
         </article>
         <article class="vid-card" data-level="mid" data-vid="i-p82dzYSmE" data-work="octonauts" data-yt="https://www.youtube.com/watch?v=i-p82dzYSmE" tabindex="0" role="button" aria-haspopup="dialog" aria-label="옥토넛 상세 보기">
-          <div class="vid-thumb"><img class="vid-thumb-img" src="assets/img/videos/i-p82dzYSmE.jpg" alt="" width="320" height="180" decoding="async"><div class="vid-top"><span class="vid-badge lv mid">중급 · 5~8세</span></div></div>
+          <div class="vid-thumb vid-tile vt-mid"><div class="vt-in"><span class="vt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.4 2.4 3.6 5.2 3.6 8.6s-1.2 6.2-3.6 8.6c-2.4-2.4-3.6-5.2-3.6-8.6S9.6 5.8 12 3.4z"/></svg></span><span class="vt-txt"><span class="vt-name">옥토넛</span><span class="vt-en">Octonauts</span></span></div><span class="vt-yt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.8v14.4L19.6 12z" fill="currentColor"/></svg>YouTube</span><div class="vid-top"><span class="vid-badge lv mid">중급 · 5~8세</span></div></div>
           <h3>옥토넛</h3>
           <p class="vid-en">Octonauts</p>
           <p class="vid-desc">바닷속 탐험대 옥토넛이 해양 생물을 관찰하고 구조하는 이야기. 과학·동물 어휘가 풍부하고 대사가 조금 빨라요.</p>
           <template class="vid-detail"><p class="vid-meta">바다·과학 탐험 · 공식 채널</p><p class="vid-src">Octonauts 🦭 The Over Under Adventure 🌊 Special Full Episode 🐙 Cartoon for Kids <span>(Octonauts)</span></p><div class="vid-tip"><b>시청 팁</b> · 좋아하는 바다 동물 회차부터 고르고, 나온 동물 이름을 영어로 따라 말해 보세요.</div></template>
         </article>
         <article class="vid-card" data-level="mid" data-vid="Jmp1jnINjIM" data-work="pawpatrol" data-yt="https://www.youtube.com/watch?v=Jmp1jnINjIM" tabindex="0" role="button" aria-haspopup="dialog" aria-label="PAW 패트롤 상세 보기">
-          <div class="vid-thumb"><img class="vid-thumb-img" src="assets/img/videos/Jmp1jnINjIM.jpg" alt="" width="320" height="180" decoding="async"><div class="vid-top"><span class="vid-badge lv mid">중급 · 5~8세</span></div></div>
+          <div class="vid-thumb vid-tile vt-mid"><div class="vt-in"><span class="vt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="m15.4 8.6-2 4.8-4.8 2 2-4.8z"/></svg></span><span class="vt-txt"><span class="vt-name">PAW 패트롤</span><span class="vt-en">PAW Patrol</span></span></div><span class="vt-yt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.8v14.4L19.6 12z" fill="currentColor"/></svg>YouTube</span><div class="vid-top"><span class="vid-badge lv mid">중급 · 5~8세</span></div></div>
           <h3>PAW 패트롤</h3>
           <p class="vid-en">PAW Patrol</p>
           <p class="vid-desc">강아지 구조대가 매번 위기에 빠진 친구를 구하는 이야기. 짧고 빠른 전개라 아이가 좋아하지만 대사 속도가 초급보다 빨라요.</p>
           <template class="vid-detail"><p class="vid-meta">구조·모험 · 빠른 전개 · 공식 채널</p><p class="vid-src">PAW Patrol - Pups Save a Cat Burglar - Rescue Episode - PAW Patrol Official &amp; Friends <span>(PAW Patrol Official &amp; Friends)</span></p><div class="vid-tip"><b>시청 팁</b> · 한 편을 보고 ‘Which pup is your favorite?’ 하고 물어보세요. 구조 장면을 소리 내어 설명해 보게 해 주세요.</div></template>
         </article>
         <article class="vid-card" data-level="mid" data-vid="Q8a8AhYTTnk" data-work="clifford" data-yt="https://www.youtube.com/watch?v=Q8a8AhYTTnk" tabindex="0" role="button" aria-haspopup="dialog" aria-label="클리포드 상세 보기">
-          <div class="vid-thumb"><img class="vid-thumb-img" src="assets/img/videos/Q8a8AhYTTnk.jpg" alt="" width="320" height="180" decoding="async"><div class="vid-top"><span class="vid-badge lv mid">중급 · 5~8세</span></div></div>
+          <div class="vid-thumb vid-tile vt-mid"><div class="vt-in"><span class="vt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 20s-7.2-4.4-7.2-9.4A4.2 4.2 0 0 1 12 8.2a4.2 4.2 0 0 1 7.2 2.4c0 5-7.2 9.4-7.2 9.4z"/></svg></span><span class="vt-txt"><span class="vt-name">클리포드</span><span class="vt-en">Clifford the Big Red Dog</span></span></div><span class="vt-yt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.8v14.4L19.6 12z" fill="currentColor"/></svg>YouTube</span><div class="vid-top"><span class="vid-badge lv mid">중급 · 5~8세</span></div></div>
           <h3>클리포드</h3>
           <p class="vid-en">Clifford the Big Red Dog</p>
           <p class="vid-desc">커다란 빨간 개 클리포드와 친구들의 우정 이야기. 앞 단계보다 문장이 조금 길어져요.</p>
           <template class="vid-detail"><p class="vid-meta">우정·모험 · 문장 길어짐 · 공식 채널</p><p class="vid-src">Screaming for Ice Cream | Full Episode | Cartoons for Kids | Clifford the Big Red Dog <span>(Clifford the Big Red Dog • Classic - Scholastic)</span></p><div class="vid-tip"><b>시청 팁</b> · 한 편을 통째로 보기보다 좋아하는 장면을 반복해 보며 따라 말하게 해 주세요.</div></template>
         </article>
         <article class="vid-card" data-level="elem" data-vid="Xn-oLJ_XtkE" data-work="magicschoolbus" data-yt="https://www.youtube.com/watch?v=Xn-oLJ_XtkE" tabindex="0" role="button" aria-haspopup="dialog" aria-label="매직 스쿨 버스 상세 보기">
-          <div class="vid-thumb"><img class="vid-thumb-img" src="assets/img/videos/Xn-oLJ_XtkE.jpg" alt="" width="320" height="180" decoding="async"><div class="vid-top"><span class="vid-badge lv elem">초등 리딩·교양 · 7세+</span></div></div>
+          <div class="vid-thumb vid-tile vt-elem"><div class="vt-in"><span class="vt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="m15.4 8.6-2 4.8-4.8 2 2-4.8z"/></svg></span><span class="vt-txt"><span class="vt-name">매직 스쿨 버스</span><span class="vt-en">The Magic School Bus</span></span></div><span class="vt-yt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.8v14.4L19.6 12z" fill="currentColor"/></svg>YouTube</span><div class="vid-top"><span class="vid-badge lv elem">초등 리딩·교양 · 7세+</span></div></div>
           <h3>매직 스쿨 버스</h3>
           <p class="vid-en">The Magic School Bus</p>
           <p class="vid-desc">버스를 타고 몸속·우주·바다로 떠나는 과학 탐험. 과학 어휘와 설명 문장이 많아요.</p>
           <template class="vid-detail"><p class="vid-meta">과학 탐험 · 어휘 풍부 · 공식 채널</p><p class="vid-src">Dinosaurs | The Busasaurus | Full Episode | The Magic School Bus <span>(The Magic School Bus)</span></p><div class="vid-tip"><b>시청 팁</b> · 말이 빨라 처음엔 어려울 수 있어요. 한국어로 내용을 먼저 알려 준 뒤 영어로 보면 이해가 쉬워요.</div></template>
         </article>
         <article class="vid-card" data-level="elem" data-vid="Mbxq29__WAU" data-work="natgeokids" data-yt="https://www.youtube.com/watch?v=Mbxq29__WAU" tabindex="0" role="button" aria-haspopup="dialog" aria-label="내셔널 지오그래픽 키즈 상세 보기">
-          <div class="vid-thumb"><img class="vid-thumb-img" src="assets/img/videos/Mbxq29__WAU.jpg" alt="" width="320" height="180" decoding="async"><div class="vid-top"><span class="vid-badge lv elem">초등 리딩·교양 · 7세+</span></div></div>
+          <div class="vid-thumb vid-tile vt-elem"><div class="vt-in"><span class="vt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.4 2.4 3.6 5.2 3.6 8.6s-1.2 6.2-3.6 8.6c-2.4-2.4-3.6-5.2-3.6-8.6S9.6 5.8 12 3.4z"/></svg></span><span class="vt-txt"><span class="vt-name">내셔널 지오그래픽 키즈</span><span class="vt-en">National Geographic Kids</span></span></div><span class="vt-yt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.8v14.4L19.6 12z" fill="currentColor"/></svg>YouTube</span><div class="vid-top"><span class="vid-badge lv elem">초등 리딩·교양 · 7세+</span></div></div>
           <h3>내셔널 지오그래픽 키즈</h3>
           <p class="vid-en">National Geographic Kids</p>
           <p class="vid-desc">내셔널 지오그래픽의 어린이 채널. 동물·자연·지구를 짧은 클립과 다큐로 보여 주며 교양 어휘를 넓히기 좋아요.</p>
           <template class="vid-detail"><p class="vid-meta">동물·자연 다큐 · 공식 채널</p><p class="vid-src">Things You Wanna Know 🐊 | 20 Minutes | Nat Geo Kids Compilation | Nat Geo Kids <span>(Nat Geo Kids)</span></p><div class="vid-tip"><b>시청 팁</b> · 한 클립을 본 뒤 궁금한 점을 영어 낱말로 찾아보게 해 주세요. 스스로 주제를 고르게 하면 더 좋아요.</div></template>
         </article>
         <article class="vid-card" data-level="elem" data-vid="9bNaBpSh0vU" data-work="scishowkids" data-yt="https://www.youtube.com/watch?v=9bNaBpSh0vU" tabindex="0" role="button" aria-haspopup="dialog" aria-label="사이쇼우 키즈 상세 보기">
-          <div class="vid-thumb"><img class="vid-thumb-img" src="assets/img/videos/9bNaBpSh0vU.jpg" alt="" width="320" height="180" decoding="async"><div class="vid-top"><span class="vid-badge lv elem">초등 리딩·교양 · 7세+</span></div></div>
+          <div class="vid-thumb vid-tile vt-elem"><div class="vt-in"><span class="vt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="m15.4 8.6-2 4.8-4.8 2 2-4.8z"/></svg></span><span class="vt-txt"><span class="vt-name">사이쇼우 키즈</span><span class="vt-en">SciShow Kids</span></span></div><span class="vt-yt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.8v14.4L19.6 12z" fill="currentColor"/></svg>YouTube</span><div class="vid-top"><span class="vid-badge lv elem">초등 리딩·교양 · 7세+</span></div></div>
           <h3>사이쇼우 키즈</h3>
           <p class="vid-en">SciShow Kids</p>
           <p class="vid-desc">‘솜사탕은 어떻게 만들까?’처럼 생활 속 과학 질문을 짧은 실험과 설명으로 풀어요. 설명 문장이 길어 리딩 실력과 함께 자라요.</p>
           <template class="vid-detail"><p class="vid-meta">생활 과학 · 설명문 · 공식 채널</p><p class="vid-src">How Is Cotton Candy Made? | The Science of Food! | SciShow Kids <span>(SciShow Kids)</span></p><div class="vid-tip"><b>시청 팁</b> · 본 내용을 아이가 자기 말로 세 줄 설명해 보게 해 주세요. 궁금한 주제를 스스로 찾아보는 연습으로 이어 가요.</div></template>
         </article>
         <article class="vid-card" data-level="elem" data-vid="WilGVGjtIkg" data-work="pbskids" data-yt="https://www.youtube.com/watch?v=WilGVGjtIkg" tabindex="0" role="button" aria-haspopup="dialog" aria-label="PBS 키즈 리드 어롱 상세 보기">
-          <div class="vid-thumb"><img class="vid-thumb-img" src="assets/img/videos/WilGVGjtIkg.jpg" alt="" width="320" height="180" decoding="async"><div class="vid-top"><span class="vid-badge lv elem">초등 리딩·교양 · 7세+</span></div></div>
+          <div class="vid-thumb vid-tile vt-elem"><div class="vt-in"><span class="vt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 6.4C10.4 5 8.2 4.4 4 4.6v13.2c4.2-.2 6.4.4 8 1.8 1.6-1.4 3.8-2 8-1.8V4.6c-4.2-.2-6.4.4-8 1.8z"/><path d="M12 6.4v13.2"/></svg></span><span class="vt-txt"><span class="vt-name">PBS 키즈 리드 어롱</span><span class="vt-en">PBS KIDS Read Along</span></span></div><span class="vt-yt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.8v14.4L19.6 12z" fill="currentColor"/></svg>YouTube</span><div class="vid-top"><span class="vid-badge lv elem">초등 리딩·교양 · 7세+</span></div></div>
           <h3>PBS 키즈 리드 어롱</h3>
           <p class="vid-en">PBS KIDS Read Along</p>
           <p class="vid-desc">PBS 키즈의 ‘같이 읽어요’ 시리즈. 화면에 글자가 나오고 또렷하게 읽어 주어 눈과 귀로 문장을 연결하며 따라 읽기 좋아요.</p>
           <template class="vid-detail"><p class="vid-meta">읽기 따라하기 · 공식 채널</p><p class="vid-src">Lion Pride! | Wild Kratts Read Along! | PBS KIDS <span>(PBS KIDS)</span></p><div class="vid-tip"><b>시청 팁</b> · 소리 내어 같이 따라 읽고, 멈춘 뒤 다음 문장을 예상해 보게 해 주세요.</div></template>
         </article>
         <article class="vid-card" data-level="elem" data-vid="yU8OJWAZmZo" data-work="storyonline" data-yt="https://www.youtube.com/watch?v=yU8OJWAZmZo" tabindex="0" role="button" aria-haspopup="dialog" aria-label="스토리라인 온라인 상세 보기">
-          <div class="vid-thumb"><img class="vid-thumb-img" src="assets/img/videos/yU8OJWAZmZo.jpg" alt="" width="320" height="180" decoding="async"><div class="vid-top"><span class="vid-badge lv elem">초등 리딩·교양 · 7세+</span></div></div>
+          <div class="vid-thumb vid-tile vt-elem"><div class="vt-in"><span class="vt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 6.4C10.4 5 8.2 4.4 4 4.6v13.2c4.2-.2 6.4.4 8 1.8 1.6-1.4 3.8-2 8-1.8V4.6c-4.2-.2-6.4.4-8 1.8z"/><path d="M12 6.4v13.2"/></svg></span><span class="vt-txt"><span class="vt-name">스토리라인 온라인</span><span class="vt-en">Storyline Online</span></span></div><span class="vt-yt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.8v14.4L19.6 12z" fill="currentColor"/></svg>YouTube</span><div class="vid-top"><span class="vid-badge lv elem">초등 리딩·교양 · 7세+</span></div></div>
           <h3>스토리라인 온라인</h3>
           <p class="vid-en">Storyline Online</p>
           <p class="vid-desc">배우들이 그림책을 읽어 주는 채널. 또렷한 발음과 풍부한 억양으로 스토리텔링을 들을 수 있고 책 페이지가 함께 보여요.</p>
           <template class="vid-detail"><p class="vid-meta">그림책 낭독 · 스토리텔링 · 공식 채널</p><p class="vid-src">'Snappsy The Alligator (Did Not Ask to Be in This Book)' read by David Harbour <span>(StorylineOnline)</span></p><div class="vid-tip"><b>시청 팁</b> · 영어가 조금 어려워도 그림을 보며 내용을 짐작하게 해 주세요. 좋아한 그림책은 한국어판으로도 함께 읽어요.</div></template>
         </article>
         <article class="vid-card" data-level="elem" data-vid="tSAKzVP2IGk" data-work="wildkratts" data-yt="https://www.youtube.com/watch?v=tSAKzVP2IGk" tabindex="0" role="button" aria-haspopup="dialog" aria-label="와일드 크래츠 상세 보기">
-          <div class="vid-thumb"><img class="vid-thumb-img" src="assets/img/videos/tSAKzVP2IGk.jpg" alt="" width="320" height="180" decoding="async"><div class="vid-top"><span class="vid-badge lv elem">초등 리딩·교양 · 7세+</span></div></div>
+          <div class="vid-thumb vid-tile vt-elem"><div class="vt-in"><span class="vt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.4 2.4 3.6 5.2 3.6 8.6s-1.2 6.2-3.6 8.6c-2.4-2.4-3.6-5.2-3.6-8.6S9.6 5.8 12 3.4z"/></svg></span><span class="vt-txt"><span class="vt-name">와일드 크래츠</span><span class="vt-en">Wild Kratts</span></span></div><span class="vt-yt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.8v14.4L19.6 12z" fill="currentColor"/></svg>YouTube</span><div class="vid-top"><span class="vid-badge lv elem">초등 리딩·교양 · 7세+</span></div></div>
           <h3>와일드 크래츠</h3>
           <p class="vid-en">Wild Kratts</p>
           <p class="vid-desc">동물·자연을 다큐멘터리처럼 탐험해요. 동물 이름, 서식지, 생태를 나타내는 어휘가 풍부해요.</p>
           <template class="vid-detail"><p class="vid-meta">동물·자연 다큐 형식 · PBS 공식 채널</p><p class="vid-src">Wild Kratts FULL EPISODE! | Stuck on Sharks | PBS KIDS <span>(PBS KIDS)</span></p><div class="vid-tip"><b>시청 팁</b> · 동물 이름을 영어로 맞혀 보는 놀이로 이어 가요. 좋아하는 동물 회차부터 골라 보세요.</div></template>
         </article>
         <article class="vid-card" data-level="elem" data-vid="2JMYazJC5ys" data-work="arthur" data-yt="https://www.youtube.com/watch?v=2JMYazJC5ys" tabindex="0" role="button" aria-haspopup="dialog" aria-label="아서 상세 보기">
-          <div class="vid-thumb"><img class="vid-thumb-img" src="assets/img/videos/2JMYazJC5ys.jpg" alt="" width="320" height="180" decoding="async"><div class="vid-top"><span class="vid-badge lv elem">초등 리딩·교양 · 7세+</span></div></div>
+          <div class="vid-thumb vid-tile vt-elem"><div class="vt-in"><span class="vt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.2 5.4h15.6a1.6 1.6 0 0 1 1.6 1.6v8.2a1.6 1.6 0 0 1-1.6 1.6H10l-4.8 3.6V16.8h-1A1.6 1.6 0 0 1 2.6 15.2V7a1.6 1.6 0 0 1 1.6-1.6z"/><path d="M7.6 10.2h8.8M7.6 13h5.4"/></svg></span><span class="vt-txt"><span class="vt-name">아서</span><span class="vt-en">Arthur</span></span></div><span class="vt-yt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.8v14.4L19.6 12z" fill="currentColor"/></svg>YouTube</span><div class="vid-top"><span class="vid-badge lv elem">초등 리딩·교양 · 7세+</span></div></div>
           <h3>아서</h3>
           <p class="vid-en">Arthur</p>
           <p class="vid-desc">초등학생 아서의 학교·친구·가족 이야기. 또래 사이의 대화와 문제 해결을 다뤄요.</p>
           <template class="vid-detail"><p class="vid-meta">학교·친구 · 일상 대화 · PBS 공식 채널</p><p class="vid-src">Arthur FULL EPISODE | Cents-less | PBS KIDS <span>(PBS KIDS)</span></p><div class="vid-tip"><b>시청 팁</b> · 에피소드 뒤에 ‘What would you do?’ 하고 아이 생각을 물어보세요.</div></template>
         </article>
         <article class="vid-card" data-level="elem" data-vid="ljRlB6TuMOU" data-work="crashcoursekids" data-yt="https://www.youtube.com/watch?v=ljRlB6TuMOU" tabindex="0" role="button" aria-haspopup="dialog" aria-label="크래시 코스 키즈 상세 보기">
-          <div class="vid-thumb"><img class="vid-thumb-img" src="assets/img/videos/ljRlB6TuMOU.jpg" alt="" width="320" height="180" decoding="async"><div class="vid-top"><span class="vid-badge lv elem">초등 리딩·교양 · 7세+</span></div></div>
+          <div class="vid-thumb vid-tile vt-elem"><div class="vt-in"><span class="vt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="m15.4 8.6-2 4.8-4.8 2 2-4.8z"/></svg></span><span class="vt-txt"><span class="vt-name">크래시 코스 키즈</span><span class="vt-en">Crash Course Kids</span></span></div><span class="vt-yt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.8v14.4L19.6 12z" fill="currentColor"/></svg>YouTube</span><div class="vid-top"><span class="vid-badge lv elem">초등 리딩·교양 · 7세+</span></div></div>
           <h3>크래시 코스 키즈</h3>
           <p class="vid-en">Crash Course Kids</p>
           <p class="vid-desc">과학·지리 핵심 개념을 3~5분 애니메이션으로 정리한 채널. 속도는 빠르지만 영어 자막과 함께 보면 교양 지식과 듣기를 함께 키워요.</p>
           <template class="vid-detail"><p class="vid-meta">과학·지리 교양 · 짧은 강의 · 공식 채널</p><p class="vid-src">Defining Gravity: Crash Course Kids #4.1 <span>(Crash Course Kids)</span></p><div class="vid-tip"><b>시청 팁</b> · 한 편을 보고 핵심 단어 3개를 골라 노트에 적어 보게 해 주세요. 어려우면 유튜브 설정에서 0.75배속으로 낮춰 보여 주세요.</div></template>
         </article>
         <article class="vid-card" data-level="basic" data-vid="UTUR_HvkiNc" data-work="vladniki" data-yt="https://www.youtube.com/watch?v=UTUR_HvkiNc" tabindex="0" role="button" aria-haspopup="dialog" aria-label="블라드 앤 니키 상세 보기">
-          <div class="vid-thumb"><img class="vid-thumb-img" src="assets/img/videos/UTUR_HvkiNc.jpg" alt="" width="320" height="180" decoding="async"><div class="vid-top"><span class="vid-badge lv basic">초급 · 4~6세</span></div></div>
+          <div class="vid-thumb vid-tile vt-basic"><div class="vt-in"><span class="vt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.2 5.4h15.6a1.6 1.6 0 0 1 1.6 1.6v8.2a1.6 1.6 0 0 1-1.6 1.6H10l-4.8 3.6V16.8h-1A1.6 1.6 0 0 1 2.6 15.2V7a1.6 1.6 0 0 1 1.6-1.6z"/><path d="M7.6 10.2h8.8M7.6 13h5.4"/></svg></span><span class="vt-txt"><span class="vt-name">블라드 앤 니키</span><span class="vt-en">Vlad and Niki</span></span></div><span class="vt-yt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.8v14.4L19.6 12z" fill="currentColor"/></svg>YouTube</span><div class="vid-top"><span class="vid-badge lv basic">초급 · 4~6세</span></div></div>
           <h3>블라드 앤 니키</h3>
           <p class="vid-en">Vlad and Niki</p>
           <p class="vid-desc">블라드와 니키 형제가 장난감·자동차·집 놀이를 하는 상황극. 문장이 짧고 반복되는 표현이 많지만 영상이 길고 대사가 빠른 편도 있어요.</p>
           <template class="vid-detail"><p class="vid-meta">장난감 상황극 · 형제 채널 · 유튜브 공식 채널</p><p class="vid-src">Vlad and Niki - funny stories with Toys for children <span>(Vlad and Niki)</span></p><div class="vid-tip"><b>시청 팁</b> · 인기 영상은 20분~1시간짜리가 많아요. 한 편을 끝까지 보기보다 5~10분씩 끊어 보여 주고, 본 장면을 집에서 장난감으로 다시 해 보게 해 주세요.</div></template>
         </article>
         <article class="vid-card" data-level="basic" data-vid="yguUTTpxUCw" data-work="katyaanddima" data-yt="https://www.youtube.com/watch?v=yguUTTpxUCw" tabindex="0" role="button" aria-haspopup="dialog" aria-label="카탸 앤 디마 상세 보기">
-          <div class="vid-thumb"><img class="vid-thumb-img" src="assets/img/videos/yguUTTpxUCw.jpg" alt="" width="320" height="180" decoding="async"><div class="vid-top"><span class="vid-badge lv basic">초급 · 4~6세</span></div></div>
+          <div class="vid-thumb vid-tile vt-basic"><div class="vt-in"><span class="vt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.2 5.4h15.6a1.6 1.6 0 0 1 1.6 1.6v8.2a1.6 1.6 0 0 1-1.6 1.6H10l-4.8 3.6V16.8h-1A1.6 1.6 0 0 1 2.6 15.2V7a1.6 1.6 0 0 1 1.6-1.6z"/><path d="M7.6 10.2h8.8M7.6 13h5.4"/></svg></span><span class="vt-txt"><span class="vt-name">카탸 앤 디마</span><span class="vt-en">Katya and Dima</span></span></div><span class="vt-yt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.8v14.4L19.6 12z" fill="currentColor"/></svg>YouTube</span><div class="vid-top"><span class="vid-badge lv basic">초급 · 4~6세</span></div></div>
           <h3>카탸 앤 디마</h3>
           <p class="vid-en">Katya and Dima</p>
           <p class="vid-desc">카탸와 디마 남매의 놀이·동화 상황극과 동요. 경찰차·구조대·유치원 이야기가 많고 문장이 짧아요.</p>
           <template class="vid-detail"><p class="vid-meta">상황극 · 동요 · 남매 채널 · 유튜브 공식 채널</p><p class="vid-src">Super Rescue Team | Police Car, Ambulance and Fire truck | Katya and Dima <span>(Katya and Dima)</span></p><div class="vid-tip"><b>시청 팁</b> · 동요 버전과 상황극 버전을 번갈아 보여 주세요. 같은 노래를 반복해 들려주면 표현이 몸에 붙어요.</div></template>
         </article>
         <article class="vid-card" data-level="basic" data-vid="W2wpejNXcvU" data-work="mayaandmary" data-yt="https://www.youtube.com/watch?v=W2wpejNXcvU" tabindex="0" role="button" aria-haspopup="dialog" aria-label="마야 앤 메리 상세 보기">
-          <div class="vid-thumb"><img class="vid-thumb-img" src="assets/img/videos/W2wpejNXcvU.jpg" alt="" width="320" height="180" decoding="async"><div class="vid-top"><span class="vid-badge lv basic">초급 · 4~6세</span></div></div>
+          <div class="vid-thumb vid-tile vt-basic"><div class="vt-in"><span class="vt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 20s-7.2-4.4-7.2-9.4A4.2 4.2 0 0 1 12 8.2a4.2 4.2 0 0 1 7.2 2.4c0 5-7.2 9.4-7.2 9.4z"/></svg></span><span class="vt-txt"><span class="vt-name">마야 앤 메리</span><span class="vt-en">Maya and Mary</span></span></div><span class="vt-yt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.8v14.4L19.6 12z" fill="currentColor"/></svg>YouTube</span><div class="vid-top"><span class="vid-badge lv basic">초급 · 4~6세</span></div></div>
           <h3>마야 앤 메리</h3>
           <p class="vid-en">Maya and Mary</p>
           <p class="vid-desc">마야와 메리 자매의 가족·동생 돌봄 이야기와 동요. 발음이 또렷하고 반복되는 문장이 많아요.</p>
           <template class="vid-detail"><p class="vid-meta">가족 이야기 · 동요 · 자매 채널 · 유튜브 공식 채널</p><p class="vid-src">Little Sisters Take Care of a Baby | Kids Story <span>(Maya and Mary)</span></p><div class="vid-tip"><b>시청 팁</b> · 영상이 길면 10~15분씩 나눠 보여 주고, 노래 부분은 아이와 함께 따라 불러 주세요.</div></template>
         </article>
         <article class="vid-card" data-level="basic" data-vid="XYNaiC1cD00" data-work="lollipop-elephant" data-yt="https://www.youtube.com/watch?v=XYNaiC1cD00" tabindex="0" role="button" aria-haspopup="dialog" aria-label="롤리팝 애니메이티드 북 (Elephant &amp; Piggie) 상세 보기">
-          <div class="vid-thumb"><img class="vid-thumb-img" src="assets/img/videos/XYNaiC1cD00.jpg" alt="" width="320" height="180" decoding="async"><div class="vid-top"><span class="vid-badge lv basic">초급 · 4~6세</span></div></div>
+          <div class="vid-thumb vid-tile vt-basic"><div class="vt-in"><span class="vt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 6.4C10.4 5 8.2 4.4 4 4.6v13.2c4.2-.2 6.4.4 8 1.8 1.6-1.4 3.8-2 8-1.8V4.6c-4.2-.2-6.4.4-8 1.8z"/><path d="M12 6.4v13.2"/></svg></span><span class="vt-txt"><span class="vt-name">롤리팝 애니메이티드 북 (Elephant &amp; Piggie)</span><span class="vt-en">LolliPop Animated Book</span></span></div><span class="vt-yt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.8v14.4L19.6 12z" fill="currentColor"/></svg>YouTube</span><div class="vid-top"><span class="vid-badge lv basic">초급 · 4~6세</span></div></div>
           <h3>롤리팝 애니메이티드 북 (Elephant &amp; Piggie)</h3>
           <p class="vid-en">LolliPop Animated Book</p>
           <p class="vid-desc">처음 영어책을 애니메이션으로 읽어 주는 채널. Mo Willems의 『Elephant &amp; Piggie』 시리즈를 원서 그대로 읽어 줘요. 짧은 대화와 반복되는 문장이 그대로 들려요.</p>
           <template class="vid-detail"><p class="vid-meta">그림책 애니 · 읽어 주기 · 유튜브 공식 채널</p><p class="vid-src">We Are in a Book | Animated Book | Elephant &amp; Piggie <span>(LolliPop Animated Book)</span></p><div class="vid-tip"><b>시청 팁</b> · 책을 먼저 펴고(또는 빌려/사서) 영상으로 한 번 더 보여 주세요. 『영어 원서 단계별 추천』 Step 2의 Elephant &amp; Piggie 카드에 이 채널 작품을 연결해 뒀어요.</div></template>
         </article>
         <article class="vid-card" data-level="basic" data-vid="paw2RGSdwG0" data-work="lollipop-bear" data-yt="https://www.youtube.com/watch?v=paw2RGSdwG0" tabindex="0" role="button" aria-haspopup="dialog" aria-label="롤리팝 애니메이티드 북 (Brown Bear) 상세 보기">
-          <div class="vid-thumb"><img class="vid-thumb-img" src="assets/img/videos/paw2RGSdwG0.jpg" alt="" width="320" height="180" decoding="async"><div class="vid-top"><span class="vid-badge lv basic">초급 · 4~6세</span></div></div>
+          <div class="vid-thumb vid-tile vt-basic"><div class="vt-in"><span class="vt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 6.4C10.4 5 8.2 4.4 4 4.6v13.2c4.2-.2 6.4.4 8 1.8 1.6-1.4 3.8-2 8-1.8V4.6c-4.2-.2-6.4.4-8 1.8z"/><path d="M12 6.4v13.2"/></svg></span><span class="vt-txt"><span class="vt-name">롤리팝 애니메이티드 북 (Brown Bear)</span><span class="vt-en">LolliPop Animated Book</span></span></div><span class="vt-yt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.8v14.4L19.6 12z" fill="currentColor"/></svg>YouTube</span><div class="vid-top"><span class="vid-badge lv basic">초급 · 4~6세</span></div></div>
           <h3>롤리팝 애니메이티드 북 (Brown Bear)</h3>
           <p class="vid-en">LolliPop Animated Book</p>
           <p class="vid-desc">Eric Carle 그림책 『Brown Bear, Brown Bear, What Do You See?』를 애니메이션으로 읽어 줘요. ‘What do you see?’ 질문과 ‘I see ...’ 반복이 귀에 쏙 들어와요.</p>
           <template class="vid-detail"><p class="vid-meta">그림책 애니 · 반복문 · 유튜브 공식 채널</p><p class="vid-src">Brown Bear, Brown Bear, What Do You See? | Fan's Animated Book | <span>(LolliPop Animated Book)</span></p><div class="vid-tip"><b>시청 팁</b> · 『영어 원서 단계별 추천』 Step 1의 Brown Bear 카드와 함께 보세요. 책장을 넘기며 아이가 ‘I see a ...’ 문장을 따라 말하게 해 주세요.</div></template>
         </article>
         <article class="vid-card" data-level="mid" data-vid="JiT10AtYy_I" data-work="rubyandbonnie" data-yt="https://www.youtube.com/watch?v=JiT10AtYy_I" tabindex="0" role="button" aria-haspopup="dialog" aria-label="루비 앤 보니 상세 보기">
-          <div class="vid-thumb"><img class="vid-thumb-img" src="assets/img/videos/JiT10AtYy_I.jpg" alt="" width="320" height="180" decoding="async"><div class="vid-top"><span class="vid-badge lv mid">중급 · 5~8세</span></div></div>
+          <div class="vid-thumb vid-tile vt-mid"><div class="vt-in"><span class="vt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.2 5.4h15.6a1.6 1.6 0 0 1 1.6 1.6v8.2a1.6 1.6 0 0 1-1.6 1.6H10l-4.8 3.6V16.8h-1A1.6 1.6 0 0 1 2.6 15.2V7a1.6 1.6 0 0 1 1.6-1.6z"/><path d="M7.6 10.2h8.8M7.6 13h5.4"/></svg></span><span class="vt-txt"><span class="vt-name">루비 앤 보니</span><span class="vt-en">Ruby and Bonnie</span></span></div><span class="vt-yt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.8v14.4L19.6 12z" fill="currentColor"/></svg>YouTube</span><div class="vid-top"><span class="vid-badge lv mid">중급 · 5~8세</span></div></div>
           <h3>루비 앤 보니</h3>
           <p class="vid-en">Ruby and Bonnie</p>
           <p class="vid-desc">루비와 보니 자매가 학교·놀이터에서 벌이는 상황극. 친구 사이 문제·장난·학교 규칙을 유머러스하게 다뤄요. 대사가 빠르고 상황이 자주 바뀌어요.</p>
           <template class="vid-detail"><p class="vid-meta">상황극 · 학교 친구 · 자매 채널 · 유튜브 공식 채널</p><p class="vid-src">Ruby and Bonnie - Nervous Student vs Confident Student at School <span>(RubyandBonnie)</span></p><div class="vid-tip"><b>시청 팁</b> · 좋아하는 상황(학교·생일파티 등)만 골라 1편씩 보여 주세요. 본 뒤 ‘무슨 일이 있었어?’ 하고 한국어로 물어본 다음, 자주 나온 문장 한두 개를 따라 말해 보게 해 주세요.</div></template>
         </article>
         <article class="vid-card" data-level="mid" data-vid="hEsd1gN9_2k" data-work="alice" data-yt="https://www.youtube.com/watch?v=hEsd1gN9_2k" tabindex="0" role="button" aria-haspopup="dialog" aria-label="앨리스 상세 보기">
-          <div class="vid-thumb"><img class="vid-thumb-img" src="assets/img/videos/hEsd1gN9_2k.jpg" alt="" width="320" height="180" decoding="async"><div class="vid-top"><span class="vid-badge lv mid">중급 · 5~8세</span></div></div>
+          <div class="vid-thumb vid-tile vt-mid"><div class="vt-in"><span class="vt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.2 5.4h15.6a1.6 1.6 0 0 1 1.6 1.6v8.2a1.6 1.6 0 0 1-1.6 1.6H10l-4.8 3.6V16.8h-1A1.6 1.6 0 0 1 2.6 15.2V7a1.6 1.6 0 0 1 1.6-1.6z"/><path d="M7.6 10.2h8.8M7.6 13h5.4"/></svg></span><span class="vt-txt"><span class="vt-name">앨리스</span><span class="vt-en">Alice</span></span></div><span class="vt-yt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.8v14.4L19.6 12z" fill="currentColor"/></svg>YouTube</span><div class="vid-top"><span class="vid-badge lv mid">중급 · 5~8세</span></div></div>
           <h3>앨리스</h3>
           <p class="vid-en">Alice</p>
           <p class="vid-desc">블라드 &amp; 니키의 여동생 앨리스가 공주·친구·가족 이야기를 연기하는 공식 채널. 공주·인형·학교 등 아이들이 좋아하는 소재가 많고 짧은 대사가 오가요.</p>
           <template class="vid-detail"><p class="vid-meta">공주·친구 상황극 · 유튜브 공식 채널</p><p class="vid-src">Alice and Christmas Story about good behavior <span>(Alice)</span></p><div class="vid-tip"><b>시청 팁</b> · ‘공주’ ‘병원’처럼 상황 하나를 골라 보여 주고, 같은 상황을 집에서 역할극으로 해 보세요. 역할을 바꿔 가며 따라 말하면 표현이 오래 남아요.</div></template>
         </article>
         <article class="vid-card" data-level="mid" data-vid="7-dmk_lMpD0" data-work="vanimani" data-yt="https://www.youtube.com/watch?v=7-dmk_lMpD0" tabindex="0" role="button" aria-haspopup="dialog" aria-label="바니마니 상세 보기">
-          <div class="vid-thumb"><img class="vid-thumb-img" src="assets/img/videos/7-dmk_lMpD0.jpg" alt="" width="320" height="180" decoding="async"><div class="vid-top"><span class="vid-badge lv mid">중급 · 5~8세</span></div></div>
+          <div class="vid-thumb vid-tile vt-mid"><div class="vt-in"><span class="vt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4.2 5.4h15.6a1.6 1.6 0 0 1 1.6 1.6v8.2a1.6 1.6 0 0 1-1.6 1.6H10l-4.8 3.6V16.8h-1A1.6 1.6 0 0 1 2.6 15.2V7a1.6 1.6 0 0 1 1.6-1.6z"/><path d="M7.6 10.2h8.8M7.6 13h5.4"/></svg></span><span class="vt-txt"><span class="vt-name">바니마니</span><span class="vt-en">VaniMani</span></span></div><span class="vt-yt"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.8v14.4L19.6 12z" fill="currentColor"/></svg>YouTube</span><div class="vid-top"><span class="vid-badge lv mid">중급 · 5~8세</span></div></div>
           <h3>바니마니</h3>
           <p class="vid-en">VaniMani</p>
           <p class="vid-desc">스테피·다샤·이반·알렉스 등 여러 친구가 나오는 상황극. 장난감·집·마트 놀이로 일상 표현이 많이 나오지만 인물이 여러 명이라 대화가 빠르게 오가요.</p>
@@ -1902,14 +1936,12 @@ body.v1-on .vid-card .vid-desc { font-size: 10.6px; line-height: 1.45; }
     if (!modal) return;
     var wasHidden = modal.hidden;
     lastFocus = card;
-    var img = card.querySelector('.vid-thumb-img');
+    var tile = card.querySelector('.vid-thumb.vid-tile');
+    var tileIn = tile ? tile.querySelector('.vt-in') : null;
     mThumb.innerHTML = '';
-    if (img) {
-      var im = document.createElement('img');
-      im.src = img.getAttribute('src');
-      im.alt = '';
-      im.width = 640; im.height = 360;
-      mThumb.appendChild(im);
+    if (tileIn) {
+      mThumb.className = 'vdm-thumb vid-tile vt-' + (card.getAttribute('data-level') || 'intro');
+      mThumb.appendChild(tileIn.cloneNode(true));
     }
     mTop.innerHTML = card.querySelector('.vid-top') ? card.querySelector('.vid-top').innerHTML : '';
     mTitle.textContent = card.querySelector('h3') ? card.querySelector('h3').textContent : '';
