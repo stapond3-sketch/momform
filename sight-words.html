@@ -217,6 +217,63 @@ body.sw-gate-on .sw-scope-back, body.sw-gate-on .sw-scope-note { display: none !
   .sw-box { width: 14px; height: 14px; font-size: 9px; }
 }
 
+/* ===== 월간 사이트워드 달력 (2027-01-02) ===== */
+.sw-viewtabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0 0 10px; }
+.sw-vtab { height: 40px; border: 1.5px solid #D4D4D4; border-radius: 10px; background: #fff; color: #333; font: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sw-vtab:hover { border-color: #0A0A0A; }
+.sw-vtab[aria-selected="true"] { border-color: #0A0A0A; background: #0A0A0A; color: #fff; }
+.sw-vtab:active { transform: scale(.99); }
+.sw-cal-bar { margin: 0 0 10px; padding: 10px 10px 9px; border: 1px solid #E4E4E4; border-radius: 12px; background: #fff; }
+.sw-cal-bar[hidden] { display: none; }
+.sw-cal-r1 { display: flex; align-items: center; gap: 8px; }
+.sw-cal-nav { display: inline-flex; align-items: center; gap: 6px; }
+.sw-cal-arrow { width: 36px; height: 36px; padding: 0; border: 1.5px solid #D4D4D4; border-radius: 9px; background: #fff; color: #0A0A0A; font: inherit; font-size: 19px; font-weight: 700; line-height: 1; cursor: pointer; }
+.sw-cal-arrow:hover { border-color: #0A0A0A; }
+.sw-cal-ym { min-width: 106px; text-align: center; font-size: 16px; font-weight: 800; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.sw-cal-print { margin-left: auto; height: 36px; padding: 0 14px; font-size: 13px; }
+.sw-cal-r2 { margin-top: 8px; display: flex; }
+.sw-cal-sizes { display: inline-flex; gap: 6px; }
+.sw-cal-sizes .sw-chip { height: 34px; }
+.sw-cal-hint { margin: 8px 1px 0; font-size: 11.5px; font-weight: 600; color: #8A8A8A; line-height: 1.3; }
+body.sw-cal-on .sw-pick { display: none; }
+body.sw-cal-on .sw-preview .preview-bar { display: none; }
+body.sw-gate-on .sw-viewtabs, body.sw-gate-on .sw-cal-bar { display: none !important; }
+
+/* 달력 종이 — .sw-cal-body(달력 칸 폭) 기준 cqw로 글자·간격이 함께 비례: 화면=축소 미리보기, 인쇄=A4 */
+#printArea .sw-cal-paper { padding: 11mm 12mm; }
+.sw-cal-head { align-items: center; margin-bottom: 2.2mm; padding-bottom: 1.6mm; }
+.sw-cal-meta { display: flex; align-items: baseline; gap: 1.4mm; white-space: nowrap; line-height: 1.15; }
+.sw-cal-meta b { font-size: 16pt; font-weight: 800; letter-spacing: -.02em; }
+.sw-cal-meta span { font-size: 9.5pt; font-weight: 800; color: #555; }
+.sw-cal-body { display: flex; flex-direction: column; container-type: inline-size; aspect-ratio: 190 / 250; }
+.sw-cal-wds { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.6cqw; flex: none; margin-bottom: 0.5cqw; }
+.sw-cal-wd { text-align: center; font-size: 2.05cqw; font-weight: 800; color: #111; line-height: 1; padding: 0.4cqw 0 0.5cqw; }
+.sw-cal-grid { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 0.6cqw; }
+.sw-cal-cell { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; border: 1px solid #A3A3A3; border-radius: 0.75cqw; background: #fff; padding: 0.55cqw 0.62cqw 0.5cqw; }
+.sw-cal-cell.is-blank { border-color: transparent; }
+.sw-cal-d { flex: none; font-size: 2.05cqw; font-weight: 800; line-height: 1; color: #111; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+.sw-cal-word { flex: 1 1 auto; display: grid; place-items: center; width: 100%; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; background: none; color: #111; font-family: inherit; font-weight: 800; font-size: calc(var(--k, 2.3) * 1cqw); line-height: 1; letter-spacing: -.01em; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sw-cal-word > span { display: block; line-height: 1; white-space: nowrap; }
+.sw-cal-word:active { transform: scale(.94); }
+.sw-cal-chk { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.45cqw; font-size: 1.45cqw; font-weight: 700; color: #333; line-height: 1; white-space: nowrap; }
+.sw-cal-box { display: inline-block; flex: none; width: 1.9cqw; height: 1.9cqw; border: 1px solid #333; border-radius: 0.3cqw; }
+.sw-cal-chkt { font-style: normal; }
+
+@media screen and (max-width: 640px) {
+  #printArea .sw-cal-paper { padding: 9px 6px 10px; }
+  .sw-cal-meta b { font-size: 15px; }
+  .sw-cal-meta span { font-size: 10px; }
+  .sw-cal-cell { padding: 0.45cqw 0.3cqw 0.45cqw; }
+  .sw-cal-grid, .sw-cal-wds { gap: 0.4cqw; }
+  .sw-cal-chkt { display: none; }
+}
+@media screen and (max-width: 359px) {
+  .sw-cal-r1 { flex-wrap: wrap; }
+  .sw-cal-ym { min-width: 84px; font-size: 15px; }
+  .sw-cal-arrow { width: 32px; height: 32px; }
+  .sw-cal-print { height: 34px; }
+}
+
 @media print {
   #printArea .paper.sw-paper { break-inside: avoid; page-break-inside: avoid; }
   #printArea .paper.sw-paper + .paper.sw-paper { break-before: page; page-break-before: always; }
@@ -225,6 +282,11 @@ body.sw-gate-on .sw-scope-back, body.sw-gate-on .sw-scope-note { display: none !
   #printArea .sw-chk[aria-pressed="true"] .sw-box::after { content: "" !important; }
   #printArea .sw-chk[aria-pressed="true"] .sw-box { background: #fff !important; border-color: #333 !important; }
   #printArea .sw-paper .sheet-head { gap: 8mm; }
+  #printArea .paper.sw-cal-paper { display: flex; flex-direction: column; height: 274mm; }
+  #printArea .sw-cal-paper .sheet-head { margin-bottom: 2.2mm; padding-bottom: 1.6mm; gap: 4mm; align-items: center; }
+  #printArea .sw-cal-body { aspect-ratio: auto; flex: 1 1 auto; min-height: 0; }
+  #printArea .sw-cal-word { cursor: default; }
+  #printArea .sw-cal-word:active { transform: none; }
 }
 
 </style>
@@ -413,6 +475,29 @@ body.sw-gate-on .sw-scope-back, body.sw-gate-on .sw-scope-note { display: none !
       </div>
     </section>
 
+    <div class="sw-viewtabs no-print" id="swViewTabs" role="tablist" aria-label="보기 방식">
+      <button type="button" class="sw-vtab" role="tab" data-sw-view="sheet" aria-selected="true">따라쓰기 워크시트</button>
+      <button type="button" class="sw-vtab" role="tab" data-sw-view="cal" aria-selected="false">월간 달력</button>
+    </div>
+
+    <section class="sw-cal-bar no-print" id="swCalBar" aria-label="월간 달력 설정" hidden>
+      <div class="sw-cal-r1">
+        <div class="sw-cal-nav">
+          <button type="button" class="sw-cal-arrow" id="swCalPrev" aria-label="이전 달">‹</button>
+          <b class="sw-cal-ym" id="swCalYm">2027년 1월</b>
+          <button type="button" class="sw-cal-arrow" id="swCalNext" aria-label="다음 달">›</button>
+        </div>
+        <button type="button" class="sw-pbtn sw-pbtn-p sw-cal-print" id="swCalPrint">달력 인쇄·PDF</button>
+      </div>
+      <div class="sw-cal-r2">
+        <div class="sw-cal-sizes" role="group" aria-label="인쇄 크기">
+          <button type="button" class="sw-chip" data-cal-size="1" aria-pressed="true">A4 1장</button>
+          <button type="button" class="sw-chip" data-cal-size="2" aria-pressed="false">A4 2장 (큰 달력)</button>
+        </div>
+      </div>
+      <p class="sw-cal-hint">단어를 누르면 🔊 발음이 들려요</p>
+    </section>
+
     <section class="sw-pick no-print" aria-label="단계와 단어 고르기">
       <div class="sw-lv-row" id="swLevelChips" role="group" aria-label="단계"></div>
       <div class="sw-search-row">
@@ -528,6 +613,16 @@ var curLevel = SCOPED_LEVELS[0].id;
 var q = '';
 var sel = [];
 var page = 1;
+
+/* ---------- 월간 달력 상태 ---------- */
+var view = String(qp.get('view') || '').trim().toLowerCase() === 'cal' ? 'cal' : 'sheet';
+var calSize = String(qp.get('cal') || '').trim() === '2' ? 2 : 1;
+var calNow = new Date();
+var calY = calNow.getFullYear(), calM = calNow.getMonth();
+(function(){
+  var mm = /^(\d{4})-(\d{1,2})$/.exec(String(qp.get('ym') || '').trim());
+  if (mm) { var yy = +mm[1], mo = +mm[2]; if (yy >= 2000 && yy <= 2099 && mo >= 1 && mo <= 12) { calY = yy; calM = mo - 1; } }
+})();
 
 if (!scope) {
   var lv0 = String(qp.get('level') || '').trim();
@@ -720,7 +815,91 @@ function paperHTML(chunk){
     + chunk.map(wordHTML).join('')
     + '</article>';
 }
+/* ---------- 월간 사이트워드 달력 (A4 1장 · A4 2장 큰 달력) ---------- */
+var CAL_WD = ['일', '월', '화', '수', '목', '금', '토'];
+var calMctx = null;
+function calStageLabel(){ return scope === 'baby' ? '유아 Pre-K·K' : '초등 1st~3rd'; }
+function calYM(y, m){ return y + '년 ' + (m + 1) + '월'; }
+/* 그 달 1일의 요일부터 7칸씩 — 0은 빈 칸 */
+function calCells(y, m){
+  var first = new Date(y, m, 1).getDay();
+  var days = new Date(y, m + 1, 0).getDate();
+  var arr = [], i;
+  for (i = 0; i < first; i++) arr.push(0);
+  for (i = 1; i <= days; i++) arr.push(i);
+  while (arr.length % 7) arr.push(0);
+  return arr;
+}
+/* 그 달 그 날의 Dolch 단어 — 단계 범위(SCOPED) 안에서만, 달마다 31칸씩 밀어 31일 모두 다른 단어 */
+function calWord(y, m, day){
+  var pool = SCOPED, L = pool.length;
+  var mi = (y - 2027) * 12 + m;
+  var base = (((mi * 31) % L) + L) % L;
+  return pool[(base + day - 1) % L];
+}
+function calCellHTML(y, m, d){
+  if (!d) return '<div class="sw-cal-cell is-blank" aria-hidden="true"></div>';
+  var w = calWord(y, m, d);
+  return '<div class="sw-cal-cell">'
+    + '<span class="sw-cal-d">' + d + '</span>'
+    + '<button type="button" class="sw-cal-word" data-say="' + esc(w.w) + '" aria-label="' + esc(w.w) + ' 듣기" title="' + esc(w.w) + ' 듣기"><span>' + esc(w.w) + '</span></button>'
+    + '<span class="sw-cal-chk"><i class="sw-cal-box" aria-hidden="true"></i><em class="sw-cal-chkt">읽었어요</em></span>'
+    + '</div>';
+}
+function calPaperHTML(y, m, rows, pageNo, pageN){
+  var ym = calYM(y, m);
+  var sub = calStageLabel() + (pageN > 1 ? ' · 큰 달력' : '');
+  var cells = '';
+  rows.forEach(function(r){ for (var c = 0; c < 7; c++) cells += calCellHTML(y, m, r[c]); });
+  var lab = '사이트 워드 달력 ' + ym + (pageN > 1 ? ' ' + pageNo + '-' + pageN : '');
+  return '<article class="paper sheet sw-paper sw-cal-paper" data-label="' + esc(lab) + '">'
+    + '<div class="sheet-head sw-cal-head">'
+    + '<div class="sh-title"><small>맘폼 · 사이트 워드 220 · Dolch Sight Words</small>사이트 워드 달력 <span class="sw-sh-sub">' + esc(sub) + '</span></div>'
+    + '<div class="sh-meta sw-cal-meta"><b>' + esc(ym) + '</b>' + (pageN > 1 ? '<span>' + pageNo + '/' + pageN + '</span>' : '') + '</div>'
+    + '</div>'
+    + '<div class="sw-cal-body">'
+    + '<div class="sw-cal-wds" aria-hidden="true">' + CAL_WD.map(function(x){ return '<span class="sw-cal-wd">' + x + '</span>'; }).join('') + '</div>'
+    + '<div class="sw-cal-grid" data-rows="' + rows.length + '">' + cells + '</div>'
+    + '</div>'
+    + '</article>';
+}
+/* 단어마다 실제 글자 폭을 재어 칸 폭(11.5cqw)에 맞는 글자 크기(--k)를 정한다 — 어떤 기기·글꼴에서도 칸을 넘지 않는다 */
+function fitCalWords(root){
+  if (!calMctx) { try { calMctx = document.createElement('canvas').getContext('2d'); } catch(e){ calMctx = null; } }
+  var btns = $$('.sw-cal-word', root);
+  if (!btns.length || !calMctx) return;
+  var fam = 'sans-serif';
+  try { fam = getComputedStyle(btns[0]).fontFamily || fam; } catch(e){}
+  var FIT = 11.5, CAP = 4.1;
+  btns.forEach(function(b){
+    var t = b.getAttribute('data-say') || b.textContent || '';
+    var em = 0;
+    try { calMctx.font = '800 100px ' + fam; em = calMctx.measureText(t).width / 100; } catch(e){ em = 0; }
+    if (!em || !isFinite(em)) em = Math.max(1, t.length) * 0.55;
+    var k = Math.min(CAP, FIT / em);
+    b.style.setProperty('--k', k.toFixed(3));
+  });
+}
+function renderCalendar(){
+  var area = $('#printArea');
+  if (!SCOPED.length) { area.innerHTML = '<div class="sw-empty-pick">단어가 없어요.</div>'; return; }
+  var all = calCells(calY, calM), rows = [];
+  for (var i = 0; i < all.length; i += 7) rows.push(all.slice(i, i + 7));
+  var h = '';
+  if (calSize === 2) {
+    var cut = Math.ceil(rows.length / 2);
+    h += calPaperHTML(calY, calM, rows.slice(0, cut), 1, 2);
+    h += calPaperHTML(calY, calM, rows.slice(cut), 2, 2);
+  } else {
+    h += calPaperHTML(calY, calM, rows, 1, 1);
+  }
+  area.innerHTML = h;
+  fitCalWords(area);
+  var ymEl = $('#swCalYm'); if (ymEl) ymEl.textContent = calYM(calY, calM);
+  $$('#swCalBar [data-cal-size]').forEach(function(b){ b.setAttribute('aria-pressed', (+b.getAttribute('data-cal-size') === calSize) ? 'true' : 'false'); });
+}
 function renderPreview(){
+  if (view === 'cal') { renderCalendar(); return; }
   var list = sel.map(function(no){ return byNo[no]; }).filter(Boolean).sort(function(a, b){ return a.no - b.no; });
   var area = $('#printArea');
   if (!list.length) {
@@ -731,7 +910,6 @@ function renderPreview(){
   for (var i = 0; i < list.length; i += PER_SHEET) h += paperHTML(list.slice(i, i + PER_SHEET));
   area.innerHTML = h;
 }
-
 /* ---------- 갱신 ---------- */
 function syncAll(){
   renderLevelChips();
@@ -744,11 +922,41 @@ function updateURL(){
   try {
     var p = new URLSearchParams();
     if (scope) p.set('stage', scope === 'baby' ? 'toddler' : 'elem');
+    if (view === 'cal') {
+      p.set('view', 'cal');
+      p.set('ym', calY + '-' + pad2(calM + 1));
+      if (calSize === 2) p.set('cal', '2');
+    }
     if (q) p.set('q', q);
     else if (curLevel !== SCOPED_LEVELS[0].id) p.set('level', curLevel);
     var s = p.toString();
     history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
   } catch(e){}
+}
+/* ---------- 보기 전환 · 달력 이동 ---------- */
+function applyViewUI(){
+  document.body.classList.toggle('sw-cal-on', view === 'cal');
+  $$('#swViewTabs .sw-vtab').forEach(function(b){ b.setAttribute('aria-selected', b.getAttribute('data-sw-view') === view ? 'true' : 'false'); });
+  var bar = $('#swCalBar');
+  if (bar) bar.hidden = view !== 'cal';
+}
+function setView(v){
+  view = (v === 'cal') ? 'cal' : 'sheet';
+  applyViewUI();
+  renderPreview();
+  updateURL();
+}
+function moveMonth(d){
+  calM += d;
+  while (calM < 0) { calM += 12; calY--; }
+  while (calM > 11) { calM -= 12; calY++; }
+  renderCalendar();
+  updateURL();
+}
+function setCalSize(n){
+  calSize = (n === 2) ? 2 : 1;
+  renderCalendar();
+  updateURL();
 }
 function setLevel(id){
   if (id === 'all') { if (scope) return; }
@@ -790,6 +998,17 @@ $('#swLevelChips').addEventListener('click', function(e){
   var b = e.target.closest ? e.target.closest('[data-sw-lv]') : null;
   if (b) setLevel(b.getAttribute('data-sw-lv'));
 });
+$('#swViewTabs').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('[data-sw-view]') : null;
+  if (b) setView(b.getAttribute('data-sw-view'));
+});
+$('#swCalPrev').addEventListener('click', function(){ moveMonth(-1); });
+$('#swCalNext').addEventListener('click', function(){ moveMonth(1); });
+$('#swCalBar').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('[data-cal-size]') : null;
+  if (b) setCalSize(+b.getAttribute('data-cal-size'));
+});
+$('#swCalPrint').addEventListener('click', function(){ if (view === 'cal') openPrint(); });
 $('#swWordChips').addEventListener('click', function(e){
   var b = e.target.closest ? e.target.closest('[data-sw-pick]') : null;
   if (b) togglePick(+b.getAttribute('data-sw-pick'));
@@ -869,7 +1088,7 @@ document.addEventListener('click', function(e){
   if (/인쇄|PDF/.test(vb.textContent || '') && !sel.length) ensureSelection();
 }, true);
 document.addEventListener('click', function(e){
-  var say = e.target.closest ? e.target.closest('.sw-say') : null;
+  var say = e.target.closest ? e.target.closest('.sw-say, .sw-cal-word') : null;
   if (say) { e.preventDefault(); speak(say.getAttribute('data-say')); return; }
   var chk = e.target.closest ? e.target.closest('.sw-chk') : null;
   if (chk) {
@@ -900,6 +1119,7 @@ document.addEventListener('click', function(e){
   if (q) { searchEl.value = q; $('#swSearchX').hidden = false; }
   sel = currentList().slice(0, PER_SHEET).map(function(w){ return w.no; });
   syncAll();
+  applyViewUI();
   updateURL();
 })();
 })();

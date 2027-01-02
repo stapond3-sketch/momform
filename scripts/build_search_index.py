@@ -408,6 +408,12 @@ if os.path.exists('sight-words.html'):
             add('사이트 워드 %s — Dolch Sight Words 따라쓰기' % nm, '학습지·색칠', 'sight-words.html?stage=' + sid,
                 '%s · A4 %d장 · 읽기·따라쓰기·예문·체크 · 듣기' % (nm, (n + 3) // 4),
                 ', '.join([nm, '사이트 워드', 'Dolch Sight Words', '사이트 워드 따라쓰기', '유아 사이트 워드' if sid == 'toddler' else '초등 사이트 워드']))
+        # 2027-01-02: 월간 사이트워드 달력 (A4 1장 / A4 2장 큰 달력) — 유아·초등 단계별 고정 링크
+        for sid, nm, kornm in (('toddler', '유아 Pre-K·K', '유아'), ('elem', '초등 1st~3rd', '초등')):
+            add('사이트 워드 월간 달력 (%s) — 하루 한 단어 A4 1장·2장' % nm, '학습지·색칠',
+                'sight-words.html?stage=%s&view=cal' % sid,
+                '%s · 달력 1~31일마다 Dolch 단어 1개 · A4 1장 / A4 2장 큰 달력 · 단어 누르면 듣기 · 읽었어요 체크' % nm,
+                ', '.join([kornm + ' 사이트 워드 달력', '사이트 워드 월간 달력', '사이트 워드 달력', '월간 달력', 'Dolch 달력', '사이트 워드 캘린더', '학습 달력', '사이트 워드 220', 'Dolch Sight Words']))
         for w in sww:
             lv = swlv[w['lv']]
             stg = 'toddler' if lv['stage'] == 'baby' else 'elem'
