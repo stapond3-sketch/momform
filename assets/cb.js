@@ -122,7 +122,7 @@
     if (!step.words || !step.words.length) { wordsBox.innerHTML = ''; wordsBox.classList.add('hidden'); return; }
     wordsBox.classList.remove('hidden');
     wordsBox.innerHTML = step.words.map(function(w){
-      return '<button type="button" class="cb-word" data-word="' + w + '">🔊 ' + w + '</button>';
+      return '<button type="button" class="cb-word" data-word="' + w + '">' + w + '</button>';
     }).join('');
     wordsBox.querySelectorAll('[data-word]').forEach(function(b){
       b.addEventListener('click', function(){ playWord(b.getAttribute('data-word')); });
@@ -139,7 +139,7 @@
     renderWords(step);
     renderTopicSvg(topic, state.step);
     var last = state.step === topic.steps.length - 1;
-    nextBtn.textContent = last ? '확인 퀴즈 풀기 ✅' : '다음 단계 ▶';
+    nextBtn.textContent = last ? '확인 퀴즈 풀기' : '다음 단계 ▶';
     prevBtn.disabled = state.step === 0;
     dotsEl.classList.remove('hidden');
     updateDots();

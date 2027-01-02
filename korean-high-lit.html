@@ -91,6 +91,19 @@
 .hs-pmean { font-size:9.3pt; line-height:1.42; color:#222; margin-top:.7mm; }
 .hs-ppoint { font-size:8.8pt; line-height:1.4; color:#333; margin-top:.4mm; }
 .hs-pmean b, .hs-ppoint b { font-weight:800; color:#555; }
+/* 2027-01-02: 고전 고어 80선 A4 2열·20개 압축 시트 (10장 → 4장) */
+.hs-sheet.hs-compact .sheet-head { margin-bottom:1.6mm; padding-bottom:1.4mm; }
+.hs-sheet.hs-compact .sh-title { font-size:15pt; }
+.hs-sheet.hs-compact .sh-title small { font-size:8.2pt; margin-bottom:.4mm; }
+.hs-sheet.hs-compact .sh-meta { font-size:8.6pt; line-height:1.45; }
+.hs-sheet.hs-compact .sh-note { font-size:8.2pt; margin:-.8mm 0 1.8mm; }
+.hs-sheet.hs-compact .hs-pgrid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:2mm 2.6mm; align-content:start; }
+.hs-sheet.hs-compact .hs-pitem { margin-bottom:0; padding:2mm 2.3mm 2.1mm; border:.35mm solid #9a9a9a; border-radius:1.4mm; break-inside:avoid; page-break-inside:avoid; }
+.hs-sheet.hs-compact .hs-pterm { font-size:12.4pt; gap:1mm 1.5mm; line-height:1.2; }
+.hs-sheet.hs-compact .hs-pno { width:5.2mm; height:5.2mm; font-size:7.8pt; }
+.hs-sheet.hs-compact .hs-pcat { font-size:7.2pt; padding:0 1.1mm; }
+.hs-sheet.hs-compact .hs-pmean { font-size:9.4pt; line-height:1.38; margin-top:.8mm; }
+.hs-sheet.hs-compact .hs-ppoint { font-size:8.9pt; line-height:1.34; margin-top:.6mm; }
 @media screen {
   main #printArea { display:none; }
   .hs-sheet { margin-top:24px; }
@@ -170,7 +183,7 @@
             <a href="english-high-exam.html">고등·수능 영어 구문·어법·18유형</a>
             <a href="mock-exam-english.html">고등·수능 영어 실전 모의고사 1회</a>
             <a href="english-exam.html">어학시험 스킬 — 토익·토플·아이엘츠·텝스</a>
-            <a href="english-phonics.html">알파벳·파닉스</a>
+            <a href="english-phonics.html?stage=elem">알파벳·파닉스</a>
             <a href="english-words.html">기초 영단어</a>
             <a href="english-words-800.html">초등 필수 영단어 800</a>
             <a href="sight-words.html?stage=elem">사이트 워드 220</a>
@@ -358,7 +371,7 @@ window.HL_DATA = {"concept":{"tab":"문학 개념어 100","title":"문학 개념
   var TABS = ['concept', 'goeo'];
   /* 학년 직행 (?grade=1|2|3) — 고1 문학 개념어 100 · 고3·수능 고전 고어 80 (2027-01-01) */
   var GRADE_TAB = { '1': 'concept', '3': 'goeo' };
-  var PER = 20, SHEET_PER = 8;
+  var PER = 20, SHEET_PER = { concept: 8, goeo: 20 };
   var state = { tab: 'concept', cat: 'all', q: '', page: 1 };
   var $ = function (id) { return document.getElementById(id); };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return c === '&' ? '&amp;' : c === '<' ? '&lt;' : c === '>' ? '&gt;' : '&quot;'; }); }
@@ -423,16 +436,20 @@ window.HL_DATA = {"concept":{"tab":"문학 개념어 100","title":"문학 개념
   }
   function renderPrint(list) {
     var td = tabData();
-    var pages = Math.max(1, Math.ceil(list.length / SHEET_PER));
+    var compact = state.tab === 'goeo';
+    var per = SHEET_PER[state.tab] || 8;
+    var pages = Math.max(1, Math.ceil(list.length / per));
     var html = '';
     for (var p = 0; p < pages; p++) {
-      var chunk = list.slice(p * SHEET_PER, (p + 1) * SHEET_PER);
+      var chunk = list.slice(p * per, (p + 1) * per);
       var nums = chunk.map(function (it) { return it._n; });
       var sub = chunk.length ? (nums[0] + '~' + nums[nums.length - 1] + '번') : '선택 없음';
       var label = td.pagelabel + ' ' + sub;
-      html += '<article class="paper sheet hs-sheet" data-label="' + esc(label) + '">' + sheetHead(td, sub, p + 1, pages);
+      html += '<article class="paper sheet hs-sheet' + (compact ? ' hs-compact' : '') + '" data-label="' + esc(label) + '">' + sheetHead(td, sub, p + 1, pages);
       if (!chunk.length) html += '<div class="sheet-empty">표시할 항목이 없어요.</div>';
+      if (compact) html += '<div class="hs-pgrid">';
       chunk.forEach(function (it) { html += printItemHTML(it, it._n); });
+      if (compact) html += '</div>';
       html += '</article>';
     }
     elPrintArea.innerHTML = html;

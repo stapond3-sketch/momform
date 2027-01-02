@@ -104,7 +104,7 @@
 .hn-foot { margin-top: 3mm; font-size: 8.6pt; color: #555; line-height: 1.5; }
 .hn-empty { font-size: 11pt; color: #777; text-align: center; padding: 26mm 0; line-height: 1.7; }
 @media (max-width: 768px) { .hn-cell { height: 30mm; } }
-#itemGrid[hidden], #nameTraceField[hidden], #wordFilter[hidden] { display: none !important; }
+#itemGrid[hidden], #nameTraceField[hidden], #wordFilter[hidden], .panel[hidden] { display: none !important; }
 
 @media print {
   #printArea .hn-grid { grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)) !important; }
@@ -350,7 +350,7 @@ body.hg-single .panel > .tabs, body.hg-single .panel > h2 { display:none !import
             <a href="english-high-exam.html">고등·수능 영어 구문·어법·18유형</a>
             <a href="mock-exam-english.html">고등·수능 영어 실전 모의고사 1회</a>
             <a href="english-exam.html">어학시험 스킬 — 토익·토플·아이엘츠·텝스</a>
-            <a href="english-phonics.html">알파벳·파닉스</a>
+            <a href="english-phonics.html?stage=elem">알파벳·파닉스</a>
             <a href="english-words.html">기초 영단어</a>
             <a href="english-words-800.html">초등 필수 영단어 800</a>
             <a href="sight-words.html?stage=elem">사이트 워드 220</a>
@@ -462,14 +462,9 @@ body.hg-single .panel > .tabs, body.hg-single .panel > h2 { display:none !import
     <div class="workspace">
       <div>
         <section class="panel no-print" aria-label="학습지 설정">
-          <div class="word-filter" id="wordFilter" hidden role="group" aria-label="받침 소리 고르기"></div>
           <div class="field" id="nameTraceField" hidden style="margin-top:4px">
             <label for="traceName">이름 따라쓰기 — 아이 이름</label>
             <input type="text" id="traceName" placeholder="예: 서연" autocomplete="off" maxlength="4" inputmode="text">
-          </div>
-          <div class="field" id="childNameField">
-            <label for="childName">아이 이름 <span style="font-weight:600;color:var(--muted)">(선택)</span></label>
-            <input type="text" id="childName" placeholder="예: 하늘" autocomplete="off" maxlength="12">
           </div>
           <div class="btn-row" style="margin-top:10px">
             <button class="btn btn-primary" type="button" data-print id="printBtn">🖨 전체 인쇄</button>
@@ -499,7 +494,7 @@ body.hg-single .panel > .tabs, body.hg-single .panel > h2 { display:none !import
             <a href="hangul.html?tab=cons" data-hg-sib="cons">한글 자음모음<span>자음 19자 + 모음 21자 · 전체 40자 인쇄</span></a>
             <a href="hangul.html?tab=words" data-hg-sib="words">한글 낱말쓰기<span>받침 7대표 소리 + 쌍·겹받침 · 64낱말</span></a>
             <a href="hangul.html?tab=act" data-hg-sib="act">한글 놀이 학습지<span>40종 · 자음 14·쌍자음 5·모음 10·이중모음 11</span></a>
-            <a href="english-phonics.html?tab=alpha">알파벳 쓰기<span>[1단계 · 4~6세] 4선지 점선 따라쓰기 · 영단어 52개</span></a>
+            <a href="english-phonics.html?stage=toddler">알파벳 쓰기<span>[1단계 · 4~6세] 4선지 점선 따라쓰기 · 영단어 52개</span></a>
             <a href="proverbs.html">속담·사자성어 200선·맞춤법 50<span>속담 100·사자성어 100·맞춤법·띄어쓰기 50 뜻풀이·따라쓰기</span></a>
             <a href="hanja8.html">한자 전 급수<span>한국어문회 8급~1급 3,500자</span></a>
             <a href="countries.html">세계 국기 196개국<span>국기 색칠 · 나라 이름·수도 학습지</span></a>
@@ -1916,15 +1911,11 @@ body.hg-single .panel > .tabs, body.hg-single .panel > h2 { display:none !import
   var ALL_WORD_COUNT = 0;
   WORD_GROUPS.forEach(function(g){ ALL_WORD_COUNT += g.words.length; });
 
-  var state = { mode: 'jamo', focus: 'cons', wg: 'all', actIdx: 0 };
+  var state = { mode: 'jamo', focus: 'cons', actIdx: 0 };
 
   function sheetHead(small, title){
     return '<div class="sheet-head"><div class="sh-title"><small>' + small + '</small>' + title + '</div>' +
-      '<div class="sh-meta">이름 <b class="sh-name">○○○</b><br>날짜 ____년 __월 __일</div></div>';
-  }
-  function applyName(){
-    var name = (($('childName') && $('childName').value) || '').trim() || '○○○';
-    document.querySelectorAll('#printArea .sh-name').forEach(function(el){ el.textContent = name; });
+      '<div class="sh-meta">날짜 ____년 __월 __일</div></div>';
   }
   function letterCell(p, isV){
     var c = p[0], sy = p[1], nm = ACT_NAMES[c] || '', rw = repWord(c);
@@ -1948,7 +1939,6 @@ body.hg-single .panel > .tabs, body.hg-single .panel > h2 { display:none !import
       '<div class="hg-grid hg-grid-v">' + vow + '</div>' +
       '</div>';
     currentName.textContent = '한글 자음모음 · 자음 19자 + 모음 21자 · 전체 40자 · A4 미리보기';
-    applyName();
     if (state.focus === 'vowel') {
       setTimeout(function(){ var el = $('secVowel'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'start' }); }, 80);
     } else {
@@ -1967,12 +1957,10 @@ body.hg-single .panel > .tabs, body.hg-single .panel > h2 { display:none !import
     h += '</div>' + wordSvg(word) + '</div>';
     return h;
   }
-  function wgById(id){ for (var i = 0; i < WORD_GROUPS.length; i++) if (WORD_GROUPS[i].id === id) return WORD_GROUPS[i]; return null; }
   function renderWord(){
-    var g = state.wg === 'all' ? null : wgById(state.wg);
-    var list = g ? [g] : WORD_GROUPS;
+    /* 2027-01-02: 선택 칩 없이 전체 64낱말(8장)을 한 번에 인쇄 */
     var html = '';
-    list.forEach(function(gr){
+    WORD_GROUPS.forEach(function(gr){
       html += '<article class="paper sheet hg-wsheet">' +
         sheetHead('맘폼 · 한글 낱말쓰기 · ' + gr.title, '한글 낱말쓰기') +
         '<p class="sheet-note">' + gr.desc + '</p>' +
@@ -1980,24 +1968,8 @@ body.hg-single .panel > .tabs, body.hg-single .panel > h2 { display:none !import
         '</article>';
     });
     printArea.innerHTML = html;
-    currentName.textContent = '한글 낱말쓰기 · ' + (g ? g.title + ' · ' + g.words.length + '낱말' : '전체 ' + ALL_WORD_COUNT + '낱말 · 8장') + ' · A4 미리보기';
-    $('printBtn').textContent = g ? ('🖨 ' + g.title + ' ' + g.words.length + '낱말 인쇄') : ('🖨 한글 낱말 ' + ALL_WORD_COUNT + '개 전체 인쇄');
-    applyName();
-  }
-  function buildWordFilter(){
-    var bar = $('wordFilter');
-    var h = '<button type="button" data-wg="all" aria-pressed="true">전체 <small>' + ALL_WORD_COUNT + '</small></button>';
-    WORD_GROUPS.forEach(function(g){
-      h += '<button type="button" data-wg="' + g.id + '" aria-pressed="false">' + (g.sound ? ('[' + g.sound + ']') : '쌍·겹받침') + ' <small>' + g.words.length + '</small></button>';
-    });
-    bar.innerHTML = h;
-    bar.querySelectorAll('[data-wg]').forEach(function(b){
-      b.addEventListener('click', function(){
-        state.wg = b.getAttribute('data-wg');
-        bar.querySelectorAll('[data-wg]').forEach(function(o){ o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
-        renderWord();
-      });
-    });
+    currentName.textContent = '한글 낱말쓰기 · 전체 ' + ALL_WORD_COUNT + '낱말 · ' + WORD_GROUPS.length + '장 · A4 미리보기';
+    $('printBtn').textContent = '🖨 한글 낱말 ' + ALL_WORD_COUNT + '개 전체 인쇄';
   }
 
   /* ---------- 한글 놀이 학습지 40종 ---------- */
@@ -2012,7 +1984,7 @@ body.hg-single .panel > .tabs, body.hg-single .panel > h2 { display:none !import
     var name = ACT_NAMES[c], words = ACT_WORDS[c], kindKr = actKindLabel(c), part = isV ? '가' : '이';
     var html = '<article class="paper sheet ca-sheet' + hiddenCls + '" data-ca="' + c + '" data-label="' + kindKr + '활동지-' + c + '-' + name + '">';
     html += '<div class="sheet-head"><div class="sh-title"><small>맘폼 · 한글 놀이 학습지 40종 · ' + actGroupLabel(c) + '</small>' + c + (isV ? ' (' + name + ')' : ' — ' + name) + '</div>';
-    html += '<div class="sh-meta">이름 <b class="sh-name">○○○</b><br>날짜 ____년 __월 __일</div></div>';
+    html += '<div class="sh-meta">날짜 ____년 __월 __일</div></div>';
     /* 1. 큰 글자 획순 · 따라쓰기 */
     html += '<section class="ca-sec"><h3 class="ca-h"><span class="ca-n">1</span>큰 ' + kindKr + ' 획순 · 색칠하고 따라쓰기<small>' + actLabel(c) + '</small></h3>';
     html += '<div class="ca-bigrow"><div class="ca-order"><span class="ca-order-cap">획순</span>' + strokeOrderSvg(c) + '<span class="ca-order-name">' + actLabel(c) + '</span></div>';
@@ -2083,7 +2055,6 @@ body.hg-single .panel > .tabs, body.hg-single .panel > h2 { display:none !import
     updateActPager();
     currentName.textContent = '한글 놀이 학습지 40종 · ' + actLabel(ACT_KEYS[state.actIdx]) + ' (' + (state.actIdx + 1) + '/' + ACT_KEYS.length + ') · A4 미리보기';
     $('printBtn').textContent = '🖨 한글 놀이 학습지 40장 전체 인쇄';
-    applyName();
   }
 
   /* ---------- 이름 따라쓰기 ---------- */
@@ -2155,7 +2126,6 @@ body.hg-single .panel > .tabs, body.hg-single .panel > h2 { display:none !import
   /* ---------- 이벤트 ---------- */
   if ($('caPrev')) $('caPrev').addEventListener('click', function(){ actGo(-1); });
   if ($('caNext')) $('caNext').addEventListener('click', function(){ actGo(1); });
-  $('childName').addEventListener('input', applyName);
   $('traceName').addEventListener('input', function(){ if (state.mode === 'name') renderName(); });
   document.addEventListener('click', function(e){
     if (state.mode !== 'act' || !e.target || !e.target.closest) return;
@@ -2182,10 +2152,10 @@ body.hg-single .panel > .tabs, body.hg-single .panel > h2 { display:none !import
   var curA = document.querySelector('#navStudy a[href="hangul.html?tab=' + info.tab + '"]');
   if (curA) curA.setAttribute('aria-current', 'page');
   document.querySelectorAll('[data-hg-sib]').forEach(function(a){ a.hidden = a.getAttribute('data-hg-sib') === meta.sib; });
-  $('wordFilter').hidden = state.mode !== 'word';
   $('nameTraceField').hidden = state.mode !== 'name';
-  $('childNameField').hidden = state.mode === 'name';
-  buildWordFilter();
+  /* 2027-01-02: 이름 입력칸·선택 칩을 없앤 뒤 설정 패널에 보여 줄 칸이 없으면 패널 자체를 숨긴다 */
+  var panelEl = document.querySelector('main .panel');
+  if (panelEl) panelEl.hidden = state.mode !== 'name';
   renderMode();
 })();
 </script>

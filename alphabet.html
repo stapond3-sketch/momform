@@ -45,7 +45,7 @@
       "name": "알파벳 쓰기와 기초 영단어는 어디로 갔나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "알파벳 쓰기는 알파벳·파닉스(english-phonics.html?tab=alpha) 페이지로, 기초 영단어 52개는 기초 영단어(english-words.html?tab=words) 페이지로 옮겨졌어요. 예전 ?tab= 주소는 자동으로 이동합니다."
+        "text": "알파벳 쓰기는 알파벳·파닉스 유아 화면(english-phonics.html?stage=toddler)으로, 초등 파닉스는 초등 화면(english-phonics.html?stage=elem)으로, 기초 영단어 52개는 기초 영단어(english-words.html?tab=words) 페이지로 옮겨졌어요. 예전 ?tab= 주소는 자동으로 이동합니다."
       }
     }
   ]
@@ -183,7 +183,7 @@
             <a href="english-high-exam.html">고등·수능 영어 구문·어법·18유형</a>
             <a href="mock-exam-english.html">고등·수능 영어 실전 모의고사 1회</a>
             <a href="english-exam.html">어학시험 스킬 — 토익·토플·아이엘츠·텝스</a>
-            <a href="english-phonics.html">알파벳·파닉스</a>
+            <a href="english-phonics.html?stage=elem">알파벳·파닉스</a>
             <a href="english-words.html">기초 영단어</a>
             <a href="english-words-800.html">초등 필수 영단어 800</a>
             <a href="sight-words.html?stage=elem">사이트 워드 220</a>
@@ -293,9 +293,9 @@
     </div>
 
     <div class="legacy-grid no-print">
-        <a href="english-phonics.html?tab=alpha"><b>알파벳 쓰기 (A~Z)</b><span>대문자·소문자·대소문자 4선지 점선 따라쓰기 + 알파벳 밀어서 듣기</span></a>
+        <a href="english-phonics.html?stage=toddler"><b>유아 알파벳 A~Z</b><span>글자 소리·기초 단어 26글자 + 대문자·소문자·대소문자 4선지 점선 따라쓰기</span></a>
         <a href="english-words.html?tab=words"><b>기초 영단어 52개</b><span>A~Z 낱말 52개 점선 따라쓰기 + 단어 카드 밀어 듣기</span></a>
-        <a href="english-phonics.html"><b>알파벳·파닉스</b><span>알파벳 쓰기 + 파닉스 7단계</span></a>
+        <a href="english-phonics.html?stage=elem"><b>초등 파닉스 8단계</b><span>A~Z 음가·단모음·매직 e·이중자음·이중모음·R모음·문장 84개·심화 사중글자</span></a>
         <a href="english-words.html"><b>기초 영단어</b><span>기초 영단어 52개 + 사이트 워드 + 어원·단어짝</span></a>
     </div>
 
@@ -326,7 +326,7 @@
 <script src="assets/v1.js"></script>
 <script>
 (function(){
-  var map = { 'alpha': 'english-phonics.html?tab=alpha', 'words': 'english-words.html?tab=words' };
+  var map = { 'alpha': 'english-phonics.html?stage=toddler', 'words': 'english-words.html?tab=words' };
   var m = /[?&](?:tab|exam)=([a-z0-9]+)/.exec(location.search || '');
   if (m && map[m[1]]) { location.replace(map[m[1]] + (location.hash || '')); }
 })();
