@@ -99,18 +99,22 @@
 .ks-preview .preview-bar { margin-bottom: 8px; padding: 8px 12px; }
 .ks-preview .preview-bar span { font-size: 12px; }
 
-/* A4 시트 */
-#printArea .ks-paper { padding: 13mm 12mm; }
-.ks-s { margin: 0 0 2.4mm; break-inside: avoid; page-break-inside: avoid; }
-.ks-s:last-child { margin-bottom: 0; }
-.ks-s-head { display: flex; align-items: baseline; gap: 2mm; margin: 0 0 .8mm; line-height: 1.2; }
-.ks-s-no { flex: none; font-size: 9.5pt; font-weight: 800; color: #888; font-variant-numeric: tabular-nums; }
-.ks-s-text { font-size: 13pt; font-weight: 800; letter-spacing: -.01em; line-height: 1.2; min-width: 0; }
+/* A4 시트 — 2027-01-02: 칸 정사각형(1:1)으로 키우고, 긴 문장은 낱말 경계에서 자동 줄바꿈.
+   세트마다 칸 수(--ks-cols)를 골라 A4 세로를 꽉 채운다(하단 큰 여백 0). */
+#printArea .ks-paper { padding: 12mm 12mm 9mm; display: flex; flex-direction: column; }
+.ks-body { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between; min-height: 0; }
+.ks-s { margin: 0; break-inside: avoid; page-break-inside: avoid; }
+.ks-s-head { display: flex; align-items: baseline; gap: 2mm; margin: 0 0 .9mm; line-height: 1.12; }
+.ks-s-no { flex: none; font-size: 10pt; font-weight: 800; color: #8a8a8a; font-variant-numeric: tabular-nums; }
+.ks-s-text { font-size: 13pt; font-weight: 800; letter-spacing: -.01em; line-height: 1.12; min-width: 0; }
 .ks-say { flex: none; margin-left: auto; width: 26px; height: 26px; border: 1px solid #E4E4E4; border-radius: 50%; background: #fff; font-size: 12px; line-height: 1; cursor: pointer; display: inline-grid; place-items: center; }
 .ks-say:hover { background: #F6F6F6; }
-.ks-grid { display: grid; grid-template-columns: repeat(18, minmax(0, 1fr)); gap: .8mm; margin-bottom: .8mm; }
+.ks-grid { display: grid; grid-template-columns: repeat(var(--ks-cols, 13), minmax(0, 1fr)); gap: .8mm; margin-bottom: .8mm; }
 .ks-grid:last-child { margin-bottom: 0; }
-.ks-cell { position: relative; aspect-ratio: 1 / .92; border: 1.1px solid #9a9a9a; border-radius: 1.1mm; background: #fff; overflow: hidden; }
+.ks-cell { position: relative; aspect-ratio: 1 / 1; border: 1.1px solid #9a9a9a; border-radius: 1.1mm; background: #fff; overflow: hidden; }
+/* 인쇄물 하단 맘폼 로고 + 주소 푸터 (WORKSHEET_SPEC 16) */
+.ks-foot { flex: none; display: flex; align-items: center; justify-content: center; gap: 1.2mm; margin-top: 3.2mm; padding-top: 1.6mm; border-top: .8px solid #E2E2E2; font-size: 7.5pt; font-weight: 700; color: #9A9A9A; letter-spacing: .02em; line-height: 1; }
+.ks-foot svg { width: 3.4mm; height: 3.4mm; display: block; flex: none; fill: none; stroke: #9A9A9A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .ks-cell::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: .8px dashed #dedede; }
 .ks-cell::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; border-left: .8px dashed #dedede; }
 .ks-cell svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -161,27 +165,32 @@ body.ks-gate-on #v1bar, body.ks-gate-on .ks-scope-back, body.ks-gate-on .ks-scop
 body.hj-png-busy #printArea .ks-say { display: none !important; }
 
 @media screen and (max-width: 640px) {
-  #printArea .ks-paper { padding: 11px 10px 12px; }
+  #printArea .ks-paper { padding: 11px 10px 10px; min-height: 0; }
   .ks-paper .sheet-head { gap: 8px; padding-bottom: 5px; margin-bottom: 7px; }
   .ks-paper .sh-title { font-size: 15px; line-height: 1.2; }
   .ks-paper .sh-title small { font-size: 8.5px; margin-bottom: 2px; }
   .ks-paper .sh-meta { font-size: 9.5px; line-height: 1.5; }
   .ks-paper .sheet-note { font-size: 9.5px; margin: -2px 0 7px; }
   .ks-sh-sub { font-size: 10px; }
-  .ks-s { margin-bottom: 8px; }
+  .ks-body { justify-content: flex-start; gap: 9px; }
   .ks-s-head { gap: 5px; margin-bottom: 1px; }
   .ks-s-no { font-size: 10px; }
   .ks-s-text { font-size: 13px; }
   .ks-say { width: 22px; height: 22px; font-size: 10px; }
+  .ks-foot { margin-top: 9px; padding-top: 6px; font-size: 9px; gap: 4px; }
+  .ks-foot svg { width: 11px; height: 11px; }
 }
 
 @media print {
-  #printArea .paper.ks-paper { break-inside: avoid; page-break-inside: avoid; }
+  /* A4 인쇄 영역 190×277mm(@page 여백 10mm) 안에서 시트 높이를 271mm로 고정 → 세로 채움률 91% */
+  #printArea .paper.ks-paper { height: 271mm; display: flex; flex-direction: column; break-inside: avoid; page-break-inside: avoid; }
   #printArea .paper.ks-paper + .paper.ks-paper { break-before: page; page-break-before: always; }
+  #printArea .ks-body { flex: 1 1 auto; }
   #printArea .ks-s { break-inside: avoid; page-break-inside: avoid; }
   #printArea .ks-say { display: none !important; }
   #printArea .ks-cell::before, #printArea .ks-cell::after { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   #printArea .ks-paper .sheet-head { gap: 8mm; }
+  #printArea .ks-foot { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 
 </style>
@@ -217,6 +226,7 @@ body.hj-png-busy #printArea .ks-say { display: none !important; }
             <a href="hangul.html?tab=words">한글 낱말쓰기</a>
             <a href="hangul.html?tab=act">한글 놀이 학습지</a>
             <span class="nav-mega-note">초등 국어</span>
+            <a href="korean-elem.html">초등 1~6학년 국어 단원</a>
             <a href="korean-words.html?stage=elem">한글 따라쓰기 800</a>
             <a href="korean-sentences.html?stage=elem" aria-current="page">글씨 연습 200</a>
             <a href="diary-dictation.html?tab=dict">받아쓰기 급수표 1~10급</a>
@@ -447,7 +457,6 @@ var DATA = window.KS200;
 var SETS = DATA.sets;
 var LEVELS = DATA.levels;
 var byNo = {};
-var COLS = 18;
 SETS.forEach(function(s){ byNo[s.no] = s; });
 function $(s, r){ return (r || document).querySelector(s); }
 function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -541,46 +550,84 @@ function speakSet(){
 }
 
 /* ---------- 원고지 칸 점선 따라쓰기 시트 ---------- */
+/* 인쇄: @page 여백 10mm → 본문 190×277mm. 시트 높이 271mm 고정, 남는 세로 여백은 문장 사이로 분배 */
+var PRINT_W = 190, SHEET_H = 271, CELL_GAP = 0.8;
+var FIXED_MM = 33.6;      /* 시트 머리(제목·날짜) + 안내문 + 하단 맘폼 푸터 */
+var BLOCK_HEAD_MM = 6.0;  /* 문장 번호·문장 줄 */
+var BLOCK_GAP_MIN = 2.2;  /* 문장 사이 최소 여백 */
+var COLS_MIN = 12, COLS_MAX = 22, SAFETY_MM = 1.5;
+function cellMM(cols){ return (PRINT_W - (cols - 1) * CELL_GAP) / cols; }
+/* 낱말 경계에서 줄을 바꾼다 — 31자 긴 문장도 칸 밖으로 넘치지 않는다 */
+function wrapRows(text, cols){
+  var words = String(text).split(' ');
+  var rows = [], cur = '';
+  for (var i = 0; i < words.length; i++) {
+    var w = words[i];
+    if (!cur.length) cur = w;
+    else if (cur.length + 1 + w.length <= cols) cur += ' ' + w;
+    else { rows.push(cur); cur = w; }
+    while (cur.length > cols) { rows.push(cur.slice(0, cols)); cur = cur.slice(cols); }
+  }
+  if (cur.length) rows.push(cur);
+  if (!rows.length) rows.push('');
+  return rows;
+}
+function rowsOfPage(list, cols){
+  var n = 0;
+  for (var i = 0; i < list.length; i++) n += wrapRows(list[i], cols).length;
+  return n;
+}
+function sheetHeightMM(set, cols){
+  var cell = cellMM(cols);
+  var r = Math.max(rowsOfPage(set.sentences.slice(0, 5), cols), rowsOfPage(set.sentences.slice(5, 10), cols));
+  return FIXED_MM + 5 * BLOCK_HEAD_MM + 2 * r * (cell + CELL_GAP) - CELL_GAP + 4 * BLOCK_GAP_MIN;
+}
+/* 칸이 가장 커지는(=칸 수가 가장 적은) 칸 수를 세트마다 고른다 */
+function colsFor(set){
+  for (var c = COLS_MIN; c <= COLS_MAX; c++) {
+    if (sheetHeightMM(set, c) <= SHEET_H - SAFETY_MM) return c;
+  }
+  return COLS_MAX;
+}
 function cellSvg(ch, trace){
   var inner = (trace && ch) ? '<text x="50" y="77" text-anchor="middle" class="ks-trace-t" font-size="72">' + esc(ch) + '</text>' : '';
   return '<div class="ks-cell"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' + inner + '</svg></div>';
 }
-function gridHTML(text, trace){
-  var L = text.length;
-  var rows = Math.max(1, Math.ceil(L / COLS));
+function gridHTML(rows, cols, trace){
   var h = '<div class="ks-grid ' + (trace ? 'ks-trace' : 'ks-blank') + '" aria-hidden="true">';
-  for (var r = 0; r < rows; r++) {
-    for (var c = 0; c < COLS; c++) {
-      var i = r * COLS + c;
-      var ch = i < L ? text.charAt(i) : '';
-      h += cellSvg(ch, trace);
-    }
+  for (var r = 0; r < rows.length; r++) {
+    var row = rows[r];
+    for (var c = 0; c < cols; c++) h += cellSvg(c < row.length ? row.charAt(c) : '', trace);
   }
   h += '</div>';
   return h;
 }
 function paperHTML(set, part){
+  var cols = colsFor(set);
   var list = set.sentences.slice(part * 5, part * 5 + 5);
   var start = part * 5 + 1;
   var end = part * 5 + 5;
   var blocks = list.map(function(text, i){
     var no = start + i;
+    var rows = wrapRows(text, cols);
     return '<div class="ks-s">'
       + '<div class="ks-s-head"><span class="ks-s-no">' + pad2(no) + '</span>'
       + '<span class="ks-s-text">' + esc(text) + '</span>'
       + '<button type="button" class="ks-say no-print" data-say="' + esc(text) + '" aria-label="' + esc(text) + ' 듣기">🔊</button>'
       + '</div>'
-      + gridHTML(text, true) + gridHTML(text, false)
+      + gridHTML(rows, cols, true) + gridHTML(rows, cols, false)
       + '</div>';
   }).join('');
   var lv = null;
   for (var k = 0; k < LEVELS.length; k++) if (LEVELS[k].no === set.level) lv = LEVELS[k];
-  return '<article class="paper sheet ks-paper" data-label="' + pad2(set.no) + ' ' + esc(set.title) + ' ' + (part + 1) + '">'
+  return '<article class="paper sheet ks-paper" style="--ks-cols:' + cols + '" data-cols="' + cols + '" data-label="' + pad2(set.no) + ' ' + esc(set.title) + ' ' + (part + 1) + '">'
     + '<div class="sheet-head"><div class="sh-title"><small>맘폼 · 글씨 연습 200 · ' + (part + 1) + '/2</small>'
     + pad2(set.no) + ' ' + esc(set.title) + ' <span class="ks-sh-sub">' + esc(set.stage) + ' · ' + set.level + '단계</span></div>'
-    + '<div class="sh-meta">이름 <b class="sh-name">○○○</b><br>날짜 ____년 __월 __일</div></div>'
+    + '<div class="sh-meta">날짜 ____년 __월 __일</div></div>'
     + '<p class="sheet-note">' + pad2(start) + '~' + pad2(end) + ' · 위 칸은 점선을 따라 쓰고, 아래 빈 칸에 한 번 더 쓰세요.</p>'
-    + blocks + '</article>';
+    + '<div class="ks-body">' + blocks + '</div>'
+    + '<div class="ks-foot"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8.5 4.5h10.6L24.5 10v17.5h-16z"/><path d="M19.1 4.5V10h5.4"/><path d="M12.2 15.4h8.2M12.2 19.6h5.4"/></svg><span>맘폼 MOMFORM · momform.pages.dev</span></div>'
+    + '</article>';
 }
 function levelInfo(no){
   for (var i = 0; i < LEVELS.length; i++) if (LEVELS[i].no === no) return LEVELS[i];
