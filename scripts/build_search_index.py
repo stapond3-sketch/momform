@@ -209,18 +209,26 @@ for u in KO_ORDER:
                 add('한글 낱말 따라쓰기 800 — 10칸 점선 따라쓰기·듣기 4지선다 퀴즈·전체 800낱말', '학습지·색칠', 'korean-words.html',
                     '8단계 80세트 × 10낱말 = 800낱말 · A4 2장 10칸 큰 네모 점선 따라쓰기 · 한국어 듣기 퀴즈 · 단계·검색·아는 낱말 체크',
                     '한글 낱말 따라쓰기 800, 한글 낱말 800, 한글 낱말 쓰기, 10칸 따라쓰기, 큰 네모 칸, 받침 낱말, 유아 한글 낱말, 초등 국어 낱말, 낱말 퀴즈, 듣기 퀴즈, 4지선다')
+                # 유아·초등 구조적 분리(규칙 13): 유아 항목은 ?stage=toddler, 초등 항목은 ?stage=elem
+                add('한글 낱말 따라쓰기 800 유아 — 1~3단계 300낱말 (만 4~6세)', '학습지·색칠', 'korean-words.html?stage=toddler',
+                    '유아 1~3단계 30세트 × 10낱말 = 300낱말 · 국어 기초 어휘 1등급(학령전기 4~6세) · 10칸 점선 따라쓰기·듣기 퀴즈',
+                    '유아 한글 낱말, 한글 낱말 따라쓰기 800 유아, 1단계 유아, 2단계 유아, 3단계 유아, 유아 낱말 300, 유아 한글 학습지')
+                add('한글 낱말 따라쓰기 800 초등 — 4~8단계 500낱말 (초등 1~6학년)', '학습지·색칠', 'korean-words.html?stage=elem',
+                    '초등 4~8단계 50세트 × 10낱말 = 500낱말 · 국어 기초 어휘 2~4등급(초등 1~6학년) · 10칸 점선 따라쓰기·듣기 퀴즈',
+                    '초등 국어 낱말, 한글 낱말 따라쓰기 800 초등, 4단계 초등 1~2학년, 5단계 초등 3학년, 6단계 초등 4학년, 7단계 초등 5학년, 8단계 초등 6학년, 초등 낱말 500')
                 for st in kwd['sets']:
                     no = st['no']
+                    stg = 'toddler' if st['stage'] == '유아' else 'elem'
                     wl = ', '.join(w['w'] for w in st['words'])
-                    add('%02d %s — 한글 낱말 따라쓰기 800 (A4 2장)' % (no, st['title']), '학습지·색칠', 'korean-words.html?set=%d' % no,
+                    add('%02d %s — 한글 낱말 따라쓰기 800 (A4 2장)' % (no, st['title']), '학습지·색칠', 'korean-words.html?stage=%s&set=%d' % (stg, no),
                         '%s · %d단계 %s · 10낱말 %s — 10칸 점선 따라쓰기·한 번 더 쓰기' % (st['stage'], st['level'], st['title'], wl),
                         ', '.join([st['title'], '한글 낱말 800', '한글 낱말 따라쓰기', '10칸 따라쓰기', st['stage']] + [w['w'] for w in st['words']]))
-                    add('%02d %s — 낱말 듣기 4지선다 퀴즈' % (no, st['title']), '학습지·색칠', 'korean-words.html?set=%d&tab=quiz' % no,
+                    add('%02d %s — 낱말 듣기 4지선다 퀴즈' % (no, st['title']), '학습지·색칠', 'korean-words.html?stage=%s&set=%d&tab=quiz' % (stg, no),
                         '10낱말 낱말→뜻 / 듣기→낱말 4지선다 · 한국어 TTS 1.0x/0.8x · 틀린 낱말 다시 풀기',
                         ', '.join([st['title'], '한글 낱말 퀴즈', '듣기 퀴즈', '4지선다', '한글 낱말 800'] + [w['w'] for w in st['words'][:3]]))
                     for w in st['words']:
                         add('%s — %s (한글 낱말 800)' % (w['w'], w['hint']), '학습지·색칠',
-                            'korean-words.html?tab=all&q=' + urllib.parse.quote(w['w']),
+                            'korean-words.html?stage=%s&tab=all&q=' % stg + urllib.parse.quote(w['w']),
                             '%s · %d단계 %s 세트' % (w['hint'], st['level'], st['title']),
                             '%s, %s, 한글 낱말 800, %s' % (w['w'], w['hint'], st['title']))
     elif u == 'korean-sentences.html':
@@ -233,9 +241,17 @@ for u in KO_ORDER:
                 add('짧은 문장 따라쓰기 200 — 원고지 칸 점선 따라쓰기·10문장 듣기', '학습지·색칠', 'korean-sentences.html',
                     '4단계 20세트 × 10문장 = 200문장 · A4 2장 원고지 칸 점선 따라쓰기 + 빈 칸 한 번 더 쓰기 · 한국어 10문장 전체 듣기',
                     '짧은 문장 따라쓰기, 문장 따라쓰기 200, 원고지 따라쓰기, 칸 점선 따라쓰기, 2어절 문장, 3어절 문장, 유아 문장 쓰기, 초등 문장 쓰기, 문장 듣기')
+                # 유아·초등 구조적 분리(규칙 13)
+                add('짧은 문장 따라쓰기 200 유아 — 1~2단계 100문장 (2어절·3어절)', '학습지·색칠', 'korean-sentences.html?stage=toddler',
+                    '유아 1~2단계 10세트 × 10문장 = 100문장 · 2어절·3어절 · 원고지 칸 점선 따라쓰기·10문장 듣기',
+                    '유아 문장 따라쓰기, 짧은 문장 따라쓰기 유아, 2어절 문장, 3어절 문장, 유아 문장 쓰기')
+                add('짧은 문장 따라쓰기 200 초등 — 3~4단계 100문장 (인사·예절·감정·하루·생각)', '학습지·색칠', 'korean-sentences.html?stage=elem',
+                    '초등 3~4단계 10세트 × 10문장 = 100문장 · 인사·예절·감정 / 하루·생각 · 원고지 칸 점선 따라쓰기·10문장 듣기',
+                    '초등 문장 따라쓰기, 짧은 문장 따라쓰기 초등, 인사 문장, 예절 문장, 감정 문장, 하루 문장, 생각 문장')
                 for st in ksd['sets']:
                     no = st['no']
-                    add('%02d %s — 짧은 문장 따라쓰기 200 (A4 2장)' % (no, st['title']), '학습지·색칠', 'korean-sentences.html?set=%d' % no,
+                    stg = 'toddler' if st['stage'] == '유아' else 'elem'
+                    add('%02d %s — 짧은 문장 따라쓰기 200 (A4 2장)' % (no, st['title']), '학습지·색칠', 'korean-sentences.html?stage=%s&set=%d' % (stg, no),
                         '%s · %d단계 %s · 10문장 — 원고지 칸 점선 따라쓰기·한 번 더 쓰기' % (st['stage'], st['level'], LN.get(st['level'], ''), ),
                         ', '.join([st['title'], '짧은 문장 따라쓰기', '원고지 따라쓰기', '문장 듣기'] + [x.replace('.', '').strip() for x in st['sentences'][:3]]))
     elif u == 'korean-vocab.html':
@@ -384,9 +400,10 @@ if os.path.exists('sight-words.html'):
             '사이트 워드, 사이트 워드 220, Dolch 220, Dolch Sight Words, 돌치 사이트 워드, 사이트 워드 학습지, 사이트 워드 따라쓰기, 사이트 워드 워크지, 영어 빈출 단어, 유아 영어 학습지, 초등 영어 학습지, 영어 따라쓰기, 영어 예문')
         for lid in ('pk', 'k', '1', '2', '3'):
             lv = swlv[lid]
+            stg = 'toddler' if lv['stage'] == 'baby' else 'elem'
             lw = [w for w in sww if w['lv'] == lid]
             add('사이트 워드 %s %d단어 — Dolch Sight Words 따라쓰기 워크지' % (lv['label'], len(lw)), '학습지·색칠',
-                'sight-words.html?level=' + lid,
+                'sight-words.html?stage=%s&level=%s' % (stg, lid),
                 '%s · %s · %d단어 · A4 %d장 · %s …' % (lv['ko'], lv['label'], len(lw), (len(lw) + 3) // 4, ', '.join(w['w'] for w in lw[:5])),
                 ', '.join(['사이트 워드 ' + lv['label'], 'Dolch ' + lv['label'], lv['ko'] + ' 사이트 워드', '사이트 워드 따라쓰기', '사이트 워드 워크지'] + [w['w'] for w in lw]))
         for sid, stages, nm in (('toddler', ('pk', 'k'), '유아 Pre-K·K 92단어'), ('elem', ('1', '2', '3'), '초등 1st~3rd 128단어')):
@@ -396,8 +413,9 @@ if os.path.exists('sight-words.html'):
                 ', '.join([nm, '사이트 워드', 'Dolch Sight Words', '사이트 워드 따라쓰기', '유아 사이트 워드' if sid == 'toddler' else '초등 사이트 워드']))
         for w in sww:
             lv = swlv[w['lv']]
+            stg = 'toddler' if lv['stage'] == 'baby' else 'elem'
             add('%s — %s (사이트 워드 220 · %s)' % (w['w'], w['k'], lv['label']), '학습지·색칠',
-                'sight-words.html?q=' + urllib.parse.quote(w['w']),
+                'sight-words.html?stage=%s&q=' % stg + urllib.parse.quote(w['w']),
                 '%s [%s] · %s · %s' % (w['k'], w['r'], w['s'], lv['label'] + ' 사이트 워드'),
                 '%s, %s, 사이트 워드 220, Dolch Sight Words, 사이트 워드, %s' % (w['w'], w['k'], lv['label']))
 

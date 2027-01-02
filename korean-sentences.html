@@ -136,6 +136,21 @@
 .ks-scope-back { margin: -4px 0 8px; text-align: right; font-size: 12px; font-weight: 700; }
 .ks-scope-back a { color: #555; text-decoration: underline; text-underline-offset: 2px; }
 .ks-scope-back[hidden] { display: none; }
+.ks-scope-note { margin: 4px 1px 8px; font-size: 13px; font-weight: 800; color: #333; }
+.ks-scope-note b { color: #0A0A0A; }
+.ks-scope-note[hidden] { display: none; }
+/* 유아·초등 2갈래 선택 게이트 (쿼리 없이 들어온 경우) */
+.ks-gate { display: none; }
+body.ks-gate-on .ks-gate { display: block; }
+body.ks-gate-on .ks-pick, body.ks-gate-on .ks-set-head, body.ks-gate-on .ks-preview,
+body.ks-gate-on #v1bar, body.ks-gate-on .ks-scope-back, body.ks-gate-on .ks-scope-note { display: none !important; }
+.ks-gate-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 10px; }
+.ks-gate-card { display: block; padding: 16px 14px 14px; border: 1.5px solid #D4D4D4; border-radius: 14px; background: #fff; color: #0A0A0A; text-decoration: none; }
+.ks-gate-card:hover { border-color: #0A0A0A; }
+.ks-gate-tag { display: block; font-size: 11.5px; font-weight: 800; color: #757575; }
+.ks-gate-name { display: block; margin: 3px 0 2px; font-size: 22px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+.ks-gate-meta { display: block; font-size: 12.5px; font-weight: 700; color: #333; line-height: 1.4; }
+.ks-gate-go { display: inline-block; margin-top: 10px; font-size: 12.5px; font-weight: 800; }
 @media (min-width: 720px) {
   .ks-lv-row, .ks-set-chips { flex-wrap: wrap; overflow-x: visible; }
 }
@@ -171,7 +186,7 @@ body.hj-png-busy #printArea .ks-say { display: none !important; }
 
 </style>
 </head>
-<body>
+<body class="ks-gate-on">
 <a class="skip-link" href="#main">본문으로 바로 가기</a>
 
 <header class="site-header no-print">
@@ -205,8 +220,8 @@ body.hj-png-busy #printArea .ks-say { display: none !important; }
             <a href="hangul.html?tab=words">한글 낱말쓰기</a>
             <a href="hangul.html?tab=act">한글 놀이 학습지</a>
             <span class="nav-mega-note">초등 국어</span>
-            <a href="korean-words.html">한글 낱말 따라쓰기 800</a>
-            <a href="korean-sentences.html" aria-current="page">짧은 문장 따라쓰기 200</a>
+            <a href="korean-words.html?stage=elem">한글 낱말 따라쓰기 800</a>
+            <a href="korean-sentences.html?stage=elem" aria-current="page">짧은 문장 따라쓰기 200</a>
             <a href="diary-dictation.html?tab=dict">초등 10칸 받아쓰기 (1~10급)</a>
             <a href="diary-dictation.html?tab=diary">그림일기장</a>
             <a href="diary-dictation.html?tab=think">3칸 생각 정리 일기</a>
@@ -233,7 +248,7 @@ body.hj-png-busy #printArea .ks-say { display: none !important; }
             <a href="english-phonics.html">알파벳·파닉스</a>
             <a href="english-words.html">기초 영단어</a>
             <a href="english-words-800.html">초등 필수 영단어 800</a>
-            <a href="sight-words.html">사이트 워드 220</a>
+            <a href="sight-words.html?stage=elem">사이트 워드 220</a>
             <a href="english-reading.html">문장 패턴·리딩</a>
             <a href="antonyms.html">영단어 반의어</a>
             <a href="english-videos.html">영어 영상 추천 · 워크지</a>
@@ -338,7 +353,25 @@ body.hj-png-busy #printArea .ks-say { display: none !important; }
     <div class="tool-head no-print">
       <h1>짧은 문장 따라쓰기 200</h1>
     </div>
-    <p class="ks-scope-back no-print" id="ksScopeBack" hidden><a href="korean-sentences.html">전체 단계 보기 →</a></p>
+    <p class="ks-scope-note no-print" id="ksScopeNote" hidden></p>
+    <p class="ks-scope-back no-print" id="ksScopeBack" hidden><a href="korean-sentences.html">유아·초등 다시 고르기 →</a></p>
+
+    <section class="ks-gate no-print" id="ksGate" aria-label="유아·초등 단계 고르기">
+      <div class="ks-gate-grid">
+        <a class="ks-gate-card" href="korean-sentences.html?stage=toddler">
+          <span class="ks-gate-tag">만 4~6세</span>
+          <b class="ks-gate-name">유아</b>
+          <span class="ks-gate-meta">1~2단계 · 100문장</span>
+          <span class="ks-gate-go">유아 문장 보기 →</span>
+        </a>
+        <a class="ks-gate-card" href="korean-sentences.html?stage=elem">
+          <span class="ks-gate-tag">초등 1~6학년</span>
+          <b class="ks-gate-name">초등</b>
+          <span class="ks-gate-meta">3~4단계 · 100문장</span>
+          <span class="ks-gate-go">초등 문장 보기 →</span>
+        </a>
+      </div>
+    </section>
 
     <section class="ks-pick no-print" aria-label="단계와 세트 고르기">
       <div class="ks-lv-row" id="ksLevelChips" role="group" aria-label="단계"></div>
@@ -370,7 +403,7 @@ body.hj-png-busy #printArea .ks-say { display: none !important; }
       <h2>국어 학습지</h2>
       <div class="related-grid">
         <a href="korean-roadmap.html">국어 로드맵 (유아~수능)<span>유아부터 수능 국어까지 8단계 목표·루틴·학습지</span></a>
-        <a href="korean-words.html">한글 낱말 따라쓰기 800<span>8단계 80세트 · 10칸 큰 네모 점선 따라쓰기</span></a>
+        <a href="korean-words.html?stage=elem">한글 낱말 따라쓰기 800<span>8단계 80세트 · 10칸 큰 네모 점선 따라쓰기</span></a>
         <a href="hangul.html?tab=cons">한글 자음·모음 따라쓰기<span>자음 ㄱ~ㅎ·모음 ㅏ~ㅣ · 놀이 활동지 40종 · 내 이름</span></a>
         <a href="diary-dictation.html?tab=dict">초등 10칸 받아쓰기 (1~10급)<span>1~10급 · 5줄 2장 · 빈 10칸 공책</span></a>
         <a href="korean-vocab.html">국어 어휘 1,000<span>반대말·비슷한말·높임말·흉내내는 말·헷갈리는 말</span></a>
@@ -436,6 +469,11 @@ var scope = '';
 var stageKey = String(qstage || '').trim().toLowerCase();
 if (stageKey === 'elem' || qstage === '초등') scope = '초등';
 else if (stageKey === 'toddler' || stageKey === 'baby' || qstage === '유아') scope = '유아';
+/* 예전 링크(?set=·?level= 만 있는 주소) 호환 — 세트·단계 번호로 유아/초등을 정한다 */
+if (!scope) {
+  if (qset && /^\d+$/.test(qset) && +qset >= 1 && +qset <= 20) scope = +qset <= 10 ? '유아' : '초등';
+  else if (qlevel && /^[1-4]$/.test(qlevel)) scope = +qlevel <= 2 ? '유아' : '초등';
+}
 var SCOPED = SETS.filter(function(s){ return !scope || s.stage === scope; });
 var SCOPED_LEVELS = LEVELS.filter(function(l){ return !scope || l.stage === scope; });
 var SCOPED_MAP = {};
@@ -687,19 +725,32 @@ document.addEventListener('click', function(e){
 });
 
 /* ---------- 시작 ---------- */
-(function initScope(){
-  if (!scope) return;
-  $('#ksScopeBack').hidden = false;
-})();
-(function initPicker(){
-  var h = '';
-  SCOPED_LEVELS.forEach(function(l){
-    h += '<button type="button" class="ks-chip" data-ks-lv="' + l.no + '" aria-pressed="false">' + l.no + '단계</button>';
-  });
-  $('#ksLevelChips').innerHTML = h;
-})();
-syncSelects();
-renderWrite();
+if (!scope) {
+  /* 쿼리 없이 들어온 경우: 유아/초등 선택 게이트만 보여 주고 칩·목록은 만들지 않는다 */
+  document.body.classList.add('ks-gate-on');
+} else {
+  (function initScope(){
+    document.body.classList.remove('ks-gate-on');
+    $('#ksScopeBack').hidden = false;
+    var note = $('#ksScopeNote');
+    if (note) {
+      note.hidden = false;
+      var tn = 0; SCOPED.forEach(function(s2){ tn += s2.sentences.length; });
+      note.innerHTML = '<b>' + esc(scope) + ' ' + SCOPED_LEVELS[0].no + '~' + SCOPED_LEVELS[SCOPED_LEVELS.length - 1].no + '단계</b> · ' + tn + '문장 전용';
+    }
+    $$('.related a[href^="korean-words.html"]').forEach(function(a){ a.setAttribute('href', 'korean-words.html?stage=' + (scope === '초등' ? 'elem' : 'toddler')); });
+  })();
+  (function initPicker(){
+    var h = '';
+    SCOPED_LEVELS.forEach(function(l){
+      h += '<button type="button" class="ks-chip" data-ks-lv="' + l.no + '" aria-pressed="false">' + l.no + '단계</button>';
+    });
+    $('#ksLevelChips').innerHTML = h;
+  })();
+  syncSelects();
+  renderWrite();
+  updateURL();
+}
 })();
 </script>
 </body>
