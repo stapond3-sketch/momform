@@ -3773,10 +3773,13 @@ textarea { min-height: 96px; }
 .tip-sheet .ts-rules td.practice { height: 13mm; }
 
 @media print {
+  /* 2027-01-02: 도안을 고르지 않고 인쇄해도 빈 종이가 나오지 않게 — 전체 7종을 차례로 출력한다.
+     도안을 골라 미리보기(body.tip-viewing) 중이면 그 도안 한 장만 출력한다. */
   #printArea.tip-print-area { display: block !important; }
-  #printArea.tip-print-area .tip-sheet { display: none !important; }
-  #printArea.tip-print-area .tip-sheet.is-active { display: block !important; }
-  #printArea.tip-print-area .tip-sheet.is-active + .tip-sheet.is-active { break-before: page; page-break-before: always; }
+  #printArea.tip-print-area .tip-sheet { display: block !important; break-inside: avoid; page-break-inside: avoid; }
+  body:not(.tip-viewing) #printArea.tip-print-area .tip-sheet + .tip-sheet { break-before: page; page-break-before: always; }
+  body.tip-viewing #printArea.tip-print-area .tip-sheet { display: none !important; }
+  body.tip-viewing #printArea.tip-print-area .tip-sheet.is-active { display: block !important; }
   .tip-sheet .ts-top, .tip-sheet .ts-title { margin-top: 0; }
 }
 
