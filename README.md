@@ -18,8 +18,6 @@ life-templates-site/
 ├── index.html            메인 (도구 13개 카드, 카테고리 탭, 사용 안내)
 ├── exp.html              교외·현장체험학습 신청서 & 보고서
 ├── sticker.html          맞춤 칭찬스티커판
-├── move.html             날짜 자동 이사 체크리스트 (진행률 localStorage 저장)
-├── prep.html             어린이집·유치원·초등 입학 준비물 체크리스트
 ├── absent.html           결석 신고서·결석계 (학교 / 어린이집)
 ├── coloring.html         색칠공부 도안 — 창작 4종 + 스토리텔링 색칠북 8종 32장면(아기돼지 3형제, 코가 길어지는 약속 동화, 해와 달이 된 오누이, 토끼와 거북이, 흥부와 놀부, 개미와 베짱이, 빨간 모자, 미운 오리 새끼) = 36장면
 ├── tax-calc.html         세금 계산기 (프리랜서 3.3% 원천징수·종합소득세·증여세·주택 취득세, 결과 A4 인쇄)
@@ -105,7 +103,7 @@ life-templates-site/
 ## 6. 수정할 때 알아 둘 점
 
 - 모든 페이지는 **상대 경로**(`exp.html`, `assets/style.css`)를 씁니다. 파일을 다른 폴더로 옮기지 마세요.
-- `move.html`, `prep.html`의 체크 상태는 `localStorage`(키 접두사 `hj.`)에 저장됩니다. 서버 저장은 없습니다.
+- 체크 상태는 `localStorage`(키 접두사 `hj.`)에 저장됩니다. 서버 저장은 없습니다.
 - 색칠 도안은 `tmp/build_coloring.py`(+ `tmp/gen_story.py`, `tmp/gen_story2.py`)로 `coloring.html`을 다시 만듭니다. 계산기 페이지는 `tmp/build_calc_pages.py`로 생성하고, 상단 내비게이션은 `tmp/learn_common.py`·`tmp/build_events_page.py`와 각 HTML을 같이 맞춥니다.
 - 서식 문구를 고칠 때는 화면 입력 폼과 `<div id="printArea">` 안의 값을 **함께** 고쳐야 합니다(미리보기는 JS가 입력값으로 덮어씁니다).
 - 안내 문구의 근거: 학교생활기록 작성 및 관리지침 별표 8(출결), 주민등록법 제16·37조, 자동차관리법 제11조, 정부24 전입신고 안내. 제도가 바뀌면 해당 문단을 갱신하세요.
