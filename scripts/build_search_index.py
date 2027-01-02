@@ -893,6 +893,48 @@ if os.path.exists('mock-exam-english.html'):
             '1~45번 ①~⑤ 선택 · 자동 채점 · 100점 점수·듣기/읽기 영역별 집계·틀린 번호 해설 바로가기',
             '온라인 채점, 모의고사 채점, 영어 채점, 자동 채점, 모의고사 점수, 영역별 성적')
 
+# ---------- 21) 초등 국어 교과서 단원별 (korean-elem.html, 2027-01-02) ----------
+fn = 'korean-elem.html'
+if os.path.exists(fn):
+    src = open(fn, encoding='utf-8').read()
+    mm = re.search(r'window\.KE_DATA = (\{.*?\});\n</script>', src, re.S)
+    if mm:
+        kd = json.loads(mm.group(1).replace('<\\/', '</'))
+        grades = kd['grades']
+        n_units = sum(g['units'] for g in grades)
+        add_page(fn, '초등 국어 교과서 단원별 — 초1~초6 %d단원 성취기준·EBS 만점왕·워크지' % n_units, '학습지·색칠')
+        for g in grades:
+            g_units = [u for s in g['semesters'] for u in s['units']]
+            titles = ', '.join(u['title'] for u in g_units)
+            gkw = (['초등 %d학년 국어' % g['g'], '%d학년 국어' % g['g'], '초%d 국어' % g['g'], '초등 국어',
+                    '2022 개정 국어', '국어 성취기준', 'EBS 만점왕 국어', '국어 교과서 단원']
+                   + [u['title'] for u in g_units])
+            add('초등 %d학년 국어 교과서 단원별 — 16단원 성취기준·EBS 만점왕·워크지' % g['g'], '학습지·색칠',
+                'korean-elem.html?grade=%d' % g['g'],
+                '1학기 8단원·2학기 8단원 — %s' % titles,
+                ', '.join(gkw))
+            for s in g['semesters']:
+                s_units = s['units']
+                s_title = '초등 %d학년 %d학기 국어 — %d단원 (%s)' % (g['g'], s['sem'], len(s_units), s.get('ebsTitle') or '')
+                add(s_title.strip(), '학습지·색칠',
+                    'korean-elem.html?grade=%d#ke-%s' % (g['g'], s['key']),
+                    ' '.join('%s %s' % (u['no'] or u['kind'], u['title']) for u in s_units),
+                    ', '.join(['초등 %d학년 %d학기 국어' % (g['g'], s['sem']), 'EBS ' + (s.get('ebsTitle') or '')]
+                              + [u['title'] for u in s_units]))
+                for u in s_units:
+                    st = u.get('std') or []
+                    std_txt = ('성취기준: ' + st[0]['s']) if st else (u.get('memo') or '')
+                    if u.get('ebs'):
+                        std_txt += ' · %s %s' % (u['ebs']['t'], u['ebs']['l'])
+                    ws_txt = ', '.join(w['n'] for w in (u.get('ws') or []))
+                    add('초%d 국어 %s %s %s — 단원 성취기준·EBS 만점왕·워크지' % (
+                            g['g'], s['key'], u['no'] or u['kind'], u['title']), '학습지·색칠',
+                        'korean-elem.html?grade=%d#%s' % (g['g'], u['id']),
+                        (std_txt + ' · 워크지: ' + ws_txt).strip(' ·'),
+                        ', '.join(['초%d 국어' % g['g'], '%s %s' % (s['key'], u['title']), u['title'],
+                                   '초등 국어', '국어 성취기준', 'EBS 만점왕 국어']
+                                  + [x['a'] for x in st[:2]] + [w['n'] for w in (u.get('ws') or [])]))
+
 # ---------- 저장 ----------
 os.makedirs('assets/data', exist_ok=True)
 out = 'assets/data/search-index.json'

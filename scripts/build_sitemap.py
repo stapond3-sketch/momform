@@ -32,6 +32,11 @@ for f in sorted(glob.glob('*.html')):
     pr, cf = PRIORITY.get(f, LOW.get(f, DEFAULT))
     urls.append((loc, pr, cf))
 
+# 초등 국어 교과서 단원별 — 학년별 페이지 6개 (korean-elem, 2027-01-02). 학년마다 canonical 이 따로다.
+if os.path.exists('korean-elem.html'):
+    for g in range(1, 7):
+        urls.append((SITE + '/korean-elem?grade=%d' % g, '0.8', 'monthly'))
+
 for f in sorted(glob.glob('c/*.html')):
     slug = os.path.basename(f)[:-5]
     urls.append((SITE + '/c/' + slug, '0.7', 'monthly'))

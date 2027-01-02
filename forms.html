@@ -139,6 +139,10 @@
 .ref-tools { margin-top: 20px; }
 .ref-tools h2 .ref-n { margin-left: 4px; font-weight: 700; color: #9A9A9A; }
 
+/* 옛 #ko/elem 으로 들어왔을 때 학년 페이지 안내 (2027-01-02) */
+.ko-alias-note { margin: 0 0 10px; padding: 8px 10px; border: 1px solid var(--v1-line); border-radius: 8px; background: #FAFAFA; font-size: 12.5px; font-weight: 700; color: #333; line-height: 1.45; word-break: keep-all; }
+.ko-alias-note a { font-weight: 800; color: #0A0A0A; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+
 /* 고3·수능 학년 화면 아래 실전 모의고사 강조 카드 */
 .related.me-hub-exam { margin-top: 16px; }
 .related.me-hub-exam a { display: block; background: #0A0A0A; border-color: #0A0A0A; color: #fff; padding: 12px 14px; }
@@ -179,6 +183,7 @@
             <a href="hangul.html?tab=words">한글 낱말쓰기</a>
             <a href="hangul.html?tab=act">한글 놀이 학습지</a>
             <span class="nav-mega-note">초등 국어</span>
+            <a href="korean-elem.html">초등 1~6학년 국어 단원</a>
             <a href="korean-words.html?stage=elem">한글 따라쓰기 800</a>
             <a href="korean-sentences.html?stage=elem">글씨 연습 200</a>
             <a href="diary-dictation.html?tab=dict">받아쓰기 급수표 1~10급</a>
@@ -428,14 +433,80 @@
     <span class="go">보러 가기</span>
   </span>
 </a>
-<a class="card hub-card" href="#ko/elem" data-hub="ko" data-slug="elem">
+<a class="card hub-card" href="#ko/forms" data-hub="ko" data-slug="forms">
+  <span class="card-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 12h7M9 16h5"/></svg>
+  </span>
+  <span class="card-body">
+    <span class="hub-n">0종</span>
+    <h3>서식 (공통)</h3>
+    <p>따라쓰기·받아쓰기·일기·독서록·어휘 11종</p>
+    <span class="go">보러 가기</span>
+  </span>
+</a>
+<a class="card hub-card" href="korean-elem.html?grade=1" data-hub="ko" data-static-pill="16단원">
   <span class="card-icon" aria-hidden="true">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8V7a4 4 0 0 1 8 0v1"/><rect x="5" y="8" width="14" height="13" rx="3"/><path d="M9 13h6v4H9z"/></svg>
   </span>
   <span class="card-body">
-    <span class="hub-n">0종</span>
-    <h3>초등</h3>
-    <p>낱말 800·문장 200·속담·어휘 1,000</p>
+    <span class="hub-n">16단원</span>
+    <h3>초등 1학년</h3>
+    <p>16단원 · 성취기준·EBS·워크지</p>
+    <span class="go">보러 가기</span>
+  </span>
+</a>
+<a class="card hub-card" href="korean-elem.html?grade=2" data-hub="ko" data-static-pill="16단원">
+  <span class="card-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8V7a4 4 0 0 1 8 0v1"/><rect x="5" y="8" width="14" height="13" rx="3"/><path d="M9 13h6v4H9z"/></svg>
+  </span>
+  <span class="card-body">
+    <span class="hub-n">16단원</span>
+    <h3>초등 2학년</h3>
+    <p>16단원 · 성취기준·EBS·워크지</p>
+    <span class="go">보러 가기</span>
+  </span>
+</a>
+<a class="card hub-card" href="korean-elem.html?grade=3" data-hub="ko" data-static-pill="16단원">
+  <span class="card-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8V7a4 4 0 0 1 8 0v1"/><rect x="5" y="8" width="14" height="13" rx="3"/><path d="M9 13h6v4H9z"/></svg>
+  </span>
+  <span class="card-body">
+    <span class="hub-n">16단원</span>
+    <h3>초등 3학년</h3>
+    <p>16단원 · 성취기준·EBS·워크지</p>
+    <span class="go">보러 가기</span>
+  </span>
+</a>
+<a class="card hub-card" href="korean-elem.html?grade=4" data-hub="ko" data-static-pill="16단원">
+  <span class="card-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8V7a4 4 0 0 1 8 0v1"/><rect x="5" y="8" width="14" height="13" rx="3"/><path d="M9 13h6v4H9z"/></svg>
+  </span>
+  <span class="card-body">
+    <span class="hub-n">16단원</span>
+    <h3>초등 4학년</h3>
+    <p>16단원 · 성취기준·EBS·워크지</p>
+    <span class="go">보러 가기</span>
+  </span>
+</a>
+<a class="card hub-card" href="korean-elem.html?grade=5" data-hub="ko" data-static-pill="16단원">
+  <span class="card-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8V7a4 4 0 0 1 8 0v1"/><rect x="5" y="8" width="14" height="13" rx="3"/><path d="M9 13h6v4H9z"/></svg>
+  </span>
+  <span class="card-body">
+    <span class="hub-n">16단원</span>
+    <h3>초등 5학년</h3>
+    <p>16단원 · 성취기준·EBS·워크지</p>
+    <span class="go">보러 가기</span>
+  </span>
+</a>
+<a class="card hub-card" href="korean-elem.html?grade=6" data-hub="ko" data-static-pill="16단원">
+  <span class="card-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8V7a4 4 0 0 1 8 0v1"/><rect x="5" y="8" width="14" height="13" rx="3"/><path d="M9 13h6v4H9z"/></svg>
+  </span>
+  <span class="card-body">
+    <span class="hub-n">16단원</span>
+    <h3>초등 6학년</h3>
+    <p>16단원 · 성취기준·EBS·워크지</p>
     <span class="go">보러 가기</span>
   </span>
 </a>
@@ -839,6 +910,7 @@
         <h1 id="catTitle">국어</h1>
         <span class="forms-total" id="catTotal">19종</span>
       </div>
+      <p class="ko-alias-note no-print" id="koAliasNote" hidden>초등 1~6학년 국어 교과서 단원(96단원)은 학년별 페이지로 열었어요 — <a href="korean-elem.html">초등 국어 교과서 단원별 보기 →</a></p>
 <div class="cards tool-cards" id="toolGrid">
 <a class="card card-compact card-half" href="exp.html" data-cat="forms" data-subgroup="form">
           <span class="card-icon" aria-hidden="true">
@@ -1499,8 +1571,12 @@
   var CATS = ['form', 'ko', 'en', 'math', 'think', 'science', 'color'];
   var TITLES = { form: '생활 서식', ko: '국어', en: '영어', math: '수학', think: '한자·사고력', science: '과학·영상', color: '색칠·종이접기' };
   var HUBS = ['ko', 'en', 'math'];
-  var SLUGS = ['roadmap', 'toddler', 'elem', 'mid', 'high'];
+  var SLUGS = ['roadmap', 'toddler', 'elem', 'forms', 'mid', 'high'];
   var ALIAS_SLUG = { secondary: 'mid' }; /* 옛 #en/secondary·#ko/secondary → mid 로 이동 */
+  /* 2027-01-02: 국어 초등 서식 11종은 #ko/forms(서식 (공통))로 옮겼다 — 옛 #ko/elem 링크는 그대로 열리게 */
+  var ALIAS_BY_HUB = { ko: { elem: 'forms' } };
+  /* 단계 슬러그가 아닌 묶음 슬러그 — #ko/forms 는 data-group="elem" 카드 11종 */
+  var GROUP_SLUG = { ko: { forms: 'elem' } };
   /* 하위 항목이 1종뿐인 단계 허브(#ko/roadmap 등)는 중간 화면 없이 해당 페이지로 직행 (2027-01-01)
      중등·고등·수능은 학년 카드(중1~3 · 고1~고3·수능)가 들어가므로 직행하지 않고 학년 화면을 보여 준다 */
   var DIRECT = {
@@ -1538,6 +1614,7 @@
   function matchStage(c, cat, slug) {
     if (c.getAttribute('data-subgroup') !== cat) return false;
     var grp = c.getAttribute('data-group');
+    if (GROUP_SLUG[cat] && GROUP_SLUG[cat][slug]) return grp === GROUP_SLUG[cat][slug];
     if (slug === 'roadmap') return grp === 'roadmap';
     if (grp === 'roadmap') return false;
     var st = STAGE_TOKEN[slug];
@@ -1578,11 +1655,14 @@
 
   /* 단계 허브 카드의 배지 = 실제 하위 화면의 항목 수 (중등·고등·수능은 학년 카드 수 → '3학년') */
   stageCards.forEach(function (a) {
+    var pill = a.querySelector('.hub-n');
+    if (!pill) return;
+    /* 학년 카드처럼 다른 페이지로 바로 가는 카드는 글자 수를 HTML에 적어 둔 값을 그대로 쓴다 (korean-elem 16단원) */
+    if (a.hasAttribute('data-static-pill')) { pill.textContent = a.getAttribute('data-static-pill'); return; }
     var hub = a.getAttribute('data-hub');
     var slug = a.getAttribute('data-slug');
     var n = stageCount(hub, slug);
-    var pill = a.querySelector('.hub-n');
-    if (pill) pill.textContent = n + (GRADE_MAP[hub + '/' + slug] ? '학년' : '종');
+    pill.textContent = n + (GRADE_MAP[hub + '/' + slug] ? '학년' : '종');
   });
 
   function parseHash() {
@@ -1593,6 +1673,7 @@
     var raw = parts[1] || '';
     var alias = !!ALIAS_SLUG[raw];
     if (alias) raw = ALIAS_SLUG[raw];
+    if (cat && ALIAS_BY_HUB[cat] && ALIAS_BY_HUB[cat][raw]) { raw = ALIAS_BY_HUB[cat][raw]; alias = true; }
     if (cat && HUBS.indexOf(cat) >= 0 && raw && SLUGS.indexOf(raw) >= 0) {
       if (stageCount(cat, raw)) slug = raw;
     }
@@ -1621,6 +1702,7 @@
 
   function apply() {
     var r = parseHash();
+    var aliasHit = r.alias;   /* 옛 #ko/elem 으로 들어온 경우를 목록 화면 안내에 쓴다 */
     if (r.cat && r.slug && DIRECT[r.cat + '/' + r.slug]) {
       location.replace(DIRECT[r.cat + '/' + r.slug]);
       return;
@@ -1649,6 +1731,8 @@
       r = parseHash();
     }
     var cat = r.cat, slug = r.slug;
+    var aliasNote = document.getElementById('koAliasNote');
+    if (aliasNote) aliasNote.hidden = true;
     var viewKey = cat + '/' + slug;
     var hubView = cat && HUBS.indexOf(cat) >= 0;
 
@@ -1693,6 +1777,7 @@
         }
       });
       document.getElementById('catTotal').textContent = n + '종';
+      if (aliasNote && aliasHit && cat === 'ko') aliasNote.hidden = false;
       document.getElementById('crumbCat').textContent = TITLES[cat];
       var sep = document.getElementById('crumbSep2');
       var cr = document.getElementById('crumbStage');
